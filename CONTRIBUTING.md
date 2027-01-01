@@ -1,7 +1,29 @@
-# Contributing
+# Contributing to Zivlet
 
-Thank you for helping. Zivlet is pre-alpha, so open an issue before you start on a large change. That way we can agree
-on the approach first.
+Thank you for helping. Bug reports, ideas, documentation and code are all welcome.
+
+## Ways to help
+
+- **Report a bug or a file that won't work:** use the [issue forms](https://github.com/Anmol-Sharma21/Zivlet/issues/new/choose).
+- **Suggest a feature:** look at [What's next](README.md#whats-next) first, then open a feature request.
+- **Improve the docs:** small fixes can go straight to a pull request.
+- **Write code:** pick an open issue. For a large change, open one first, so we can agree on the approach.
+- **Found a security problem?** Report it privately, as [SECURITY.md](SECURITY.md) describes.
+
+## Get set up
+
+1. Fork and clone the repository.
+2. Install the tools and build the app as [Build from source](README.md#build-from-source) describes.
+3. Create a branch, such as `fix/wheel-position`.
+
+| Folder | What is in it |
+|---|---|
+| `App/` | The app itself: start-up, windows and wiring |
+| `Packages/ZivletKit/` | The engines, the wheel, the interface and their tests |
+| `Worker/` | The separate process that opens untrusted files |
+| `Extensions/` | The Finder menu |
+| `Vendor/` | Scripts that build the bundled libraries from pinned sources |
+| `docs/` | Design decisions and plans |
 
 ## Rules
 
@@ -9,10 +31,10 @@ on the approach first.
 |---|---|
 | Sign-off (DCO) | Every commit carries a `Signed-off-by: Your Name <you@example.com>` line, which certifies the [Developer Certificate of Origin](https://developercertificate.org). Use `git commit -s`. There is no CLA, and you keep your copyright. Your contribution is licensed GPL-3.0-or-later. |
 | Commit format | Conventional commits: `<type>(<scope>): <description>`, where the type is one of `feat fix refactor docs test chore perf ci`. Example: `fix(media): stop the stall watchdog after cancel`. |
-| TDD | Write the failing Swift Testing test first, watch it fail, then implement. `make coverage` must pass: every gated module stays at or above 80 % line coverage. |
+| Tests first | Write the failing Swift Testing test first, watch it fail, then implement. `make coverage` must pass: every gated module stays at or above 80 % line coverage. |
 | Style | Run `make format`, then `make lint`. Keep files to about 400 lines (800 at most) and functions under 50 lines. Prefer immutable value types. |
-| Privacy | No telemetry, analytics or network calls. Never log paths, error descriptions that may contain paths, or file contents with `privacy: .public` (`make lint` catches the common cases). |
-| Clean room | Don't use code, assets, sounds, icons, UI strings or screenshots from the reference app named in `README.md`, and don't copy code from Open-Tangerine. Describe behaviour in your own words. |
+| Privacy | No telemetry, analytics or network calls. Never log passwords, paths, error descriptions that may contain paths, or file contents with `privacy: .public` (`make lint` catches the common cases). |
+| Original work | Zivlet is written from scratch. Don't use code, assets, sounds, icons, UI strings or screenshots from other apps, including Tangerine for Mac (the "reference app" in `docs/`) and Open-Tangerine. Describe behaviour in your own words. |
 
 ## Before you open a pull request
 
@@ -21,13 +43,14 @@ export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
 make lint test coverage app
 ```
 
-All four must exit 0. Fill in the pull request template, including the DCO checkbox.
+All four must exit 0. Fill in the pull request template, including the sign-off checkbox, and keep each pull request to
+one change. If people can see the change, add screenshots made with sample files.
 
-## CI
+## Automated checks
 
-GitHub's hosted macOS runners don't ship Xcode 27, which Zivlet needs, so the workflows in `.github/workflows` run
-on a self-hosted runner. Until that runner is registered they don't run; `make ci-local` runs the same steps as
-`ci.yml`, in the same order, on your Mac. Please paste its summary into your pull request.
+`ci.yml` runs on every pull request. `main` is protected: changes reach it through a pull request, and that check must
+pass. `make ci-local` runs the same steps in the same order on your Mac; it installs nothing. If the check doesn't
+start, paste that summary into your pull request.
 
 ## Third-party code
 
