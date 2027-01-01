@@ -1,6 +1,6 @@
 import Foundation
 
-/// What a bulk action works on (P2-142, 17e §2.3): the selection, or every item when nothing is selected, in the
+/// What a bulk action works on: the selection, or every item when nothing is selected, in the
 /// box's order. Items that cannot be used now (missing, in the Trash, on a volume that is not connected) are left
 /// out and named, one sentence each, for the action card. Pure.
 public struct BulkTargets: Sendable, Equatable {

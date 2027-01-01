@@ -2,7 +2,7 @@ import Foundation
 import Synchronization
 
 /// Fires `onIdle` once `after` has passed since the last `arm()`, unless `disarm()` or another `arm()` came first
-/// (D-M6-10: launchd keeps an idle worker alive, so the worker exits on its own). Each arm starts a new generation;
+/// (launchd keeps an idle worker alive, so the worker exits on its own). Each arm starts a new generation;
 /// a sleep that ends in an old generation does nothing. The sleeper is injected so tests drive time.
 public final class IdleTimer: Sendable {
     public typealias Sleeper = @Sendable (Duration) async -> Void

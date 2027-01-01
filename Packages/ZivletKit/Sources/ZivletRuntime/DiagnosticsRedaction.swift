@@ -1,6 +1,6 @@
 import Foundation
 
-/// Removes folder names from diagnostics text (P1-48, NFR-6): every absolute or `~/` path keeps only its last
+/// Removes folder names from diagnostics text: every absolute or `~/` path keeps only its last
 /// component, as `…/<name>` or, under the home folder, `~/…/<name>`. A path starts at `/` or `~/` after the start of
 /// a line, white space, a quote, a bracket, `=` or `:`, and runs to its last `/` on that line, so a folder name with
 /// spaces is removed too; when two paths share a line the text between them may go with the first, which only

@@ -13,7 +13,7 @@ public struct SigningIdentity: Sendable, Equatable {
         self.identifier = identifier
     }
 
-    /// Read from the running process's own signature (`SecCodeCopySelf`), never from a build flag (D-M6-7).
+    /// Read from the running process's own signature (`SecCodeCopySelf`), never from a build flag.
     public static func current() -> SigningIdentity {
         var code: SecCode?
         var staticCode: SecStaticCode?
@@ -37,7 +37,7 @@ public enum PeerRequirementSpec: Sendable, Equatable {
     case signingIdentifier(String)
 }
 
-/// The peer rule of both sides (03b "XPC peer spoofing", D-M6-7): the app requires the worker's identifier, the
+/// The peer rule of both sides (03b "XPC peer spoofing"): the app requires the worker's identifier, the
 /// worker the app's; with a valid Team ID the peer must also share it. A malformed Team ID takes the ad-hoc path
 /// with a warning, so it is never interpolated into a requirement.
 public enum WorkerPeerPolicy {

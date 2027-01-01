@@ -2,7 +2,7 @@ import CoreGraphics
 import ZivletNotch
 import ZivletShelfCore
 
-/// The box's sizes, computed from the tokens (19c §3, §4.1), so the panel's frame and the views agree. Pure.
+/// The box's sizes, computed from the tokens, so the panel's frame and the views agree. Pure.
 public enum BoxLayout {
     /// The empty hint's area: the 28 pt symbol, a gap and one line.
     static let emptyHeight: CGFloat = 72

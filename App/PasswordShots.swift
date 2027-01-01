@@ -4,7 +4,7 @@
     import ZivletUI
     import os
 
-    /// DEBUG `-ZivletPasswordStates <state>` (plan 20c B4, 20g): one password sheet state in the tool window at the
+    /// DEBUG `-ZivletPasswordStates <state>`: one password sheet state in the tool window at the
     /// main screen's centre, for screenshots. The typed text is made up here per launch (never a real password) and the
     /// Suggest state uses a fake generator, so the system's is never called. Logs `Password shot: <state> window <n>`
     /// and `Password shot: window <n> frame x y w h` once the window shows. Apply and Cancel only close it.

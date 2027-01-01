@@ -1,6 +1,6 @@
 import Foundation
 
-/// What happened to the items of one drop (P2-141): the ids that were added, and the names of the items that were
+/// What happened to the items of one drop: the ids that were added, and the names of the items that were
 /// already in the box or did not fit under its cap. Names, so a toast can say which; never logged.
 public struct AddReport: Sendable, Equatable {
     public let added: [UUID]

@@ -5,7 +5,7 @@
     import ZivletUI
     import os
 
-    /// DEBUG `-ZivletLockedInputDemo <folder>` (plan 20g F3, exit row V10, P2-107): COPY TEXT through the drop path on
+    /// DEBUG `-ZivletLockedInputDemo <folder>`: COPY TEXT through the drop path on
     /// `<folder>/Locked.pdf`, which the script made, with a scripted prompter answering the Unlock sheet with the first
     /// line of `<folder>/secret` (a 0600 file deleted once read, `DemoSecrets`). The text goes to the Copy Text demo's
     /// private pasteboard, never the person's clipboard. `locked.json` holds the sheets asked for, the result's kind

@@ -3,9 +3,9 @@ import SwiftUI
 import ZivletNotchCore
 import os
 
-/// The island's owner (D-N8, D-M5a-9): built once by the app from one provider and given to every client. It keeps
+/// The island's owner: built once by the app from one provider and given to every client. It keeps
 /// a pre-warmed host and a machine per display, the arbiter between clients, and alone handles display changes
-/// (design/19 §5.2). Clients file requests; the wheel, the menu command and Reduce Motion arrive here too.
+///. Clients file requests; the wheel, the menu command and Reduce Motion arrive here too.
 public final class IslandHosts {
     private let provider: any DisplayGeometryProvider
     private let clock: any MonotonicClock
@@ -26,7 +26,7 @@ public final class IslandHosts {
     /// The current displays, the menu-bar display first.
     public private(set) var displayIDs: [UInt32] = []
     /// How many island panels these hosts have built (one per display as it arrives). A drop never builds one: the
-    /// HUD's drop-path test checks this count (D-N9, D-M7-4).
+    /// HUD's drop-path test checks this count.
     public private(set) var panelsBuilt = 0
 
     public init(
@@ -79,7 +79,7 @@ public final class IslandHosts {
     /// The client's content changed on `display` (new text, Show Details, an undo reply): re-measured and redrawn.
     public func contentChanged(on display: UInt32) { hosts[display]?.contentChanged() }
 
-    /// A drag of the client's content out of the island started or ended (D-N13): the island and its lingers are
+    /// A drag of the client's content out of the island started or ended: the island and its lingers are
     /// held until it ends.
     public func dragBegan(on display: UInt32) { step(.dragBegan(now: clock.now()), on: display) }
     public func dragEnded(on display: UInt32) { step(.dragEnded(now: clock.now()), on: display) }
@@ -87,16 +87,16 @@ public final class IslandHosts {
     /// The client's spoken text changed (progress) without a new surface or height: only the text is copied.
     public func accessibilityChanged(on display: UInt32) { hosts[display]?.refreshAccessibility() }
 
-    /// "Show Progress and Results" (D-N12): the island with items, the menu-bar display first, opens and takes keys.
+    /// "Show Progress and Results": the island with items, the menu-bar display first, opens and takes keys.
     public func expandRequested() {
         guard let id = displayIDs.first(where: { arbiter.winner(on: $0) != nil }) else { return }
         expandRequested(on: id)
     }
 
-    /// The island group's accessibility action (D-N12): that display's island opens and takes keys.
+    /// The island group's accessibility action: that display's island opens and takes keys.
     public func expandRequested(on display: UInt32) { step(.expandRequested(now: clock.now()), on: display) }
 
-    /// The wheel wins (W-8, D-M5b-8): drag types come off every island at once, before the machines step.
+    /// The wheel wins (W-8): drag types come off every island at once, before the machines step.
     public func wheelShown() {
         wheelShowing = true
         for host in hosts.values { host.dragsBlocked = true }
@@ -114,7 +114,7 @@ public final class IslandHosts {
         broadcast(.reduceMotionChanged(on, now: clock.now()))
     }
 
-    /// Reduce Transparency or Increase Contrast changed (19b D-NL3): a shown island changes its finish at once, a
+    /// Reduce Transparency or Increase Contrast changed: a shown island changes its finish at once, a
     /// hidden one at its next surface.
     public func finishSettingsChanged(_ settings: IslandFinish.Settings) {
         finishSettings = settings
@@ -218,7 +218,7 @@ public final class IslandHosts {
 final class IslandClientRouter: IslandClient {
     weak var current: (any IslandClient)?
 
-    /// The current client, when it takes drops (D-M5b-7).
+    /// The current client, when it takes drops.
     var dropHandler: (any IslandDropHandling)? { current as? any IslandDropHandling }
 
     func content(for surface: IslandSurface, display: UInt32) -> AnyView {

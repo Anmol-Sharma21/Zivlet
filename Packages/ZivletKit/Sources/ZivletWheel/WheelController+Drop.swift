@@ -3,7 +3,7 @@ import ZivletCore
 import ZivletWheelCore
 import os
 
-// Drop protocol (03a §2.5): hit-test on every update, negotiate a non-destructive operation, re-read the URLs at
+// Drop protocol: hit-test on every update, negotiate a non-destructive operation, re-read the URLs at
 // drop and require them to equal the probed set, then hand a typed selection to the delegate.
 extension WheelController: WheelDropHandling {
     func dragEntered(at point: CGPoint, offered: NSDragOperation) -> NSDragOperation {

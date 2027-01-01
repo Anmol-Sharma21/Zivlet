@@ -4,7 +4,7 @@ import Foundation
 import ImageIO
 import UniformTypeIdentifiers
 
-/// Read QR's fixtures (plan 20b A7), made at test time by Core Image's own generators with payloads written for
+/// Read QR's fixtures, made at test time by Core Image's own generators with payloads written for
 /// Zivlet, and PDFs drawn with CoreGraphics. Nothing is downloaded.
 public enum CodeFixtures {
     public static let link = "https://zivlet.app/test"

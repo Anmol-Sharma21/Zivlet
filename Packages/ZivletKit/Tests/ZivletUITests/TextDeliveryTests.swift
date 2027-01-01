@@ -6,7 +6,7 @@ import ZivletActions
 
 @testable import ZivletUI
 
-@Suite("Copy Text keeps what it read (P2-104): files not read, a refused clipboard and unsaved files are notes")
+@Suite("Copy Text keeps what it read: files not read, a refused clipboard and unsaved files are notes")
 @MainActor
 struct TextDeliveryTests {
     static let sources = ["a.png", "bad.pdf", "c.png"].map { URL(fileURLWithPath: "/tmp/in/\($0)") }

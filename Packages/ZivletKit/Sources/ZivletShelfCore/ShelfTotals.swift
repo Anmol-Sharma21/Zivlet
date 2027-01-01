@@ -1,4 +1,4 @@
-/// Counts for a box's storage line (P2-142): items, known bytes, bytes of owned copies, and items whose size is not
+/// Counts for a box's storage line: items, known bytes, bytes of owned copies, and items whose size is not
 /// known (folders, unreadable sizes), which are not guessed.
 public struct ShelfTotals: Sendable, Equatable {
     public let count: Int

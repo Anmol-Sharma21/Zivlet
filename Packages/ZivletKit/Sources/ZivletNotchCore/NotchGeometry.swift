@@ -1,6 +1,6 @@
 import ZivletCore
 
-/// The camera housing from public screen values (design/19 §3.2, spike S1). No size is hard-coded: the housing is
+/// The camera housing from public screen values (spike S1). No size is hard-coded: the housing is
 /// the gap between the two auxiliary top areas, as tall as the safe-area inset, flush with the display's top edge.
 public enum NotchGeometry {
     /// Nil unless the display reports a safe area, both auxiliary areas, and a right area that starts after the left
@@ -15,7 +15,7 @@ public enum NotchGeometry {
 
     public static func hasNotch(_ display: DisplayGeometry) -> Bool { housing(of: display) != nil }
 
-    /// The latch behind "this Mac has a built-in notch" (D-M5a-11): true once a built-in display with a housing has
+    /// The latch behind "this Mac has a built-in notch": true once a built-in display with a housing has
     /// been seen, and never false again, so closing the lid does not change "Automatic".
     public static func builtInNotchSeen(before: Bool, displays: [DisplayGeometry]) -> Bool {
         before || displays.contains { $0.isBuiltIn && hasNotch($0) }

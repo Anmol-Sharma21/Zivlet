@@ -7,8 +7,8 @@ import ZivletCore
 
 @testable import ZivletEngineKit
 
-/// Integration tests against `/bin/sh` (P1-20): status, signals, caps, environment, process-group teardown.
-@Suite("SubprocessRunner (P1-20, 10 §8.3)")
+/// Integration tests against `/bin/sh`: status, signals, caps, environment, process-group teardown.
+@Suite("SubprocessRunner")
 struct SubprocessRunnerTests {
     static let sh = URL(fileURLWithPath: "/bin/sh")
     let runner = SubprocessRunner()
@@ -120,7 +120,7 @@ struct SubprocessRunnerTests {
     /// The child prints `ready` only after its trap is set, so the cancel never lands before the trap (G-M6-9: a
     /// fixed 300 ms wait let SIGINT end a child still starting under load, and the test saw 0.41 s). The SIGKILL
     /// timer cannot fire before the grace, so the lower bound holds on any scheduler; the upper bound is judged by
-    /// ZivletTimingTests.SubprocessTiming (D-M7-5).
+    /// ZivletTimingTests.SubprocessTiming.
     @Test(arguments: ["", "sleep 0.5; "])
     func aChildIgnoringSIGINTIsKilledAfterTheGrace(slowStart: String) async throws {
         let grace = Duration.milliseconds(300)

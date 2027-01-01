@@ -1,6 +1,6 @@
 import ZivletCore
 
-/// Whether text recognition still needs its one-time warm-up (P2-103, D-M6-16): after onboarding, and again when
+/// Whether text recognition still needs its one-time warm-up: after onboarding, and again when
 /// the OS build or the language set changes. An interrupted warm-up (a worker crash) stays needed but is not tried
 /// again in the same launch, so a crashing model never loops; the next launch, or a language change, tries once more.
 public struct WarmupState: Sendable, Equatable {

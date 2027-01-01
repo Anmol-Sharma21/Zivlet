@@ -2,7 +2,7 @@ import Synchronization
 import ZivletCore
 import ZivletEngineKit
 
-/// When an encode counts as stuck (03a §4.6): `out_time` flat for `limit`, checked every `interval`.
+/// When an encode counts as stuck: `out_time` flat for `limit`, checked every `interval`.
 public struct StallPolicy: Sendable {
     public static let standard = StallPolicy(limit: .seconds(60), interval: .seconds(1))
 
@@ -19,7 +19,7 @@ public struct StallPolicy: Sendable {
     }
 }
 
-/// Pure stall detector (P1-07): remembers when `out_time` last moved forward. Until the first `out_time` arrives,
+/// Pure stall detector: remembers when `out_time` last moved forward. Until the first `out_time` arrives,
 /// `startupLimit` (never shorter than `limit`) applies, for passes that write nothing until they have read their
 /// whole input.
 public struct StallWatch: Sendable, Equatable {

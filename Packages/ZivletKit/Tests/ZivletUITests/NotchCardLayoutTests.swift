@@ -8,7 +8,7 @@ import ZivletRuntime
 
 @testable import ZivletUI
 
-@Suite("Island cards: two styles, symbols, fewer rows (19b §5)")
+@Suite("Island cards: two styles, symbols, fewer rows")
 @MainActor
 struct NotchCardLayoutTests {
     @Test func theWorkingCardIsTwoRows() throws {
@@ -32,7 +32,7 @@ struct NotchCardLayoutTests {
         #expect(NotchWorkingCard.details(unknown) == ["12.4 MB written"] && NotchWorkingCard.percent(unknown) == nil)
     }
 
-    /// 19b §3.1: the tab's ends sit 8 pt in under a housing, 12 pt in from the pill's round ends.
+    /// the tab's ends sit 8 pt in under a housing, 12 pt in from the pill's round ends.
     @Test func thePillsTabKeepsItsGlyphsClearOfTheRoundEnds() {
         #expect(NotchTab.sideInset(underHousing: true) == NotchLook.Spacing.s)
         #expect(NotchTab.sideInset(underHousing: false) == NotchLook.Spacing.m)

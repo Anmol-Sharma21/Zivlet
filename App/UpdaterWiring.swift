@@ -4,7 +4,7 @@ import ZivletSettings
 import ZivletUI
 import os
 
-/// Sparkle 2 (P1-53, D-M4-11). The updater is created and started only when the Info.plist feed and key are real
+/// Sparkle 2. The updater is created and started only when the Info.plist feed and key are real
 /// (`UpdaterConfiguration`); with this repository's placeholder feed and empty key it never exists, so "Check for
 /// Updates…" stays disabled and nothing reaches a network. Settings › Updates drives automatic checks and downloads.
 final class UpdaterWiring {

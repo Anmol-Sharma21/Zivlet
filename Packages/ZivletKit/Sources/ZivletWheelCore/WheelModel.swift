@@ -1,13 +1,13 @@
 import Foundation
 import ZivletCore
 
-/// Immutable wheel state (02 §7.7, 05 P0-27). Every change builds a new value; an unchanged hit returns `self`, so a
-/// store that compares values re-renders only when the highlighted slot really changes (03a §2.4).
+/// Immutable wheel state. Every change builds a new value; an unchanged hit returns `self`, so a
+/// store that compares values re-renders only when the highlighted slot really changes.
 public struct WheelModel: Sendable, Equatable {
     public let mode: WheelMode
     public let content: WheelContent
     public let idleHubLabel: String
-    /// More than one source item: the hub uses the compact style for idle text and slice labels alike (03a §2.2).
+    /// More than one source item: the hub uses the compact style for idle text and slice labels alike.
     public let hubIsCompact: Bool
     public let highlighted: Int?
 

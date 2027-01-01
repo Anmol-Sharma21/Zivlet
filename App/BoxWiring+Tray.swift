@@ -4,7 +4,7 @@ import ZivletNotch
 import ZivletTrigger
 import ZivletTriggerHost
 
-/// The notch tray in the app (P2-143, D-M5b-16): the tray registers with the island's one set of hosts (D-M5a-9) and
+/// The notch tray in the app: the tray registers with the island's one set of hosts and
 /// rests on the box's changes; the driver rides on the trigger host's live samples, so Pause stops it with the rest.
 /// Zones follow the island's display reader. Settings › Drop Box decide the drop target and the shake.
 extension BoxWiring {
@@ -45,7 +45,7 @@ extension BoxWiring {
         self.driver = driver
     }
 
-    /// The wheel's effects as the trigger sends them: the tray steps aside while the wheel shows (D-M5b-8).
+    /// The wheel's effects as the trigger sends them: the tray steps aside while the wheel shows.
     func wheel(_ effect: TriggerEffect) {
         switch effect {
         case .show: driver?.wheelShown()

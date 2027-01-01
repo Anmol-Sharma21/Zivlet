@@ -3,9 +3,9 @@ import PDFKit
 import ZivletCore
 import ZivletEngineKit
 
-/// The text of a PDF, page by page (P2-104, D-M6-15). A locked file opens with its job's password (P2-107); still
-/// locked, or opened by a password without the copy permission, it is refused (OWN-PDF-5). A page's text layer is used when it is usable and has no Devanagari: PDFKit returns Devanagari in
-/// visual order (17a L1), so those pages, scans and damaged layers are rendered at 300 DPI and recognised.
+/// The text of a PDF, page by page. A locked file opens with its job's password; still
+/// locked, or opened by a password without the copy permission, it is refused. A page's text layer is used when it is usable and has no Devanagari: PDFKit returns Devanagari in
+/// visual order, so those pages, scans and damaged layers are rendered at 300 DPI and recognised.
 /// Cancellation is checked between pages; progress is pages done over pages.
 public enum PDFTextSource {
     public static let pageLimit = PDFLimits.maxRenderingPages

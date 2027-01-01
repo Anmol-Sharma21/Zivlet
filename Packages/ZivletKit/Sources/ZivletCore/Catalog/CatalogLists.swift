@@ -1,4 +1,4 @@
-/// Wheel limits the core needs to lint the catalog without depending on the wheel (P2-100, FR-27).
+/// Wheel limits the core needs to lint the catalog without depending on the wheel.
 public enum WheelLimits {
     /// The most slices any wheel list shows.
     public static let maxSlots = 12
@@ -7,7 +7,7 @@ public enum WheelLimits {
 /// A tool list for one item or for several.
 public enum ToolListKind: String, CaseIterable, Sendable { case single, multi }
 
-/// A slot a later row will fill; the cap counts it now so the list cannot fill up first (P2-100, 05b).
+/// A slot a later row will fill; the cap counts it now so the list cannot fill up first.
 /// The builder ignores it: there is nothing to draw yet.
 public struct ReservedSlot: Sendable, Hashable {
     public let name: String
@@ -20,7 +20,7 @@ public struct ReservedSlot: Sendable, Hashable {
         self.lists = lists
     }
 
-    /// TRANSCRIBE in the audio and video lists, single and multi (05b P2-100, 17 §8.1).
+    /// TRANSCRIBE in the audio and video lists, single and multi.
     public static let transcribe = ReservedSlot(
         name: "TRANSCRIBE", formats: [.mp3, .m4a, .wav, .flac, .mp4, .mov, .mkv], lists: [.single, .multi])
 }
@@ -50,7 +50,7 @@ public struct CatalogList: Sendable, Hashable, CustomStringConvertible {
     public var overCapDescription: String { "\(name) \(count) > \(WheelLimits.maxSlots)" }
 }
 
-/// Every default wheel list, by name, for the cap lint and its count lines (P2-100). Conversions do not depend on
+/// Every default wheel list, by name, for the cap lint and its count lines. Conversions do not depend on
 /// the item count, so each format has one conversion list; empty lists are left out.
 public struct CatalogLists: Sendable {
     public static let standard = CatalogLists(tools: .standard, conversions: .standard)

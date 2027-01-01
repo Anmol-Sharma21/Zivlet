@@ -23,7 +23,7 @@ public struct OutputName: Sendable, Hashable, Codable {
 
     public var isFolder: Bool { ext == nil }
 
-    /// `counter` 2, 3, … appends " 2" before the extension (03a §4.4). Stem is truncated grapheme-safely
+    /// `counter` 2, 3, … appends " 2" before the extension. Stem is truncated grapheme-safely
     /// so the UTF-8 name never exceeds 255 bytes.
     public func rendered(counter: Int? = nil) -> String {
         let tail = (counter.map { " \($0)" } ?? "") + (ext.map { ".\($0)" } ?? "")

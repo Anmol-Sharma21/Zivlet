@@ -2,7 +2,7 @@ import Darwin
 import Foundation
 import ZivletEngineKit
 
-/// Concurrency per scheduler lane (03a §4.2, 10 §8.1). Every width is at least 1.
+/// Concurrency per scheduler lane. Every width is at least 1.
 public struct LaneWidths: Sendable, Equatable {
     public let widths: [Lane: Int]
 
@@ -21,7 +21,7 @@ public struct LaneWidths: Sendable, Equatable {
 
     public func width(_ lane: Lane) -> Int { widths[lane] ?? 1 }
 
-    /// Memory pressure `.warning` (10 §8.1): every width halved, never below 1.
+    /// Memory pressure `.warning`: every width halved, never below 1.
     public func halved() -> LaneWidths { LaneWidths(widths.mapValues { $0 / 2 }) }
 
     /// `hw.perflevel0.physicalcpu`, else the active processor count.

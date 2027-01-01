@@ -7,7 +7,7 @@ import ZivletIPC
 
 @testable import ZivletWorkerCore
 
-/// LOCK · UNLOCK asks the worker what each dropped PDF is before it asks for a password (plan 20f E3, E9).
+/// LOCK · UNLOCK asks the worker what each dropped PDF is before it asks for a password (E9).
 @Suite("The worker inspects dropped PDFs without a password")
 struct WorkerServiceInspectTests {
     struct FakeInspector: PDFInspecting {

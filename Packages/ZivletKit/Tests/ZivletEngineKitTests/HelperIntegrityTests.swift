@@ -4,7 +4,7 @@ import ZivletCore
 
 @testable import ZivletEngineKit
 
-@Suite("Helper code-signature check (A11, 11 §7.4)")
+@Suite("Helper code-signature check (A11)")
 struct HelperIntegrityTests {
     static func adHocSignedCopy(of tool: String, in dir: URL) throws -> URL {
         let url = dir.appending(path: (tool as NSString).lastPathComponent)

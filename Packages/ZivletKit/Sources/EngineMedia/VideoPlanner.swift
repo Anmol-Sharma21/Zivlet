@@ -1,8 +1,8 @@
 import ZivletCore
 import ZivletEngineKit
 
-/// Video targets from a video source (03b §5.5). Argv order: maps, video, filters, audio, subtitles,
-/// metadata, container flags, output (03b §5.2).
+/// Video targets from a video source. Argv order: maps, video, filters, audio, subtitles,
+/// metadata, container flags, output.
 enum VideoPlanner {
     static func plan(_ r: MediaPlanRequest) throws(MediaPlanError) -> FFmpegPlan {
         guard let video = r.info.primaryVideo else { throw .noVideoTrack }

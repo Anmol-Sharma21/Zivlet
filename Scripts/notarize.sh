@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Notarizes and staples a release file (P1-53). Credentials, one of:
+# Notarizes and staples a release file. Credentials, one of:
 #   ZIVLET_NOTARY_PROFILE                              a `notarytool store-credentials` keychain profile
 #   NOTARY_KEY_ID + NOTARY_ISSUER_ID + NOTARY_KEY_PATH an App Store Connect API key (.p8)
 #   NOTARY_KEY_ID + NOTARY_ISSUER_ID + NOTARY_KEY_P8   the same with the .p8 text (a release workflow secret), written

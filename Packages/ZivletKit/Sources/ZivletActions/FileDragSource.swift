@@ -1,11 +1,11 @@
 import AppKit
 import SwiftUI
 
-/// Makes its content a drag source for several file URLs at once (P1-41 drag-out): SwiftUI's own drag supports one
+/// Makes its content a drag source for several file URLs at once: SwiftUI's own drag supports one
 /// item, so an AppKit view starts the session with one dragging item per file. `onDrag` hears the session begin
-/// (true) and end (false), so the notch island can hold while a drag from it is in flight (D-N13); `onEnded` hears
+/// (true) and end (false), so the notch island can hold while a drag from it is in flight; `onEnded` hears
 /// how it ended (none when nothing took the files), so the Drop Box can clear items that left it. Shared by the
-/// result cards and the Drop Box (D-M5b-1), so every multi-file drag out of Zivlet behaves the same.
+/// result cards and the Drop Box, so every multi-file drag out of Zivlet behaves the same.
 public struct FileDragSource: NSViewRepresentable {
     /// The files a drag carries, asked for when the drag starts, so a view body never builds a large payload.
     public let urls: () -> [URL]

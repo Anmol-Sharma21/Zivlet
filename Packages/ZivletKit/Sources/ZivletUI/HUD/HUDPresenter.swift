@@ -5,7 +5,7 @@ import ZivletCore
 import ZivletRuntime
 
 /// Shows conversion batches: today's card near the drop (`ResultHUD`) or the notch island (`NotchHUD`). The wiring
-/// picks one per drop (D-M5a-8) and gives both the same closures.
+/// picks one per drop and gives both the same closures.
 public protocol HUDPresenter: AnyObject {
     var onCancel: (BatchID) -> Void { get set }
     var onReveal: ([URL]) -> Void { get set }
@@ -22,10 +22,10 @@ public protocol HUDPresenter: AnyObject {
     func close(_ batch: BatchID)
 }
 
-/// Shows action results (D-M5a-3): today's small panel near the drop (`ActionHUD`) or the notch island.
+/// Shows action results: today's small panel near the drop (`ActionHUD`) or the notch island.
 public protocol ActionPresenter: AnyObject {
     var onUndo: (BatchID) async -> UndoReply { get set }
-    /// A button of Copy Text's card was pressed (P2-104).
+    /// A button of Copy Text's card was pressed.
     var onTextButton: (TextResultButton, TextOutcome) -> Void { get set }
     func show(_ result: ActionResult, near point: CGPoint?)
     /// A long action's one working line ("Recognising text… 40%") with Cancel; the next result takes its place. A

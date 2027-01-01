@@ -6,7 +6,7 @@ import ZivletCore
 
 @testable import ZivletUI
 
-/// Asking for a password from the app (P2-101, plan 20c B6, D-M7-15): the sheet opens in the one tool window near the
+/// Asking for a password from the app: the sheet opens in the one tool window near the
 /// wheel, the card or the island; Apply answers with the secrets, Cancel with nothing; asks wait their turn; the
 /// second sheet lists only the files that failed.
 @Suite("Ask for a password in the tool window")

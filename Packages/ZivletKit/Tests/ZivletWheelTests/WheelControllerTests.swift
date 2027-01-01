@@ -49,7 +49,7 @@ final class WheelRig {
     }
 }
 
-@Suite("Wheel panel, drop view and controller (P0-41, 03a §2.1, §2.5)", .serialized)
+@Suite("Wheel panel, drop view and controller", .serialized)
 @MainActor
 struct WheelControllerTests {
     @Test func panelIsANonActivatingAllSpacesOverlay() {
@@ -89,7 +89,7 @@ struct WheelControllerTests {
         rig.controller.hide()
     }
 
-    /// trigger→frame (P1-24): the interval the host began ends once the shown wheel draws its first frame.
+    /// trigger→frame: the interval the host began ends once the shown wheel draws its first frame.
     @Test func theFirstFrameEndsTheTriggerToFrameSignpost() async throws {
         let rig = WheelRig()
         let temp = try TempItems()

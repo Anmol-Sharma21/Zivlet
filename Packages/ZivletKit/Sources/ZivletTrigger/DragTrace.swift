@@ -1,6 +1,6 @@
 import ZivletCore
 
-/// One recorded (or made-up) file drag for the proximity and shake replays (P2-197, D-M5b-10): timings, positions,
+/// One recorded (or made-up) file drag for the proximity and shake replays: timings, positions,
 /// the button and the display's geometry, nothing about files. Built and decoded through the same checks, because a
 /// trace file is outside data: schema 1, a known label, 2…20,000 samples, finite numbers, time never going back,
 /// every point within the display widened by 100 pt, and not cut short by the recorder's cap.

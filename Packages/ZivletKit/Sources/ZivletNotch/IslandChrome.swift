@@ -18,7 +18,7 @@ final class IslandChromeModel {
     var opacity = 0.0
     var topRadius = 0.0
     var bottomRadius = IslandLayout.Metrics.collapsedRadius
-    /// The concave curve into the screen edge on a notch display; 0 on the pill (19b D-NL4). Content stays inside
+    /// The concave curve into the screen edge on a notch display; 0 on the pill. Content stays inside
     /// the body, between the two curves.
     var flare = 0.0
     /// The housing height on a notch display: content starts below it, never behind the camera.
@@ -26,13 +26,13 @@ final class IslandChromeModel {
     var scrolls = false
     var surface = IslandSurface.hidden
     var content = AnyView(EmptyView())
-    /// How a new surface's content enters and the old one leaves (19b D-NL13).
+    /// How a new surface's content enters and the old one leaves.
     var contentTransition = IslandContentTransition.fade
-    /// Black, glass or solid for the shown surface (19b D-NL1 … D-NL3).
+    /// Black, glass or solid for the shown surface.
     var finish = IslandFinish.black(outline: false)
 }
 
-/// The island's finish (19b D-NL1 … D-NL3) with the client's content, inside a transparent panel-sized canvas, as one accessibility
+/// The island's finish with the client's content, inside a transparent panel-sized canvas, as one accessibility
 /// group (`IslandAccessibility`).
 struct IslandChrome: View {
     let model: IslandChromeModel

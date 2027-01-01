@@ -50,7 +50,7 @@ struct ValidatorRig {
     }
 }
 
-@Suite("Every worker request is checked at the boundary (03b, D-M6-4)")
+@Suite("Every worker request is checked at the boundary")
 struct ValidatorTests {
     @Test func wellFormedRequestsPass() throws {
         let rig = try ValidatorRig()
@@ -219,8 +219,8 @@ struct ValidatorTests {
     }
 }
 
-/// A PDF over the input limit is refused in the worker too (plan 20e D2, D-M7-18), whatever the app said.
-@Suite("The worker refuses a PDF over the size limit (D-M7-18)")
+/// A PDF over the input limit is refused in the worker too, whatever the app said.
+@Suite("The worker refuses a PDF over the size limit")
 struct ValidatorPDFSizeTests {
     private func sparse(_ rig: ValidatorRig, bytes: Int64) throws -> URL {
         let url = try rig.dir.file("big.pdf", "%PDF-1.7\n")

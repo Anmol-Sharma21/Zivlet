@@ -8,7 +8,7 @@ import ZivletIPC
 
 @testable import ZivletWorkerCore
 
-@Suite("Code jobs in the worker (P2-51, plan 20b A8): every Vision call runs here, one file's error stays its own")
+@Suite("Code jobs in the worker: every Vision call runs here, one file's error stays its own")
 struct WorkerServiceCodeTests {
     let dir: TempDir
 

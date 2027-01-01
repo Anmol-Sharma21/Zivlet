@@ -3,8 +3,8 @@ import Testing
 import ZivletCore
 
 /// A tool petal's label sits in an 82 × 22 pt frame at 7.5 pt semibold with 0.2 pt tracking, two lines at most
-/// (03a §2.2, `PetalLabel`). LOCK · UNLOCK is the longest label so far (plan 20f E1), and it must fit on one line.
-@Suite("Tool labels fit their petal (03a §2.2)")
+/// (`PetalLabel`). LOCK · UNLOCK is the longest label so far, and it must fit on one line.
+@Suite("Tool labels fit their petal")
 struct ToolLabelFitTests {
     static let frame = CGSize(width: 82, height: 22)
     static let fontSize: CGFloat = 7.5

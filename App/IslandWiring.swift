@@ -5,9 +5,9 @@ import ZivletTrigger
 import ZivletUI
 import os
 
-/// The notch island in the app (D-M5a-9): one `ScreenGeometryReader`, one `IslandHosts` and one `NotchHUD`, shared
+/// The notch island in the app: one `ScreenGeometryReader`, one `IslandHosts` and one `NotchHUD`, shared
 /// by the conversion and action wirings; M5b's tray registers with the same hosts. It forwards the wheel's shows and
-/// hides (D-M5a-6), Reduce Motion, and VoiceOver or Switch Control (D-N13), and logs each applied surface for the
+/// hides, Reduce Motion, and VoiceOver or Switch Control, and logs each applied surface for the
 /// demo: surface names and whole-number frames only.
 final class IslandWiring {
     let reader: ScreenGeometryReader
@@ -16,7 +16,7 @@ final class IslandWiring {
     private let logger = Logger(subsystem: "app.zivlet.Zivlet", category: "hud")
     private var observers: [any NSObjectProtocol] = []
     private var keyValueObservers: [NSKeyValueObservation] = []
-    /// Debug screenshots force the finish's settings (plan 14 D-ND4); nil follows the system's.
+    /// Debug screenshots force the finish's settings; nil follows the system's.
     private let forcedFinish: IslandFinish.Settings?
     /// Debug screenshots can make the island move as under Reduce Motion without the system setting.
     private let forcedReduceMotion: Bool
@@ -62,7 +62,7 @@ final class IslandWiring {
     /// The finish settings now, also for the Drop Box panel's debug previews.
     var finishSettingsNow: IslandFinish.Settings { finishSettings(NSWorkspace.shared) }
 
-    /// Reduce Transparency and Increase Contrast pick the island's finish (19b D-NL3), unless a debug screenshot
+    /// Reduce Transparency and Increase Contrast pick the island's finish, unless a debug screenshot
     /// forces it.
     private func finishSettings(_ workspace: NSWorkspace) -> IslandFinish.Settings {
         forcedFinish

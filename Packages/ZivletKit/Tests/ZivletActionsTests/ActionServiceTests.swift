@@ -62,7 +62,7 @@ final class ServiceRig {
     }
 }
 
-@Suite("Action service: one entry point, toasts, cards and undo (P1-44, P1-45)")
+@Suite("Action service: one entry point, toasts, cards and undo")
 struct ActionServiceTests {
     static func web() throws -> URL { try #require(URL(string: "https://example.com/photo.png")) }
 
@@ -272,7 +272,7 @@ struct ActionServiceTests {
 }
 
 extension ActionID {
-    /// The five actions of Phase 1 (Float waits for the shelf, D-M4-13).
+    /// The five actions of Phase 1 (Float waits for the shelf).
     nonisolated static let phaseOne: [ActionID] = [.shareAirDrop, .copyTo, .moveTo, .copyFilePath, .openInTerminal]
 }
 

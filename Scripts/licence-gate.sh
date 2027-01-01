@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Licence gate (P1-51, 10 §10.2). Fails when a lock entry has no manifest entry or the reverse (cargo crates live
+# Licence gate. Fails when a lock entry has no manifest entry or the reverse (cargo crates live
 # only in the manifest), a version differs, a licence is not on the allow-list, a licence or notice file is missing, a
 # licence that asks for words in the product's documentation has no acknowledgement, a crate in zivlet-svg's tree has a
 # licence off the list, or the built ffmpeg reports a nonfree configuration. A licence that waits for the owner's
-# decision (PENDING, D-M7-63) is named on every run and refused with --release (the release path).
+# decision (PENDING) is named on every run and refused with --release (the release path).
 # Usage: Scripts/licence-gate.sh [--release] [--lock F] [--manifest F] [--src DIR] [--downloads DIR] [--ffmpeg PATH]
 set -euo pipefail
 source "$(dirname "$0")/env.sh"
@@ -15,7 +15,7 @@ ALLOWED=" GPL-2.0-or-later GPL-3.0-or-later LGPL-2.0-or-later LGPL-2.1-or-later 
 BSD-3-Clause-Clear ISC MIT Apache-2.0 Zlib WTFPL MPL-2.0 LicenseRef-AOM-Patent-1.0 IJG RSA-MD "
 ALLOWED=" ${ALLOWED//$'\n'/ } " # one line, so every id is surrounded by spaces
 # RSA-MD: qpdf's MD5 code (libqpdf/MD5_native.cc), accepted by the owner on 2026-11-08 with its notice and
-# acknowledgement shipped (D-M7-63, OS-M7-15). PENDING holds licences that still wait for the owner's decision.
+# acknowledgement shipped. PENDING holds licences that still wait for the owner's decision.
 PENDING=" "
 # Licences that ask for words in the product's documentation: IJG (README.ijg clause 2), RSA-MD ("derived from ...").
 NEEDS_ACKNOWLEDGEMENT=" IJG RSA-MD "

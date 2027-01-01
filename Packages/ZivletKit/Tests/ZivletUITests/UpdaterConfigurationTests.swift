@@ -2,7 +2,7 @@ import Testing
 
 @testable import ZivletUI
 
-@Suite("Updater configuration (F2, D-M4-11)")
+@Suite("Updater configuration (F2)")
 struct UpdaterConfigurationTests {
     static let key = String(repeating: "A", count: 43) + "="
 

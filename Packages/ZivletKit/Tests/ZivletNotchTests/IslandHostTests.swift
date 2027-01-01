@@ -6,7 +6,7 @@ import ZivletNotchCore
 
 @testable import ZivletNotch
 
-@Suite("Island host (P2-115)")
+@Suite("Island host")
 @MainActor
 struct IslandHostTests {
     @Test func showingDoesNotTakeTheKeyWindow() throws {

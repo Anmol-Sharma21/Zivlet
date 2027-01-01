@@ -51,7 +51,7 @@ enum SVGFixture {
     static func isWhite(_ rgb: [UInt8]) -> Bool { rgb.allSatisfy { $0 > 240 } }
 }
 
-@Suite("SVG input (D-M4-6): seven raster targets and raster-in-PDF")
+@Suite("SVG input: seven raster targets and raster-in-PDF")
 struct SVGEngineTests {
     let run = ImageRun()
 

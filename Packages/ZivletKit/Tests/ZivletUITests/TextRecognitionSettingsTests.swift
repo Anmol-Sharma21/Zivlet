@@ -6,7 +6,7 @@ import ZivletSettings
 
 @testable import ZivletUI
 
-@Suite("Settings › General › Text recognition (plan 18d D13, D-M6-14)")
+@Suite("Settings › General › Text recognition")
 @MainActor
 struct TextRecognitionSettingsTests {
     @Test func theRowOffersThreeChoicesInZivletsWords() {

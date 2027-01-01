@@ -6,7 +6,7 @@ import ZivletNotchCore
 
 @testable import ZivletNotch
 
-@Suite("Tray surfaces in the host (D-M5b-6, D-M5b-17)")
+@Suite("Tray surfaces in the host")
 @MainActor
 struct IslandTraySurfaceHostTests {
     private func tray(_ resting: IslandSurface, display: UInt32) -> IslandRequest {

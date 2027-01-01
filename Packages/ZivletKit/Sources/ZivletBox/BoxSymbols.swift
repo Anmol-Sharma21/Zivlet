@@ -1,4 +1,4 @@
-/// Every SF Symbol the Drop Box and the tray draw (19c §3.5), by meaning. One meaning per symbol, as the wheel's.
+/// Every SF Symbol the Drop Box and the tray draw, by meaning. One meaning per symbol, as the wheel's.
 nonisolated public enum BoxSymbols {
     public static let box = "tray.full"
     public static let empty = "tray"

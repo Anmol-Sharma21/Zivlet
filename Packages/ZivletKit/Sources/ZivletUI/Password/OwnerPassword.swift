@@ -1,6 +1,6 @@
 import Security
 
-/// The owner password of a restricted Lock (D-M7-20): 24 characters from the system's random source, over an alphabet
+/// The owner password of a restricted Lock: 24 characters from the system's random source, over an alphabet
 /// without the look-alikes 0, O, 1, l and I, so a person can copy it by hand. The sheet shows it once with Copy before
 /// Apply; it is never stored, logged or put in settings, and becomes a `JobSecret` when the job is submitted.
 nonisolated public enum OwnerPassword {

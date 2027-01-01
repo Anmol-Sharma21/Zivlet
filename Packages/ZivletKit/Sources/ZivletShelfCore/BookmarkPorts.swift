@@ -1,6 +1,6 @@
 import Foundation
 
-/// Makes what a box keeps about a file (D-M5b-2): a bookmark that is never security-scoped, the file's identity
+/// Makes what a box keeps about a file: a bookmark that is never security-scoped, the file's identity
 /// for de-dup and its size. The system implementation is `SystemBookmarks`; tests use fakes.
 public protocol BookmarkMaking: Sendable {
     func bookmark(for url: URL) throws(ShelfError) -> Data
@@ -9,7 +9,7 @@ public protocol BookmarkMaking: Sendable {
     func size(of url: URL) -> Int64?
 }
 
-/// Finds a file again from its bookmark, without UI, without mounting and without starting access (D-M5b-2).
+/// Finds a file again from its bookmark, without UI, without mounting and without starting access.
 public protocol BookmarkResolving: Sendable {
     func resolve(_ bookmark: Data) -> Resolution
 }

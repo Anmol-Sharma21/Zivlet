@@ -25,7 +25,7 @@ nonisolated public struct MoveStep: Sendable, Equatable {
         case rename
         /// Another volume: copy under a hidden name, verify, rename, then trash the original.
         case copyThenTrash
-        /// Copy to… (D-M5b-13): copy under a hidden name, verify, rename; the original stays where it is.
+        /// Copy to…: copy under a hidden name, verify, rename; the original stays where it is.
         case copy
     }
 
@@ -56,7 +56,7 @@ nonisolated public enum MoveRefusal: Error, Sendable, Equatable {
 }
 
 nonisolated public struct MovePlan: Sendable, Equatable {
-    /// Move to… puts items elsewhere; Copy to… leaves them and makes copies (D-M5b-13).
+    /// Move to… puts items elsewhere; Copy to… leaves them and makes copies.
     public enum Mode: Sendable, Equatable { case move, copy }
 
     public let destination: URL
@@ -72,7 +72,7 @@ nonisolated public struct MovePlan: Sendable, Equatable {
     }
 }
 
-/// Pure Move planning (P1-45, 03b §7 row 4). `volumes` answers the volume of a path; `existing` holds the paths
+/// Pure Move planning. `volumes` answers the volume of a path; `existing` holds the paths
 /// already in the destination. Targets never collide with `existing` or with each other. In copy mode every item is
 /// copied, an item already in the destination too (its copy takes the next free name).
 nonisolated public enum MovePlanner {

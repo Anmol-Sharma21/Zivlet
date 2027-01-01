@@ -44,6 +44,7 @@ Everything runs on your Mac. There is no account, no telemetry and no cloud serv
 - [Supported formats](#supported-formats)
 - [Privacy and safety](#privacy-and-safety)
 - [What's next](#whats-next)
+- [Documentation](#documentation)
 - [Build from source](#build-from-source)
 - [Contributing and security](#contributing-and-security)
 - [Licence](#licence)
@@ -234,6 +235,11 @@ Zivlet keeps growing. These features are planned, and every one of them will run
 - **More languages** for the app.
 
 Have an idea? [Open an issue](https://github.com/Anmol-Sharma21/Zivlet/issues).
+
+## Documentation
+
+- [User guide](docs/README.md): every feature, step by step
+- [How Zivlet works](docs/how-it-works.md): what happens to a file, the engines, and how your originals are kept safe
 
 ## Build from source
 

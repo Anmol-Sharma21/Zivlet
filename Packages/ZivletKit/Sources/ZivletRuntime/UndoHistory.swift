@@ -6,7 +6,7 @@ public enum UndoStoreError: Error, Sendable, Equatable {
     case writeFailed(String)
 }
 
-/// The undo log on disk: `~/Library/Application Support/Zivlet/undo.json` (03a §4.7). A missing file is an empty
+/// The undo log on disk: `~/Library/Application Support/Zivlet/undo.json`. A missing file is an empty
 /// log; an undecodable one is logged, set aside as `undo.damaged.json` and treated as empty, so a damaged file never
 /// blocks conversions and is never silently replaced. A file a later Zivlet wrote (a newer schema) is read as empty
 /// and never overwritten.
@@ -78,7 +78,7 @@ private final class NewerFlag: @unchecked Sendable {
     func set() { lock.withLock { value = true } }
 }
 
-/// Records finished batches and Moves and undoes them (P1-15): the log is loaded once, and every change is written
+/// Records finished batches and Moves and undoes them: the log is loaded once, and every change is written
 /// back.
 public actor UndoHistory {
     public typealias Trash = @Sendable (URL) throws -> Void

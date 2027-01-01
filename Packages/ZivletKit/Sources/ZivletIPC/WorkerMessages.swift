@@ -3,31 +3,31 @@ import Foundation
 import ZivletCore
 import ZivletEngineKit
 
-/// What the app asks the worker (02 §7.4–§7.5). A job step is one request whose reply comes when the step ends;
-/// progress and spawned PIDs travel as `WorkerEvent`s on the same session; cancel is a request of its own (D-M6-2).
-/// Files travel as absolute paths, checked by `WorkerRequestValidator` in the worker (D-M6-4).
+/// What the app asks the worker. A job step is one request whose reply comes when the step ends;
+/// progress and spawned PIDs travel as `WorkerEvent`s on the same session; cancel is a request of its own.
+/// Files travel as absolute paths, checked by `WorkerRequestValidator` in the worker.
 public enum WorkerRequest: Codable, Sendable, Equatable {
     case ping
     case capabilities
-    /// A protect job's steps carry its passwords (plan 20f E3); every other job's carry none.
+    /// A protect job's steps carry its passwords; every other job's carry none.
     case prepare(JobRequest, JobWorkspace, secrets: WireSecrets? = nil)
     case execute(JobID, ExecutionPlan, outputByteLimit: Int64?, secrets: WireSecrets? = nil)
     case verify(StagedOutput, ExecutionPlan, secrets: WireSecrets? = nil)
     case cancel(JobID)
-    /// Copy Text (P2-104): every Vision call runs here, never in the app (D-M6-8).
-    /// `secrets` opens a locked PDF among the inputs (plan 20f E10).
+    /// Copy Text: every Vision call runs here, never in the app.
+    /// `secrets` opens a locked PDF among the inputs.
     case recognizeText(TextJob, secrets: WireSecrets? = nil)
-    /// The languages this Mac's Vision reads (OWN-OCR-1).
+    /// The languages this Mac's Vision reads.
     case textCapabilities
-    /// The one-time warm-up in the production configuration (D-M6-16), under its own job id so a cancel or the end
+    /// The one-time warm-up in the production configuration, under its own job id so a cancel or the end
     /// of the session stops it.
     case warmUpText(JobID, [LanguageTag])
-    /// Read QR (P2-51): barcode detection runs here too, never in the app.
+    /// Read QR: barcode detection runs here too, never in the app.
     case readCodes(CodeJob, secrets: WireSecrets? = nil)
-    /// Pre-flight of dropped PDFs, without a password: LOCK · UNLOCK picks its mode from the answer (plan 20f E9).
+    /// Pre-flight of dropped PDFs, without a password: LOCK · UNLOCK picks its mode from the answer.
     case inspectPDFs([URL])
     #if DEBUG
-        /// The smoke run's real crash (D-M6-18): the worker SIGKILLs itself, so no crash report is written.
+        /// The smoke run's real crash: the worker SIGKILLs itself, so no crash report is written.
         case selfKillForTesting(afterMilliseconds: Int)
         /// The smoke run's short idle exit; launchd starts the worker, so no launch argument can reach it.
         case setIdleForTesting(seconds: Int)

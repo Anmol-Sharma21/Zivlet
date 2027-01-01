@@ -1,4 +1,4 @@
-/// Why a Drop Box value was refused (P2-141). One case per rule; `userMessage` is the sentence Zivlet shows, in
+/// Why a Drop Box value was refused. One case per rule; `userMessage` is the sentence Zivlet shows, in
 /// its own words and without file names or paths (those stay out of logs and toasts).
 public enum ShelfError: Error, Equatable, Sendable {
     /// A bookmark that is empty or larger than `ShelfItem.maxBookmarkBytes`.

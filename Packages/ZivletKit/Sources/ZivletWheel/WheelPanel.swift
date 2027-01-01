@@ -1,7 +1,7 @@
 import AppKit
 import ZivletWheelCore
 
-/// The pre-warmed overlay window (03a §2.1, 14 §2.1): borderless and non-activating, so Finder keeps focus and its
+/// The pre-warmed overlay window: borderless and non-activating, so Finder keeps focus and its
 /// drag loop; level `.popUpMenu` (101) above shelves and the Dock; on every Space including full-screen apps
 /// (collection behaviour 0x159). It ignores the mouse while hidden and never becomes key in M2.
 public final class WheelPanel: NSPanel {
@@ -35,7 +35,7 @@ protocol WheelDropHandling: AnyObject {
     func dragEnded()
 }
 
-/// The AppKit drag destination (03a §2.5, 14 §2.2). The SwiftUI hosting view inside has no drop modifiers, so
+/// The AppKit drag destination. The SwiftUI hosting view inside has no drop modifiers, so
 /// AppKit walks up to this view and we keep exact control of `NSDraggingInfo`.
 final class WheelDropView: NSView {
     weak var handler: (any WheelDropHandling)?

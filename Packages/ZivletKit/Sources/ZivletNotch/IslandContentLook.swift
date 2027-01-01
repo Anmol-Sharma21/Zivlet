@@ -1,11 +1,11 @@
 import AppKit
 import SwiftUI
 
-/// The island's content tokens (19b §3.1, §3.3): one spacing grid, two text styles plus a caption, symbol sizes, the
-/// ring and the bar. Shared by the notch HUD and the Drop Box (plan 16 D-M5b-22), so both read from one set. Surface
+/// The island's content tokens: one spacing grid, two text styles plus a caption, symbol sizes, the
+/// ring and the bar. Shared by the notch HUD and the Drop Box, so both read from one set. Surface
 /// tokens are `IslandLook`; ink is `IslandInk`.
 public enum IslandContentLook {
-    /// A 4 pt grid (D-NL6).
+    /// A 4 pt grid.
     public enum Spacing {
         /// Between icon buttons; between a primary and a secondary line.
         public static let xs: CGFloat = 4
@@ -23,7 +23,7 @@ public enum IslandContentLook {
         public static let all: [CGFloat] = [xs, s, m, l, rowHeight, tabBand]
     }
 
-    /// Two styles per surface (D-NL7); the caption only for "+2 more", notes and the undo reply.
+    /// Two styles per surface; the caption only for "+2 more", notes and the undo reply.
     public enum TypeStyle {
         public static let primary = Font.system(size: 13, weight: .semibold)
         /// Tabular digits, so sizes and percents do not jitter; layout code measures with the same font.
@@ -45,7 +45,7 @@ public enum IslandContentLook {
     public enum Ring {
         public static let side: CGFloat = 16
         public static let lineWidth: CGFloat = 2.5
-        /// The stroke's length, for the visible steps of progress (19b §6.2).
+        /// The stroke's length, for the visible steps of progress.
         public static var strokeLength: Double { Double(side - lineWidth) * .pi }
     }
 

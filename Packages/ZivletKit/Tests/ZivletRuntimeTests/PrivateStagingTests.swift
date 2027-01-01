@@ -7,7 +7,7 @@ import ZivletEngineKit
 @testable import ZivletRuntime
 
 /// G-16: the staged file lives inside a private 0700 directory that Zivlet creates exclusively in the destination, so
-/// nobody else can add, swap or link entries between the checks and the writes (closes D-M3-26's window).
+/// nobody else can add, swap or link entries between the checks and the writes.
 @Suite("Private staging directory (G-16)")
 struct PrivateStagingTests {
     let publisher = Publisher()

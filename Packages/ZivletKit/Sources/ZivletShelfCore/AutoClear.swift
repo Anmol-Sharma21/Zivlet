@@ -1,6 +1,6 @@
 import Foundation
 
-/// When items leave a box on their own (P2-141, 17e §2.3): never (the default), once they were dragged out or
+/// When items leave a box on their own: never (the default), once they were dragged out or
 /// moved, or a day after they were added.
 public enum AutoClear: String, Sendable, Codable, CaseIterable {
     case off, afterLeaving, after24Hours

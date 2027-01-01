@@ -7,17 +7,17 @@ import ZivletIPC
 import ZivletWorkerCore
 import os
 
-// ZivletWorker (P2-01, 02 §2.1): an unsandboxed XPC service with the hardened runtime and no entitlements, started
-// by launchd at the app's first job. It hosts the image engine, whose PDFs qpdf rewrites (D-PDF-3), the PDF engine
-// (qpdf, only here: D-M7-16) and text recognition (every Vision call, D-M6-8) behind WorkerService, accepts only the
-// app (D-M6-7), and exits 60 s after its last request (D-M6-10).
+// ZivletWorker: an unsandboxed XPC service with the hardened runtime and no entitlements, started
+// by launchd at the app's first job. It hosts the image engine, whose PDFs qpdf rewrites, the PDF engine
+// (qpdf, only here: D-M7-16) and text recognition (every Vision call) behind WorkerService, accepts only the
+// app, and exits 60 s after its last request.
 
 let logger = Logger(subsystem: "app.zivlet.Zivlet", category: "scheduler")
 
-// ImageIO and the text engines read UTF-8 file names (05 §9.1 P2-19 note).
+// ImageIO and the text engines read UTF-8 file names.
 setlocale(LC_CTYPE, "UTF-8")
 
-/// The DEBUG smoke run's real crash (D-M6-18): SIGKILL writes no crash report.
+/// The DEBUG smoke run's real crash: SIGKILL writes no crash report.
 @Sendable func selfKill(afterMilliseconds milliseconds: Int) {
     #if DEBUG
         DispatchQueue.global().asyncAfter(deadline: .now() + .milliseconds(max(0, milliseconds))) {
@@ -27,7 +27,7 @@ setlocale(LC_CTYPE, "UTF-8")
 }
 
 /// A qpdf call past its time budget or memory ceiling cannot be cancelled, so the worker stops itself; the app retries
-/// once, then blames the file (D-M7-18, D-M7-44). SIGKILL writes no crash report.
+/// once, then blames the file. SIGKILL writes no crash report.
 let pdfWatchdog = PDFWatchdog(onStuck: {
     logger.error("A PDF call passed its watchdog budget; stopping the worker")
     kill(getpid(), SIGKILL)

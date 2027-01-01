@@ -8,8 +8,8 @@ import ZivletCore
 
 @testable import EngineVision
 
-/// Copy Text and Read QR on a locked PDF (P2-107, plan 20f E10): without its password it stays locked; the user
-/// password opens it; Copy Text still needs the copy permission unless the owner password opened it (OWN-PDF-5); Read
+/// Copy Text and Read QR on a locked PDF: without its password it stays locked; the user
+/// password opens it; Copy Text still needs the copy permission unless the owner password opened it; Read
 /// QR renders pages, which needs no permission.
 @Suite("Locked PDFs open in Copy Text and Read QR with their password")
 struct LockedPDFInputTests {
@@ -89,7 +89,7 @@ struct LockedPDFInputTests {
     }
 }
 
-/// A locked file's own job fills its place in the drop's text (plan 20f E10).
+/// A locked file's own job fills its place in the drop's text.
 @Suite("A locked file's text joins the rest in drop order")
 struct TextMergeTests {
     static func page(_ text: String) -> [RecognizedPage] { [RecognizedPage(text: text)] }

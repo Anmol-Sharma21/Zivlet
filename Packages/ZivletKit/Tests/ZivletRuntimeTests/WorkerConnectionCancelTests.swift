@@ -12,7 +12,7 @@ import ZivletWorkerCore
 
 @testable import ZivletRuntime
 
-@Suite("A cancel reaches the worker without opening a new one, and quit stays quit (P2-01)")
+@Suite("A cancel reaches the worker without opening a new one, and quit stays quit")
 struct WorkerConnectionCancelTests {
     /// The session ended (the worker crashed) while a job was still waiting for its reply; then the job is cancelled.
     /// The cancel goes to the session the job ran on, never to a new worker launched just to receive it.

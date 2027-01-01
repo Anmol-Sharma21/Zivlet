@@ -1,7 +1,7 @@
 import Foundation
 import os
 
-/// What loading `boxes.json` found (P2-141).
+/// What loading `boxes.json` found.
 public enum BoxLoad: Sendable, Equatable {
     /// No file yet.
     case empty
@@ -49,7 +49,7 @@ public enum BoxStoreError: Error, Equatable, Sendable {
     }
 }
 
-/// The boxes on disk (P2-141): one private (0600) JSON file with a schema number, written atomically into a
+/// The boxes on disk: one private (0600) JSON file with a schema number, written atomically into a
 /// private (0700) folder. Every save checks the file again, so a newer file is never overwritten; the check reads
 /// the file only when it is not the one this store last wrote or read (inode, size and modification date differ).
 public struct BoxStore: Sendable {

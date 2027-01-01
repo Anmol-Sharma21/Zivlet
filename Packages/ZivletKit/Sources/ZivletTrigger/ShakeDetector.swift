@@ -1,6 +1,6 @@
 import ZivletCore
 
-/// Shake to open the Drop Box (P2-141, D-M5b-15, opt-in): during a live file drag, `reversals` horizontal changes
+/// Shake to open the Drop Box (opt-in): during a live file drag, `reversals` horizontal changes
 /// of direction, each a swing of at least `minAmplitude` from the last turning point, inside `window`. It fires
 /// once and stays latched until `reset()` (the drag ended). For `cooldown` after the wheel hides, reversals are
 /// not counted, and the ones before it are forgotten. Pure: the host feeds it the live samples it already takes.

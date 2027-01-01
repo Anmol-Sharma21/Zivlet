@@ -10,7 +10,7 @@ import ZivletIPC
 
 @testable import ZivletWorkerCore
 
-@Suite("The worker's text reader (P2-104, plan 18d D8): images and PDFs into one text")
+@Suite("The worker's text reader: images and PDFs into one text")
 struct TextReaderTests {
     let dir: TempDir
 

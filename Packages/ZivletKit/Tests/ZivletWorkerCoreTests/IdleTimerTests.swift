@@ -6,7 +6,7 @@ import ZivletIPC
 
 @testable import ZivletWorkerCore
 
-@Suite("The worker exits on its own when idle (D-M6-10)")
+@Suite("The worker exits on its own when idle")
 struct IdleTimerTests {
     @Test func anArmedTimerFiresOnceAfterItsInterval() async {
         let sleeper = ManualSleeper()

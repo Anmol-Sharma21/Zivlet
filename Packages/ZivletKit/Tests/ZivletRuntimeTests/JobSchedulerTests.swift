@@ -6,7 +6,7 @@ import ZivletEngineKit
 
 @testable import ZivletRuntime
 
-@Suite("JobScheduler with a fake engine and a frozen clock (P1-31, 03a §4.1–4.6)")
+@Suite("JobScheduler with a fake engine and a frozen clock")
 struct JobSchedulerTests {
     static func scheduler(
         _ engine: FakeEngine, lanes: LaneWidths = .standard(performanceCores: 4), records: JobRecordStore? = nil

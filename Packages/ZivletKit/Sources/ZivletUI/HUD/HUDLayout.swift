@@ -1,6 +1,6 @@
 import AppKit
 
-/// Where HUD panels go (03a §4.5): below-right of the drop point, kept 12 pt inside the visible frame of the screen
+/// Where HUD panels go: below-right of the drop point, kept 12 pt inside the visible frame of the screen
 /// under it; each further concurrent batch 24 pt further down-right. Pure, except `origin(near:size:)`, which reads
 /// the screens.
 public enum HUDLayout {

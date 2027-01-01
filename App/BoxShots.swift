@@ -7,7 +7,7 @@
     import ZivletUI
     import os
 
-    /// Screenshot and demo set-up for the Drop Box (plan 16 D-M5b-20). Debug builds only; a Release binary that
+    /// Screenshot and demo set-up for the Drop Box. Debug builds only; a Release binary that
     /// carries either flag fails `check-release-paths.sh`.
     enum BoxShots {
         static let logger = Logger(subsystem: "app.zivlet.Zivlet", category: "hud")

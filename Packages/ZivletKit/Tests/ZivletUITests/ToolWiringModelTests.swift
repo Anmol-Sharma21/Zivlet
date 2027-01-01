@@ -5,7 +5,7 @@ import ZivletActions
 
 @testable import ZivletUI
 
-@Suite("Copy Text wiring (P2-104, plan 18d D12): the working line, the result and the error copy")
+@Suite("Copy Text wiring: the working line, the result and the error copy")
 struct ToolWiringModelTests {
     static let photo = URL(fileURLWithPath: "/tmp/in/photo.png")
     static let scan = URL(fileURLWithPath: "/tmp/in/scan.pdf")

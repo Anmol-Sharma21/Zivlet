@@ -5,7 +5,7 @@ import ZivletShelfCore
 
 @testable import ZivletBox
 
-@Suite("Box layout on the solid finish (19c §3, §4.1)")
+@Suite("Box layout on the solid finish")
 @MainActor
 struct BoxLayoutTests {
     private func rendered(_ model: BoxViewModel) throws -> NSSize {

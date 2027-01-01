@@ -12,7 +12,7 @@ struct MenuHandlers {
     var settings: () -> Void = {}
     var practice: () -> Void = {}
     var showDropBox: () -> Void = {}
-    /// Nil until the updater runs (D-M4-11): Check for Updates… stays disabled.
+    /// Nil until the updater runs: Check for Updates… stays disabled.
     var checkForUpdates: (() -> Void)?
 }
 

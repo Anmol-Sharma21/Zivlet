@@ -23,7 +23,8 @@ Thank you for helping. Bug reports, ideas, documentation and code are all welcom
 | `Worker/` | The separate process that opens untrusted files |
 | `Extensions/` | The Finder menu |
 | `Vendor/` | Scripts that build the bundled libraries from pinned sources |
-| `docs/` | Design decisions and plans |
+| `docs/` | The user guide, and how Zivlet works |
+| `Scripts/` | What builds, checks and packages the app |
 
 ## Rules
 
@@ -34,7 +35,7 @@ Thank you for helping. Bug reports, ideas, documentation and code are all welcom
 | Tests first | Write the failing Swift Testing test first, watch it fail, then implement. `make coverage` must pass: every gated module stays at or above 80 % line coverage. |
 | Style | Run `make format`, then `make lint`. Keep files to about 400 lines (800 at most) and functions under 50 lines. Prefer immutable value types. |
 | Privacy | No telemetry, analytics or network calls. Never log passwords, paths, error descriptions that may contain paths, or file contents with `privacy: .public` (`make lint` catches the common cases). |
-| Original work | Zivlet is written from scratch. Don't use code, assets, sounds, icons, UI strings or screenshots from other apps, including Tangerine for Mac (the "reference app" in `docs/`) and Open-Tangerine. Describe behaviour in your own words. |
+| Original work | Zivlet is written from scratch. Don't use code, assets, sounds, icons, interface text or screenshots from other apps. |
 
 ## Before you open a pull request
 

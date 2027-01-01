@@ -3,7 +3,7 @@ import ZivletCore
 
 @testable import ZivletWheelCore
 
-@Suite("Hub label and byte sizes (03a §2.6)")
+@Suite("Hub label and byte sizes")
 struct HubLabelTests {
     func file(_ name: String, _ format: FormatID?, _ bytes: Int64? = 1_000) -> HubItem {
         HubItem(name: name, format: format, kind: .file, byteCount: bytes)
@@ -34,7 +34,7 @@ struct HubLabelTests {
         #expect(HubLabel.text(for: [file("a.png", .png), file("b.png", .png, nil)]) == "2 PNG FILES")
     }
 
-    /// 03a §2.2: compact (7 pt semibold) means more than one source item, whatever the text says.
+    /// compact (7 pt semibold) means more than one source item, whatever the text says.
     @Test func compactStyleFollowsTheItemCountNotTheText() {
         #expect(!HubLabel.isCompact(for: [file("Sunset.heic", .heic, 2_240_000)]))
         #expect(!HubLabel.isCompact(for: [folder("Photos")]))

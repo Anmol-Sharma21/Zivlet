@@ -1,7 +1,7 @@
 import ZivletCore
 import ZivletTrigger
 
-/// OS events the host can ask to be woken by (03a §1.3).
+/// OS events the host can ask to be woken by.
 public enum MonitoredEvent: String, Sendable, Hashable, CaseIterable {
     case mouseDown, mouseDragged, mouseUp, flagsChanged
 
@@ -21,9 +21,9 @@ public struct SamplingPlan: Sendable, Equatable {
     public let events: Set<MonitoredEvent>
     /// Display-rate sampler: only while a drag is detected, live or showing the wheel.
     public let sampling: Bool
-    /// 2 Hz button watchdog: only in `pressed` and `passive` (03a §1.5).
+    /// 2 Hz button watchdog: only in `pressed` and `passive`.
     public let watchdog: Bool
-    /// Esc hotkey: only while the wheel is visible (03a §1.8).
+    /// Esc hotkey: only while the wheel is visible.
     public let escapeHotkey: Bool
 
     public init(
@@ -54,7 +54,7 @@ public protocol InputReading: AnyObject {
     var dragChangeCount: Int { get }
     var location: Point2D { get }
     var pointerInsideWheel: Bool { get }
-    /// Types only: file URLs or file promises on the drag pasteboard. Never reads URLs or data (14 §1.3).
+    /// Types only: file URLs or file promises on the drag pasteboard. Never reads URLs or data.
     func dragHasFileTypes() -> Bool
 }
 

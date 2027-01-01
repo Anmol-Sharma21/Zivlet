@@ -28,7 +28,7 @@ enum CapabilityFixtures {
         """
 }
 
-@Suite("Capability parsing and the cached probe (P1-11, P1-22)")
+@Suite("Capability parsing and the cached probe")
 struct CapabilityProbeTests {
     /// A directory with a stand-in `ffmpeg` file: the cache key hashes its bytes.
     static func tools(binary: String = "fake ffmpeg") throws -> MediaTools {

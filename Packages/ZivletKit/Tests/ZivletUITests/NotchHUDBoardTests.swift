@@ -7,7 +7,7 @@ import ZivletRuntime
 
 @testable import ZivletUI
 
-@Suite("Notch HUD board: one item (P2-116, design/19 §4.3)")
+@Suite("Notch HUD board: one item")
 struct NotchHUDBoardTests {
     let t0 = Duration.seconds(100)
 

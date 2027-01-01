@@ -3,7 +3,7 @@ import AudioToolbox
 import ZivletWheelCore
 import os
 
-/// Haptic and sound feedback for wheel events (03a §2.7). A protocol so the store is testable.
+/// Haptic and sound feedback for wheel events. A protocol so the store is testable.
 public protocol WheelFeedback: AnyObject {
     func highlightChanged()
     func modeSwitched()
@@ -11,7 +11,7 @@ public protocol WheelFeedback: AnyObject {
     func dropAccepted()
 }
 
-/// The user's Sound and Haptics switches (03a §2.7: separate, both on by default).
+/// The user's Sound and Haptics switches (separate, both on by default).
 public struct FeedbackSettings: Sendable, Equatable {
     public static let standard = FeedbackSettings(sound: true, haptics: true)
 
@@ -24,7 +24,7 @@ public struct FeedbackSettings: Sendable, Equatable {
     }
 }
 
-/// Trackpad haptics plus the synthesized tick on highlight changes (14 §2.4), each behind its own setting.
+/// Trackpad haptics plus the synthesized tick on highlight changes, each behind its own setting.
 public final class SystemWheelFeedback: WheelFeedback {
     private let performer: any NSHapticFeedbackPerformer
     private let tick: TickSound
@@ -51,7 +51,7 @@ public final class SystemWheelFeedback: WheelFeedback {
     public func rejected() { haptic(.generic) }
     public func dropAccepted() { haptic(.generic) }
 
-    /// `.now`: the highlight is already a frame behind the pointer (14 §2.4).
+    /// `.now`: the highlight is already a frame behind the pointer.
     private func haptic(_ pattern: NSHapticFeedbackManager.FeedbackPattern) {
         guard settings.haptics else { return }
         performer.perform(pattern, performanceTime: .now)

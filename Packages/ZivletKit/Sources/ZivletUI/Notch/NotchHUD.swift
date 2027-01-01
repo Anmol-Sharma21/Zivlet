@@ -16,7 +16,7 @@ final class NotchHUDModel {
     var actions: [Int: ActionHUDModel] = [:]
 }
 
-/// The Notch HUD (P2-116, design/19 §4.3, §5.4–§5.5, §7): the island's `.hud` client. It keeps the drop point of the
+/// The Notch HUD: the island's `.hud` client. It keeps the drop point of the
 /// next batch or action, finds its display, updates the board, files the board's request with the one `IslandHosts`
 /// the app built, wakes at the board's next deadline, posts its announcements and routes presses to the same
 /// closures `ResultHUD` and `ActionHUD` use.
@@ -71,7 +71,7 @@ public final class NotchHUD: HUDPresenter, ActionPresenter {
         self.init(hosts: hosts, provider: provider, clock: clock, signposts: OSHUDSignposts())
     }
 
-    /// `signposts` records the `drop→island` intervals; a test seam (D-M7-4).
+    /// `signposts` records the `drop→island` intervals; a test seam.
     init(
         hosts: IslandHosts, provider: any DisplayGeometryProvider, clock: any MonotonicClock = SystemClock(),
         signposts: any HUDSignposting
@@ -88,7 +88,7 @@ public final class NotchHUD: HUDPresenter, ActionPresenter {
     public var canShow: Bool { display(for: nil) != nil }
 
     /// A drag of the result thumbnail out of the island started or ended: the island and its lingers hold until it
-    /// ends (D-N13).
+    /// ends.
     public func dragChanged(_ began: Bool, display: UInt32) {
         if began { hosts?.dragBegan(on: display) } else { hosts?.dragEnded(on: display) }
     }
@@ -104,7 +104,7 @@ public final class NotchHUD: HUDPresenter, ActionPresenter {
         let id = NotchHUDItemID.batch(snapshot.batch)
         let known = board.item(id)
         let key = NotchHUDBoard.key(snapshot)
-        // The island already draws and speaks what this snapshot would (G-M5a-1, 19b §6.2): the latest applied board
+        // The island already draws and speaks what this snapshot would (G-M5a-1): the latest applied board
         // has its key. A change that board holds back for the 250 ms floor is drawn at the board's deadline.
         if let known, !snapshot.isFinished, known.visible == key { return }
         let drop: (point: CGPoint?, interval: HUDSignpostInterval)? =
@@ -214,7 +214,7 @@ public final class NotchHUD: HUDPresenter, ActionPresenter {
         let redrawn = next.redraw || !changed.isEmpty || old.toastLines != next.toastLines
         if redrawn { model.board = next }
         for display in displays.sorted() { sync(display, from: old, to: next) }
-        // The spoken value follows what is drawn (progress at most every 250 ms), not only new surfaces (§5.5).
+        // The spoken value follows what is drawn (progress at most every 250 ms), not only new surfaces.
         if redrawn { for display in next.displays { hosts?.accessibilityChanged(on: display) } }
         for announcement in next.announcements { announce(announcement) }
         scheduleExpiry()
@@ -229,7 +229,7 @@ public final class NotchHUD: HUDPresenter, ActionPresenter {
         }
     }
 
-    /// One sleep for the board's earliest deadline on the one clock (D-N11); an early wake sleeps again.
+    /// One sleep for the board's earliest deadline on the one clock; an early wake sleeps again.
     private func scheduleExpiry() {
         guard let deadline = board.nextDeadline else {
             expiry?.task.cancel()

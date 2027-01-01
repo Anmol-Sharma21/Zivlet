@@ -2,7 +2,7 @@ import CoreGraphics
 import Foundation
 import ZivletEngineKit
 
-/// Page size and drawing transform for an image placed on a PDF page (03b §6.2, P1-10): the page is the displayed
+/// Page size and drawing transform for an image placed on a PDF page: the page is the displayed
 /// image at its DPI (72 when absent or nonsense), and the EXIF orientation is applied by the transform, so the
 /// stored pixels (or JPEG bytes) are embedded as they are. Pure.
 public enum PDFPageGeometry {

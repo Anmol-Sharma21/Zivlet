@@ -3,7 +3,7 @@ import Foundation
 import ImageIO
 import ZivletEngineKit
 
-/// The source metadata a WebP carries (03b §6.2: metadata kept): whether to embed the colour profile the pixels are
+/// The source metadata a WebP carries (metadata kept): whether to embed the colour profile the pixels are
 /// drawn in, the EXIF block and the XMP packet, all saying orientation 1 and the output's pixel size, since the
 /// pixels are written upright.
 struct WebPMetadata: Sendable, Equatable {

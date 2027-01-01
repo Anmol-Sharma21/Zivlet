@@ -1,8 +1,8 @@
 import ZivletCore
 
-/// How a surface of the island is filled (OWN-UI-1, 19b D-NL1, D-NL3, plan 14 D-ND2). Pure: the chrome only draws it.
+/// How a surface of the island is filled. Pure: the chrome only draws it.
 ///
-/// On a notch display the collapsed tab stays solid black, one piece with the housing (D-N10). The toast and the card
+/// On a notch display the collapsed tab stays solid black, one piece with the housing. The toast and the card
 /// are black down to the housing's bottom edge (`band`), then Liquid Glass. Without a notch every surface is glass
 /// with no band. Reduce Transparency or Increase Contrast turns glass solid; Increase Contrast also outlines it.
 public enum IslandFinish: Sendable, Equatable {
@@ -43,7 +43,7 @@ public enum IslandFinish: Sendable, Equatable {
     }
 
     /// Glass, or solid under Reduce Transparency or Increase Contrast (outlined under the latter). With no band it is
-    /// the finish of a surface that never meets the housing, such as the Drop Box panel (19c D-BL1, D-BL2).
+    /// the finish of a surface that never meets the housing, such as the Drop Box panel.
     public static func floating(settings: Settings, band: Double = 0) -> IslandFinish {
         let solid = settings.reduceTransparency || settings.increaseContrast
         return solid ? .solid(band: band, outline: settings.increaseContrast) : .glass(band: band)

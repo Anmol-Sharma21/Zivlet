@@ -1,4 +1,4 @@
-/// What the Drop Box panel shows (P2-55 §9.1, 19c §4.1): a base state, an optional overlay that interrupts it, the
+/// What the Drop Box panel shows: a base state, an optional overlay that interrupts it, the
 /// dock edge it remembers, and the counts that raise Attention or show the empty hint. Pure and immutable; the table
 /// test holds one row per state and event.
 public struct BoxPresentation: Sendable, Equatable {
@@ -35,7 +35,7 @@ public struct BoxPresentation: Sendable, Equatable {
         self.isEmpty = isEmpty
     }
 
-    /// Some items are missing, in the Trash or offline (19c §4.1 Attention).
+    /// Some items are missing, in the Trash or offline.
     public var needsAttention: Bool { missing > 0 }
 
     /// A drop lands only while the drop target shows.

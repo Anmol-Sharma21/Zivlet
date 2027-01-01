@@ -1,5 +1,5 @@
-/// Everything the island machine reacts to (design/19 §4.2). Each event carries its own monotonic time, so the
-/// machine never reads a clock. Display changes are not events: `IslandHosts` owns them (§5.2).
+/// Everything the island machine reacts to. Each event carries its own monotonic time, so the
+/// machine never reads a clock. Display changes are not events: `IslandHosts` owns them.
 public enum IslandEvent: Sendable, Equatable {
     case request(IslandRequest?, now: Duration)
     case contentHeightChanged(Double, now: Duration)
@@ -78,14 +78,14 @@ public enum IslandEvent: Sendable, Equatable {
     }
 }
 
-/// What the host must do after an event. At most one deadline effect per step (D-N11: one sleep on one clock).
+/// What the host must do after an event. At most one deadline effect per step.
 public enum IslandEffect: Sendable, Equatable, Hashable {
     case show(IslandSurface, display: UInt32, contentHeight: Double)
     case hide
     case schedule(Duration)
     case cancelDeadline
     /// The combined hold (pointer, accessibility focus, a drag from the island) changed; the client pauses or restarts
-    /// its lingers (D-N13).
+    /// its lingers.
     case held(Bool)
     case becomeKey
     case becomeKeyAllowed

@@ -3,11 +3,11 @@ import Foundation
 import ZivletCore
 import ZivletEngineKit
 
-/// The worker's PDF engine (P2-13, plan 20d C5, D-M7-16): plans LOCK · UNLOCK's jobs (plan 20f), runs a plan's qpdf
+/// The worker's PDF engine: plans LOCK · UNLOCK's jobs, runs a plan's qpdf
 /// rewrite into the claimed staged file and checks the result with qpdf and PDFKit. Only the worker hosts it; the
 /// app's in-process engines never do, so an untrusted PDF never reaches qpdf inside the app. It handles no conversion
 /// pair (PDF conversions come with P2-12), only the protect job's `pdf → pdf`. A job's passwords reach each step
-/// beside the plan, never inside it (D-M7-14).
+/// beside the plan, never inside it.
 public struct PDFEngine: Engine {
     static let planMessage = "The PDF engine got a plan it does not run."
     static let stagedFileMessage = "The staged file is not the empty one Zivlet claimed."

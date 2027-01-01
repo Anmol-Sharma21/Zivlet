@@ -9,7 +9,7 @@ public enum NotchHUDItemID: Sendable, Hashable {
     case action(Int)
 }
 
-/// What the collapsed tab shows (design/19 §4.3, 19b D-NL10): the target's family symbol left, count in the middle,
+/// What the collapsed tab shows: the target's family symbol left, count in the middle,
 /// ring, stepped glyph or error glyph right.
 public struct TabContent: Sendable, Equatable {
     public enum Icon: Sendable, Equatable {
@@ -22,7 +22,7 @@ public struct TabContent: Sendable, Equatable {
 
     public enum Ring: Sendable, Equatable {
         case fraction(Double)
-        /// The stepped glyph of a job of unknown length (D-N7): one of 8 positions.
+        /// The stepped glyph of a job of unknown length: one of 8 positions.
         case step(Int)
         /// Nothing is working: a check mark.
         case done
@@ -57,7 +57,7 @@ extension TabContent.Ring {
         }
     }
 
-    /// What is drawn: the ring's visible step (19b §6.2, D-NL12), so a new percent the ring cannot show is the same
+    /// What is drawn: the ring's visible step, so a new percent the ring cannot show is the same
     /// picture and neither redraws the tab nor refreshes the spoken value.
     var shown: Int {
         switch self {
@@ -84,7 +84,7 @@ public struct NotchHUDRow: Sendable, Equatable, Identifiable {
     public let title: String
     public let detail: String
     public let status: Status
-    /// What the row draws on its one line, and its short status beside it (19b §5): "40%", the sizes, "Failed".
+    /// What the row draws on its one line, and its short status beside it: "40%", the sizes, "Failed".
     public let line: String
     public let summary: String
 
@@ -98,7 +98,7 @@ public struct NotchHUDRow: Sendable, Equatable, Identifiable {
     }
 }
 
-/// A VoiceOver announcement from the board (design/19 §5.5); progress percentages are never announced.
+/// A VoiceOver announcement from the board; progress percentages are never announced.
 public struct Announcement: Sendable, Equatable {
     public let text: String
     public let highPriority: Bool
@@ -132,7 +132,7 @@ struct NotchHUDItem: Sendable, Equatable {
     var indeterminateSince: Duration?
     /// An undo is in flight: the linger waits for its reply, whatever the hold does.
     var paused = false
-    /// What the batch's last applied snapshot draws and speaks (19b §6.2).
+    /// What the batch's last applied snapshot draws and speaks.
     var visible: VisibleKey?
 
     var snapshot: BatchSnapshot? {

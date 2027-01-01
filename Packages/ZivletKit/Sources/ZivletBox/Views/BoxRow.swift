@@ -1,7 +1,7 @@
 import SwiftUI
 import ZivletNotch
 
-/// One list row (19c §3.2): a 24 pt icon, the name in the primary style giving way in the middle, the size right in
+/// One list row: a 24 pt icon, the name in the primary style giving way in the middle, the size right in
 /// the secondary style. Where the item lives is spoken, not shown.
 struct BoxRow: View {
     static let nameTruncation = Text.TruncationMode.middle

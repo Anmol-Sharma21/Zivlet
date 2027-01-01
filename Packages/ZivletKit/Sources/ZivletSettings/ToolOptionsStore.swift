@@ -2,9 +2,9 @@ import Foundation
 import ZivletCore
 import os
 
-/// A tool's remembered options (P2-30 "options remembered per tool", plan 20b A4): a plain value that is `Codable`.
+/// A tool's remembered options (P2-30 "options remembered per tool"): a plain value that is `Codable`.
 /// A password is held only by `JobSecret`, which is not `Codable`, so an options struct holding one does not compile
-/// as remembered options and a password cannot be stored by accident (P2-102).
+/// as remembered options and a password cannot be stored by accident.
 public protocol RememberedToolOptions: Codable, Sendable, Equatable {
     /// What a tool starts with before anything was saved, and after a stored value turns out unreadable.
     static var defaults: Self { get }

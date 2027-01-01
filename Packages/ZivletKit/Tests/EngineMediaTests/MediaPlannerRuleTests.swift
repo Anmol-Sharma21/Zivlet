@@ -4,7 +4,7 @@ import ZivletEngineKit
 
 @testable import EngineMedia
 
-@Suite("Media planner rules (03b §5.2–5.6)")
+@Suite("Media planner rules")
 struct MediaPlannerRuleTests {
     func argv(_ r: MediaPlanRequest) throws -> [String] { try MediaPlanner.plan(r).passes[0].argv }
 

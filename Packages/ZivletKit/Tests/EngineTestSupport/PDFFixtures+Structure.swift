@@ -2,7 +2,7 @@ import CoreGraphics
 import Foundation
 import PDFKit
 
-/// PDFs that hold what pre-flight looks for (plan 20e D1), in our own bytes and words. Structure CoreGraphics never
+/// PDFs that hold what pre-flight looks for, in our own bytes and words. Structure CoreGraphics never
 /// writes is typed out through `raw`, so no test helper needs a C++ target of its own.
 extension PDFFixtures {
     /// The one-page objects with extra catalog entries (and objects after them, numbered from 5).

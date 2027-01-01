@@ -2,7 +2,7 @@ import Testing
 
 @testable import ZivletCore
 
-@Suite("Tool visibility marks (P2-100, FR-90)")
+@Suite("Tool visibility marks")
 struct ToolVisibilityTests {
     @Test func extrasAreLeftOffTheWheelButStayReachable() {
         let catalog = ToolCatalog(
@@ -23,7 +23,7 @@ struct ToolVisibilityTests {
         #expect(catalog.tools(for: [.png, .png]) == [.shrink])
     }
 
-    /// D-M6-17: every tool in the standard table is visible by default.
+    /// every tool in the standard table is visible by default.
     @Test func everyStandardToolIsVisibleByDefault() {
         let entries = ToolCatalog.applicability.flatMap { $0.single + $0.multi }
         #expect(entries.allSatisfy { $0.visibility == .defaultVisible })

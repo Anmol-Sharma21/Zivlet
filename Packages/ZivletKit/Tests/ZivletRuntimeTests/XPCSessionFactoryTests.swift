@@ -9,7 +9,7 @@ import ZivletWorkerCore
 
 @testable import ZivletRuntime
 
-@Suite("The app's XPC transport against a worker listener in this process (P2-01, R7)")
+@Suite("The app's XPC transport against a worker listener in this process (R7)")
 struct XPCSessionFactoryTests {
     @Test func aPingAndAJobCrossRealXPC() async throws {
         let rig = try StagingRig()

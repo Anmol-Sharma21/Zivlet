@@ -3,12 +3,12 @@ import Dispatch
 import Synchronization
 import ZivletEngineKit
 
-/// The per-job watchdog of blocking qpdf calls (10 §8.3, D-M7-18, D-M7-44). A call inside the library cannot be
+/// The per-job watchdog of blocking qpdf calls. A call inside the library cannot be
 /// cancelled, so one that outlives its budget or outgrows its memory ceiling has only one way out: `onStuck`, which in
 /// the worker stops the process. The app then sees a crashed worker, retries once, and blames the file the second time
-/// (P2-01's rule).
+///.
 ///
-/// qpdf runs one call at a time (D-M7-32), so steps take turns here and a step's budget starts when its turn comes: a
+/// qpdf runs one call at a time, so steps take turns here and a step's budget starts when its turn comes: a
 /// small job waiting behind a large one spends nothing, and cannot stop the worker while the large one is working.
 ///
 /// The ceiling is on the whole process, not on a step's growth. malloc keeps what an earlier step freed and that counts

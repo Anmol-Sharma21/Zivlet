@@ -3,7 +3,7 @@ import ZivletCore
 
 @testable import ZivletWheelCore
 
-@Suite("Slice lists per mode (03a §2.6)")
+@Suite("Slice lists per mode")
 struct SliceBuilderTests {
     let builder = SliceBuilder()
 
@@ -97,7 +97,7 @@ struct SliceBuilderTests {
         #expect(CapabilitySnapshot.full.unavailableActions.isEmpty)
     }
 
-    /// P2-100: a combining tool never brings a folder into Tools; READ QR and COPY TEXT would accept the files.
+    /// a combining tool never brings a folder into Tools; READ QR and COPY TEXT would accept the files.
     @Test func aFolderInAMixKeepsToolsEmpty() {
         let items = [SelectionItem(.png), SelectionItem(.pdf), SelectionItem(nil, kind: .folder)]
         #expect(builder.content(for: .tools, items: items) == .empty(.noTools(nil)))

@@ -2,7 +2,7 @@ import Foundation
 import Synchronization
 import ZivletCore
 
-/// The passwords of one batch's jobs (plan 20f E3, D-M7-14), held for each job's whole life (its one crash retry
+/// The passwords of one batch's jobs, held for each job's whole life (its one crash retry
 /// included) and wiped when it ends. One `JobSecrets` may serve several jobs ("the same password for all n files");
 /// a secret is wiped when the last job that holds it ends, so no job loses its password to another's end.
 public final class BatchSecrets: Sendable {

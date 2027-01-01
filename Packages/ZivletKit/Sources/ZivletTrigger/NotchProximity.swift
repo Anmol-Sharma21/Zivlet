@@ -7,7 +7,7 @@ public enum NotchProximityEvent: Sendable, Equatable, Codable {
     case left(display: UInt32)
 }
 
-/// "A file drag is resting at the notch" (P2-143, D-M5b-9), from the live samples the trigger host already takes, so
+/// "A file drag is resting at the notch", from the live samples the trigger host already takes, so
 /// it needs no permission. It enters when the pointer has stayed inside one zone, at or under `maxSpeed` between
 /// consecutive samples, for `dwell`; a faster sample or a step out of the zone restarts the clock. Once entered it
 /// leaves only when the pointer is more than `release` outside that zone, so the open drop target does not flicker.

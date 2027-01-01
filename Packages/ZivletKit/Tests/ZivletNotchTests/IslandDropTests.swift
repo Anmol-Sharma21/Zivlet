@@ -44,7 +44,7 @@ final class FakeDropClient: IslandClient, IslandDropHandling {
     }
 }
 
-@Suite("Island drop plumbing (D-M5b-7, D-M5b-8)")
+@Suite("Island drop plumbing")
 @MainActor
 struct IslandDropTests {
     static let drop = IslandRequest(client: .tray, display: 1, resting: .dropTarget, hoverSurface: .dropTarget)

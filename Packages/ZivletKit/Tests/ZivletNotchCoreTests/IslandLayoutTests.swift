@@ -3,7 +3,7 @@ import Testing
 import ZivletCore
 import ZivletNotchCore
 
-@Suite("Island layout (P2-115, design/19 §3.4)")
+@Suite("Island layout")
 struct IslandLayoutTests {
     @Test func collapsedIsTheHousingWithShouldersAndATabBelow() throws {
         let frame = IslandLayout.frame(.collapsed, on: try DisplayFixtures.mbp14MoreSpace())

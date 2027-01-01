@@ -1,6 +1,6 @@
 import ZivletCore
 
-/// The last 50 trigger transitions, for Copy Diagnostics (P1-48). Only steps that change the state's kind or emit
+/// The last 50 trigger transitions, for Copy Diagnostics. Only steps that change the state's kind or emit
 /// effects are kept, so 120 Hz frame samples do not push the interesting ones out. Entries hold names only: no
 /// files, paths or drag contents. Immutable: `recording` returns a new trace.
 public struct TriggerTrace: Sendable, Equatable {

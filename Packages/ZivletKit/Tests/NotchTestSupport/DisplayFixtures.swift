@@ -2,7 +2,7 @@ import ZivletCore
 import ZivletNotchCore
 
 /// Display values for the notch tests. Only `mbp14MoreSpace` was recorded on real hardware; the others are
-/// constructed and named as such (design/19 §3.3). Throwing functions, because the lint rules forbid `try!`.
+/// constructed and named as such. Throwing functions, because the lint rules forbid `try!`.
 public enum DisplayFixtures {
     /// Recorded 2026-10-22: 14-inch MacBook Pro (M2 Pro), scaled mode 1800 × 1169 pt, macOS 27.0.
     public static func mbp14MoreSpace() throws -> DisplayGeometry {

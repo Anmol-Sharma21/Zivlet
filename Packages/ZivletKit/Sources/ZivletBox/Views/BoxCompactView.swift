@@ -2,10 +2,10 @@ import SwiftUI
 import ZivletActions
 import ZivletNotch
 
-/// The tray's expanded content (19c §4.3, plan 16e D11): the header with Share and Open Drop Box, then a strip of up
+/// The tray's expanded content: the header with Share and Open Drop Box, then a strip of up
 /// to six 40 pt thumbnails, the last one "+6" when there are more. Thumbnails drag their item, the strip's empty
 /// space drags every item, "+6" opens the panel; `drag` hears a drag begin and end, so the island is held meanwhile
-/// (D-N13). No surface of its own: the island draws the finish around it.
+///. No surface of its own: the island draws the finish around it.
 public struct BoxCompactView: View {
     public static var height: CGFloat {
         2 * IslandContentLook.Spacing.l + BoxLook.Panel.headerHeight + IslandContentLook.Spacing.s + BoxLook.Tray.thumb
@@ -99,7 +99,7 @@ public struct BoxCompactView: View {
 }
 
 /// The "+6" tile: the resting fill of a selected cell, lighter on hover and pressed, the island's icon-button values
-/// (19b D-NL9) on the tile's rounded rectangle.
+/// on the tile's rounded rectangle.
 struct BoxTileButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         BoxTile(label: configuration.label, isPressed: configuration.isPressed)

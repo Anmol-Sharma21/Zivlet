@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# check-log-privacy.sh refuses public error descriptions and log categories outside the Phase 1 list (P1-48).
+# check-log-privacy.sh refuses public error descriptions and log categories outside the Phase 1 list.
 source "$(dirname "$0")/../../Vendor/tests/lib.sh"
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 T=$(tmpdir); trap 'rm -rf "$T"' EXIT

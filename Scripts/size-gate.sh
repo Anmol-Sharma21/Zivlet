@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Size gate (P1-52): prints the installed size of the app with its parts (the worker, which carries qpdf and
+# Size gate: prints the installed size of the app with its parts (the worker, which carries qpdf and
 # libjpeg-turbo statically since P2-13, on its own line), and the DMG size when given. Fails above
 # SIZE_HARD_MB (85) installed or DMG_HARD_MB (40); warns above SIZE_WARN_MB (70) or DMG_WARN_MB (32). MB = 10^6
 # bytes of apparent size (what a copy out of the DMG occupies).

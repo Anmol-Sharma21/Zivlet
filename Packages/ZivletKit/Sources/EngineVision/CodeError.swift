@@ -1,4 +1,4 @@
-/// Why codes could not be read (P2-51, plan 20b A7). Codable so it crosses from the worker; carries no user copy and
+/// Why codes could not be read. Codable so it crosses from the worker; carries no user copy and
 /// no text from Vision or the file.
 public enum CodeError: Error, Sendable, Equatable, Codable {
     case cancelled
@@ -6,15 +6,15 @@ public enum CodeError: Error, Sendable, Equatable, Codable {
     case detectionFailed
     /// The file could not be opened as an image or a PDF.
     case unreadable
-    /// The PDF needs a password (P2-107 adds the prompt).
+    /// The PDF needs a password.
     case pdfLocked
     /// More pages than the limit, which it carries.
     case tooManyPages(Int)
     /// An image header above the decode limit (`ImageTextSource.maximumHeaderPixels`).
     case tooLarge
-    /// No worker, or one without Vision: Vision never runs in the app (D-M6-8).
+    /// No worker, or one without Vision: Vision never runs in the app.
     case unavailable
-    /// The worker ended twice while reading this drop (P2-01's rule).
+    /// The worker ended twice while reading this drop.
     case engineCrashedOnInput
     /// More files in one drop than the limit, which it carries.
     case tooManyFiles(limit: Int)

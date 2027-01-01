@@ -6,7 +6,7 @@ import ZivletCore
 
 @testable import ZivletUI
 
-@Suite("READ QR from the wheel (P2-51, plan 20b A10): working line, then the window, a toast or nothing")
+@Suite("READ QR from the wheel: working line, then the window, a toast or nothing")
 @MainActor
 struct CodeToolModelTests {
     static func code(_ payload: String) -> FoundCode { FoundCode(payload: payload, symbology: "qr", page: nil) }
@@ -77,7 +77,7 @@ struct CodeToolModelTests {
     }
 }
 
-@Suite("Results open in the tool window (plan 20b A10)")
+@Suite("Results open in the tool window")
 @MainActor
 struct ToolWindowPresentTests {
     @Test func resultsOpenTheWindowAndANewResultReplacesThem() throws {

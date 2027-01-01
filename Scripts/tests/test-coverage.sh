@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # coverage.sh keeps the test log; a failing test run prints the failing tests and their issues and reports no
-# coverage (D-M7-8); a passing run prints one line per gated module from the llvm-cov table.
+# coverage; a passing run prints one line per gated module from the llvm-cov table.
 source "$(dirname "$0")/../../Vendor/tests/lib.sh"
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 T=$(tmpdir); trap 'rm -rf "$T"' EXIT

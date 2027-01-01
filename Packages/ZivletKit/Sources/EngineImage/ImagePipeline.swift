@@ -4,13 +4,13 @@ import ImageIO
 import ZivletCore
 import ZivletEngineKit
 
-/// Executes an `ImagePipelineSpec` with ImageIO and Quartz (03b §6.1); PDF pages are `ImagePDFWriter`'s, WebP is
+/// Executes an `ImagePipelineSpec` with ImageIO and Quartz; PDF pages are `ImagePDFWriter`'s, WebP is
 /// `WebPWriter`'s and SVG sources are `SVGPipeline`'s. An APNG or HEIC sequence keeps its delays and loop count. Untouched frames go through
 /// `CGImageDestinationAddImageFromSource`, which keeps ICC profile, bit depth (where the target allows it), EXIF, XMP
 /// and the orientation tag, and converts CMYK for targets without it. Frames that need pixels changed (alpha
 /// flattened, or an orientation the target's readers would ignore, see `OrientationPolicy`) are decoded once with the
 /// orientation applied (so it is applied exactly once) and written with orientation 1. Callers run it
-/// through `BlockingWork` (index D-M3-10); `cancel` is polled between frames.
+/// through `BlockingWork`; `cancel` is polled between frames.
 enum ImagePipeline {
     /// `framesDone` hears each finished frame (raster and WebP outputs), for frame-based progress. Returns true when
     /// a frame that was flattened had a transparent pixel (an alpha channel alone does not count).
@@ -64,7 +64,7 @@ enum ImagePipeline {
         return transparent
     }
 
-    /// libwebp instead of ImageIO (D-M4-8): every planned frame decoded upright, within the pixel budget.
+    /// libwebp instead of ImageIO: every planned frame decoded upright, within the pixel budget.
     private static func writeWebP(
         _ source: CGImageSource, _ spec: ImagePipelineSpec, to staged: URL, cancel: CancellationFlag,
         budget start: PixelBudget, framesDone: (Int) -> Void
@@ -113,7 +113,7 @@ enum ImagePipeline {
         return transparent
     }
 
-    /// LZW in strips (03b §6.2). A source that carries tile sizes in its TIFF dictionary (HEIC, some cameras) makes
+    /// LZW in strips. A source that carries tile sizes in its TIFF dictionary (HEIC, some cameras) makes
     /// `AddImageFromSource` write uncompressed tiles whatever `Compression` says, so the tile sizes are reset to 0.
     static func encodeProperties(_ spec: ImagePipelineSpec) -> [CFString: Any] {
         var properties: [CFString: Any] = [:]
@@ -204,7 +204,7 @@ enum AlphaScan {
     }
 }
 
-/// TIFF tag values (03b §6.2).
+/// TIFF tag values.
 enum TIFFCompression {
     static let lzw = 5
 }

@@ -1,7 +1,7 @@
 import Foundation
 import ZivletCore
 
-/// A `JobSecret` on the worker's wire (plan 20c B1, D-M7-14): its bytes as `Data` inside the one request of its job,
+/// A `JobSecret` on the worker's wire: its bytes as `Data` inside the one request of its job,
 /// and a new `JobSecret` on the other side. Only requests of a job that needs a password carry one; nothing else in the
 /// app can encode a secret. Descriptions and the mirror show `<password>`, never the bytes or their count.
 ///
@@ -40,7 +40,7 @@ extension WireSecret {
     var byteCount: Int { bytes.count }
 }
 
-/// A job's passwords on the worker's wire (plan 20f E3, D-M7-14): made from its `JobSecrets` right before a request of
+/// A job's passwords on the worker's wire: made from its `JobSecrets` right before a request of
 /// that job is sent, and turned back into `JobSecrets` in the worker for that one step. Each entry names its role; the
 /// validator refuses more than three, a role twice and any password outside 1…127 bytes (R6's limit).
 public struct WireSecrets: Codable, Sendable, Equatable {

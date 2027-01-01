@@ -1,7 +1,7 @@
 import ZivletCore
 import ZivletEngineKit
 
-/// GIF output with a two-branch palette graph, and GIF input flattened or kept with alpha (03b §5.6).
+/// GIF output with a two-branch palette graph, and GIF input flattened or kept with alpha.
 enum GIFPlanner {
     static let maxLegacyFrameRate = 50
     /// Video → GIF past this length gets the `longGIF` note.

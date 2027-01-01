@@ -34,7 +34,7 @@ public struct SystemProcesses: ProcessInspecting {
     public func killGroup(_ pgid: Int32) { killpg(pgid, SIGKILL) }
 }
 
-/// Launch-time cleanup (P1-32, 03a §4.8): for each record whose owner is gone, kill the helper's process group if
+/// Launch-time cleanup: for each record whose owner is gone, kill the helper's process group if
 /// that PID is still the recorded process (path and start time), delete the hidden staged file and its folder, then the record.
 public struct OrphanReaper: Sendable {
     public struct Report: Sendable, Equatable {
@@ -72,7 +72,7 @@ public struct OrphanReaper: Sendable {
 
     /// PID, executable path and start time must all match: a PID reused by another process, even another ffmpeg,
     /// is left alone, and so is any record that lacks one of the three (G-11). A sandboxed helper starts as
-    /// `sandbox-exec` and then executes ffmpeg or ffprobe in the same process (D-M4-19), so a record of the launcher
+    /// `sandbox-exec` and then executes ffmpeg or ffprobe in the same process, so a record of the launcher
     /// also matches a process now running one of those helpers.
     func isStillTheHelper(_ record: JobRecord) -> Bool {
         guard let pid = record.childPID, pid > 0, let path = record.childPath, let start = record.childStart,

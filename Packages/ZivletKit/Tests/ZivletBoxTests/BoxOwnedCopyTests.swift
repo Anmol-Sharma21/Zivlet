@@ -8,7 +8,7 @@ import ZivletShelfCore
 
 /// The review's owned-copy findings: the box trashes only its own copies, writes them into the folder of the box
 /// that keeps them, never leaves one behind that no item points at, and says what a load lost.
-@Suite("Owned copies stay the box's own (P2-141)")
+@Suite("Owned copies stay the box's own")
 @MainActor
 struct BoxOwnedCopyTests {
     static func clip(_ box: BoxController, _ text: String = "kept words") async -> AddOutcome {

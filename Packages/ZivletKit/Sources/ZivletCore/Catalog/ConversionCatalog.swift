@@ -1,4 +1,4 @@
-/// One source → target conversion (03a §3.3).
+/// One source → target conversion.
 public struct ConversionPair: Sendable, Hashable, Codable {
     public let source: FormatID
     public let target: FormatID
@@ -20,7 +20,7 @@ public struct ConversionRow: Sendable, Hashable {
     }
 }
 
-/// Immutable conversion matrix (P0-12). Each row lists a source's targets in petal order.
+/// Immutable conversion matrix. Each row lists a source's targets in petal order.
 public struct ConversionCatalog: Sendable {
     /// The built-in table; `CatalogValidationTests` checks it against `init(rows:registry:)`.
     public static let standard = ConversionCatalog(validated: table, registry: .standard)
@@ -61,7 +61,7 @@ public struct ConversionCatalog: Sendable {
         targets(for: source).contains(target)
     }
 
-    /// Number of pairs whose SOURCE format is in `category` (03a §3.3).
+    /// Number of pairs whose SOURCE format is in `category`.
     public func pairCount(in category: FormatCategory) -> Int {
         pairs.count { registry.format($0.source).category == category }
     }

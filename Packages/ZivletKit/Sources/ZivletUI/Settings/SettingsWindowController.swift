@@ -1,7 +1,7 @@
 import AppKit
 import SwiftUI
 
-/// The Settings window (14 §3.2): a toolbar tab view with one SwiftUI form per pane.
+/// The Settings window: a toolbar tab view with one SwiftUI form per pane.
 public final class SettingsWindowController: NSWindowController {
     private let tabs = NSTabViewController()
 

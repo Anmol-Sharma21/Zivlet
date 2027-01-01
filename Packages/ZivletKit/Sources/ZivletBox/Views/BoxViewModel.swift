@@ -25,7 +25,7 @@ public struct BoxItemModel: Identifiable, Equatable {
         return URL(filePath: path)
     }
 
-    /// The badge's symbol for an item that cannot be used (19c D-BL8).
+    /// The badge's symbol for an item that cannot be used.
     public var badge: String? {
         switch status {
         case .missing: BoxSymbols.badgeMissing
@@ -53,7 +53,7 @@ public enum BoxPress: Sendable, Equatable {
     /// A drag out of the box landed somewhere (its operation was not none), carrying these items.
     case draggedOut([UUID])
 
-    /// The five icon buttons of the action bar (19c D-BL5).
+    /// The five icon buttons of the action bar.
     public static let bar: [BoxPress] = [.share, .airDrop, .copy, .moveTo, .trash]
     /// The overflow menu's commands.
     public static let overflow: [BoxPress] = [.copyTo, .copyPaths, .remove, .clear]
@@ -90,7 +90,7 @@ public enum BoxPress: Sendable, Equatable {
     }
 }
 
-/// Everything the box's views draw, as one immutable value (19c §4): items, selection, presentation, view mode,
+/// Everything the box's views draw, as one immutable value: items, selection, presentation, view mode,
 /// finish, thumbnails and the tallest the panel may grow.
 public struct BoxViewModel {
     public let items: [BoxItemModel]
@@ -137,7 +137,7 @@ public struct BoxViewModel {
         BoxCopy.size(selection.isEmpty ? totalBytes : selected.compactMap(\.bytes).reduce(0, +))
     }
 
-    /// "2 missing" when any items cannot be used (19c §4.1 Attention).
+    /// "2 missing" when any items cannot be used.
     public var missingLine: String? { missingCount > 0 ? BoxCopy.missing(missingCount) : nil }
 
     /// The items a drag out carries: the selection when there is one, else every present item.
@@ -149,7 +149,7 @@ public struct BoxViewModel {
     /// "Box storage 1.2 GB".
     public var storageLine: String { BoxCopy.storage(storageBytes) }
 
-    /// The owned copies passed the 2 GB warning (OWN-APP-3): the overflow button carries a dot.
+    /// The owned copies passed the 2 GB warning: the overflow button carries a dot.
     public var storageWarning: Bool { StorageBudget.isOverWarning(storageBytes) }
 
     /// The ids a drag from `item` carries: the selection when the item is in it, else the item when it is present.

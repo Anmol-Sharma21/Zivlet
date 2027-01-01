@@ -34,7 +34,7 @@ public enum ApplyState: Sendable, Equatable {
     }
 }
 
-/// The shell's state (P2-30, plan 20b A1): the tool's symbol and name, the file line, Apply, the word on the button
+/// The shell's state: the tool's symbol and name, the file line, Apply, the word on the button
 /// that closes without applying ("Cancel", or "Close" for a results window) and whether the tool is working. A value:
 /// every edit returns a new one.
 public struct ToolWindowModel: Sendable, Equatable {

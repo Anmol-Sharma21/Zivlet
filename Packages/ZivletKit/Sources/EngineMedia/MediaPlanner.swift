@@ -1,6 +1,6 @@
 import ZivletCore
 
-/// Entry point: validates the request, then dispatches through the explicit route table (03b §5.2).
+/// Entry point: validates the request, then dispatches through the explicit route table.
 public enum MediaPlanner {
     /// `catalog` decides which pairs exist; `registry` gives each format's category for routing.
     public static func plan(

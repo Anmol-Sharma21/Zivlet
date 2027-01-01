@@ -10,7 +10,7 @@ import ZivletIPC
 
 @testable import ZivletWorkerCore
 
-@Suite("Text jobs in the worker (P2-103, plan 18d D8): every Vision call runs here")
+@Suite("Text jobs in the worker: every Vision call runs here")
 struct WorkerServiceTextTests {
     let dir: TempDir
 

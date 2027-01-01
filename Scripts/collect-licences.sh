@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Collects the licence texts that ship in Contents/Resources/Licenses (P1-51): one <name>.txt per component in
+# Collects the licence texts that ship in Contents/Resources/Licenses: one <name>.txt per component in
 # Vendor/licenses.json (its licence files, then the leading comment of each notice file), rust-crates.txt for every
 # crate in zivlet-svg's tree, and an index.html linking them with the acknowledgements some licences ask for.
 # Usage: Scripts/collect-licences.sh        (output: Vendor/out/licenses, or LICENSES_OUT)

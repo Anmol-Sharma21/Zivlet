@@ -1,8 +1,8 @@
 import Foundation
 import ZivletCore
 
-/// The ordered languages a recognition uses (P2-103, OWN-OCR-1). Order matters: with English first, Vision drops
-/// Devanagari silently (17c §1.4), so Hindi always comes first and English last. Automatic language detection is
+/// The ordered languages a recognition uses. Order matters: with English first, Vision drops
+/// Devanagari silently, so Hindi always comes first and English last. Automatic language detection is
 /// never turned on.
 public enum RecognitionLanguages {
     /// Language codes that make "Match my languages" read Hindi: Hindi and Marathi share Devanagari.

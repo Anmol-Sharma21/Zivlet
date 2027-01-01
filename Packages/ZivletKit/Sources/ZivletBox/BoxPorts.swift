@@ -29,7 +29,7 @@ public struct BoxPorts {
     public let sleep: (Duration) async -> Void
     /// Records a Move to Trash as one undo batch (the app's undo history); the box remembers the items to put back.
     public let recordUndo: (BatchID, [UndoMove]) async -> Void
-    /// The panel's exit (19c D-BL12): an opacity fade, then it is ordered out.
+    /// The panel's exit: an opacity fade, then it is ordered out.
     public let fader: any PanelFading
     /// Reduce Motion is on: the panel's entrance and exit only fade, briefly.
     public let reduceMotion: () -> Bool
@@ -110,7 +110,7 @@ public struct BoxPorts {
     }
 }
 
-/// Where the panel opens (19c §4.4).
+/// Where the panel opens.
 public enum BoxAnchor: Sendable, Equatable {
     /// Its saved frame or dock edge; the first time, against the right edge of the menu-bar display.
     case saved
@@ -120,7 +120,7 @@ public enum BoxAnchor: Sendable, Equatable {
     case below(Rect2D)
 }
 
-/// What adding to the box did, for the toast and the card (19c §5).
+/// What adding to the box did, for the toast and the card.
 public struct AddOutcome: Sendable, Equatable {
     public let added: Int
     public let duplicates: [String]

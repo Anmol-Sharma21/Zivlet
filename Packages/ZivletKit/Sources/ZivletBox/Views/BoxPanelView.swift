@@ -2,7 +2,7 @@ import SwiftUI
 import ZivletNotch
 import ZivletShelfCore
 
-/// The panel's content for every state (19c §4.1): nothing when hidden, the tab when docked, the short card when
+/// The panel's content for every state: nothing when hidden, the tab when docked, the short card when
 /// collapsed, the full card when expanded; the drop target dims whatever it covers.
 public struct BoxPanelView: View {
     let model: BoxViewModel
@@ -44,7 +44,7 @@ public struct BoxPanelView: View {
     }
 }
 
-/// Expanded (19c §4.1): header, the grid or list (scrolling past the panel's maximum), the action bar. One
+/// Expanded: header, the grid or list (scrolling past the panel's maximum), the action bar. One
 /// accessibility list holds the items.
 struct BoxExpandedCard: View {
     let model: BoxViewModel
@@ -57,7 +57,7 @@ struct BoxExpandedCard: View {
 
     var body: some View {
         if model.items.isEmpty {
-            // Empty (19c §4.1): only the empty tray and its line; nothing to act on, so no header buttons or bar.
+            // Empty: only the empty tray and its line; nothing to act on, so no header buttons or bar.
             BoxEmpty()
                 .opacity(dropCount == nil ? 1 : BoxLook.dropDim)
                 .overlay { if let dropCount { BoxDropOverlay(count: dropCount) } }

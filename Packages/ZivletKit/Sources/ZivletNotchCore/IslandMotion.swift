@@ -1,4 +1,4 @@
-/// The island's animation curves as plain values (D-N5, spike S6 and S7); the shell maps them to SwiftUI. Under
+/// The island's animation curves as plain values; the shell maps them to SwiftUI. Under
 /// Reduce Motion the island only fades: no spring, no change of size in view.
 public struct IslandMotion: Sendable, Equatable {
     public enum Curve: Sendable, Equatable {

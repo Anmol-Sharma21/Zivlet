@@ -1,20 +1,20 @@
 import Foundation
 import ZivletCore
 
-/// The worker protocol's version (02 §7.5). Bump it whenever a message changes shape; app and worker ship together,
+/// The worker protocol's version. Bump it whenever a message changes shape; app and worker ship together,
 /// so a mismatch means a damaged or mixed install.
 public enum WorkerProtocol {
-    /// 2: the text requests and replies of Copy Text (plan 18d D8). 3: the text warm-up as a tracked job. 4: Read
-    /// QR's request and replies (plan 20b A8). 5: a plan's qpdf stage (plan 20d C5). 6: the PDF refusals among a job's
-    /// input errors (plan 20e D2). 7: a job's passwords on its own requests, the protect job and PDF inspection
-    /// (plan 20f E2, E3).
+    /// 2: the text requests and replies of Copy Text. 3: the text warm-up as a tracked job. 4: Read
+    /// QR's request and replies. 5: a plan's qpdf stage. 6: the PDF refusals among a job's
+    /// input errors. 7: a job's passwords on its own requests, the protect job and PDF inspection
+    /// (E3).
     public static let version = 7
 }
 
 public enum WorkerProtocolError: Error, Equatable, Sendable {
     case versionMismatch(expected: Int, found: Int)
 
-    /// What a job reports: the worker does not belong to this app (02 §7.5).
+    /// What a job reports: the worker does not belong to this app.
     public var jobError: JobError { .engineDamaged(.worker) }
 }
 

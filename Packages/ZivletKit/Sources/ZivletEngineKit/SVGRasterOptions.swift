@@ -1,7 +1,7 @@
 import Foundation
 
-/// How an SVG source is rasterized (D-M4-6): CSS pixels times `scale`, the longest edge capped at `maxEdge` pixels
-/// (lowered for costly filters, D-M4-18). `reservedPixels` is what zivlet-svg decodes besides the canvas (the largest
+/// How an SVG source is rasterized: CSS pixels times `scale`, the longest edge capped at `maxEdge` pixels
+/// (lowered for costly filters). `reservedPixels` is what zivlet-svg decodes besides the canvas (the largest
 /// embedded raster image), for the decode budget. Invariant: scale finite and positive, maxEdge in 1...16383,
 /// reservedPixels ≥ 0.
 public struct SVGRasterOptions: Sendable, Codable, Equatable {

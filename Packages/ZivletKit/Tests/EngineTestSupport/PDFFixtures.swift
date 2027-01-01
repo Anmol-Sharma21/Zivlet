@@ -2,8 +2,8 @@ import CoreGraphics
 import CoreText
 import Foundation
 
-/// PDFs written at test time with CoreGraphics, in our own words (plan 20d C4): never a downloaded file. On this SDK
-/// CoreGraphics encrypts with RC4 at a 40-bit key and with AES-128 at a 128-bit key (plan 20 §3.2); it cannot write
+/// PDFs written at test time with CoreGraphics, in our own words: never a downloaded file. On this SDK
+/// CoreGraphics encrypts with RC4 at a 40-bit key and with AES-128 at a 128-bit key; it cannot write
 /// RC4-128 or AES-256, and it refuses a password that is not ASCII.
 public enum PDFFixtures {
     public enum FixtureError: Error, Equatable {

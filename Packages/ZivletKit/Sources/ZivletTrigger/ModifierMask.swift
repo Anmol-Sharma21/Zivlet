@@ -1,6 +1,6 @@
 import ZivletCore
 
-/// The four trigger modifiers ⌃⌥⇧⌘ as a 4-bit set (03a §1.7). Other bits are dropped.
+/// The four trigger modifiers ⌃⌥⇧⌘ as a 4-bit set. Other bits are dropped.
 public struct ModifierMask: OptionSet, Sendable, Hashable, Codable {
     public let rawValue: UInt8
 
@@ -14,7 +14,7 @@ public struct ModifierMask: OptionSet, Sendable, Hashable, Codable {
     /// Every non-empty combination, raw values 1…15.
     public static let allNonEmpty: [ModifierMask] = (1...15).map { ModifierMask(rawValue: UInt8($0)) }
 
-    /// Display symbols in the fixed ⌃⌥⇧⌘ order (03a §1.7).
+    /// Display symbols in the fixed ⌃⌥⇧⌘ order.
     public var symbols: String {
         let ordered: [(ModifierMask, String)] = [(.control, "⌃"), (.option, "⌥"), (.shift, "⇧"), (.command, "⌘")]
         return ordered.filter { contains($0.0) }.map(\.1).joined()
@@ -28,7 +28,7 @@ public enum BindingError: Error, Equatable, Sendable {
 }
 
 /// Which exact modifier set opens which wheel. Validated: no empty masks, no duplicates. Decoding runs the same
-/// validation and requires the encoded `schemaVersion` (03a §1.7).
+/// validation and requires the encoded `schemaVersion`.
 public struct TriggerBindings: Sendable, Equatable, Codable {
     public static let schemaVersion = 1
 

@@ -5,7 +5,7 @@ import ZivletShelfCore
 
 @testable import ZivletBox
 
-@Suite("Restore after relaunch (P2-55 §9.5)")
+@Suite("Restore after relaunch")
 @MainActor
 struct BoxRestoreTests {
     @Test func theBoxComesBackWhereItWas() async throws {

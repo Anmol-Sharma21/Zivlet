@@ -1,8 +1,8 @@
 import Foundation
 import ZivletCore
 
-/// A one-line note under the password fields (P2-101's per-family notes): the PDF non-English-letters warning
-/// (OWN-PDF-1) and why an owner password is asked for. ZIP and Office notes come with their rows.
+/// A one-line note under the password fields: the PDF non-English-letters warning
+/// and why an owner password is asked for. ZIP and Office notes come with their rows.
 public enum PasswordNote: Sendable, Equatable, CaseIterable {
     case nonASCIIPDF
     case restrictionsNeedOwner
@@ -36,7 +36,7 @@ public enum PasswordField: Sendable, Equatable, CaseIterable {
     }
 }
 
-/// The sheet's words (plan 20c's string list; 17b §2.1 and §3.5, 17a §3.1 where quoted).
+/// The sheet's words (plan 20c's string list, 17a §3.1 where quoted).
 public enum PasswordCopy {
     public static let password = "Password"
     public static let confirm = "Confirm"
@@ -58,7 +58,7 @@ public enum PasswordCopy {
     public static let restrictionsNeedOwner = "This PDF has restrictions. Type its owner password to remove them."
     public static let changeSwitch = "Change password…"
     public static let retryTitle = "These didn't open:"
-    // Lock's restrictions (17a §3.1).
+    // Lock's restrictions.
     public static let printing = "Printing"
     public static let printingChoices = ["None", "Low quality", "Full"]
     public static let allowCopying = "Allow copying"

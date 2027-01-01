@@ -1,6 +1,6 @@
 import Foundation
 
-/// Decides which format a dropped file is converted as (03a §3.2): the sniffed type wins over the extension. Files
+/// Decides which format a dropped file is converted as: the sniffed type wins over the extension. Files
 /// whose content and name belong to one container family keep the named format (an MP4 named `.mov` is still read
 /// by the same demuxer), so only a real mismatch changes the route or refuses the file.
 public enum ContentAdmission {

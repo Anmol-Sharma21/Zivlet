@@ -2,7 +2,7 @@ import Foundation
 import ZivletCore
 import ZivletEngineKit
 
-/// Unlock (P2-106, D-M7-21). The typed password is tried as typed, then in NFC and NFD, silently; none matching is
+/// Unlock. The typed password is tried as typed, then in NFC and NFD, silently; none matching is
 /// `wrongPassword`, and there is no attempt counter. A decrypted file is written only when the owner password matched
 /// or the file grants every permission; otherwise the owner password is asked for, and nothing is written. A file that
 /// opens without a password always needs its owner password, since its restrictions are all it has.

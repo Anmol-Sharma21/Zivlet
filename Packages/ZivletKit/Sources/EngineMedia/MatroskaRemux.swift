@@ -1,7 +1,7 @@
 import ZivletCore
 import ZivletEngineKit
 
-/// Video to mkv is a stream copy (03b §5.3), but Matroska refuses data streams (QuickTime `tmcd` timecode, `mebx`
+/// Video to mkv is a stream copy, but Matroska refuses data streams (QuickTime `tmcd` timecode, `mebx`
 /// metadata) and the `mov_text` subtitle codec, so each stream is mapped by index instead of `-map 0`.
 enum MatroskaRemux {
     /// Subtitle codecs Matroska stores as they are.

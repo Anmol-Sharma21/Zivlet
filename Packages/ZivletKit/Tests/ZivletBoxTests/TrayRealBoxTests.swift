@@ -23,7 +23,7 @@ final class RecordingThumbnailMaker: ThumbnailMaking {
 
 /// The tray over a real controller in a fresh session (the panel never shown): the review found its strip could not
 /// be dragged, showed no badges and never asked for its own thumbnails.
-@Suite("The tray over a real box (P2-143)")
+@Suite("The tray over a real box")
 @MainActor
 struct TrayRealBoxTests {
     /// A box saved by one launch, then a fresh launch whose panel stays hidden.

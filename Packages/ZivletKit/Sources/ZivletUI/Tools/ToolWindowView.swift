@@ -17,7 +17,7 @@ public final class ToolWindowState {
     init() {}
 }
 
-/// The tool window's chrome (P2-30, plan 20b A2; OWN-UI-1, 19b, 19c): the Drop Box's finish (glass under the black
+/// The tool window's chrome: the Drop Box's finish (glass under the black
 /// scrim, radius 24, dark always; solid grey under Reduce Transparency, plus a white outline under Increase Contrast),
 /// a header with the tool's symbol, its name and the file line, the tool's own content, the reason Apply is off, and
 /// Cancel and Apply. No title bar and no dividers; two text styles in white and white at 0.8.
@@ -119,7 +119,7 @@ struct ToolWindowFooter: View {
                 Button(model.cancelLabel, action: cancel)
                     .keyboardShortcut(.cancelAction)
                     .buttonStyle(.glass)
-                // No accent fill (the island's ink has none, 19b D-NL11): white on glass holds its contrast where
+                // No accent fill (the island's ink has none): white on glass holds its contrast where
                 // white on the system blue would not; the weight marks it as the default button.
                 Button(action: apply) { Text(model.apply.label).fontWeight(.semibold) }
                     .keyboardShortcut(.defaultAction)

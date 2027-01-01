@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The Phase 1 panes (03b §8.1). Formats, Tools and Keyboard & Automation arrive with P3-32.
+/// The Phase 1 panes. Formats, Tools and Keyboard & Automation arrive with P3-32.
 public enum SettingsPane: String, CaseIterable, Sendable {
     case general, updates, advanced
 

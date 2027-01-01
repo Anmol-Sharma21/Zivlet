@@ -1,7 +1,7 @@
 import Testing
 import ZivletCore
 
-@Suite("Phase 1 pair set (P1-61)")
+@Suite("Phase 1 pair set")
 struct MatrixPairsTests {
     @Test func countsMatchThePhaseOneScopePlusSVGAndDNG() {
         let pairs = MatrixPairs.all

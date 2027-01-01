@@ -2,8 +2,8 @@ import AppKit
 import ZivletActions
 import ZivletCore
 
-/// The BOX slice's way into the box (P2-55 §9.5, OWN-APP-1): add to the current box, or a new one when ⌥ is held or
-/// the setting says so, then open the panel at the drop point (19c §4.4). The result is the toast or card.
+/// The BOX slice's way into the box: add to the current box, or a new one when ⌥ is held or
+/// the setting says so, then open the panel at the drop point. The result is the toast or card.
 public final class BoxSliceAdding: BoxAdding {
     private let controller: BoxController
     private let newBoxByDefault: () -> Bool
@@ -29,7 +29,7 @@ public final class BoxSliceAdding: BoxAdding {
 }
 
 extension AddOutcome {
-    /// The toast and card for an add (19c §5): "Added 3"; a card for what was left out; "Already in the box" when
+    /// The toast and card for an add: "Added 3"; a card for what was left out; "Already in the box" when
     /// every item was there; "The box is full." when nothing fitted; the reason when nothing could be added. The
     /// panel, the BOX slice and the tray all show this.
     public var actionResult: ActionResult {

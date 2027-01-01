@@ -1,10 +1,10 @@
 import ZivletCore
 
-/// Pure frames for each surface on one display (design/19 §3.4, D-N3). On a notch display every frame hangs from the
+/// Pure frames for each surface on one display. On a notch display every frame hangs from the
 /// top edge, centred on the housing; nothing is drawn inside the housing, so collapsed content sits in a tab below it.
 /// On a display without a notch the island is a pill centred on the display, 6 pt under the menu bar. Every frame is
 /// clamped inside the display frame. The tray's drop target takes the toast's frame; its sensor is the housing
-/// itself, and an empty rectangle (ordered out) on a pill display (D-M5b-17).
+/// itself, and an empty rectangle (ordered out) on a pill display.
 public enum IslandLayout {
     public enum Metrics {
         /// How far the collapsed shape reaches past the housing on each side (the acceptance rule of §5.3).

@@ -8,7 +8,7 @@
     import ZivletUI
     import os
 
-    /// DEBUG `-ZivletBoxBusyDemo <folder>` (plan 18e E2, exit row Z8): a cancelled Move from the Drop Box, with Undo.
+    /// DEBUG `-ZivletBoxBusyDemo <folder>`: a cancelled Move from the Drop Box, with Undo.
     /// It makes 50 files in `<folder>/source`, adds them to a demo box kept inside the folder (never `boxes.json`),
     /// and moves them to `<folder>/moved` without the folder panel, paced so the bar can be seen. After the 20th file
     /// it holds, writes `hold.json` (the panel's frame) and waits for the script's `captured`; then it presses Cancel,

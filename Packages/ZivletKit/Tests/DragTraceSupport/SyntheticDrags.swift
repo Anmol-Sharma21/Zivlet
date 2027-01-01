@@ -3,7 +3,7 @@ import TestSupport
 import ZivletCore
 import ZivletTrigger
 
-/// Made-up file drags for the shake and proximity tests (D-M5b-15, P2-197), seeded so every run is the same. Paths
+/// Made-up file drags for the shake and proximity tests, seeded so every run is the same. Paths
 /// are minimum-jerk moves sampled at 120 Hz in a 1800 × 1169 pt display; none of this is a recording, so the
 /// numbers they give are a starting point only.
 public enum SyntheticDrags {

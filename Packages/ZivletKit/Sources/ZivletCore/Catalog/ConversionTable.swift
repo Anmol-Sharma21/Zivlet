@@ -1,4 +1,4 @@
-// The 283 conversion pairs (03a §3.3, 06b Task 4a). Row order = petal order.
+// The 283 conversion pairs. Row order = petal order.
 extension ConversionCatalog {
     static let table: [ConversionRow] = raster + audioVideo + documents + dataFormats
 

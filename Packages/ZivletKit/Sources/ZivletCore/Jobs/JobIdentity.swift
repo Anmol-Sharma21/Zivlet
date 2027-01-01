@@ -1,6 +1,6 @@
 import Foundation
 
-/// One job: one input converted to one output (02 §7.2).
+/// One job: one input converted to one output.
 public struct JobID: Hashable, Codable, Sendable, CustomStringConvertible {
     public let raw: UUID
 
@@ -18,10 +18,10 @@ public struct BatchID: Hashable, Codable, Sendable, CustomStringConvertible {
     public var description: String { raw.uuidString.lowercased() }
 }
 
-/// The engine that runs a plan (02 §7.3). M3 ships the ffmpeg media engine and the ImageIO image engine; `worker`
-/// names the out-of-process worker that hosts engines (P2-01), for damage and crash reports; `vision` is text
-/// recognition (P2-103), which runs only in the worker; `pdf` is qpdf (P2-13), which also runs only in the worker, so
-/// the in-process fallback never hosts it (D-M7-16).
+/// The engine that runs a plan. M3 ships the ffmpeg media engine and the ImageIO image engine; `worker`
+/// names the out-of-process worker that hosts engines, for damage and crash reports; `vision` is text
+/// recognition, which runs only in the worker; `pdf` is qpdf, which also runs only in the worker, so
+/// the in-process fallback never hosts it.
 public enum EngineID: String, CaseIterable, Codable, Sendable {
     case media, image, worker, vision, pdf
 }

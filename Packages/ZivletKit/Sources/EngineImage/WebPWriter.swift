@@ -4,11 +4,11 @@ import Foundation
 import ZivletCore
 import ZivletEngineKit
 
-/// Encodes frames with libwebp in-process (P1-25, D-M4-8): `WebPEncode` for a still, `WebPAnimEncoder` for an
+/// Encodes frames with libwebp in-process: `WebPEncode` for a still, `WebPAnimEncoder` for an
 /// animation, then `WebPMuxer` adds the ICC profile, EXIF and XMP. Frames arrive upright (orientation baked, written
-/// as 1, D-M3-29) from `frame`, are drawn into 8-bit RGBA at the canvas size and handed over with straight alpha.
+/// as 1) from `frame`, are drawn into 8-bit RGBA at the canvas size and handed over with straight alpha.
 /// `cancel` is polled before every frame; every libwebp object is freed on every path. Callers run it through
-/// `BlockingWork` (D-M3-10).
+/// `BlockingWork`.
 enum WebPWriter {
     /// What the writer needs besides the pixels.
     struct Job {

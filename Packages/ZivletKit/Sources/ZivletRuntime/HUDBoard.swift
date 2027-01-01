@@ -1,7 +1,7 @@
 import Foundation
 import ZivletCore
 
-/// Which batch the single result HUD shows (03a §4.5) when several run at once. Pure and immutable.
+/// Which batch the single result HUD shows when several run at once. Pure and immutable.
 ///
 /// A finished batch with failures stays on screen until it is dismissed, oldest first, so a newer batch never hides
 /// a failure the user has not seen. Otherwise the newest batch still converting is shown, then the newest finished

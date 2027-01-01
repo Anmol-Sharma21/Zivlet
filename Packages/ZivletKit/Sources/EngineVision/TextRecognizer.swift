@@ -1,7 +1,7 @@
 import CoreGraphics
 import os
 
-/// Reads the text of one image (P2-103). Production: `VisionTextRecognizer`, run only in the worker (D-M6-8).
+/// Reads the text of one image. Production: `VisionTextRecognizer`, run only in the worker.
 public protocol TextRecognizing: Sendable {
     func recognize(_ image: CGImage, languages: [LanguageTag]) async throws(TextError) -> RecognizedPage
 }
@@ -28,7 +28,7 @@ public protocol VisionOCR: Sendable {
 }
 
 /// The documents request first; if it throws, or finds only white space, one fallback to the accurate text request
-/// with the same languages (P2-103's [challenge]): an empty documents result is not trusted as "no text". Both empty
+/// with the same languages: an empty documents result is not trusted as "no text". Both empty
 /// is no text, not an error. Vision calls cannot be interrupted, so cancellation is checked before each request and
 /// after it returns.
 public struct VisionTextRecognizer: TextRecognizing {
@@ -50,7 +50,7 @@ public struct VisionTextRecognizer: TextRecognizing {
         } catch {
             try Self.checkCancelled()
             documentsFailed = true
-            // The error's type only: Vision's description may name a file (NFR-6).
+            // The error's type only: Vision's description may name a file.
             Self.logger.notice("Documents request failed (\(String(describing: type(of: error)), privacy: .public))")
         }
         do {

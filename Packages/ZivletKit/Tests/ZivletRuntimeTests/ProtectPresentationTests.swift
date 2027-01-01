@@ -5,7 +5,7 @@ import ZivletEngineKit
 
 @testable import ZivletRuntime
 
-/// What the card says for LOCK · UNLOCK (plan 20f E8): the line names what happened, the Preview note when PDFKit
+/// What the card says for LOCK · UNLOCK: the line names what happened, the Preview note when PDFKit
 /// cannot use the password, the files left as they were, and the files that stayed locked.
 @Suite("Lock and unlock results in words")
 struct ProtectPresentationTests {
@@ -60,7 +60,7 @@ struct ProtectPresentationTests {
         #expect(shown.notes == ["Preview on this Mac can't open it with this password."])
     }
 
-    /// A mixed drop locks the plain files; the locked ones are left as they are and listed, not failed (D-M7-19).
+    /// A mixed drop locks the plain files; the locked ones are left as they are and listed, not failed.
     @Test func filesAlreadyLockedAreLeftAsTheyAreNotFailed() {
         let shown = BatchPresentation.make(
             Self.snapshot(

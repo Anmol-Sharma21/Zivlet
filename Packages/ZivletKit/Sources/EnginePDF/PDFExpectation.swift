@@ -1,6 +1,6 @@
 import ZivletEngineKit
 
-/// What a PDF output must be once a tool has written it (D-M7-23). A job names every one that applies.
+/// What a PDF output must be once a tool has written it. A job names every one that applies.
 public enum PDFExpectation: Sendable, Equatable {
     /// Encrypted with `method` at `revision`, needing a password; `ownerSeparate`: the user and owner passwords differ.
     case locked(revision: Int, method: PDFCipher, ownerSeparate: Bool)
@@ -34,7 +34,7 @@ public enum PDFVerifyFailure: Sendable, Equatable {
 
 /// Something a person should know about an output that passed.
 public enum PDFVerifyNote: Sendable, Equatable {
-    /// qpdf reads it, but PDFKit, and so Preview on this Mac, cannot use this password (OWN-PDF-1).
+    /// qpdf reads it, but PDFKit, and so Preview on this Mac, cannot use this password.
     case macCannotOpen
 }
 

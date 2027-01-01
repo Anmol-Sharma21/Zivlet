@@ -3,10 +3,10 @@ import SwiftUI
 import ZivletCore
 import ZivletNotchCore
 
-/// One display's island (design/19 §5): a pre-warmed panel (D-N9), its tracking view and hosting view. It applies
+/// One display's island: a pre-warmed panel, its tracking view and hosting view. It applies
 /// the machine's effects and reports what happened as events through `onEvent`; it holds no island rules itself.
 ///
-/// The frame is the current shape's bounding box (D-N4): growing sets the larger frame first and then animates the
+/// The frame is the current shape's bounding box: growing sets the larger frame first and then animates the
 /// shape; shrinking animates the shape and then sets the smaller frame. Every surface change bumps a generation
 /// token, and a completion that finds a newer one does nothing, so a stale fade never orders out a live island and a
 /// stale shrink never clips an expanded card.
@@ -52,7 +52,7 @@ public final class IslandHost {
     var lastMeasuredHeight: Double?
     private var applying = false
     private var queued: [IslandEvent] = []
-    /// The wheel is showing: no drag types are registered, whatever the surface (D-M5b-8).
+    /// The wheel is showing: no drag types are registered, whatever the surface.
     var dragsBlocked = false {
         didSet { if dragsBlocked != oldValue { updateDragRegistration() } }
     }
@@ -222,7 +222,7 @@ public final class IslandHost {
         checkPointer()
     }
 
-    /// Reduce Motion (D-N5): the frame, the shape and the corners change at once; only the content cross-fades.
+    /// Reduce Motion: the frame, the shape and the corners change at once; only the content cross-fades.
     private func crossFade(to goal: CGRect, _ timing: IslandAnimation.Timing, _ mine: Int) {
         isShrinking = false
         setPanelFrame(goal)

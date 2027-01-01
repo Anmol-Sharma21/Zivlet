@@ -6,7 +6,7 @@ import ZivletCore
 import ZivletIPC
 import os
 
-/// The worker's XPC glue (P2-01, R4): accepts sessions, decodes each `Envelope<WorkerRequest>`, answers through
+/// The worker's XPC glue (R4): accepts sessions, decodes each `Envelope<WorkerRequest>`, answers through
 /// `WorkerService` on a concurrent queue (`handoffReply`, so a long step never blocks the session's queue and a
 /// cancel can arrive meanwhile) and sends `WorkerEvent`s over the same session while the step runs. The reply goes on
 /// the request's reply port, so the app may see an event after it (events are best-effort). A message of another

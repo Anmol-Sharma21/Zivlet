@@ -3,7 +3,7 @@ import ZivletActions
 import ZivletCore
 import ZivletSettings
 
-/// General (03b §8.1): wheel keys, feedback, results and the terminal.
+/// General: wheel keys, feedback, results and the terminal.
 struct GeneralPane: View {
     let model: SettingsModel
 
@@ -56,7 +56,7 @@ struct GeneralPane: View {
     }
 }
 
-/// Where progress and results show (design/19 §6): the picker shows the resolved value; a choice is stored.
+/// Where progress and results show: the picker shows the resolved value; a choice is stored.
 struct PlacementSection: View {
     let model: SettingsModel
 
@@ -73,13 +73,13 @@ struct PlacementSection: View {
     }
 }
 
-/// The Drop Box group (19c §5, D-M5b-19): the tray while dragging, shake to open, auto-clear and where new drops go.
+/// The Drop Box group: the tray while dragging, shake to open, auto-clear and where new drops go.
 struct DropBoxSection: View {
     static let title = "Drop Box"
     static let trayLabel = "Open at the notch while dragging"
     static let shakeLabel = "Shake to open"
     static let clearLabel = "Clear items"
-    /// Only the BOX slice chooses: a drop on the panel or at the notch goes to the box it lands on (OWN-APP-1).
+    /// Only the BOX slice chooses: a drop on the panel or at the notch goes to the box it lands on.
     static let dropsLabel = "BOX on the wheel adds to"
     static let storageLabel = "Box storage"
     static let emptyLabel = "Empty Box Storage"
@@ -126,8 +126,8 @@ struct DropBoxSection: View {
     }
 }
 
-/// Text recognition (D-M6-14): one picker; the Hindi choice is disabled, with a line saying why, where this Mac's
-/// Vision has no Hindi (OWN-OCR-1).
+/// Text recognition: one picker; the Hindi choice is disabled, with a line saying why, where this Mac's
+/// Vision has no Hindi.
 struct TextRecognitionSection: View {
     static let title = "Text recognition"
     static let pickerLabel = "Read text in"
@@ -168,7 +168,7 @@ struct TextRecognitionSection: View {
     }
 }
 
-/// "Box storage 1.2 GB" with Empty Box Storage; the button asks on the same row first, no alert (19c D-BL9).
+/// "Box storage 1.2 GB" with Empty Box Storage; the button asks on the same row first, no alert.
 struct BoxStorageRow: View {
     let bytes: Int64
     let empty: () -> Void

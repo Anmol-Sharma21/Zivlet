@@ -1,6 +1,6 @@
 import Foundation
 
-/// One copy that Copy to… made (P2-142, D-M5b-13): where it is and its stamp right after it was made. Undo puts it in
+/// One copy that Copy to… made: where it is and its stamp right after it was made. Undo puts it in
 /// the Trash only while the stamp is unchanged; the original was never touched.
 public struct UndoCopy: Sendable, Equatable, Codable {
     public let copy: URL

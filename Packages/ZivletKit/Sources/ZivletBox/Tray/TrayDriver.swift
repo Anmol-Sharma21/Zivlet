@@ -3,14 +3,14 @@ import ZivletNotchCore
 import ZivletTrigger
 
 /// Turns the trigger host's live file-drag samples into the tray's proximity events and the opt-in shake (NB5, NB6,
-/// D-M5b-15, D-M5b-16). It owns the two pure detectors and the wheel's state; the app only connects closures. Pause
+/// D-M5b-15). It owns the two pure detectors and the wheel's state; the app only connects closures. Pause
 /// stops the host, and with it everything here. While the wheel shows, samples are ignored, so neither fires; the
-/// proximity rule keeps its state, so the tray opens again only on a new approach (D-M5b-8).
+/// proximity rule keeps its state, so the tray opens again only on a new approach.
 public final class TrayDriver {
     private let tray: TrayClient
     private let shakeToOpen: () -> Bool
     private let openForShake: (Point2D) -> Void
-    /// The drag pasteboard's item count for a change count; read once per drag (D-M5b-4: no file is touched).
+    /// The drag pasteboard's item count for a change count; read once per drag (no file is touched).
     private let itemCount: (Int) -> Int
     private var proximity: NotchProximity
     private var shake = ShakeDetector()
@@ -31,7 +31,7 @@ public final class TrayDriver {
         proximity = NotchProximity(zones: zones, config: config)
     }
 
-    /// The tray's zone on every display, with the provisional margin (D-M5b-9).
+    /// The tray's zone on every display, with the provisional margin.
     public static func zones(
         for displays: [DisplayGeometry], margin: Double = NotchProximity.Config.provisional.margin
     ) -> [NotchProximity.Zone] {

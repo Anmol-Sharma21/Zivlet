@@ -138,7 +138,7 @@ extension IslandMachineTableTests {
     /// The tray's sensor rests like a tab: hover with intent opens the tray's card, grace brings the sensor back.
     static var sensorRows: [String: Row] { restingRows(.sensor) }
 
-    /// The tray's drop target: shown at once, and neither hover nor focus changes it (D-M5b-6).
+    /// The tray's drop target: shown at once, and neither hover nor focus changes it.
     static var dropTargetRows: [String: Row] {
         var rows = restingRows(.dropTarget)
         rows["pointerEntered"] = Row(surface: .dropTarget, effects: [.held(true)])

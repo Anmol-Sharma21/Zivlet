@@ -22,7 +22,7 @@ func r6File(
     return output
 }
 
-/// Unlock (P2-106, D-M7-21): a decrypted file is written only when the owner password matched or the file grants every
+/// Unlock: a decrypted file is written only when the owner password matched or the file grants every
 /// permission; restrictions-only files need the owner password; no attempt limit; NFC and NFD are tried silently.
 @Suite("Unlock removes a password only when it may")
 struct UnlockTests {

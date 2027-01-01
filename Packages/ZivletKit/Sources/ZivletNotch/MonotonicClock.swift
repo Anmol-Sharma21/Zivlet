@@ -1,6 +1,6 @@
 import Foundation
 
-/// The island's one clock (D-N11): `now` and every deadline sleep use it, so a linger that spans system sleep has
+/// The island's one clock: `now` and every deadline sleep use it, so a linger that spans system sleep has
 /// passed on wake. Times are durations since the clock's origin; deadlines are absolute on the same scale.
 nonisolated public protocol MonotonicClock: Sendable {
     func now() -> Duration

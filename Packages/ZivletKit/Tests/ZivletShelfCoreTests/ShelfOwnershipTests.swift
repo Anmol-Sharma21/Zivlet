@@ -6,7 +6,7 @@ import Testing
 /// The review's ownership findings: an owned copy that leaves the box's storage is the person's file from then on, a
 /// relocated item carries the new file's identity, owned paths name one file in one box's folder, and one item id
 /// never appears twice in a box.
-@Suite("Owned copies, identities and item ids stay true (P2-141)")
+@Suite("Owned copies, identities and item ids stay true")
 struct ShelfOwnershipTests {
     static let box = UUID(uuidString: "6F1E2B9C-0000-4000-8000-0000000000B0")!
     static let storage = OwnedStorage(root: URL(filePath: "/s/Box", directoryHint: .isDirectory))
@@ -88,7 +88,7 @@ struct ShelfOwnershipTests {
     }
 }
 
-@Suite("A drop's box is chosen before its copies are written (P2-141)")
+@Suite("A drop's box is chosen before its copies are written")
 struct ShelfDestinationTests {
     @Test func aNewBoxTakesTheIDTheDropWasStoredUnder() throws {
         let id = UUID()

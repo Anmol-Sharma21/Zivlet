@@ -16,7 +16,7 @@ public struct HubItem: Sendable, Equatable {
     }
 }
 
-/// Idle hub text (03a §2.6): one file → name + size; n files of one type → "<n> <TYPE> FILES" + total; other files →
+/// Idle hub text: one file → name + size; n files of one type → "<n> <TYPE> FILES" + total; other files →
 /// "MIXED" + total; folders → "FOLDER" / "<n> FOLDERS"; files and folders → "<n> ITEMS".
 public enum HubLabel {
     public static func text(for items: [HubItem], registry: FormatRegistry = .standard) -> String {
@@ -35,7 +35,7 @@ public enum HubLabel {
         return [headline, totalSize(items)].compactMap { $0 }.joined(separator: "\n")
     }
 
-    /// Compact style (7 pt semibold) for more than one source item, else 10 pt medium (03a §2.2).
+    /// Compact style (7 pt semibold) for more than one source item, else 10 pt medium.
     public static func isCompact(for items: [HubItem]) -> Bool { items.count > 1 }
 
     /// Nil unless every size is known, so the hub never shows a partial total.

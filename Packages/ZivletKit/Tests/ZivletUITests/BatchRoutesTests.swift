@@ -4,7 +4,7 @@ import ZivletCore
 
 @testable import ZivletUI
 
-@Suite("Batch routes (D-M5a-2, D-M5a-8)")
+@Suite("Batch routes")
 struct BatchRoutesTests {
     let notch = BatchRoutes.Route.notch
     let card = BatchRoutes.Route.nearDrop

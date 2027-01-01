@@ -3,7 +3,7 @@ import Testing
 
 @testable import ZivletShelfCore
 
-@Suite("Bulk targets (P2-142: selection, or all; per-item failures)")
+@Suite("Bulk targets (selection, or all; per-item failures)")
 struct BulkTargetsTests {
     @Test func noSelectionMeansEveryPresentItem() throws {
         let (shelf, statuses) = try ShelfFixtures.box(present: 3, missing: 1)

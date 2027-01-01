@@ -8,9 +8,9 @@ import ZivletEngineKit
 
 @testable import EnginePDF
 
-/// The worker's PDF engine (plan 20d C5, D-M7-16): it runs a plan's qpdf rewrite into the claimed staged file and
+/// The worker's PDF engine: it runs a plan's qpdf rewrite into the claimed staged file and
 /// checks the result. The jobs that plan such rewrites (lock, unlock, change password) come with stream E.
-@Suite("The PDF engine runs qpdf rewrites (P2-13)")
+@Suite("The PDF engine runs qpdf rewrites")
 struct PDFEngineTests {
     /// A claimed staging folder with its empty staged file, as the runtime makes it.
     struct Rig {

@@ -4,7 +4,7 @@ import Foundation
 import OSLog
 import ZivletEngineKit
 
-/// Gathers `DiagnosticsSources` on this Mac (P1-48): the app's version, macOS and the Mac model, helper versions with
+/// Gathers `DiagnosticsSources` on this Mac: the app's version, macOS and the Mac model, helper versions with
 /// the SHA-256 of ffmpeg and ffprobe, the capability cache, and this process's last log lines from
 /// `OSLogStore(scope: .currentProcessIdentifier)`. Settings and the trigger trace come from the app. Local reads only.
 /// `collect` is `@concurrent`: the hashing and the log read never run on the caller's actor (the Settings button is

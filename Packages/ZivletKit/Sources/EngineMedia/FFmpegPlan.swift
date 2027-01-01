@@ -26,7 +26,7 @@ public struct FFmpegPass: Sendable, Codable, Equatable {
     }
 }
 
-/// One planned ffmpeg job: its passes in order, the expected duration and the scheduler lane (03b §5.2).
+/// One planned ffmpeg job: its passes in order, the expected duration and the scheduler lane.
 /// Invariant: at least one pass.
 public struct FFmpegPlan: Sendable, Codable, Equatable {
     public let passes: [FFmpegPass]

@@ -1,6 +1,6 @@
 import Foundation
 
-/// Every box and which one is current (OWN-APP-1, D-M5b-18). Drops go to the current box, which is the most
+/// Every box and which one is current. Drops go to the current box, which is the most
 /// recently used; ⌥ makes a new box. At most 8 boxes and 2,000 items per box. Immutable like its boxes.
 public struct ShelfLibrary: Sendable, Equatable, Codable {
     public enum Destination: Sendable, Equatable {

@@ -1,7 +1,7 @@
 import Testing
 import ZivletNotchCore
 
-@Suite("Island machine: requests and surfaces (P2-115, design/19 §4.2)")
+@Suite("Island machine: requests and surfaces")
 struct IslandMachineTests {
     let t0 = Duration.seconds(100)
 

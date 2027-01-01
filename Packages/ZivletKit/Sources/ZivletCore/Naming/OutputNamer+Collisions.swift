@@ -1,7 +1,7 @@
 import Foundation
 
 extension OutputNamer {
-    /// First free rendering of `name`: `name`, `name 2`, `name 3`, … (cap 9,999, 03a §4.3).
+    /// First free rendering of `name`: `name`, `name 2`, `name 3`, … (cap 9,999).
     public static func nextFree(
         _ name: OutputName, existing: Set<String>,
         caseInsensitive: Bool

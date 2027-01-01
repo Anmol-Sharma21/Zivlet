@@ -1,7 +1,7 @@
 import Foundation
 import ZivletCore
 
-// Debug builds only: the tools mode of the owner-run UI test (plan 20b A6, D-M7-12).
+// Debug builds only: the tools mode of the owner-run UI test.
 #if DEBUG
     /// What `-UITestFixture <dir>` shows: the result card (`convert`, also when no mode is given) or a tool run on
     /// the folder's files (`tools`).

@@ -8,7 +8,7 @@ import ZivletEngineKit
 
 @testable import EngineImage
 
-@Suite("WebP writer on real files (P1-25)")
+@Suite("WebP writer on real files")
 struct WebPWriterTests {
     let run = ImageRun()
 

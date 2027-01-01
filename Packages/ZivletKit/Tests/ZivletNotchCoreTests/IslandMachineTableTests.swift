@@ -1,7 +1,7 @@
 import Testing
 import ZivletNotchCore
 
-/// Every event in every state (design/19 §4.2): a new `IslandEvent` case without rows here fails the coverage test.
+/// Every event in every state: a new `IslandEvent` case without rows here fails the coverage test.
 @Suite("Island machine: every event in every state")
 struct IslandMachineTableTests {
     enum State: String, CaseIterable {

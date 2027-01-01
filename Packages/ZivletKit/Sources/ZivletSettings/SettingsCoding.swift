@@ -1,6 +1,6 @@
 import ZivletTrigger
 
-/// Stored modifier names. A binding in Settings is exactly one of the four keys (03b §8.1); combinations stay
+/// Stored modifier names. A binding in Settings is exactly one of the four keys; combinations stay
 /// possible in `TriggerBindings` for later phases but are not offered or stored here.
 enum ModifierName: String, Codable, CaseIterable {
     case shift, command, control, option
@@ -61,7 +61,7 @@ extension TriggerGroup: Codable {
 }
 
 extension TriggerGroup {
-    /// The trigger machine's configuration for this group; timing numbers keep their defaults (03a §1.5).
+    /// The trigger machine's configuration for this group; timing numbers keep their defaults.
     public var config: TriggerConfig {
         TriggerConfig(
             bindings: bindings, honorsModifierHeldAtDragStart: honorsModifierHeldAtDragStart,

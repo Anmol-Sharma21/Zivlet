@@ -1,7 +1,7 @@
 import SwiftUI
 import ZivletNotchCore
 
-/// How the panel's card enters (19c D-BL12): it grows from 0.96 at its top while it fades in, inside the island's
+/// How the panel's card enters: it grows from 0.96 at its top while it fades in, inside the island's
 /// expand spring; under Reduce Motion it only fades, for 0.18 s. It leaves at once: the panel is ordered out.
 struct BoxEntrance: ViewModifier {
     let reduceMotion: Bool

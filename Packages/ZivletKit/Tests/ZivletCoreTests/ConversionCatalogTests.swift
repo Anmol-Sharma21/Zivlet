@@ -2,7 +2,7 @@ import Testing
 
 @testable import ZivletCore
 
-@Suite("Conversion catalog (P0-12, 03a §3.3, 10 §4.13)")
+@Suite("Conversion catalog")
 struct ConversionCatalogTests {
     let catalog = ConversionCatalog.standard
     let registry = FormatRegistry.standard

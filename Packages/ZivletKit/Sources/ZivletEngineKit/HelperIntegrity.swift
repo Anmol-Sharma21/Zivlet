@@ -3,7 +3,7 @@ import Security
 import ZivletCore
 import os
 
-/// Checks a bundled helper's code signature before its first use in a launch (P1-50, 11 §7.4). The helper must live
+/// Checks a bundled helper's code signature before its first use in a launch. The helper must live
 /// inside the app bundle and carry a valid signature over every architecture; when the app itself has a Team ID,
 /// the helper must be signed by the same team. Damage is reported as `JobError.engineDamaged`.
 public enum HelperIntegrity {

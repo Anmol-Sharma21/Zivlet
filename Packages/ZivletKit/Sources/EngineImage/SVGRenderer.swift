@@ -4,9 +4,9 @@ import Foundation
 import ZivletCore
 import ZivletEngineKit
 
-/// An SVG's intrinsic size in CSS pixels and what zivlet-svg makes of it (D-M4-6, 03b §6.4): rendered at 2×, the
+/// An SVG's intrinsic size in CSS pixels and what zivlet-svg makes of it: rendered at 2×, the
 /// longest edge capped at 8,192 pixels (67 MP, under the 200 MP decode cap), or at `edge` when the document's filters
-/// would cost more than zivlet-svg's work budget (D-M4-18); a PDF page is one point per CSS pixel.
+/// would cost more than zivlet-svg's work budget; a PDF page is one point per CSS pixel.
 /// `size(scale:maxEdge:)` mirrors the crate's `pixels` rounding exactly, so the plan knows the output size. Pure.
 public struct SVGGeometry: Sendable, Equatable {
     public static let scale: Float = 2

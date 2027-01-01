@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# P1-50: the app carries ffmpeg and ffprobe in Contents/Helpers and every library they load in Contents/Frameworks.
+# the app carries ffmpeg and ffprobe in Contents/Helpers and every library they load in Contents/Frameworks.
 # Fails when a helper is missing, names a dependency outside @rpath/, /usr/lib/ and /System/Library/, needs an
 # @rpath library the bundle lacks, or has an LC_RPATH other than @executable_path/../Frameworks; then runs the
 # bundled ffmpeg, which proves the rpath resolves inside the bundle. Plan 18c C10: the worker must be in
 # Contents/XPCServices/ZivletWorker.xpc with identifier app.zivlet.Zivlet.Worker, and load only OS or bundle code;
-# D-M7-16: no TLS or crypto library either (qpdf runs there with its native crypto), qpdf's code is in the worker,
+# no TLS or crypto library either (qpdf runs there with its native crypto), qpdf's code is in the worker,
 # and none of it is in the app's own binary (untrusted PDFs never reach qpdf inside the app).
 # Usage: Scripts/check-bundle.sh <Zivlet.app>
 set -euo pipefail

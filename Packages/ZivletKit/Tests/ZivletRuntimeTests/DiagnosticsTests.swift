@@ -7,7 +7,7 @@ import ZivletEngineKit
 
 @testable import ZivletRuntime
 
-@Suite("Diagnostics report (P1-48)")
+@Suite("Diagnostics report")
 struct DiagnosticsTests {
     @Test func noUnredactedHomePathSurvives() {
         let home = FileManager.default.homeDirectoryForCurrentUser.path

@@ -6,7 +6,7 @@ import ZivletCore
 @testable import ZivletUI
 
 #if DEBUG
-    @Suite("UI test fixture, tools mode (plan 20b A6, D-M7-12)")
+    @Suite("UI test fixture, tools mode")
     struct UITestFixtureToolsTests {
         @Test func theModeIsToolsOrConvertAndAnythingElseIsRefused() throws {
             #expect(try UITestFixture.mode(arguments: ["Z", "-UITestMode", "tools"]) == .tools)

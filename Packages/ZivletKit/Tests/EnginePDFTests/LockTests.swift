@@ -8,7 +8,7 @@ import ZivletEngineKit
 
 @testable import EnginePDF
 
-/// A protect job's claimed staging and the engine's three steps, as the worker runs them (plan 20f E4–E6).
+/// A protect job's claimed staging and the engine's three steps, as the worker runs them.
 struct ProtectRig {
     let dir: TempDir
     let staged: URL
@@ -56,7 +56,7 @@ struct ProtectRig {
 /// Every password in these tests is random per run.
 func randomPassword(_ prefix: String = "zv") -> String { "\(prefix)-\(UUID().uuidString.prefix(13))" }
 
-/// Lock (P2-106, D-M7-20): AES-256 R6 only; without restrictions the owner password is the user password, with them a
+/// Lock: AES-256 R6 only; without restrictions the owner password is the user password, with them a
 /// separate owner password the app made. Every output is checked by qpdf and PDFKit.
 @Suite("Lock writes AES-256 R6 and nothing weaker")
 struct LockTests {
@@ -122,7 +122,7 @@ struct LockTests {
         #expect(field.widgetStringValue == "Zivlet")
     }
 
-    /// OWN-PDF-1: qpdf opens a file locked with a Devanagari password; PDFKit cannot, so the card gets its note.
+    /// qpdf opens a file locked with a Devanagari password; PDFKit cannot, so the card gets its note.
     @Test func aDevanagariPasswordLocksAndTheCardSaysPreviewCannotOpenIt() async throws {
         let rig = try ProtectRig()
         let password = "पासवर्ड-" + randomPassword()

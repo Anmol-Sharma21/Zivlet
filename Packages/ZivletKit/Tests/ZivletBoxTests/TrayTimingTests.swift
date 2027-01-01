@@ -11,7 +11,7 @@ import ZivletTrigger
 /// The structure is asserted on every attempt; the 50 ms budget on the best of three, since wall-clock time around
 /// real AppKit windows depends on the machine's load (the same lesson as the notch HUD timing test, G-M5b-5). The
 /// budget on the app's real drag path is the owner's QA row, not this test.
-@Suite("Tray drop target appears quickly (design/19 §9 budget: ≤ 50 ms)")
+@Suite("Tray drop target appears quickly")
 @MainActor
 struct TrayTimingTests {
     static let attempts = 3

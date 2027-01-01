@@ -2,15 +2,15 @@ import AppKit
 import SwiftUI
 import ZivletActions
 
-/// The finished batch's card content (P1-41) without a surface: thumbnail (a drag source for every output), title,
+/// The finished batch's card content without a surface: thumbnail (a drag source for every output), title,
 /// sizes, notes, the undo reply, and the buttons the model offers. `ResultCard` puts it on today's glass panel; the
-/// notch island puts it on its black card (design/19 §7).
+/// notch island puts it on its black card.
 struct ResultCardContent: View {
     let model: ResultCardModel
     let state: CardState
     /// The width of the content itself, inside the surface's padding.
     let width: CGFloat
-    /// A drag of the thumbnail began (true) or ended (false); the island holds while it runs (D-N13).
+    /// A drag of the thumbnail began (true) or ended (false); the island holds while it runs.
     var onDrag: (Bool) -> Void = { _ in }
     let act: (ResultCardModel.Button) -> Void
 

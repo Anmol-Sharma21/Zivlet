@@ -5,8 +5,8 @@ import ZivletRuntime
 import ZivletUI
 import os
 
-/// The conversion side of the drop path (P1-33, P1-40): starts batches, shows each in the presenter its drop chose
-/// (today's card near the drop or the notch island, D-M5a-8), records finished outputs for Undo, reveals them in
+/// The conversion side of the drop path: starts batches, shows each in the presenter its drop chose
+/// (today's card near the drop or the notch island), records finished outputs for Undo, reveals them in
 /// Finder when Settings says so, and logs each batch once.
 final class ConversionWiring {
     let conversions: ConversionService
@@ -21,7 +21,7 @@ final class ConversionWiring {
     private let origin = ContinuousClock.now
     private var routes = BatchRoutes(defaultRoute: .nearDrop)
     private var observer: Task<Void, Never>?
-    /// A failed protect card's Retry (it reopens the sheet, plan 20f E9).
+    /// A failed protect card's Retry (it reopens the sheet).
     var onProtectRetry: ((ProtectRetry, CGPoint?) -> Void)?
 
     init(

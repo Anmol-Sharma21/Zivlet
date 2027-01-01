@@ -2,7 +2,7 @@ import Foundation
 import ZivletCore
 import ZivletTrigger
 
-/// The boundary checks for stored and edited settings (03b §8.1). Each returns true for a value the app may use.
+/// The boundary checks for stored and edited settings. Each returns true for a value the app may use.
 enum SettingsValidation {
     static let maxIdentifierLength = 255
     static let maxPathLength = Int(PATH_MAX)

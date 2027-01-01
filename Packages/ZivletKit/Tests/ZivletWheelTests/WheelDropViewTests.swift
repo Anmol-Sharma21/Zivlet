@@ -37,7 +37,7 @@ final class StubDraggingInfo: NSObject, NSDraggingInfo {
     func resetSpringLoading() {}
 }
 
-@Suite("Wheel drop view: AppKit drag callbacks → controller (03a §2.5)", .serialized)
+@Suite("Wheel drop view: AppKit drag callbacks → controller", .serialized)
 @MainActor
 struct WheelDropViewTests {
     func dropView(_ rig: WheelRig) throws -> WheelDropView {

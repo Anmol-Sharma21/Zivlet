@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Copies the built media helpers into the app layout (11a §6.4): Vendor/out/media-stage/Helpers/{ffmpeg,ffprobe}
+# Copies the built media helpers into the app layout: Vendor/out/media-stage/Helpers/{ffmpeg,ffprobe}
 # and Frameworks/<seven libav* dylibs by major-versioned name, no symlinks>. Writes dSYMs to Vendor/out/media-dsym
 # first, then strips local symbols (strip -x). Run Vendor/verify-media.sh on the result.
 # Usage: Vendor/stage-media.sh
@@ -9,7 +9,7 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 WORK=${ZIVLET_VENDOR_WORK:-$ROOT/Vendor}
 BUILT=$WORK/out/media; STAGE=$WORK/out/media-stage; DSYM=$WORK/out/media-dsym
 HELPERS="ffmpeg ffprobe"
-# FFmpeg 9.0.2 library majors (D-M4-1).
+# FFmpeg 9.0.2 library majors.
 LIBRARIES="libavcodec.63 libavformat.63 libavfilter.12 libavutil.61 libswscale.10 libswresample.7 libavdevice.63"
 
 [[ -x "$BUILT/bin/ffmpeg" ]] || { echo "error: $BUILT/bin/ffmpeg missing; run make vendor-media" >&2; exit 1; }

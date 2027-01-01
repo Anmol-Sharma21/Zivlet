@@ -2,11 +2,11 @@ import Darwin
 import Foundation
 import ZivletRuntime
 
-/// Runs a `MovePlan` (P1-45, 03b §7 row 4). Same volume: `renamex_np(RENAME_EXCL)`, stepping to the next free name
+/// Runs a `MovePlan`. Same volume: `renamex_np(RENAME_EXCL)`, stepping to the next free name
 /// when something appeared at the target since planning. Another volume: copy into a hidden
 /// `.zivlet-move-<id>` in the destination, check size and item count, rename into place exclusively, then trash
 /// the original. A failed check removes the copy and leaves the original alone. Copy to… runs the same copy, check
-/// and rename on every volume and never trashes the original (D-M5b-13). Each item is independent.
+/// and rename on every volume and never trashes the original. Each item is independent.
 nonisolated public struct MoveExecutor: Sendable {
     public typealias Copy = @Sendable (_ source: URL, _ copy: URL) throws(MoveIOError) -> Void
     public typealias Trash = @Sendable (URL) throws -> Void

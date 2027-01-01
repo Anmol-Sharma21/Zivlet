@@ -4,7 +4,7 @@ import ZivletCore
 
 @testable import ZivletTrigger
 
-@Suite("Notch proximity (P2-143, D-M5b-9)")
+@Suite("Notch proximity")
 struct NotchProximityTests {
     let zone = NotchProximity.Zone(display: 1, rect: Rect2D(x: 750, y: 1131, width: 300, height: 38))
     let onHousing = Point2D(x: 900, y: 1150)

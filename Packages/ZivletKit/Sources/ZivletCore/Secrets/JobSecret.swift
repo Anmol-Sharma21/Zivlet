@@ -1,12 +1,12 @@
 import Foundation
 
-/// A password one job needs (P2-102, plan 20c B1, D-M7-14). The bytes live in one allocation of its own, which
+/// A password one job needs. The bytes live in one allocation of its own, which
 /// `wipe()` and `deinit` overwrite with zeros through `memset_s` (the compiler may not drop it). Every description,
 /// the mirror and string interpolation show `<password>`, without the bytes or their length. It is not `Codable`, so
 /// no settings, history, job-record or diagnostics encoder can take one, and a type holding one cannot gain
 /// synthesised `Codable` by accident; only `ZivletIPC` reads the bytes (`withBytes`, package access) to put them on the
 /// worker's wire for their one job. Two secrets are equal only when they are the same object. One secret may fill two
-/// roles at once (owner = user, D-M7-20), and a caller lends both together, so a lock held by this thread lets it in.
+/// roles at once (owner = user), and a caller lends both together, so a lock held by this thread lets it in.
 ///
 /// Best effort, as 17b §2.2 says: the `String` a text field produced and the buffers of XPC and the PDF library are
 /// freed without being zeroed, and Swift gives no way to reach them (G-M7-5).

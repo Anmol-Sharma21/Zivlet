@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Packs the vendor outputs (media stage, dSYMs, xcframeworks, keys) into Vendor/out/zivlet-vendor-<KEY>.tar.xz,
-# so another checkout or CI job restores them with unpack.sh instead of compiling FFmpeg (11a §6.6).
+# so another checkout or CI job restores them with unpack.sh instead of compiling FFmpeg.
 # Usage: Vendor/pack.sh
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)

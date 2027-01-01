@@ -4,9 +4,9 @@ import ZivletCore
 import ZivletIPC
 import os
 
-/// Copy Text in the app (P2-104, plan 18d D8): checks the dropped files, then runs one job at a time (its own
+/// Copy Text in the app: checks the dropped files, then runs one job at a time (its own
 /// `vision` lane of width 1) in the worker. Vision never runs in the app: with no worker, text recognition is
-/// unavailable (D-M6-8). A worker crash during a job is retried once; a second one names the file (P2-01's rule).
+/// unavailable. A worker crash during a job is retried once; a second one names the file.
 /// Cancelling the calling task cancels the worker's job.
 public actor TextService {
     static let logger = Logger(subsystem: "app.zivlet.Zivlet", category: "scheduler")
@@ -19,7 +19,7 @@ public actor TextService {
         self.selection = selection
     }
 
-    /// `secrets` opens a locked PDF among `urls` (P2-107, plan 20f E10): it goes with this job's requests only, its one
+    /// `secrets` opens a locked PDF among `urls`: it goes with this job's requests only, its one
     /// crash retry included, and is wiped when the job ends.
     public func copyText(
         _ urls: [URL], languages: [LanguageTag], secrets: JobSecrets? = nil,
@@ -77,7 +77,7 @@ public actor TextService {
     }
 
     /// Up to two attempts, each with a fresh job id: a worker crash on the first is retried with the worker to itself
-    /// (D-M7-66), and on the second the drop is named as the cause.
+    ///, and on the second the drop is named as the cause.
     private static func run(
         _ connection: WorkerConnection, urls: [URL], languages: [LanguageTag], secrets: JobSecrets?,
         progress: @escaping @Sendable (Double) -> Void

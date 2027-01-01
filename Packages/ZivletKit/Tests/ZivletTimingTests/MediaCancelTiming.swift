@@ -5,16 +5,16 @@ import Testing
 import ZivletCore
 import ZivletEngineKit
 
-/// Where an ffmpeg cancel spends its time, at the production grace (1 s, P1-20), judged against NFR-9 (the ffmpeg
-/// process group is gone ≤ 1 s after a cancel) by `make timing` below the load limit (D-M7-6). Printed: cancel →
+/// Where an ffmpeg cancel spends its time, at the production grace (1 s), judged against NFR-9 (the ffmpeg
+/// process group is gone ≤ 1 s after a cancel) by `make timing` below the load limit. Printed: cancel →
 /// SIGINT sent, SIGINT → ffmpeg exited (and whether by itself, by SIGINT or by the SIGKILL at the grace), exit →
 /// the job's task returned (the reap, the pipes' end and the engine's return, together). NFR-9's 1 s is a known
-/// issue (OS-M7-7); P1-20's bound, the grace plus 500 ms, is a hard ceiling for the group's end and the task's return
-/// alike, so a slower teardown fails (D-M7-64).
-@Suite("ffmpeg cancel wall time (NFR-9)", .enabled(if: TimingGate.isEnabled()), .serialized)
+/// issue; P1-20's bound, the grace plus 500 ms, is a hard ceiling for the group's end and the task's return
+/// alike, so a slower teardown fails.
+@Suite("ffmpeg cancel wall time", .enabled(if: TimingGate.isEnabled()), .serialized)
 struct MediaCancelTiming {
     static let nfr9 = Duration.seconds(1)
-    /// P1-20: the 1 s grace, then SIGKILL, the reap and the pipes' end within 500 ms.
+    /// the 1 s grace, then SIGKILL, the reap and the pipes' end within 500 ms.
     static let ceiling = Duration.milliseconds(1_500)
 
     @Test func aCancelledEncodeIsGoneWithinOneSecond() async throws {

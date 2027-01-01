@@ -2,7 +2,7 @@ import CZivletPDF
 import Foundation
 import ZivletCore
 
-/// Lends a URL's path and a secret's bytes to one shim call (plan 20d C4). The bytes are the secret's own buffer;
+/// Lends a URL's path and a secret's bytes to one shim call. The bytes are the secret's own buffer;
 /// no Swift copy of them is made.
 enum ShimCall {
     typealias Bytes = (pointer: UnsafePointer<UInt8>?, count: Int)

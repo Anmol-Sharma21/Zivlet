@@ -4,7 +4,7 @@ import ZivletUI
 import ZivletWheelCore
 import os
 
-/// Shows onboarding until it is finished (P1-47, 03b §8.2), resumes at the stored page, and reopens the practice
+/// Shows onboarding until it is finished, resumes at the stored page, and reopens the practice
 /// page from the menu. Finish applies the login choice; page 7 offers Move to Applications when needed.
 final class OnboardingWiring {
     /// DEBUG: `-ZivletResetOnboarding YES` starts onboarding from the beginning.
@@ -14,7 +14,7 @@ final class OnboardingWiring {
     private let store: SettingsStore
     private var controller: OnboardingWindowController?
     private(set) var model: OnboardingModel?
-    /// Onboarding was finished (text recognition warms up then, P2-103).
+    /// Onboarding was finished (text recognition warms up then).
     var onFinished: () -> Void = {}
 
     init(store: SettingsStore) {

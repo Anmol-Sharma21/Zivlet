@@ -4,7 +4,7 @@ import ZivletCore
 import ZivletRuntime
 import ZivletUI
 
-/// LOCK · UNLOCK in the app (plan 20f E9, D-M7-19): a drop asks the worker what each PDF is (no password), opens the
+/// LOCK · UNLOCK in the app: a drop asks the worker what each PDF is (no password), opens the
 /// right sheet at the wheel's place, and runs one job per file through the conversion service, so its card shows
 /// near the drop or at the notch like any batch. A failed card's Retry reopens the sheet for its failed files. When no
 /// sheet can open (another tool's window is open), the HUD says so instead of nothing happening.

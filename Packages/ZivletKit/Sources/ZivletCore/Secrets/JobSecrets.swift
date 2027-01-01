@@ -1,6 +1,6 @@
 import Foundation
 
-/// The passwords one job needs (plan 20c B1): the one that opens the input, the new user password (Lock, Change) and
+/// The passwords one job needs: the one that opens the input, the new user password (Lock, Change) and
 /// the owner password (restrictions). Each is optional; the batch that holds them wipes them all when it ends.
 public struct JobSecrets: Sendable, Equatable {
     public let input: JobSecret?

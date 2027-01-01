@@ -1,6 +1,6 @@
 import ZivletCore
 
-/// Audio target rules (03b §5.4, 11 §10.1): which codecs a target may hold, and the channels and rate it ends with.
+/// Audio target rules: which codecs a target may hold, and the channels and rate it ends with.
 enum AudioRules {
     static func codecs(_ target: FormatID) -> Set<String> {
         switch target {
@@ -36,7 +36,7 @@ enum AudioRules {
     }
 }
 
-/// Video target rules (03b §5.3, §5.5): WebM is VP9 + Opus, AVI MPEG-4 + MP3, WMV WMV2 + WMA; MP4 and MOV hold
+/// Video target rules: WebM is VP9 + Opus, AVI MPEG-4 + MP3, WMV WMV2 + WMA; MP4 and MOV hold
 /// H.264/HEVC (or a copied MPEG-4 Part 2) with AAC-family audio; MKV is a remux, so it keeps the source codec.
 struct VideoRules {
     let videoCodecs: Set<String>

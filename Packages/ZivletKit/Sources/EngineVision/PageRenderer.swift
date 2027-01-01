@@ -2,7 +2,7 @@ import CoreGraphics
 import PDFKit
 
 /// Draws one PDF page for recognition: the crop box at 300 DPI on white, the page's rotation honoured, the longest
-/// side capped at 8192 px and the area at 16 MP like the image decode limits (P2-12).
+/// side capped at 8192 px and the area at 16 MP like the image decode limits.
 public enum PageRenderer {
     public static let dpi: CGFloat = 300
     public static let maximumSide: CGFloat = 8192
@@ -18,7 +18,7 @@ public enum PageRenderer {
         return CGSize(width: (points.width * scale).rounded(.down), height: (points.height * scale).rounded(.down))
     }
 
-    /// `dpi` is 300 for text; Read QR draws at 200 (P2-51). The caps hold at any DPI.
+    /// `dpi` is 300 for text; Read QR draws at 200. The caps hold at any DPI.
     public static func render(_ page: PDFPage, dpi: CGFloat = dpi) throws(TextError) -> CGImage {
         guard let pdfPage = page.pageRef else { throw .unreadable }
         let box = page.bounds(for: .cropBox)

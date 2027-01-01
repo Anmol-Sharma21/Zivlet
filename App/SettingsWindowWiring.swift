@@ -9,7 +9,7 @@ import os
 
 /// Builds the Settings window on first use and keeps it in step with the store (D3): writes go through the store,
 /// changes made elsewhere refresh the panes, and the helper versions are asked for once per opening. Copy
-/// Diagnostics (P1-48) puts a redacted local report on the pasteboard, with every display's geometry (design/19
+/// Diagnostics puts a redacted local report on the pasteboard, with every display's geometry (design/19
 /// §3.3); nothing is sent anywhere.
 final class SettingsWindowWiring {
     private let logger = Logger(subsystem: "app.zivlet.Zivlet", category: "settings")
@@ -23,7 +23,7 @@ final class SettingsWindowWiring {
     private var controller: SettingsWindowController?
     private var model: SettingsModel?
     private var observer: Task<Void, Never>?
-    /// Whether this Mac's Vision reads Hindi, when known (OWN-OCR-1).
+    /// Whether this Mac's Vision reads Hindi, when known.
     var hindiAvailable: () -> Bool? = { nil }
 
     init(

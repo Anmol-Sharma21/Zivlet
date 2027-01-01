@@ -7,10 +7,10 @@ import ZivletCore
 
 @testable import ZivletRuntime
 
-/// D14 (P2-104): recognised text is copied and shown, never logged or stored. A job reads a unique marker sentence,
+/// D14: recognised text is copied and shown, never logged or stored. A job reads a unique marker sentence,
 /// then the process's own log (what Copy Diagnostics reads), the diagnostics report and the undo store are searched
 /// for it.
-@Suite("Recognised text is never logged or stored (plan 18d D14)")
+@Suite("Recognised text is never logged or stored")
 struct TextPrivacyTests {
     @Test func theMarkerIsInTheResultAndNowhereElse() async throws {
         let marker = "Zivlet privacy marker \(UUID().uuidString)"

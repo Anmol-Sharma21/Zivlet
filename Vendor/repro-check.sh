@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Reproducibility check for the media stage (P0-37, 11a §6.6): builds it twice in two clean work trees at
+# Reproducibility check for the media stage: builds it twice in two clean work trees at
 # different paths, compares the SHA-256 of every staged Mach-O and prints a table. Exits 1 on a difference unless
 # the file is listed in Vendor/repro-known.txt with a reason. Takes about two clean media builds (~5 min).
 # Usage: Vendor/repro-check.sh [--keep]     --keep leaves both work trees under Vendor/build for inspection.

@@ -6,7 +6,7 @@ import ZivletShelfCore
 
 @testable import ZivletBox
 
-@Suite("Box intake (P2-141 owned copies, D-M5b-4, D-M5b-5)")
+@Suite("Box intake")
 @MainActor
 struct BoxIntakeTests {
     private func intake(

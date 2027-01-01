@@ -2,7 +2,7 @@ import Foundation
 import ZivletCore
 import ZivletRuntime
 
-/// The working HUD's words (P1-40), Zivlet's own: "Converting to PNG" and "clip.mov · 2 of 5 · 42% · about 1 min
+/// The working HUD's words, Zivlet's own: "Converting to PNG" and "clip.mov · 2 of 5 · 42% · about 1 min
 /// left", or "a.wav · 12.4 MB written" while the length is unknown.
 public enum HUDCopy {
     public static func title(target: FormatID, registry: FormatRegistry = .standard) -> String {
@@ -62,7 +62,7 @@ public enum HUDCopy {
         }
     }
 
-    /// The island's working card (19b §5, *new*): "almost done", "< 1 min", "3 min", "2 hr", from the same
+    /// The island's working card: "almost done", "< 1 min", "3 min", "2 hr", from the same
     /// thresholds; the long form stays the spoken one.
     public static func shortTimeLeft(_ eta: Duration) -> String {
         switch TimeLeft(eta) {

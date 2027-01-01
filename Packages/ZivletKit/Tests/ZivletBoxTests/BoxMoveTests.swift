@@ -6,7 +6,7 @@ import ZivletShelfCore
 
 @testable import ZivletBox
 
-@Suite("Move to… from the box: one undo, references follow (P2-142)")
+@Suite("Move to… from the box: one undo, references follow")
 @MainActor
 struct BoxMoveTests {
     @Test func theSelectionMovesWithOneUndoBatchAndItsItemsFollow() async throws {
@@ -63,7 +63,7 @@ struct BoxMoveTests {
     }
 }
 
-@Suite("Copy to… from the box: copies with one undo, the box keeps the originals (P2-142)")
+@Suite("Copy to… from the box: copies with one undo, the box keeps the originals")
 @MainActor
 struct BoxCopyToTests {
     @Test func copyToCopiesEveryTargetAndTheBoxStaysAsItWas() async throws {

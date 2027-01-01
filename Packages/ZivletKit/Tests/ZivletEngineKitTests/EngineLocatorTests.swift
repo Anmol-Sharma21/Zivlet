@@ -4,7 +4,7 @@ import ZivletCore
 
 @testable import ZivletEngineKit
 
-@Suite("EngineLocator (P1-21): bundled helpers, explicit override, Debug-only dev paths")
+@Suite("EngineLocator: bundled helpers, explicit override, Debug-only dev paths")
 struct EngineLocatorTests {
     static let helpers = URL(fileURLWithPath: "/Applications/Zivlet.app/Contents/Helpers")
     static let brew = URL(fileURLWithPath: "/opt/homebrew/bin")
@@ -36,7 +36,7 @@ struct EngineLocatorTests {
         #expect(tools.ffprobe.path == "/Applications/Zivlet.app/Contents/Helpers/ffprobe")
     }
 
-    /// Debug only (index D-M3-19): in Release a launch environment (launchctl setenv, `open --env`) must not make the
+    /// Debug only: in Release a launch environment (launchctl setenv, `open --env`) must not make the
     /// signed app run an arbitrary ffmpeg with Zivlet's file-access grants.
     @Test func theOverrideIsHonouredInDebugBuildsOnly() throws {
         let locator = Self.locator(

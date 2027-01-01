@@ -4,7 +4,7 @@
     import ZivletUI
     import os
 
-    /// Screenshot-only set-up for the island (plan 14 D-ND4): the flags that force a finish or the pill, and a plain
+    /// Screenshot-only set-up for the island: the flags that force a finish or the pill, and a plain
     /// panel under the island for contrast readings. Debug builds only.
     enum IslandShots {
         private static let logger = Logger(subsystem: "app.zivlet.Zivlet", category: "hud")

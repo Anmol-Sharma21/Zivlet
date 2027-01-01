@@ -4,9 +4,9 @@ import ZivletCore
 import ZivletIPC
 import os
 
-/// Read QR in the app (P2-51, plan 20b A8): checks the dropped files, then runs one job at a time in the worker, as
+/// Read QR in the app: checks the dropped files, then runs one job at a time in the worker, as
 /// `TextService` does for Copy Text. Barcode detection never runs in the app: with no worker, codes cannot be read
-/// (D-M6-8). A worker crash during a job is retried once; a second one names the drop (P2-01's rule). Cancelling the
+///. A worker crash during a job is retried once; a second one names the drop. Cancelling the
 /// calling task cancels the worker's job.
 public actor CodeService {
     static let logger = Logger(subsystem: "app.zivlet.Zivlet", category: "scheduler")
@@ -19,7 +19,7 @@ public actor CodeService {
         self.selection = selection
     }
 
-    /// `secrets` opens a locked PDF among `urls` (P2-107, plan 20f E10); wiped when the job ends.
+    /// `secrets` opens a locked PDF among `urls`; wiped when the job ends.
     public func readCodes(
         _ urls: [URL], secrets: JobSecrets? = nil, progress: @escaping @Sendable (Double) -> Void = { _ in }
     ) async throws(CodeError) -> [FileCodes] {
@@ -46,7 +46,7 @@ public actor CodeService {
         }
     }
 
-    /// Up to two attempts, each with a fresh job id; the retry has the worker to itself (D-M7-66).
+    /// Up to two attempts, each with a fresh job id; the retry has the worker to itself.
     private static func run(
         _ connection: WorkerConnection, urls: [URL], secrets: JobSecrets?,
         progress: @escaping @Sendable (Double) -> Void

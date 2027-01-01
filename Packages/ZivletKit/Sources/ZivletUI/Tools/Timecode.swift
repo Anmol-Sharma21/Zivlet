@@ -14,7 +14,7 @@ nonisolated public enum TimecodeError: Error, Sendable, Equatable {
     }
 }
 
-/// Editable timecodes (P2-30, plan 20b A3, D-M7-11): `ss`, `mm:ss` or `hh:mm:ss`, each with an optional `.f` to
+/// Editable timecodes: `ss`, `mm:ss` or `hh:mm:ss`, each with an optional `.f` to
 /// `.fff`. A lone seconds field may be any size ("90"); after a higher field, minutes and seconds stay below 60.
 /// Negative and malformed times are refused, and so is a time after `limit` (the media's duration).
 nonisolated public enum Timecode {

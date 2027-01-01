@@ -4,7 +4,7 @@ import ZivletCore
 
 @testable import ZivletShelfCore
 
-@Suite("A box remembers how its panel was shown (P2-55 §9.5)")
+@Suite("A box remembers how its panel was shown")
 struct ShelfShownTests {
     @Test func aNewBoxIsHidden() throws { #expect(try Shelf.empty(name: "Box").shown == .hidden) }
 

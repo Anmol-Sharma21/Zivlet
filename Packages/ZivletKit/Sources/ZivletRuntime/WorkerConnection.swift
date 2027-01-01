@@ -6,7 +6,7 @@ import ZivletEngineKit
 import ZivletIPC
 import os
 
-/// The app's side of the worker (P2-01, 02 §7.4, D-M6-2). It opens a session lazily at the first call and keeps it.
+/// The app's side of the worker. It opens a session lazily at the first call and keeps it.
 /// A session that ends with calls in flight fails each of them with `.workerCrashed` (the channel's contract) and is
 /// dropped and closed, so the next call opens a new one; a session the worker ends while idle fails nothing. After
 /// `close()` (quit) no call opens a session again: each throws `.cancelled`. Events are routed by job to the context
@@ -14,7 +14,7 @@ import os
 /// the step's reply, and one that comes after the reply is dropped (the reply carries the outcome). A cancelled Swift
 /// task sends `.cancel(job)` on the session its request went to, never on a new one; the worker remembers a cancel
 /// that overtakes its request. Every request that does work in the worker passes `isolation`, so a crash retry runs
-/// there alone (D-M7-66); pings, capabilities and cancels never wait.
+/// there alone; pings, capabilities and cancels never wait.
 public final class WorkerConnection: Sendable {
     static let logger = Logger(subsystem: "app.zivlet.Zivlet", category: "scheduler")
 
@@ -52,7 +52,7 @@ public final class WorkerConnection: Sendable {
         return capabilities
     }
 
-    /// `secrets` are the job's own (plan 20f E3): their wire form is made here, right before the one request that
+    /// `secrets` are the job's own: their wire form is made here, right before the one request that
     /// carries them, and is not kept.
     public func prepare(_ request: JobRequest, workspace: JobWorkspace, secrets: JobSecrets? = nil)
         async throws(JobError) -> ExecutionPlan
@@ -83,7 +83,7 @@ public final class WorkerConnection: Sendable {
         }
     }
 
-    /// Pre-flight of dropped PDFs in the worker, with no password (plan 20f E9).
+    /// Pre-flight of dropped PDFs in the worker, with no password.
     public func inspectPDFs(_ files: [URL]) async throws(JobError) -> [PDFInspection] {
         guard case .inspected(let answers) = try await work(.inspectPDFs(files)), answers.count == files.count else {
             throw Self.unexpected("inspectPDFs")
@@ -91,7 +91,7 @@ public final class WorkerConnection: Sendable {
         return answers
     }
 
-    /// A Copy Text job (P2-104). Transport failures throw (`.workerCrashed` among them, for the caller's retry);
+    /// A Copy Text job. Transport failures throw (`.workerCrashed` among them, for the caller's retry);
     /// the worker's own outcome is the result. Progress arrives unthrottled and in order, best-effort.
     public func recognizeText(
         _ job: TextJob, secrets: JobSecrets? = nil, progress: @escaping @Sendable (Double) -> Void

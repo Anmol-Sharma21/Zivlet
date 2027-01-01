@@ -5,10 +5,10 @@ import TestSupport
 import Testing
 import ZivletEngineKit
 
-/// The memory ceiling behind the limits (D-M7-44), in a process of its own, because what it does is end one: the probe
+/// The memory ceiling behind the limits, in a process of its own, because what it does is end one: the probe
 /// runs its check as the worker does, and a step past the ceiling is stopped by SIGKILL. The files are small and the
 /// ceilings smaller, so a failing run costs the Mac nothing.
-@Suite("A hostile PDF stops at the memory ceiling (D-M7-44)")
+@Suite("A hostile PDF stops at the memory ceiling")
 struct PDFMemoryCeilingTests {
     private static let ceiling: Int64 = 50_000_000
     private static let passwords = ["", "new user", "new owner"]

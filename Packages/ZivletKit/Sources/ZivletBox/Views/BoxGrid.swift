@@ -1,7 +1,7 @@
 import SwiftUI
 import ZivletCore
 
-/// The grid (19c §3.2): five 64 pt columns, 8 pt apart both ways.
+/// The grid: five 64 pt columns, 8 pt apart both ways.
 struct BoxGrid: View {
     let model: BoxViewModel
     let press: (BoxPress) -> Void

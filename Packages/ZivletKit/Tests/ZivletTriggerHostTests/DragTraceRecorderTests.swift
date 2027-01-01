@@ -7,7 +7,7 @@
 
     @testable import ZivletTriggerHost
 
-    @Suite("Drag-trace recorder (Debug only, D-M5b-10)")
+    @Suite("Drag-trace recorder (Debug only)")
     @MainActor
     struct DragTraceRecorderTests {
         static let display = TraceDisplay(

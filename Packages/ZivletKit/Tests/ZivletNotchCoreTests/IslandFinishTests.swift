@@ -3,7 +3,7 @@ import Testing
 import ZivletCore
 import ZivletNotchCore
 
-@Suite("Island finish (OWN-UI-1, 19b D-NL1, D-NL3)")
+@Suite("Island finish")
 struct IslandFinishTests {
     @Test(arguments: [
         (IslandSurface.collapsed, true, false, false, IslandFinish.black(outline: false)),
@@ -55,7 +55,7 @@ struct IslandFinishTests {
     }
 }
 
-@Suite("Floating finish: surfaces that never meet the housing (19c D-BL1)")
+@Suite("Floating finish: surfaces that never meet the housing")
 struct FloatingFinishTests {
     @Test(arguments: [
         (false, false, IslandFinish.glass(band: 0)), (true, false, .solid(band: 0, outline: false)),

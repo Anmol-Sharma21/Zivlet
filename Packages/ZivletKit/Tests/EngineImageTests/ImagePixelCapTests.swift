@@ -9,7 +9,7 @@ import ZivletEngineKit
 
 /// 10 §8.9 decode cap, enforced in the pipeline on the handle that is decoded: every frame, not only frame 0, and a
 /// budget for all frames of one job. Small limits stand in for 200 MP so the fixtures stay tiny.
-@Suite("Image pixel caps per frame and per job (10 §8.9)")
+@Suite("Image pixel caps per frame and per job")
 struct ImagePixelCapTests {
     static func tiff(sides: [Int], in dir: URL) throws -> URL {
         let url = dir.appending(path: "pages.tiff")

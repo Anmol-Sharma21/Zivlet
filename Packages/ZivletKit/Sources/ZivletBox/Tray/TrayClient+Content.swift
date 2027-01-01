@@ -3,7 +3,7 @@ import ZivletCore
 import ZivletNotch
 import ZivletNotchCore
 
-/// What the tray draws and says on each surface (19c §4.2, §4.3, §6): the drop row, the result toast, the compact
+/// What the tray draws and says on each surface: the drop row, the result toast, the compact
 /// view as the expanded card, nothing on the sensor.
 extension TrayClient: IslandClient {
     public func content(for surface: IslandSurface, display: UInt32) -> AnyView {
@@ -15,7 +15,7 @@ extension TrayClient: IslandClient {
             return AnyView(TrayToastRow(toast: lastToast) { [weak self] in self?.undoLastDrop() })
         case .expanded:
             // Only when the compact view really shows: the island also measures this content while it rests, and
-            // nothing may be resolved then (P2-141).
+            // nothing may be resolved then.
             if hosts.surface(on: display) == .expanded { prepareExpanded(on: display) }
             return AnyView(
                 BoxCompactView(
@@ -75,7 +75,7 @@ extension TrayClient: IslandClient {
         openPanel(from: display)
     }
 
-    /// The full panel, below the island, centred on it (19c §4.4); the tray goes back to rest.
+    /// The full panel, below the island, centred on it; the tray goes back to rest.
     func openPanel(from display: UInt32) {
         let island = hosts.host(on: display).map { Rect2D($0.frame) }
         box.showPanel(island.map(BoxAnchor.below) ?? .saved)

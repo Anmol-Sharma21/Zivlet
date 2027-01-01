@@ -10,7 +10,7 @@ enum Fx {
     static func url(_ path: String) -> URL { URL(fileURLWithPath: path) }
 }
 
-@Suite("Move planner (P1-45)")
+@Suite("Move planner")
 struct MovePlannerTests {
     let vol = VolumeID(1)
 

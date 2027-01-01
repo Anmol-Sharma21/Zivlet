@@ -22,7 +22,7 @@ final class RecordingRecognizer: TextRecognizing {
     }
 }
 
-@Suite("PDF text (P2-104, D-M6-15): the text layer when it is usable and not Devanagari, else OCR")
+@Suite("PDF text: the text layer when it is usable and not Devanagari, else OCR")
 struct PDFTextSourceTests {
     let folder: TempDir
 
@@ -94,7 +94,7 @@ struct PDFTextSourceTests {
         #expect(PDFTextSource.pageLimit == PDFLimits.maxRenderingPages)
     }
 
-    /// D2 (D-M7-18): one file over the limit is one skipped file, so the rest of a drop goes on.
+    /// D2: one file over the limit is one skipped file, so the rest of a drop goes on.
     @Test func aPDFOverTheSizeLimitIsRefusedWithoutOpeningIt() async throws {
         let dir = try TempDir()
         let big = try dir.file("big.pdf", "%PDF-1.7\n")
@@ -122,7 +122,7 @@ struct PDFTextSourceTests {
     }
 }
 
-@Suite("Usable text (17a §3.8): at least 20 printable characters and under 5 % replacement characters")
+@Suite("Usable text: at least 20 printable characters and under 5 % replacement characters")
 struct UsableTextTests {
     @Test func shortTextIsNotUsable() {
         #expect(!UsableText.isUsable("short"))
@@ -141,7 +141,7 @@ struct UsableTextTests {
     }
 }
 
-@Suite("Page renderer (plan 18d D5): crop box at 300 DPI, white behind, rotation honoured, capped")
+@Suite("Page renderer: crop box at 300 DPI, white behind, rotation honoured, capped")
 struct PageRendererTests {
     @Test func theLongestSideAndThePixelCountAreCapped() {
         let letter = CGSize(width: 612, height: 792)

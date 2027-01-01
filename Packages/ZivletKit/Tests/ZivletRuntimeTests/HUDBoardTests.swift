@@ -5,7 +5,7 @@ import ZivletEngineKit
 
 @testable import ZivletRuntime
 
-/// One HUD for every batch (03a §4.5): which batch it shows, so a finished batch with failures is never replaced by
+/// One HUD for every batch: which batch it shows, so a finished batch with failures is never replaced by
 /// a newer one before the user has seen it, and buttons act on the batch on screen.
 @Suite("HUD board: which batch the HUD shows")
 struct HUDBoardTests {

@@ -1,6 +1,6 @@
 import AppKit
 
-/// The panel's content view: one tracking area sized to the island's current shape, not the window (D-N6), rebuilt
+/// The panel's content view: one tracking area sized to the island's current shape, not the window, rebuilt
 /// whenever the shape or the frame changes. During a resize the transparent rest of the panel opens nothing.
 final class IslandTrackingView: NSView {
     var onEnter: () -> Void = {}

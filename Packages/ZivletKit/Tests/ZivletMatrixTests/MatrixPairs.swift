@@ -2,7 +2,7 @@ import Foundation
 import Testing
 import ZivletCore
 
-/// The pairs the matrix runs (P1-61): every catalog pair whose source is a Phase 1 media or raster format (153), plus
+/// The pairs the matrix runs: every catalog pair whose source is a Phase 1 media or raster format (153), plus
 /// the 8 SVG pairs pulled forward by D-M4-6 and the 8 DNG pairs of OWN-FMT-1.
 enum MatrixPairs {
     static let categories: Set<FormatCategory> = [.raster, .svg, .audio, .video, .gif]

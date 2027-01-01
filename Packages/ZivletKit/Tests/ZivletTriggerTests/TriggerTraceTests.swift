@@ -3,7 +3,7 @@ import ZivletCore
 
 @testable import ZivletTrigger
 
-@Suite("Trigger trace for diagnostics (P1-48)")
+@Suite("Trigger trace for diagnostics")
 struct TriggerTraceTests {
     /// Folds events through the machine, recording the trace the way the host does.
     static func traced(_ events: [TriggerEvent], start: TriggerTrace = TriggerTrace()) -> TriggerTrace {

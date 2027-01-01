@@ -2,7 +2,7 @@ import Foundation
 import ZivletCore
 import ZivletRuntime
 
-/// What a finished batch's card shows and offers (P1-41, 03a §4.5). Pure: derived from the snapshot alone.
+/// What a finished batch's card shows and offers. Pure: derived from the snapshot alone.
 public struct ResultCardModel: Sendable, Equatable {
     public enum Button: Sendable, Hashable {
         case undo, reveal, open, copy, showDetails, retry, close
@@ -23,7 +23,7 @@ public struct ResultCardModel: Sendable, Equatable {
     public let lingers: Duration?
     public let holdsWhileHovered: Bool
     public let outputs: [URL]
-    /// The title says what happened ("Locked with AES-256"), so no surface replaces it with "Saved <name>" (P2-106).
+    /// The title says what happened ("Locked with AES-256"), so no surface replaces it with "Saved <name>".
     public let titleSaysWhatHappened: Bool
 
     public init(_ snapshot: BatchSnapshot, registry: FormatRegistry = .standard) {
@@ -66,7 +66,7 @@ public struct ResultCardModel: Sendable, Equatable {
     static func size(_ bytes: Int64) -> String { ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file) }
 }
 
-/// The success card's linger (P1-41): runs from `started`, pauses while hovered, and restarts in full when the
+/// The success card's linger: runs from `started`, pauses while hovered, and restarts in full when the
 /// pointer leaves. Times are monotonic durations.
 public struct LingerTimer: Sendable, Equatable {
     public let duration: Duration

@@ -2,7 +2,7 @@ import SwiftUI
 import ZivletNotch
 import ZivletShelfCore
 
-/// The header (19c D-BL4, §4.1): the box symbol, the count or selection, the size and any missing count; on the
+/// The header: the box symbol, the count or selection, the size and any missing count; on the
 /// right the Attention buttons, the view switch and the overflow menu. No title.
 struct BoxHeader: View {
     let model: BoxViewModel
@@ -34,7 +34,7 @@ struct BoxHeader: View {
                 }
             }
             Spacer(minLength: 0)
-            // While busy only Cancel applies (19c §4.1): no other command can start beside a running one.
+            // While busy only Cancel applies: no other command can start beside a running one.
             if !model.presentation.isBusy { trailing }
         }
         .frame(height: BoxLook.Panel.headerHeight)
@@ -50,8 +50,8 @@ struct BoxHeader: View {
     }
 }
 
-/// The commands that do not fit the bar (19c D-BL5): first the storage line and Empty Box Storage, then Copy to…,
-/// Copy Paths, Remove from Box, Clear Box. Past the 2 GB warning the button carries a small dot (OWN-APP-3), and
+/// The commands that do not fit the bar: first the storage line and Empty Box Storage, then Copy to…,
+/// Copy Paths, Remove from Box, Clear Box. Past the 2 GB warning the button carries a small dot, and
 /// says why in its accessibility value.
 struct BoxOverflowMenu: View {
     static let dot: CGFloat = 6

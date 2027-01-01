@@ -1,6 +1,6 @@
 import Foundation
 
-/// The switch and the reporter of the timing target (D-M7-3). Unit tests never judge wall time; the suites here do,
+/// The switch and the reporter of the timing target. Unit tests never judge wall time; the suites here do,
 /// and only when Scripts/timing.sh has seen the load fall to its limit and set ZIVLET_TIMING=1. Every measured value
 /// is written as a `timing:` line on standard error, which the script prints with the load it was judged at.
 enum TimingGate {

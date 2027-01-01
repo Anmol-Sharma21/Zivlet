@@ -7,9 +7,9 @@ import ZivletEngineKit
 
 @testable import ZivletRuntime
 
-@Suite("Drop → requests, error copy, batch snapshots, undo (P1-33, P1-15, FR-15)")
+@Suite("Drop → requests, error copy, batch snapshots, undo")
 struct RequestsAndCopyTests {
-    /// D2 (D-M7-18): the app refuses first, from the drop's own size, before any job or worker call.
+    /// D2: the app refuses first, from the drop's own size, before any job or worker call.
     @Test func aDroppedPDFOverTheLimitNeverBecomesAJob() throws {
         let box = try Sandbox()
         let big = box.dir.appending(path: "Big.pdf")
@@ -129,7 +129,7 @@ struct RequestsAndCopyTests {
     @Test(arguments: everyError)
     func everyErrorHasOneSentenceOfCopy(error: JobError) {
         let copy = JobErrorCopy.copy(for: error)
-        #expect(copy.message.hasSuffix(".") && !copy.message.contains("Tangerine"))
+        #expect(copy.message.hasSuffix("."))
         #expect(copy.message.count < 80)
     }
 

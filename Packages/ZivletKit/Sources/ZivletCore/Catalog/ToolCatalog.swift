@@ -1,4 +1,4 @@
-/// Immutable tool registry with the per-format selection rule (P0-14, 03a §2.6).
+/// Immutable tool registry with the per-format selection rule.
 public struct ToolCatalog: Sendable {
     public static let standard = ToolCatalog(registry: .standard)
 
@@ -33,13 +33,13 @@ public struct ToolCatalog: Sendable {
         tools(for: formats, visibility: .defaultVisible)
     }
 
-    /// The tools that apply but are marked extra: for custom wheels, App Intents and the CLI (P2-100).
+    /// The tools that apply but are marked extra: for custom wheels, App Intents and the CLI.
     public func extras(for formats: [FormatID]) -> [ToolID] {
         tools(for: formats, visibility: .extra)
     }
 
     /// One format → its row; a same-family mix → the intersection of its rows; if that is empty or the families
-    /// differ → the combining tools that accept every item (P2-100).
+    /// differ → the combining tools that accept every item.
     private func tools(for formats: [FormatID], visibility: ToolVisibility) -> [ToolID] {
         guard let first = formats.first else { return [] }
         let distinct = formats.uniqued()

@@ -1,6 +1,6 @@
 import Foundation
 
-/// Long file names in menus (03b §8.3): the middle gives way, the start and the extension stay.
+/// Long file names in menus: the middle gives way, the start and the extension stay.
 public enum NameTruncation {
     static let maxExtensionLength = 8
 

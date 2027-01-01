@@ -24,7 +24,7 @@ final class FakeWorkspace: WorkspaceOpening {
     }
 }
 
-@Suite("Open in Terminal (P1-45)")
+@Suite("Open in Terminal")
 struct TerminalActionTests {
     @Test func opensTheFoldersInTheChosenTerminal() async {
         let workspace = FakeWorkspace(installed: ["com.apple.Terminal", "com.mitchellh.ghostty"])

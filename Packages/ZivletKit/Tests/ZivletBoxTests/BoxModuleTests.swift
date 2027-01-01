@@ -3,7 +3,7 @@ import ZivletShelfCore
 
 @testable import ZivletBox
 
-@Suite("ZivletBox module (D-M5b-1)")
+@Suite("ZivletBox module")
 struct BoxModuleTests {
     @Test func theModuleNamesItself() { #expect(Box.moduleName == "ZivletBox") }
 

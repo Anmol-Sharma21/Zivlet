@@ -30,7 +30,7 @@ final class FakeDetector: BarcodeDetecting {
 
 struct DetectorBroke: Error {}
 
-@Suite("Read QR (P2-51, plan 20b A7): codes from images and PDF pages, in page and reading order")
+@Suite("Read QR: codes from images and PDF pages, in page and reading order")
 struct CodeReaderTests {
     static func code(_ payload: String, _ symbology: String = "qr", top: Double) -> DetectedCode {
         DetectedCode(payload: payload, symbology: symbology, top: top)
@@ -82,7 +82,7 @@ struct CodeReaderTests {
         }
     }
 
-    /// D2 (D-M7-18): one file over the limit is one skipped file, so the rest of a drop goes on.
+    /// D2: one file over the limit is one skipped file, so the rest of a drop goes on.
     @Test func aPDFOverTheSizeLimitIsRefusedWithoutOpeningIt() async throws {
         let dir = try TempDir()
         let big = try dir.file("big.pdf", "%PDF-1.7\n")
@@ -130,8 +130,8 @@ struct CodeReaderTests {
     }
 }
 
-/// Real Vision: opt-in with the OCR fixtures (`make ocr-check`), like M6's real-Vision tests (D-M6-13).
-@Suite("Read QR through real Vision (plan 20b A7)", .enabled(if: OCRFixtures.realVisionEnabled))
+/// Real Vision: opt-in with the OCR fixtures (`make ocr-check`), like M6's real-Vision tests.
+@Suite("Read QR through real Vision", .enabled(if: OCRFixtures.realVisionEnabled))
 struct CodeReaderVisionTests {
     @Test func everyPayloadIsReadBackExactly() async throws {
         let dir = try TempDir()

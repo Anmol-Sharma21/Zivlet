@@ -1,7 +1,7 @@
 import SwiftUI
 import ZivletNotch
 
-/// The panel's surface (19c D-BL1, D-BL2): the finish in a continuous rounded rectangle, the outline only under
+/// The panel's surface: the finish in a continuous rounded rectangle, the outline only under
 /// Increase Contrast, dark always. The content is laid out at the size `BoxLayout` computed.
 struct BoxCard<Content: View>: View {
     let finish: BoxFinish

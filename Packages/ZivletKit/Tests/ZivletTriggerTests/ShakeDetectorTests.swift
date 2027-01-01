@@ -6,7 +6,7 @@ import ZivletCore
 
 @testable import ZivletTrigger
 
-@Suite("Shake detector (P2-141, D-M5b-15)")
+@Suite("Shake detector")
 struct ShakeDetectorTests {
     /// A shake at 6 Hz, ± 60 pt, starting at once: its fourth reversal comes about 0.3 s in.
     private func quickShake(halfCycles: Double = 4) -> [InputSample] {

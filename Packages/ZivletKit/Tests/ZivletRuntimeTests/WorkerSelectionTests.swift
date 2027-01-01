@@ -105,7 +105,7 @@ struct SelectionRig {
     }
 }
 
-@Suite("The worker when it is there and sound, else in-process (D-M6-9, plan 18c C7)")
+@Suite("The worker when it is there and sound, else in-process")
 struct WorkerSelectionTests {
     @Test func aMissingWorkerRunsInProcess() async throws {
         let rig = try SelectionRig()
@@ -184,7 +184,7 @@ struct WorkerSelectionTests {
     }
 }
 
-@Suite("The app's worker wiring (plan 18c C11)")
+@Suite("The app's worker wiring")
 struct WorkerWiringTests {
     @Test func theServiceReportsWhereConversionsRunAndClosesTheWorkerAtQuit() async throws {
         let rig = try SelectionRig()

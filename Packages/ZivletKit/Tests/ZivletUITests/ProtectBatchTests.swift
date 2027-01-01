@@ -5,7 +5,7 @@ import ZivletRuntime
 
 @testable import ZivletUI
 
-/// One sheet per drop (17b §3.3, plan 20f E7): the same password for every file by default; the files it did not open
+/// One sheet per drop: the same password for every file by default; the files it did not open
 /// are asked again in a second sheet that lists them, and the files that opened are not redone.
 @Suite("LOCK · UNLOCK batches ask once and retry only the failures")
 @MainActor

@@ -3,8 +3,8 @@ import Foundation
 import Testing
 import ZivletEngineKit
 
-/// The upper bounds of SubprocessRunner's teardown at the production grace (1 s, P1-20), judged by `make timing`
-/// below the load limit (D-M7-5). The unit tests check the lower bound and the order of events; these check that a
+/// The upper bounds of SubprocessRunner's teardown at the production grace (1 s), judged by `make timing`
+/// below the load limit. The unit tests check the lower bound and the order of events; these check that a
 /// cancel does not take much longer than the grace, alone and while 80 other children run.
 @Suite("SubprocessRunner teardown wall time", .enabled(if: TimingGate.isEnabled()), .serialized)
 struct SubprocessTiming {

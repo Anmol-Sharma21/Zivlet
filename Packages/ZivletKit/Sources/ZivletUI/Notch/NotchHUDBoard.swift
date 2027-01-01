@@ -5,19 +5,19 @@ import ZivletNotch
 import ZivletNotchCore
 import ZivletRuntime
 
-/// The Notch HUD's state (design/19 §4.3, §4.4, §5.5; D-N7, D-N13, D-M5a-3). A pure value: conversion batches and
+/// The Notch HUD's state. A pure value: conversion batches and
 /// action results become items per display, each with its own linger; every transition returns a new board. It reads
 /// no clock: each call carries a monotonic `now`, and `nextDeadline` says when to call `expiring(now:)` again.
 public struct NotchHUDBoard: Sendable, Equatable {
-    /// The stepped glyph of a job of unknown length advances at most this often (D-N7); progress redraws no faster.
+    /// The stepped glyph of a job of unknown length advances at most this often; progress redraws no faster.
     public static let stepInterval = Duration.milliseconds(250)
     static let stepCount = 8
     /// A failure rests as a toast this long, then waits in the tab until closed.
     static let failureToast = Duration.seconds(4)
-    /// With VoiceOver or Switch Control running, toasts stay three times as long (D-N13).
+    /// With VoiceOver or Switch Control running, toasts stay three times as long.
     static let assistiveFactor = 3
     static let maxRows = 5
-    /// Steps of the ring and the bar for the visible key (19b §6.2): one per device pixel of the drawn length at 2×,
+    /// Steps of the ring and the bar for the visible key: one per device pixel of the drawn length at 2×,
     /// at most one per percent. The bar is longer than 50 pt, so it gets one per percent.
     static let ringSteps = VisibleProgress.steps(lengthInPoints: NotchLook.Ring.strokeLength, scale: 2)
     static let barSteps = VisibleProgress.maxSteps
@@ -73,7 +73,7 @@ public struct NotchHUDBoard: Sendable, Equatable {
         transition(now) { $0.apply(snapshot, visible: visible, display: display) }
     }
 
-    /// What the island draws or speaks for `snapshot` (19b §6.2).
+    /// What the island draws or speaks for `snapshot`.
     static func key(_ snapshot: BatchSnapshot) -> VisibleKey {
         VisibleKey(snapshot, ringSteps: ringSteps, barSteps: barSteps)
     }
@@ -92,7 +92,7 @@ public struct NotchHUDBoard: Sendable, Equatable {
     }
 
     /// A working action's next line changes it in place; its result (or a cancel) takes its place in the same change,
-    /// on its display, so the island goes from one toast to the next without hiding in between (19b §3.4).
+    /// on its display, so the island goes from one toast to the next without hiding in between.
     public func replacing(_ id: NotchHUDItemID, with action: ActionResult, now: Duration) -> NotchHUDBoard {
         transition(now) { board in
             guard let found = board.locate(id) else { return }
@@ -174,7 +174,7 @@ public struct NotchHUDBoard: Sendable, Equatable {
         }
     }
 
-    /// A removed display's items move to its replacement (design/19 §5.2).
+    /// A removed display's items move to its replacement.
     public func movingItems(from removed: UInt32, to replacement: UInt32) -> NotchHUDBoard {
         guard removed != replacement else { return self }
         return transition(now) { board in

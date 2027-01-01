@@ -8,7 +8,7 @@ import ZivletNotchCore
 
 @testable import ZivletUI
 
-@Suite("A long action's working line (P2-104): working, never done, cancellable, and replaced in one step")
+@Suite("A long action's working line: working, never done, cancellable, and replaced in one step")
 @MainActor
 struct WorkingLineTests {
     static let point = CGPoint(x: -5_000, y: -5_000)

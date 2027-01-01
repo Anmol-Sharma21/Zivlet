@@ -3,7 +3,7 @@ import Testing
 
 @testable import ZivletCore
 
-@Suite("Job values: request, input, error, state (02 §7.2, §9)")
+@Suite("Job values: request, input, error, state")
 struct JobModelTests {
     static let photo = URL(fileURLWithPath: "/Users/me/Pictures/photo.HEIC")
 

@@ -5,7 +5,7 @@ import ZivletTrigger
 
 @testable import ZivletTriggerHost
 
-@Suite("Trigger host: OS signals → TriggerMachine → effects (P0-40, 03a §1.1–1.4)")
+@Suite("Trigger host: OS signals → TriggerMachine → effects")
 struct TriggerHostTests {
     @Test func startListensForMouseDownOnlyWithNoTimers() {
         let rig = HostRig()
@@ -32,7 +32,7 @@ struct TriggerHostTests {
             rig.scheduler.current == SamplingPlan(events: [.mouseDown, .mouseUp], sampling: true, escapeHotkey: true))
     }
 
-    /// Convert all (17e §2.3): a drag out of the Drop Box writes file URLs, which the real reader sees as a file drag,
+    /// Convert all: a drag out of the Drop Box writes file URLs, which the real reader sees as a file drag,
     /// so the modifier opens the wheel for every item (a local monitor delivers the box's own events).
     @Test func aDragOfFileURLsFromZivletsOwnWindowOpensTheWheel() async {
         let board = NSPasteboard(name: NSPasteboard.Name("app.zivlet.test.\(UUID().uuidString)"))

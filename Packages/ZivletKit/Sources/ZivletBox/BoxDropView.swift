@@ -1,6 +1,6 @@
 import AppKit
 
-/// The panel's drop area (P2-55 §9.1): registered for file URLs, file promises and text or image clippings. It
+/// The panel's drop area: registered for file URLs, file promises and text or image clippings. It
 /// reports the pasteboard's item count while a drag is over it and hands the pasteboard over at the drop; the
 /// controller decides whether drops are accepted now (only while the drop target shows) and what they become.
 public final class BoxDropView: NSView {

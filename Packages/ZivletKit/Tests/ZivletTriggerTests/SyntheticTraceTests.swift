@@ -6,7 +6,7 @@ import ZivletCore
 
 @testable import ZivletTrigger
 
-@Suite("Synthetic drag traces (plan 16 §3.6)")
+@Suite("Synthetic drag traces")
 struct SyntheticTraceTests {
     @Test func aSyntheticTraceRoundTrips() throws {
         var rng = SplitMix64(seed: 197)

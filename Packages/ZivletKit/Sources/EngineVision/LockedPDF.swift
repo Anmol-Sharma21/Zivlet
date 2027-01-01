@@ -2,7 +2,7 @@ import Foundation
 import PDFKit
 import ZivletCore
 
-/// Opens a PDF for Copy Text or Read QR with the password its job carries (P2-107, plan 20f E10), in the worker only.
+/// Opens a PDF for Copy Text or Read QR with the password its job carries, in the worker only.
 /// The password is tried as typed, then in NFC and NFD, silently; one that opens nothing leaves the file locked, so
 /// the app asks again. PDFKit takes a `String`, which cannot be wiped (best effort, G-M7-5).
 enum LockedPDF {
@@ -16,7 +16,7 @@ enum LockedPDF {
         return document
     }
 
-    /// OWN-PDF-5: copying text needs the copy permission, unless the owner password opened the file.
+    /// copying text needs the copy permission, unless the owner password opened the file.
     static func mayCopy(_ document: PDFDocument) -> Bool {
         document.allowsCopying || document.permissionsStatus == .owner
     }

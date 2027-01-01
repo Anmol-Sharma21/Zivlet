@@ -1,7 +1,7 @@
 import AppKit
 import ZivletShelfCore
 
-/// Turns a drop into box items (P2-141, D-M5b-4, D-M5b-5). Before the drop only the pasteboard's item count is read,
+/// Turns a drop into box items. Before the drop only the pasteboard's item count is read,
 /// for "Add 3"; nothing touches the files. At the drop: file URLs become references (validated: file URLs only, not
 /// inside the box's own storage, once each), made off the main thread; otherwise file promises are received into the
 /// box's folder; otherwise text or an image becomes an owned clipping. Pasteboard items that are none of these are
@@ -29,7 +29,7 @@ public struct BoxIntake {
         maxClipping = maxClippingBytes
     }
 
-    /// The pasteboard's item count, without reading any file (D-M5b-4).
+    /// The pasteboard's item count, without reading any file.
     public func preview(_ pasteboard: NSPasteboard) -> Int { pasteboard.pasteboardItems?.count ?? 0 }
 
     public func receive(from pasteboard: NSPasteboard, box: UUID) async -> IntakeResult {

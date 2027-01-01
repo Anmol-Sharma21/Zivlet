@@ -8,7 +8,7 @@ public enum PracticeOutcome: Sendable, Equatable {
     case done
 }
 
-/// One lesson: open the taught wheel and drop on it once (03b §8.2). The selection itself is never run.
+/// One lesson: open the taught wheel and drop on it once. The selection itself is never run.
 public struct PracticeState: Sendable, Equatable {
     public let teaching: WheelMode
     public let outcome: PracticeOutcome

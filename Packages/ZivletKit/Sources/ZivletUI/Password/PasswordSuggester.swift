@@ -1,6 +1,6 @@
 import Foundation
 
-/// Where Suggest gets a strong password (P2-101, plan 20c B5, D-M7-27): the system's generator in the app, a fake in
+/// Where Suggest gets a strong password: the system's generator in the app, a fake in
 /// tests and demos. Nil means none could be made; the button then hides.
 public protocol PasswordSuggesting: AnyObject {
     func suggest() -> String?

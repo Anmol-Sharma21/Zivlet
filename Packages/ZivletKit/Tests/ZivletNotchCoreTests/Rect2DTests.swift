@@ -2,7 +2,7 @@ import Testing
 import ZivletCore
 import ZivletNotchCore
 
-@Suite("Rect2D in ZivletCore (D-M5a-1)")
+@Suite("Rect2D in ZivletCore")
 struct Rect2DTests {
     @Test func containsIsHalfOpenOnTheMaxEdges() {
         let r = Rect2D(x: 0, y: 0, width: 10, height: 10)

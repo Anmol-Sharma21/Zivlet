@@ -22,7 +22,7 @@ final class FakeSharing: SharingService {
     }
 }
 
-@Suite("AirDrop: availability, silent cancel, failures (P1-44)")
+@Suite("AirDrop: availability, silent cancel, failures")
 struct AirDropActionTests {
     let items = [URL(fileURLWithPath: "/etc/hosts")]
 

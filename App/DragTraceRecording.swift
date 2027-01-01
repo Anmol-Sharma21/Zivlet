@@ -7,7 +7,7 @@
     import ZivletTriggerHost
     import os
 
-    /// Debug builds only (D-M5b-10, `docs/plan/qa/drop-box.md` §R): launched with `-ZivletRecordDragTraces
+    /// Debug builds only : launched with `-ZivletRecordDragTraces
     /// normal|notch`, every file drag the trigger host watches is saved as a drag trace in
     /// `~/Library/Application Support/Zivlet/DragTraces/` for `make drag-replay TRACES=<folder>`. Without the flag
     /// nothing is recorded. It rides on the host's live samples, so Pause stops it too.

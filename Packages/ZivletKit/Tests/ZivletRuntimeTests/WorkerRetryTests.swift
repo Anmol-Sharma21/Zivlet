@@ -41,7 +41,7 @@ struct RetryRig {
     }
 }
 
-@Suite("One serial retry after a worker crash, then the file is named (P2-01, plan 18c C6)")
+@Suite("One serial retry after a worker crash, then the file is named")
 struct WorkerRetryTests {
     @Test func aCrashIsRetriedOnceAndEveryJobOfTheBatchSucceeds() async throws {
         let rig = try await RetryRig(crash: .onceWhenInputIs("c.png"))

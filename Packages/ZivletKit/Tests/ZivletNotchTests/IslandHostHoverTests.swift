@@ -6,7 +6,7 @@ import ZivletNotchCore
 
 @testable import ZivletNotch
 
-@Suite("Island host hover (D-N6)")
+@Suite("Island host hover")
 @MainActor
 struct IslandHostHoverTests {
     @Test func theTrackingAreaFollowsTheShapeNotTheWindow() async throws {

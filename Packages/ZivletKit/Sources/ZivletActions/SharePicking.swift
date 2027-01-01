@@ -1,7 +1,7 @@
 import AppKit
 import os
 
-/// The system share picker behind a port, so the Drop Box's Share is tested without a popover (P2-142).
+/// The system share picker behind a port, so the Drop Box's Share is tested without a popover.
 public protocol SharePicking: AnyObject {
     /// Runs when the chosen service says it could not share the items.
     var onFailure: () -> Void { get set }

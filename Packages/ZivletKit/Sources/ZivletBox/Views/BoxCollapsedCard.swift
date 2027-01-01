@@ -2,7 +2,7 @@ import SwiftUI
 import ZivletActions
 import ZivletNotch
 
-/// Collapsed (19c §4.1): a short card with up to three thumbnails fanned 6 pt apart, which drag every item out, the
+/// Collapsed: a short card with up to three thumbnails fanned 6 pt apart, which drag every item out, the
 /// count over the size, and the button that opens the full panel.
 struct BoxCollapsedCard: View {
     static let fan: CGFloat = 6

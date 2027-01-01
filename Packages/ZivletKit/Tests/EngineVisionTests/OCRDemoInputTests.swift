@@ -6,7 +6,7 @@ import OCRTestSupport
 import Testing
 import UniformTypeIdentifiers
 
-/// The Copy Text demo's inputs (plan 18d D15, Scripts/demo-copy-text.sh): with `ZIVLET_OCR_DUMP=<folder>` it writes
+/// The Copy Text demo's inputs (Scripts/demo-copy-text.sh): with `ZIVLET_OCR_DUMP=<folder>` it writes
 /// fixture 05 as `05_mixed.png`, the mixed sentence as `mixed.pdf`, a blank `blank.png`, and the texts the demo must
 /// read: `expected.txt` (both files, combined as Copy Text combines them) and `expected-1.txt`, `expected-2.txt`.
 @Suite("Copy Text demo inputs", .enabled(if: ProcessInfo.processInfo.environment["ZIVLET_OCR_DUMP"] != nil))

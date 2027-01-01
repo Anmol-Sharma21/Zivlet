@@ -1,11 +1,11 @@
 import ZivletSettings
 
-/// The seven onboarding pages (03b §8.2), in order. The raw value is what Settings stores.
+/// The seven onboarding pages, in order. The raw value is what Settings stores.
 public enum OnboardingPage: Int, CaseIterable, Sendable {
     case welcome, practiceConvert, practiceToolsActions, keyboard, privacy, loginAndUpdates, location
 }
 
-/// Where onboarding is (03b §8.2): pure and resumable. `next` and `back` stay within the pages; only `finish`
+/// Where onboarding is: pure and resumable. `next` and `back` stay within the pages; only `finish`
 /// completes it.
 public struct OnboardingFlow: Sendable, Equatable {
     public let page: OnboardingPage

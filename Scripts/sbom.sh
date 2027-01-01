@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Software bill of materials for a release (P1-53): build/release/zivlet-<version>.spdx.json, SPDX 2.3 JSON with
+# Software bill of materials for a release: build/release/zivlet-<version>.spdx.json, SPDX 2.3 JSON with
 #   Zivlet itself (GPL-3.0-or-later),
 #   every vendored component: Vendor/versions.lock (URL, SHA-256) with its licence from Vendor/licenses.json,
 #   every Rust crate linked through zivlet-svg (Scripts/crates.sh), with a pkg:cargo purl,

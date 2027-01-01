@@ -1,7 +1,7 @@
 import CZivletPDF
 import ZivletEngineKit
 
-/// The limits the shim applies before it reads a document (plan 20d C4); `standard` holds `PDFLimits`' values, the
+/// The limits the shim applies before it reads a document; `standard` holds `PDFLimits`' values, the
 /// policy of D-M7-18.
 public struct QPDFLimits: Sendable, Equatable {
     /// At most this many pages for a structural tool (lock, unlock, change, pre-flight); 0: no limit.

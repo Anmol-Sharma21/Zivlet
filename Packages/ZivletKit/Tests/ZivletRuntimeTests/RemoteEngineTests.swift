@@ -58,7 +58,7 @@ func convert(_ engine: any Engine, _ request: JobRequest, _ workspace: JobWorksp
     return (plan, output, try Data(contentsOf: output.url))
 }
 
-@Suite("RemoteEngine runs engines through the worker connection (plan 18c C5)")
+@Suite("RemoteEngine runs engines through the worker connection")
 struct RemoteEngineTests {
     static func remote(_ engines: [any Engine]) async throws -> (RemoteEngine, WorkerService) {
         let service = WorkerService(engines: engines, onIdle: {})

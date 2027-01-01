@@ -2,7 +2,7 @@ import SwiftUI
 import ZivletCore
 import ZivletNotch
 
-/// The password sheet as the tool window's content (P2-101, plan 20c B4, D-M7-15; OWN-UI-1, 19b, 19c): the second
+/// The password sheet as the tool window's content: the second
 /// sheet's list, the fields with their eye buttons, the wrong-password line, the strength word with Suggest and Copy,
 /// the notes, the batch switch, the switch to Change and the no-recovery footer. The first field takes the keyboard
 /// when the window opens. A wrong password shakes the fields (Reduce Motion: their outline turns red for a second).

@@ -3,7 +3,7 @@ import Foundation
 import ZivletCore
 import ZivletEngineKit
 
-/// Output checks after a run (03b §5.9): the container the target promises, the expected stream kind, as many video,
+/// Output checks after a run: the container the target promises, the expected stream kind, as many video,
 /// audio and subtitle streams as the plan maps (data streams a muxer adds, such as `tmcd`, do not count), WebM codecs,
 /// and the duration within max(0.25 s, 1 %) of the plan. `MediaEngine.verify` then asks AVFoundation whether an MP4
 /// or MOV plays.
@@ -51,7 +51,7 @@ enum MediaVerifier {
     }
 }
 
-/// Runner results and errors → `JobError` (03b §5.9 error row).
+/// Runner results and errors → `JobError`.
 enum MediaFailure {
     static func launch(
         _ runner: any ProcessRunning, _ request: SubprocessRequest,

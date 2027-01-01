@@ -10,7 +10,7 @@ import ZivletWorkerCore
 @testable import ZivletRuntime
 
 /// A batch holds each job's passwords for that job's life, one crash retry included, and wipes them when the job ends
-/// (plan 20f E3, D-M7-14). A secret several jobs share is wiped when the last of them ends.
+///. A secret several jobs share is wiped when the last of them ends.
 @Suite("A batch's passwords live as long as their jobs")
 struct BatchSecretsTests {
     let password = "zv-batch-" + UUID().uuidString

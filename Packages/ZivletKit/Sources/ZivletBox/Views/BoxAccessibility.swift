@@ -1,6 +1,6 @@
 import ZivletShelfCore
 
-/// The box's accessibility text (19c §6) as a value: one list, its label and value, one row per item, the bar's
+/// The box's accessibility text as a value: one list, its label and value, one row per item, the bar's
 /// buttons, and what to announce. The views read it; the tests check it.
 struct BoxAccessibility {
     let listLabel: String

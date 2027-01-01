@@ -15,7 +15,7 @@ struct ImageFacts: Sendable, Equatable {
 
     var isP3: Bool { colourName?.localizedCaseInsensitiveContains("P3") == true }
 
-    /// The E1 drawing is 120 × 80 CSS pixels; Zivlet rasterizes SVG at 2× (D-M4-6).
+    /// The E1 drawing is 120 × 80 CSS pixels; Zivlet rasterizes SVG at 2×.
     static let svgDrawing = ImageFacts(frames: 1, width: 240, height: 160, hasAlpha: nil, colourName: nil)
 
     static func read(_ url: URL) throws -> ImageFacts {

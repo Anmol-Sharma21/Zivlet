@@ -5,7 +5,7 @@ import ZivletTriggerHost
 
 @testable import ZivletBox
 
-@Suite("Convert all: a drag out of the box carries files the trigger sees (17e §2.3)")
+@Suite("Convert all: a drag out of the box carries files the trigger sees")
 @MainActor
 struct BoxConvertAllTests {
     @Test func theBoxsDragWritesFileURLsTheTriggerLooksFor() throws {

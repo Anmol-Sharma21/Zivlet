@@ -8,7 +8,7 @@ import ZivletCore
 @testable import ZivletRuntime
 
 /// A locked PDF's password goes with that file's own Copy Text or Read QR job, through the loopback worker, and is
-/// wiped when the job ends (P2-107, plan 20f E10).
+/// wiped when the job ends.
 @Suite("A locked input's job carries its password")
 struct LockedInputServiceTests {
     static func password(_ prefix: String) -> String { "\(prefix)-\(UUID().uuidString.prefix(10))" }

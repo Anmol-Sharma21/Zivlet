@@ -4,7 +4,7 @@ import Testing
 
 @testable import ZivletUI
 
-@Suite("Editable timecodes (P2-30, plan 20b A3): ss, mm:ss, hh:mm:ss with optional .fff")
+@Suite("Editable timecodes: ss, mm:ss, hh:mm:ss with optional .fff")
 @MainActor
 struct TimecodeTests {
     static let end = Duration.seconds(134)  // 2:14

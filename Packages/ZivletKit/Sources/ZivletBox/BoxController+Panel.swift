@@ -45,7 +45,7 @@ extension BoxController {
         report(frame.cgRect)
     }
 
-    /// The panel leaves with opacity on the island's collapse curve, then is ordered out (19c D-BL12).
+    /// The panel leaves with opacity on the island's collapse curve, then is ordered out.
     private func fadeOut() {
         guard panel.isVisible, fading == nil else { return }
         let id = UUID()
@@ -66,7 +66,7 @@ extension BoxController {
         ports.fader.cancel(panel)
     }
 
-    /// Reduce Transparency or Increase Contrast changed: a shown panel takes the new finish at once (19c §6).
+    /// Reduce Transparency or Increase Contrast changed: a shown panel takes the new finish at once.
     public func displayOptionsChanged() {
         guard panel.isVisible else { return }
         render()
@@ -104,7 +104,7 @@ extension BoxController {
         }
     }
 
-    /// The first place: against the right edge of the menu-bar display, around its middle (19c §4.4).
+    /// The first place: against the right edge of the menu-bar display, around its middle.
     func defaultFrame(in display: Rect2D) -> Rect2D {
         let width = Double(BoxLook.Panel.width)
         let height = Double(BoxLook.Panel.minHeight)

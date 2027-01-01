@@ -4,7 +4,7 @@ import ZivletCore
 
 @testable import ZivletUI
 
-/// A locked PDF in Copy Text or Read QR (P2-107, plan 20f E10): one Open sheet per locked file; a password that does
+/// A locked PDF in Copy Text or Read QR: one Open sheet per locked file; a password that does
 /// not open it shakes the sheet (the second sheet), the right one gives the file's result; Cancel skips the file. An
 /// error that is not "still locked" ends the asking and is reported, never shown as a wrong password (review of M7).
 @Suite("Locked inputs ask once per file")

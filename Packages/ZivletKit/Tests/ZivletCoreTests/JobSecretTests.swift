@@ -2,7 +2,7 @@ import Foundation
 import Testing
 import ZivletCore
 
-/// A password in memory (P2-102, plan 20c B1, D-M7-14): its own buffer, wiped, never shown, never encodable.
+/// A password in memory: its own buffer, wiped, never shown, never encodable.
 @Suite("A job's password stays in its own buffer and never shows")
 struct JobSecretTests {
     /// Random per run, so a match in any text cannot be a coincidence (index §6).
@@ -13,7 +13,7 @@ struct JobSecretTests {
         let secret: JobSecret
     }
 
-    /// One secret can be both user and owner (D-M7-20), so a caller lends it twice, one lending inside the other.
+    /// One secret can be both user and owner, so a caller lends it twice, one lending inside the other.
     @Test func aSecretLentInsideItsOwnLendingDoesNotBlock() {
         let secret = JobSecret(utf8: "one")
 

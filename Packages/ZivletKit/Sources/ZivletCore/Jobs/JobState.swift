@@ -1,6 +1,6 @@
 import Foundation
 
-/// Progress of one job (02 §7.2, 03a §4.5). `fraction == nil` means indeterminate (unknown duration); then
+/// Progress of one job. `fraction == nil` means indeterminate (unknown duration); then
 /// `bytesWritten` is what the HUD shows. Invariants: a fraction is finite and in 0...1 (clamped; non-finite becomes
 /// indeterminate), `0 <= stage < stageCount`, and bytes and ETA are never negative (dropped otherwise).
 public struct JobProgress: Sendable, Equatable, Codable {
@@ -26,7 +26,7 @@ public struct JobProgress: Sendable, Equatable, Codable {
 }
 
 /// A published output file. `fileID` (inode), `byteCount` and `modified` are read at publish time, so Undo trashes
-/// only the file Zivlet wrote (03a §4.7).
+/// only the file Zivlet wrote.
 public struct PublishedOutput: Sendable, Equatable, Codable {
     public let url: URL
     public let format: FormatID
@@ -43,8 +43,8 @@ public struct PublishedOutput: Sendable, Equatable, Codable {
     }
 }
 
-/// Lifecycle of one job (03a §4.1): queued → preparing (probe + plan) → running → verifying → publishing → outcome.
-/// `retrying`: the worker crashed during the job, which runs once more from the start (P2-01).
+/// Lifecycle of one job: queued → preparing (probe + plan) → running → verifying → publishing → outcome.
+/// `retrying`: the worker crashed during the job, which runs once more from the start.
 public enum JobState: Sendable, Equatable, Codable {
     case queued, preparing, retrying
     case running(JobProgress)

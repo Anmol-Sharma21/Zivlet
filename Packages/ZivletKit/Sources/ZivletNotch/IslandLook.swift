@@ -1,10 +1,10 @@
 import ZivletNotchCore
 
-/// The island's surface tokens (19b §3.2, §3.5): finish, scrim, fade, flare, radii and outline. Content tokens
+/// The island's surface tokens: finish, scrim, fade, flare, radii and outline. Content tokens
 /// (spacing, type, symbols, ink) are `NotchLook` and `NotchInk` in ZivletUI.
 public enum IslandLook {
     /// Black under the content on glass: the probe's worst surface (pill and tab size over white) stays above 4.5:1
-    /// for secondary text with it (19b §4.2 P7).
+    /// for secondary text with it.
     public static let scrim = 0.5
     /// Linear luminance of the lightest glass measured with the scrim over a white window (0.102), plus margin. The
     /// ink's contrast tests use it; task D18 re-measures the built island.
@@ -13,9 +13,9 @@ public enum IslandLook {
     public static let solidGrey = 0.11
     /// From black at the housing's bottom edge to the finish this much lower.
     public static let fade = 16.0
-    /// The concave curve that brings the top edge in to the body on a notch display (D-NL4).
+    /// The concave curve that brings the top edge in to the body on a notch display.
     public static let flare = 6.0
-    /// The card's content sits this far from the body's sides (D-NL6); the inner radius follows from it.
+    /// The card's content sits this far from the body's sides; the inner radius follows from it.
     public static let cardInset = 16.0
 
     public enum Outline {
@@ -23,7 +23,7 @@ public enum IslandLook {
         public static let opacity = 0.5
     }
 
-    /// Continuous corner radii (D-NL5).
+    /// Continuous corner radii.
     public enum Radius {
         public static var tab: Double { IslandLayout.Metrics.collapsedRadius }
         public static var toast: Double { IslandLayout.Metrics.toastRadius }

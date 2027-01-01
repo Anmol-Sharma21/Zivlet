@@ -1,6 +1,6 @@
-// zv_pdf_inspect and zv_pdf_check (plan 20d C4, 20e D1). Inspect gives the facts of qpdf's --json and the check walks
+// zv_pdf_inspect and zv_pdf_check. Inspect gives the facts of qpdf's --json and the check walks
 // the document as its --check does, but neither prints anything or shows the encryption (either would print a
-// recovered user password, D-M7-16).
+// recovered user password).
 #include "zivlet_pdf_private.hh"
 
 #include <qpdf/Pl_Discard.hh>

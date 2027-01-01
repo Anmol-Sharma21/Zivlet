@@ -4,7 +4,7 @@ import Testing
 
 @testable import ZivletShelfCore
 
-@Suite("Owned copies (P2-141): names, folders, sizes")
+@Suite("Owned copies: names, folders, sizes")
 struct OwnedStorageTests {
     @Test func aBoxHasItsOwnFolderUnderTheRoot() throws {
         let dir = try TempDir()

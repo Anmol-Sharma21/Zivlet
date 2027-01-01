@@ -5,7 +5,7 @@ public enum MediaProbeError: Error, Equatable, Sendable {
     case malformed, tooLarge
 }
 
-/// ffprobe for user files (03b §5.1, 10 §8.9): only the `file` protocol and the advertised demuxers, JSON out.
+/// ffprobe for user files: only the `file` protocol and the advertised demuxers, JSON out.
 /// The JSON describes an untrusted file, so every value is range-checked and an implausible one becomes `nil`.
 public enum MediaProbe {
     public static let formatWhitelist = "mov,matroska,webm,avi,asf,mp3,wav,flac,ogg,aiff,gif"
@@ -41,7 +41,7 @@ public enum MediaProbe {
             streams: streams.enumerated().map { offset, stream in stream.info(fallbackIndex: offset) })
     }
 
-    /// The probed container must be the demuxer the extension promises (03a §3.2): a playlist or concat script
+    /// The probed container must be the demuxer the extension promises: a playlist or concat script
     /// renamed `.mp4` reports another format and is refused before ffmpeg opens it.
     public static func confirms(_ info: MediaInfo, source: FormatID) -> Bool {
         info.formatName.split(separator: ",").contains { $0 == FFmpegArgs.demuxer(for: source) }

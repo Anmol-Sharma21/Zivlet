@@ -1,7 +1,7 @@
 import SwiftUI
 import ZivletWheelCore
 
-/// Format label (12 pt semibold) or symbol + tool/action label (12.6 pt symbol, 7.5 pt text) (03a §2.2).
+/// Format label (12 pt semibold) or symbol + tool/action label (12.6 pt symbol, 7.5 pt text).
 struct PetalLabel: View {
     let slice: WheelSlice
     let position: CGPoint
@@ -31,7 +31,7 @@ struct PetalLabel: View {
     }
 }
 
-/// Hub text: 10 pt medium for one item, 7 pt semibold for several, shrinking to fit 58 × 28 (03a §2.2).
+/// Hub text: 10 pt medium for one item, 7 pt semibold for several, shrinking to fit 58 × 28.
 struct HubLabelView: View {
     let text: String
     let compact: Bool
@@ -49,7 +49,7 @@ struct HubLabelView: View {
     }
 }
 
-/// Empty-state or reject message: 276 × 58, corner 15, 14 pt medium, two lines (03a §2.2).
+/// Empty-state or reject message: 276 × 58, corner 15, 14 pt medium, two lines.
 struct StatusPill: View {
     let text: String
     let theme: WheelTheme
@@ -70,7 +70,7 @@ struct StatusPill: View {
     }
 }
 
-/// Horizontal three-cycle shake for a refused wheel switch (03a §2.7).
+/// Horizontal three-cycle shake for a refused wheel switch.
 nonisolated struct ShakeEffect: GeometryEffect {
     var travel: Double = 6
     var shakes: Double = 3
@@ -92,7 +92,7 @@ enum GlassInk {
     }
 }
 
-/// Soft drop shadow around the disk (Zivlet wheel spec, 03a §2.2; the panel itself has no shadow, 03a §2.1). It is
+/// Soft drop shadow around the disk (Zivlet wheel spec; the panel itself has no shadow). It is
 /// masked to the outside of the disk so it never darkens the glass.
 struct DiskShadow: View {
     static let opacity = 0.32

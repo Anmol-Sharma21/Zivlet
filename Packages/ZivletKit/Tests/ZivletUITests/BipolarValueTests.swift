@@ -4,7 +4,7 @@ import Testing
 
 @testable import ZivletUI
 
-@Suite("The bipolar slider fills from the centre (P2-30, plan 20b A3)")
+@Suite("The bipolar slider fills from the centre")
 @MainActor
 struct BipolarValueTests {
     @Test(arguments: [(-0.4, -0.4...0), (0, 0...0), (0.7, 0...0.7), (1, 0...1), (-1, -1...0)])

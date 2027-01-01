@@ -3,11 +3,11 @@ import ZivletNotch
 import ZivletNotchCore
 import ZivletTrigger
 
-/// The Drop Box's client of the island (P2-143, design/19 §8, NB6). During a file drag that rests at the notch it
+/// The Drop Box's client of the island (NB6). During a file drag that rests at the notch it
 /// asks for a drop target on that display; when the drag leaves or ends it goes back to rest: a sensor over the
-/// housing on notch displays while the box has items (D-M5b-17), else nothing. The wheel wins (D-M5b-8): while it
+/// housing on notch displays while the box has items, else nothing. The wheel wins: while it
 /// shows, the tray rests and ignores the drag, and only a new approach after the wheel hides opens it again.
-/// Before a drop it reads the drag's types and item count only (D-M5b-4).
+/// Before a drop it reads the drag's types and item count only.
 public final class TrayClient {
     public static let label = "Drop Box"
 

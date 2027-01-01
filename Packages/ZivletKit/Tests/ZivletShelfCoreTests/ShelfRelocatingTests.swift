@@ -3,7 +3,7 @@ import Testing
 
 @testable import ZivletShelfCore
 
-@Suite("Box references follow moved files (P2-142 Move to…)")
+@Suite("Box references follow moved files")
 struct ShelfRelocatingTests {
     @Test func movedItemsCarryTheirNewPathsAndBookmarks() throws {
         let (shelf, _) = try ShelfFixtures.box(present: 3, missing: 0)

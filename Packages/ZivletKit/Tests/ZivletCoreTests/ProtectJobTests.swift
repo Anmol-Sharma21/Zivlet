@@ -3,9 +3,9 @@ import Testing
 
 @testable import ZivletCore
 
-/// The protect job (plan 20f E2, D-M7-19): one job per PDF, validated by the tool catalog, with names that say what
-/// happened. A job never carries a password (D-M7-14): those travel beside it, for its own requests only.
-@Suite("Protect jobs and their names (P2-106)")
+/// The protect job: one job per PDF, validated by the tool catalog, with names that say what
+/// happened. A job never carries a password: those travel beside it, for its own requests only.
+@Suite("Protect jobs and their names")
 struct ProtectJobTests {
     static let report = URL(fileURLWithPath: "/Users/me/Documents/Report.pdf")
     static let folder = report.deletingLastPathComponent()

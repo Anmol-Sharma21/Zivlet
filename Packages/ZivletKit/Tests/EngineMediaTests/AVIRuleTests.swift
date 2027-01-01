@@ -5,7 +5,7 @@ import ZivletCore
 
 /// Found by the real-ffmpeg sweep: AVI cannot take H.264 from MP4/MOV/MKV as a stream copy (the AVCC bitstream needs
 /// `h264_mp4toannexb`, and B-frame timestamps stretch the duration), so H.264 is re-encoded to MPEG-4 Part 2.
-@Suite("AVI copy rule (index D-M3-9)")
+@Suite("AVI copy rule")
 struct AVIRuleTests {
     @Test(arguments: [FormatID.mp4, .mov, .mkv])
     func h264IsReencodedForAVI(source: FormatID) throws {

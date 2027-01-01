@@ -1,4 +1,4 @@
-/// The card's script line (plan 18d D6). Devanagari is called Hindi and Latin is called English: a Marathi or a
+/// The card's script line. Devanagari is called Hindi and Latin is called English: a Marathi or a
 /// French reader sees the same words, a known simplification of this first version.
 public enum ScriptSummary {
     public static func line(_ scripts: Set<Script>) -> String {

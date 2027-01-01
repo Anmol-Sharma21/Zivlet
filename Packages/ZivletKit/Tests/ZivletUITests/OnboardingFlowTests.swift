@@ -8,7 +8,7 @@ import ZivletTrigger
 
 @testable import ZivletUI
 
-@Suite("Onboarding flow (P1-47, 03b §8.2)")
+@Suite("Onboarding flow")
 struct OnboardingFlowTests {
     @Test func walksForwardAndBackWithinBounds() {
         let flow = OnboardingFlow(page: .welcome)
@@ -32,7 +32,7 @@ struct OnboardingFlowTests {
     }
 }
 
-@Suite("Onboarding model: paging is stored, finish completes (P1-47)")
+@Suite("Onboarding model: paging is stored, finish completes")
 @MainActor
 struct OnboardingModelTests {
     @Test func pagingStoresThePageAndFinishWritesCompletedOnce() {
@@ -64,7 +64,7 @@ struct OnboardingModelTests {
     }
 }
 
-@Suite("Onboarding pages render (P1-47)")
+@Suite("Onboarding pages render")
 @MainActor
 struct OnboardingSnapshotTests {
     @Test(arguments: OnboardingPage.allCases)
@@ -82,7 +82,7 @@ struct OnboardingSnapshotTests {
     }
 }
 
-@Suite("Location page: move out of a disk image (03b §8.2 page 7)")
+@Suite("Location page: move out of a disk image")
 struct AppLocationTests {
     @Test(arguments: [
         ("/Volumes/Zivlet/Zivlet.app", true),
@@ -136,7 +136,7 @@ struct AppLocationTests {
     }
 }
 
-@Suite("Location page: the move runs off the main actor (03b §8.2 page 7)")
+@Suite("Location page: the move runs off the main actor")
 @MainActor
 struct MoveToApplicationsModelTests {
     @Test func theButtonWaitsForTheMoveAndShowsItsSentence() async {

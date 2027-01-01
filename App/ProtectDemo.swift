@@ -4,7 +4,7 @@
     import ZivletUI
     import os
 
-    /// DEBUG `-ZivletProtectDemo <folder> [-ZivletProtectDemoPause <ms>]` (plan 20f E9, 20g F3, exit rows V6 and V8):
+    /// DEBUG `-ZivletProtectDemo <folder> [-ZivletProtectDemoPause <ms>]` (exit rows V6 and V8):
     /// LOCK · UNLOCK through the app's flow (the worker's pre-flight, the service, the cards) on PDFs the script made
     /// in `<folder>`, with a scripted prompter answering for the sheet. `<folder>/steps.json` lists the steps (see
     /// `ProtectDemoStep`); the passwords are the lines of `<folder>/secret`, a 0600 file deleted once read

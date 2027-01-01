@@ -1,8 +1,8 @@
 import SwiftUI
 import ZivletNotch
 
-/// The tray's drop target (19c §3.4, §4.2): `tray.and.arrow.down.fill`, "Add 3" and, when the box is not empty,
-/// "12 in box" on the right. One row in the island's toast frame; no outline, no accent colour (D-BL7).
+/// The tray's drop target: `tray.and.arrow.down.fill`, "Add 3" and, when the box is not empty,
+/// "12 in box" on the right. One row in the island's toast frame; no outline, no accent colour.
 struct TrayDropRow: View {
     let count: Int
     let inBox: Int

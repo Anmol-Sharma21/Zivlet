@@ -4,7 +4,7 @@ import ZivletCore
 
 @testable import ZivletRuntime
 
-@Suite("Undo for moves: put items back when unchanged and the old place is free (P1-15, P1-45, G-7)")
+@Suite("Undo for moves: put items back when unchanged and the old place is free (G-7)")
 struct UndoMoveTests {
     static let start = UndoLogTests.start
 

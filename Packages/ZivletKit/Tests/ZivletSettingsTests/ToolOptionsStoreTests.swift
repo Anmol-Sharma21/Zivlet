@@ -11,7 +11,7 @@ struct SpeedOptions: RememberedToolOptions {
     let keepsPitch: Bool
 }
 
-@Suite("Tool options remembered per tool (P2-30, plan 20b A4)")
+@Suite("Tool options remembered per tool")
 @MainActor
 struct ToolOptionsStoreTests {
     @Test func optionsComeBackAsTheyWereSaved() throws {

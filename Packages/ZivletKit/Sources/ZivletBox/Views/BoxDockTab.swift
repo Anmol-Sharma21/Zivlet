@@ -2,7 +2,7 @@ import SwiftUI
 import ZivletNotch
 import ZivletShelfCore
 
-/// The docked tab (19c §3.3): against its screen edge, rounded only on the inner side, the box symbol over the count;
+/// The docked tab: against its screen edge, rounded only on the inner side, the box symbol over the count;
 /// during a drag over it, wider, with the drop symbol. A click opens the panel.
 struct BoxDockTab: View {
     let model: BoxViewModel

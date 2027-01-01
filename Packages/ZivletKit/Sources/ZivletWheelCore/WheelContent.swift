@@ -34,7 +34,7 @@ public struct WheelSlice: Sendable, Equatable, Identifiable {
     }
 }
 
-/// Empty-state copy is Zivlet's own (03a §2.6, 01-prd §5.10).
+/// Empty-state copy is Zivlet's own.
 public enum EmptyReason: Sendable, Equatable {
     case noItems, inaccessible, onlyLocalItems, foldersCannotConvert, unsupportedFile
     case noCommonFormat, noInstalledConverter(FormatID), noTools(FormatID?)
@@ -66,13 +66,13 @@ public enum WheelContent: Sendable, Equatable {
     }
 }
 
-/// Minimal capability gate (03a §3.5): targets whose engine is missing are hidden, and so are actions this build
-/// does not have yet (Float until its shelf exists, D-M4-13).
+/// Minimal capability gate: targets whose engine is missing are hidden, and so are actions this build
+/// does not have yet (Float until its shelf exists).
 public struct CapabilitySnapshot: Sendable, Equatable, Codable {
     public static let full = CapabilitySnapshot(unavailableTargets: [])
     public let unavailableTargets: Set<FormatID>
     public let unavailableActions: Set<ActionID>
-    /// The catalog pairs an engine handles and can run here (plan 20f E11); nil: every catalog pair is assumed.
+    /// The catalog pairs an engine handles and can run here; nil: every catalog pair is assumed.
     public let availablePairs: Set<ConversionPair>?
 
     public init(

@@ -9,10 +9,10 @@ struct PendingClear {
     let shelf: Shelf
 }
 
-/// Remove, Move to Trash, Clear, Locate… and Remove missing (P2-142, 17e §2.3). Confirmations are the inline line of
-/// 19c D-BL9, never an alert (D-M5b-12). Owned copies always go to the Trash, never `unlink`.
+/// Remove, Move to Trash, Clear, Locate… and Remove missing. Confirmations are the inline line of
+/// never an alert. Owned copies always go to the Trash, never `unlink`.
 extension BoxController {
-    /// Clear offers Undo for this long, then its owned copies go to the Trash (D-M5b-21).
+    /// Clear offers Undo for this long, then its owned copies go to the Trash.
     static let clearUndoWindow = Duration.seconds(10)
 
     /// ⌫: the selected references go and their owned copies go to the Trash. Nothing selected asks to clear the box.

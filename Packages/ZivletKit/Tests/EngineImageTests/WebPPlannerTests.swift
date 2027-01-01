@@ -5,7 +5,7 @@ import ZivletEngineKit
 
 @testable import EngineImage
 
-@Suite("WebP plan (P1-09, 03b §6.2)")
+@Suite("WebP plan")
 struct WebPPlannerTests {
     static func probe(alpha: Bool = false, frames: Int = 1, type: String = "public.png") -> ImageProbe {
         ImageProbe(

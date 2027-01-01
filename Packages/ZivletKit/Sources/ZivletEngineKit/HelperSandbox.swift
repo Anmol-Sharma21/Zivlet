@@ -1,15 +1,15 @@
 import Darwin
 import Foundation
 
-/// The profile a helper that parses untrusted media runs under (the M4 review; D-M4-19). Deny by default; the
+/// The profile a helper that parses untrusted media runs under (the M4 review). Deny by default; the
 /// system's base rules (`system.sb`: libraries, frameworks, devices); read the helper's own folder, the job's
 /// `reads` (literal files) and stat anything; read and write only inside `writes` (the job's private staging
 /// folder); Mach and IOKit for VideoToolbox; no network. The helper is started through `/usr/bin/sandbox-exec`,
 /// which applies the profile and then executes the helper in the same process (same PID and process group).
 public struct HelperSandbox: Sendable, Equatable {
     public static let launcher = URL(filePath: "/usr/bin/sandbox-exec")
-    /// Homebrew keeps a helper's libraries outside its own folder. Debug only (D-M3-19): a Release binary holds no
-    /// Homebrew path (P1-21).
+    /// Homebrew keeps a helper's libraries outside its own folder. Debug only: a Release binary holds no
+    /// Homebrew path.
     static var homebrew: String? {
         #if DEBUG
             "/opt/homebrew"

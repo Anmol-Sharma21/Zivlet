@@ -55,7 +55,7 @@ func blankImage(width: Int = 4, height: Int = 4) throws -> CGImage {
     return try #require(context.makeImage())
 }
 
-@Suite("Text recognizer (P2-103): documents request, ordered languages, one accurate fallback")
+@Suite("Text recognizer: documents request, ordered languages, one accurate fallback")
 struct TextRecognizerTests {
     @Test func languagesPassThroughInOrderWithAutoDetectOff() async throws {
         let ocr = FakeOCR()
@@ -120,7 +120,7 @@ struct TextRecognizerTests {
     }
 }
 
-@Suite("Text errors in the log (NFR-6): the case, never Vision's words")
+@Suite("Text errors in the log: the case, never Vision's words")
 struct TextErrorLogTests {
     @Test func theLogDescriptionHoldsNoDetail() {
         #expect(TextError.recognitionFailed("/Users/me/secret.png failed").logDescription == "recognitionFailed")

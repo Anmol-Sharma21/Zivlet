@@ -9,7 +9,7 @@ import ZivletIPC
 
 @testable import ZivletWorkerCore
 
-@Suite("The worker's logic without XPC (P2-01, plan 18c C3)")
+@Suite("The worker's logic without XPC")
 struct WorkerServiceTests {
     @Test func prepareReturnsTheEnginesPlan() async throws {
         let rig = try WorkerRig()

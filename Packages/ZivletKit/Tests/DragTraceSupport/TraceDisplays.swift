@@ -26,7 +26,7 @@ extension TraceDisplay {
     public func target() throws -> Rect2D { IslandLayout.trayZone(on: try geometry(), margin: 0) }
 }
 
-/// The island's tray zones for a trace's display, as the app builds them (D-M5b-9).
+/// The island's tray zones for a trace's display, as the app builds them.
 public enum TraceZones {
     public static func zones(for display: TraceDisplay, margin: Double) -> [NotchProximity.Zone] {
         guard let geometry = try? display.geometry() else { return [] }

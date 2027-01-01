@@ -1,7 +1,7 @@
 import Testing
 import ZivletNotchCore
 
-@Suite("Island machine: hover intent and grace (design/19 §4.4)")
+@Suite("Island machine: hover intent and grace")
 struct IslandMachineHoverTests {
     let t0 = Duration.seconds(100)
 

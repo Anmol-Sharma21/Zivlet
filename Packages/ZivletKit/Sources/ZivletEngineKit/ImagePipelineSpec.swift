@@ -18,15 +18,15 @@ public enum ImageOutputKind: String, Sendable, Codable {
 }
 
 /// What happens to colour: the source profile kept (default), or pixels converted to 8-bit sRGB with the source
-/// profile dropped (the Web setting, 03b §6.3).
+/// profile dropped (the Web setting).
 public enum ImageColour: String, Sendable, Codable {
     case keep, convertToSRGB
 }
 
-/// One ImageIO / Quartz pass (03b §6.1–6.2): which frames of `source` to write, as which type, with which settings.
+/// One ImageIO / Quartz pass: which frames of `source` to write, as which type, with which settings.
 /// `expectedSize` is the displayed size (EXIF orientation applied) that verification compares against. `webp` set
-/// means libwebp writes the frames instead of ImageIO (D-M4-8); `svg` set means the source is an SVG rendered by
-/// zivlet-svg instead of decoded by ImageIO (D-M4-6).
+/// means libwebp writes the frames instead of ImageIO; `svg` set means the source is an SVG rendered by
+/// zivlet-svg instead of decoded by ImageIO.
 /// Invariant: at least one frame, frame indices non-negative, quality (when set) in 0...1.
 public struct ImagePipelineSpec: Sendable, Codable, Equatable {
     public let source: URL
@@ -40,7 +40,7 @@ public struct ImagePipelineSpec: Sendable, Codable, Equatable {
     public let webp: WebPOptions?
     public let svg: SVGRasterOptions?
     public let colour: ImageColour
-    /// Frames are decoded as standard range (an HDR gain-map source, 03b §6.3).
+    /// Frames are decoded as standard range (an HDR gain-map source).
     public let decodeToSDR: Bool
 
     public init(

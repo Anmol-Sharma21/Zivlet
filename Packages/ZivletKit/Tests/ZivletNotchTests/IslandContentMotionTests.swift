@@ -4,7 +4,7 @@ import ZivletNotchCore
 
 @testable import ZivletNotch
 
-@Suite("Island content motion (19b D-NL13, §3.4)")
+@Suite("Island content motion")
 @MainActor
 struct IslandContentMotionTests {
     @Test func contentEntersWithScaleAndFadeAndLeavesWithFade() {

@@ -7,7 +7,7 @@ import ZivletWheelCore
 @testable import ZivletWheel
 
 /// FR-26: the highlighted petal's label against the pixels actually painted around it, not the flat base colour.
-@Suite("Hot-petal label contrast (FR-26)")
+@Suite("Hot-petal label contrast")
 @MainActor
 struct LabelContrastTests {
     /// System accent colours (sRGB): blue, the fixture blue, purple, pink, orange, yellow, green, graphite, red, and
@@ -38,7 +38,7 @@ struct LabelContrastTests {
         #expect(worst >= 4.5, "\(accent): \(worst)")
     }
 
-    /// Only an accent that needs it loses some of the light → dark gradient (03a §2.7 stops otherwise).
+    /// Only an accent that needs it loses some of the light → dark gradient.
     @Test func aLegibleAccentKeepsTheFullGradient() {
         let orange = AccentPalette(base: RGB(r: 1, g: 0.58, b: 0))
         #expect(orange.strength == 1 && orange.paintedLight == orange.light && orange.paintedDark == orange.dark)

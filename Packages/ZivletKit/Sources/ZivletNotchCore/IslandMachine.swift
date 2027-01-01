@@ -1,4 +1,4 @@
-/// The island's state machine (design/19 §4.1–§4.2, §5.1, §5.4). A pure value: `handling` returns the next machine and
+/// The island's state machine. A pure value: `handling` returns the next machine and
 /// the effects for the host. It knows surfaces, hover, holds, keyboard, wheel suppression and one deadline, but not
 /// jobs. It reads no clock: every event carries `now`, and the host turns a `schedule` into one sleep.
 public struct IslandMachine: Sendable, Equatable {
@@ -37,7 +37,7 @@ public struct IslandMachine: Sendable, Equatable {
 
     /// The pointer counts while it rests on the island or inside it; the grace after it leaves does not. The keyboard
     /// counts too: a card opened by the menu command, the accessibility action or a click keeps the client's lingers
-    /// paused until it gives the keyboard back, so a keyboard-only person has time to reach its buttons (D-N12).
+    /// paused until it gives the keyboard back, so a keyboard-only person has time to reach its buttons.
     public var isHeld: Bool { isPointerHolding || isAccessibilityFocused || isDragging || isKeyed }
 
     /// The pending deadline, if any (intent or grace).
@@ -103,7 +103,7 @@ public struct IslandMachine: Sendable, Equatable {
         show(newRequest.resting, into: &effects)
     }
 
-    /// A drop target shows at once, over an open card too (D-M5b-7): the drag is happening now. Hover, a pending
+    /// A drop target shows at once, over an open card too: the drag is happening now. Hover, a pending
     /// deadline and a pin end with it; the keyboard goes back.
     private mutating func showDropTarget(_ newRequest: IslandRequest, into effects: inout EffectList) {
         request = newRequest
@@ -120,7 +120,7 @@ public struct IslandMachine: Sendable, Equatable {
     }
 
     /// A move to a smaller surface while keyed also gives the keyboard back: the card it was typed into is gone
-    /// (design/19 §5.4), so keystrokes go to the person's app again.
+    ///, so keystrokes go to the person's app again.
     mutating func show(_ target: IslandSurface, into effects: inout EffectList) {
         if isKeyed, target != .expanded, target != surface {
             isKeyed = false

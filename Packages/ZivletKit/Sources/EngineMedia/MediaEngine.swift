@@ -46,7 +46,7 @@ struct MediaToolbox: Sendable {
     }
 }
 
-/// Audio, video and GIF conversions through ffmpeg (P1-23): ffprobe → `MediaInfo` → pure planner → ffmpeg with
+/// Audio, video and GIF conversions through ffmpeg: ffprobe → `MediaInfo` → pure planner → ffmpeg with
 /// `-progress pipe:1` → ffprobe verification of the staged file.
 public struct MediaEngine: Engine {
     static let logger = Logger(subsystem: "app.zivlet.Zivlet", category: "media")
@@ -213,7 +213,7 @@ extension MediaEngine {
     }
 
     /// The pass reads its `-i` inputs and writes only into the job's private staging folder, which also holds any
-    /// file an earlier pass wrote (D-M4-19).
+    /// file an earlier pass wrote.
     static func sandbox(_ stage: FFmpegStage, staged: URL) -> HelperSandbox {
         let inputs = zip(stage.argv, stage.argv.dropFirst()).filter { $0.0 == "-i" }.map { _, value in
             URL(filePath: value.hasPrefix("file:") ? String(value.dropFirst("file:".count)) : value)
@@ -221,7 +221,7 @@ extension MediaEngine {
         return HelperSandbox(reads: inputs, writes: [staged.deletingLastPathComponent()])
     }
 
-    /// Filters that hold all output until the input has been read (03b §5.6: `palettegen` for GIF).
+    /// Filters that hold all output until the input has been read (`palettegen` for GIF).
     static let wholeInputFilters: Set<String> = ["palettegen"]
 
     /// Such a pass may decode the whole input before its first `out_time`, so it gets the input's duration (decoding

@@ -1,4 +1,4 @@
-/// What can happen to the Drop Box panel (P2-55 §9.1, 17e §2.3, 19c §4.1). The controller turns clicks, keys,
+/// What can happen to the Drop Box panel. The controller turns clicks, keys,
 /// drags and action progress into these; `BoxPresentation.handling(_:)` decides what the panel shows next.
 public enum BoxPresentationEvent: Sendable, Equatable {
     /// The menu command, the BOX slice, shake or the tray asked for the box.
@@ -20,7 +20,7 @@ public enum BoxPresentationEvent: Sendable, Equatable {
     case busyStarted(verb: String)
     case progress(Double)
     case busyEnded
-    /// Move to Trash of more than one item, or Clear, asks first (19c D-BL9).
+    /// Move to Trash of more than one item, or Clear, asks first.
     case confirmRequested(ConfirmKind)
     /// The person answered the inline confirmation: true runs the action.
     case confirmAnswered(Bool)
@@ -28,7 +28,7 @@ public enum BoxPresentationEvent: Sendable, Equatable {
     case itemsChanged(count: Int, missing: Int)
 }
 
-/// What the inline confirmation asks about (19c §4.1 Confirm).
+/// What the inline confirmation asks about.
 public enum ConfirmKind: Sendable, Equatable {
     case trash(count: Int)
     case clear
@@ -42,7 +42,7 @@ public enum BoxPresentationEffect: Sendable, Equatable {
     case present
     /// Order the panel out; the box itself stays.
     case dismiss
-    /// The base or the dock edge changed: save them, so a relaunch restores the panel (P2-55 §9.5).
+    /// The base or the dock edge changed: save them, so a relaunch restores the panel.
     case persist
     /// The person agreed: run the action.
     case confirmed(ConfirmKind)

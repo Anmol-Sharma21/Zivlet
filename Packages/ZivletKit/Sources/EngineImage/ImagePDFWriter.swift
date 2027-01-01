@@ -4,7 +4,7 @@ import ImageIO
 import ZivletCore
 import ZivletEngineKit
 
-/// Images → PDF with Quartz (03b §6.2, P1-10): one page per frame, sized to the displayed image at its DPI. A JPEG
+/// Images → PDF with Quartz: one page per frame, sized to the displayed image at its DPI. A JPEG
 /// in RGB or grey is embedded as its own bytes (DCT, no re-encode, no decode in Zivlet); other frames are decoded
 /// at full size without orientation. Either way the orientation is applied once, by the page transform.
 enum ImagePDFWriter {
@@ -34,7 +34,7 @@ enum ImagePDFWriter {
         guard ImageWriteFailure.isWritten(staged) else { throw ImageWriteFailure.error(at: staged) }
     }
 
-    /// One page of `page` points holding `image` scaled to fill it (an SVG's picture, D-M4-6).
+    /// One page of `page` points holding `image` scaled to fill it (an SVG's picture).
     static func writePicture(_ image: CGImage, page: PixelSize, to staged: URL) throws(JobError) {
         try StagedFile.check(staged)
         guard let context = CGContext(staged as CFURL, mediaBox: nil, nil) else {

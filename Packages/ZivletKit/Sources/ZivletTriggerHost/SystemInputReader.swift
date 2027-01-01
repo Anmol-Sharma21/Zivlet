@@ -2,7 +2,7 @@ import AppKit
 import ZivletCore
 import ZivletTrigger
 
-/// Real OS reads for one sample (03a §1.2). Every read is permission-free: modifier flags, button state, the drag
+/// Real OS reads for one sample. Every read is permission-free: modifier flags, button state, the drag
 /// pasteboard's change count and type list, and the global mouse location. No key codes, no URL reads.
 public final class SystemInputReader: InputReading {
     /// File URLs plus every file-promise type (Mail, Photos, browsers).

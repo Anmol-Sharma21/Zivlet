@@ -1,7 +1,7 @@
 import Foundation
 import ZivletCore
 
-/// Wheel constants in points (03a §2.2) and pure angle maths (03a §2.3).
+/// Wheel constants in points and pure angle maths.
 public struct WheelGeometry: Sendable, Equatable {
     public static let standard = WheelGeometry()
 

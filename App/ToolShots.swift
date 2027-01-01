@@ -8,7 +8,7 @@
     import ZivletUI
     import os
 
-    /// DEBUG `-ZivletToolStates <state>` (plan 20g F3, exit row V11): one M7 state on screen with made-up content in
+    /// DEBUG `-ZivletToolStates <state>`: one M7 state on screen with made-up content in
     /// Zivlet's own words, for `Scripts/demo-tool-states.sh`. `qrResults` is Read QR's results window at the main
     /// screen's centre (three codes from two files, one web link with Open, one other link); the four card states are
     /// a finished LOCK · UNLOCK batch on the island with `-ZivletHUDPlacement notch` (its card opened after a second),

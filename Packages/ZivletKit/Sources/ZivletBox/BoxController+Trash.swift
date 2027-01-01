@@ -4,7 +4,7 @@ import ZivletCore
 import ZivletRuntime
 import ZivletShelfCore
 
-/// Move to Trash (P2-142, G-M5b-8, G-M5b-9): the files go to the Trash off the main thread, with the busy overlay and
+/// Move to Trash (G-M5b-8, G-M5b-9): the files go to the Trash off the main thread, with the busy overlay and
 /// Cancel when there is more than one; the box then drops the items that went, judged against the box as it is now
 /// (an item removed meanwhile stays removed), and the batch can be undone.
 extension BoxController {

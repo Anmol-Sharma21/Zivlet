@@ -1,7 +1,7 @@
 import Darwin
 import Foundation
 
-/// One item a Move put elsewhere: where it was, where it is, and its stamp right after the move (03a §4.7).
+/// One item a Move put elsewhere: where it was, where it is, and its stamp right after the move.
 public struct UndoMove: Sendable, Equatable, Codable {
     public let original: URL
     public let moved: URL

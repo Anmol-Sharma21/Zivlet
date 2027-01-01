@@ -1,4 +1,4 @@
-/// Whether a PDF text layer can be used as it is (17a §3.8): at least 20 printable characters and fewer than 5 %
+/// Whether a PDF text layer can be used as it is: at least 20 printable characters and fewer than 5 %
 /// replacement characters (U+FFFD), which mark glyphs the PDF could not map to text.
 public enum UsableText {
     public static let minimumPrintable = 20

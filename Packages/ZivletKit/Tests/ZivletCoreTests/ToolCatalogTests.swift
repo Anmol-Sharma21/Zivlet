@@ -2,7 +2,7 @@ import Testing
 
 @testable import ZivletCore
 
-@Suite("Tools and actions catalog (P0-14, 03a §2.6)")
+@Suite("Tools and actions catalog")
 struct ToolCatalogTests {
     let tools = ToolCatalog.standard
 
@@ -19,7 +19,7 @@ struct ToolCatalogTests {
         #expect(tools.specs.suffix(2).map(\.wheelLabel) == ["READ QR", "COPY TEXT"])
     }
 
-    /// P2-104: an instant slice for one or many images and PDFs, writing `<name> Text.txt` with ⌥.
+    /// an instant slice for one or many images and PDFs, writing `<name> Text.txt` with ⌥.
     @Test func copyTextIsAnInstantMultiFileToolForImagesAndPDFs() {
         let spec = tools.spec(.copyText)
         #expect(spec.wheelLabel == "COPY TEXT" && spec.symbolName == "text.viewfinder")
@@ -27,7 +27,7 @@ struct ToolCatalogTests {
         #expect(spec.accepts == [.jpg, .png, .webp, .heic, .tiff, .avif, .bmp, .dng, .gif, .pdf])
     }
 
-    /// P2-106, D-M7-19: one LOCK · UNLOCK slot (17 §8.1's `tools.protect`), a window tool for one or many PDFs. The
+    /// one LOCK · UNLOCK slot, a window tool for one or many PDFs. The
     /// label is fixed in M7; P2-114 refines it later without moving the slot.
     @Test func protectIsOneEditorSlotForPDFs() {
         let spec = tools.spec(.protect)
@@ -115,7 +115,7 @@ struct ToolCatalogTests {
         #expect(ActionID.allCases.map(\.wheelLabel) == ["AIRDROP", "BOX", "COPY", "MOVE", "COPY PATH", "TERMINAL"])
     }
 
-    /// The Drop Box replaces Float (P2-55 §9.5, OWN-APP-1): the stored raw value stays, the slice says BOX.
+    /// The Drop Box replaces Float: the stored raw value stays, the slice says BOX.
     @Test func theBoxSliceKeepsFloatsRawValue() {
         #expect(ActionID.pinFloating.rawValue == "pinFloating" && ActionID.pinFloating.symbolName == "tray.full")
     }

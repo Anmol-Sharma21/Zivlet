@@ -3,7 +3,7 @@ import Testing
 
 @testable import ZivletShelfCore
 
-@Suite("Auto-clear plans and the storage warning (P2-141, OWN-APP-3)")
+@Suite("Auto-clear plans and the storage warning")
 struct AutoClearTests {
     @Test func offClearsNothing() throws {
         let shelf = try ShelfFixtures.shelf(names: ["a"])

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Vendor outputs for a CI job (P0-37): restore the packed tarball for the current cache key from the runner's cache
+# Vendor outputs for a CI job: restore the packed tarball for the current cache key from the runner's cache
 # directory when it is there, otherwise build what is missing (make vendor). Only a push or scheduled run on main
 # stores its packed result for the next job: pull requests read the cache but never write it, so their code cannot
 # put outputs under main's key. Every restore goes through unpack.sh, which re-verifies what it restores.

@@ -11,7 +11,7 @@ public protocol BarcodeDetecting: Sendable {
 }
 
 /// The real request (macOS 26 Swift API) with every symbology it reports as supported on this Mac, not a fixed list.
-/// A code whose payload is not text is skipped. Run only in the worker (D-M6-8).
+/// A code whose payload is not text is skipped. Run only in the worker.
 public struct VisionBarcodeDetector: BarcodeDetecting {
     public init() {}
 
@@ -26,7 +26,7 @@ public struct VisionBarcodeDetector: BarcodeDetecting {
     }
 }
 
-/// Read QR (P2-51, plan 20b A7): the codes of one image or PDF. Images use Copy Text's decode limits
+/// Read QR: the codes of one image or PDF. Images use Copy Text's decode limits
 /// (`ImageTextSource`); PDF pages are drawn at 200 DPI under the page renderer's caps. A locked PDF is refused
 /// before any page is drawn; more pages than the limit too. Cancellation is checked before each page.
 public struct CodeReader: Sendable {
@@ -43,7 +43,7 @@ public struct CodeReader: Sendable {
         self.maximumPixels = maximumPixels
     }
 
-    /// `password` opens a locked PDF (P2-107); rendering pages needs no permission bit.
+    /// `password` opens a locked PDF; rendering pages needs no permission bit.
     public func read(_ url: URL, pageLimit: Int = PDFTextSource.pageLimit, password: JobSecret? = nil)
         async throws(CodeError) -> [FoundCode]
     {

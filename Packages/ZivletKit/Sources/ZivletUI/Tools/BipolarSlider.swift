@@ -1,7 +1,7 @@
 import SwiftUI
 import ZivletNotch
 
-/// A slider whose track fills from the centre (P2-30, plan 20b A3, D-M7-11): a white fill at full opacity over the
+/// A slider whose track fills from the centre: a white fill at full opacity over the
 /// island's track ink, a centre tick and a round thumb. Drag or click to set it; ↑ → and ↓ ← step by 0.05 (⌥ 0.01),
 /// Home goes back to neutral. VoiceOver reads the label and the tool's own words for the value, and adjusts it with
 /// the same steps. Its first users are the 2B tools (Trim, Speed, Normalize, Edit).

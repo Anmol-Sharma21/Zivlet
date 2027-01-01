@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Signature gate (P1-52, 11 §7.3). Every Mach-O in the app must pass `codesign --verify --strict` and carry the
+# Signature gate. Every Mach-O in the app must pass `codesign --verify --strict` and carry the
 # hardened runtime flag. With --require-developer-id, every file must also have the same Team ID and a secure
 # timestamp, the app must keep library validation on, and Gatekeeper (`spctl`) must accept the app (that needs
-# notarization, owner step O-1). Without the flag an ad-hoc signed app is reported, not failed (05 §8 fallback).
+# notarization, owner step O-1). Without the flag an ad-hoc signed app is reported, not failed.
 # Usage: Scripts/verify-signatures.sh <Zivlet.app> [--require-developer-id]
 set -euo pipefail
 APP=${1:?usage: verify-signatures.sh <app> [--require-developer-id]}

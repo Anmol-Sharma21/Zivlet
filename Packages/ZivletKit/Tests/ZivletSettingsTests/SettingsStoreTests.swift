@@ -12,10 +12,10 @@ func freshDefaults() throws -> UserDefaults {
     return defaults
 }
 
-@Suite("Settings store: defaults, validation, migration (D1, 03b §8.1)")
+@Suite("Settings store: defaults, validation, migration (D1)")
 @MainActor
 struct SettingsStoreTests {
-    /// Copy Diagnostics (P1-48) shows the settings as JSON with plain slashes, so redaction can find the paths.
+    /// Copy Diagnostics shows the settings as JSON with plain slashes, so redaction can find the paths.
     @Test func diagnosticsJSONHasEveryGroupAndPlainSlashes() throws {
         let json = Settings.defaults.with(\.output.fallbackFolder, "/Users/someone/Exports").diagnosticsJSON
         for group in ["trigger", "feedback", "output", "actions", "updates", "onboarding"] {

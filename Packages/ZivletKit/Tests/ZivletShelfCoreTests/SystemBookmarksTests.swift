@@ -4,7 +4,7 @@ import Testing
 
 @testable import ZivletShelfCore
 
-@Suite("System bookmarks on real files (D-M5b-2)", .serialized)
+@Suite("System bookmarks on real files", .serialized)
 struct SystemBookmarksTests {
     let bookmarks = SystemBookmarks()
     let mounted: @Sendable (String) -> Bool = { _ in true }

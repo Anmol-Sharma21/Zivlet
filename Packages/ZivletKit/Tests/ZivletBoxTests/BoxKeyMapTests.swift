@@ -3,7 +3,7 @@ import Testing
 
 @testable import ZivletBox
 
-@Suite("Box keys (17e §2.3, only while the panel is key)")
+@Suite("Box keys (only while the panel is key)")
 struct BoxKeyMapTests {
     /// One row per line of 17e §2.3's keyboard table.
     @Test(arguments: [

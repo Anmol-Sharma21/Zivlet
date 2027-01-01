@@ -1,7 +1,7 @@
 import Foundation
 import os
 
-/// Loads, validates, persists and publishes `Settings` (03b §8.1). One JSON blob per group in `UserDefaults` under
+/// Loads, validates, persists and publishes `Settings`. One JSON blob per group in `UserDefaults` under
 /// `settings.<group>.v1`. A stored group that is unreadable or invalid is replaced by its default, with one error
 /// line naming the group (never its value). An update that makes a group invalid keeps that group as it was.
 @MainActor

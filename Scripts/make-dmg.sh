@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Disk image for a release (P1-53): build/release/Zivlet-<version>.dmg, an APFS ULMO image named "Zivlet <version>"
+# Disk image for a release: build/release/Zivlet-<version>.dmg, an APFS ULMO image named "Zivlet <version>"
 # holding Zivlet.app and a link to /Applications. No third-party DMG tool and no background artwork. With
 # --identity the image itself is signed (the release workflow passes the Developer ID; notarize.sh follows). Always
 # verified with `hdiutil verify`.

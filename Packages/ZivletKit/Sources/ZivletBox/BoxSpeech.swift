@@ -2,7 +2,7 @@ import Foundation
 import ZivletActions
 import ZivletShelfCore
 
-/// What VoiceOver says for the box (19c §5, §6): items with their size and folder, or why they cannot be used; the
+/// What VoiceOver says for the box: items with their size and folder, or why they cannot be used; the
 /// header with the unit spelled out. Pure.
 nonisolated public enum BoxSpeech {
     public static func item(_ name: String, bytes: Int64?, status: ItemStatus?) -> String {

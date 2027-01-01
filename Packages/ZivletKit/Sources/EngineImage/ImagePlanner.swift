@@ -2,7 +2,7 @@ import Foundation
 import ZivletCore
 import ZivletEngineKit
 
-/// Header facts about a source image (read without decoding pixels, 03b §6.1).
+/// Header facts about a source image (read without decoding pixels).
 public struct ImageProbe: Sendable, Equatable {
     public let typeIdentifier: String
     public let frameCount: Int
@@ -63,9 +63,9 @@ public struct ImageOptions: Sendable, Equatable {
     }
 }
 
-/// Pure plan builder for raster → raster and raster → PDF (P1-08, P1-10; 03b §6.2).
+/// Pure plan builder for raster → raster and raster → PDF.
 public enum ImagePlanner {
-    /// 10 §8.9: decode cap.
+    /// decode cap.
     public static let maxPixels = 200_000_000
     /// All frames of one job (TIFF pages into one PDF): five full-size frames.
     public static let maxPixelsPerJob = 1_000_000_000
@@ -73,7 +73,7 @@ public enum ImagePlanner {
     static let lossy: Set<FormatID> = [.jpg, .heic, .avif]
     static let opaqueTargets: Set<FormatID> = [.jpg, .bmp]
 
-    /// Compact / Balanced / High for JPEG, HEIC and AVIF (03b §6.2).
+    /// Compact / Balanced / High for JPEG, HEIC and AVIF.
     public static func quality(_ tier: QualityTier) -> Double {
         switch tier {
         case .small: 0.65
@@ -130,8 +130,8 @@ public enum ImagePlanner {
     }
 }
 
-/// Route gate for images (03a §3.5): SVG is read by the linked zivlet-svg (D-M4-6), WebP written by the linked
-/// libwebp (D-M4-8) and PDF by Quartz; every other raster target needs ImageIO to list its type as writable.
+/// Route gate for images: SVG is read by the linked zivlet-svg, WebP written by the linked
+/// libwebp and PDF by Quartz; every other raster target needs ImageIO to list its type as writable.
 public enum ImageRoutes {
     public static func missing(
         source: FormatID, target: FormatID, writableTypes: Set<String>, registry: FormatRegistry = .standard

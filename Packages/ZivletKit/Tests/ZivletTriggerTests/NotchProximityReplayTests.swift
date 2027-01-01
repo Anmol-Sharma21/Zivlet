@@ -6,9 +6,9 @@ import ZivletCore
 
 @testable import ZivletTrigger
 
-/// NB5's replay (P2-197). The synthetic sets check the provisional rule on made-up drags only; the P2-197 bar is
+/// NB5's replay. The synthetic sets check the provisional rule on made-up drags only; the P2-197 bar is
 /// judged on the owner's recordings (`make drag-replay TRACES=<folder>`, OS-M5b-1) and is not claimed here.
-@Suite("Notch proximity replay (P2-197, NB5)")
+@Suite("Notch proximity replay (NB5)")
 struct NotchProximityReplayTests {
     static let seeds: [UInt64] = [1, 2, 3, 4, 5]
 

@@ -13,7 +13,7 @@ public struct FFmpegStage: Sendable, Codable, Equatable {
     }
 }
 
-/// One step of a plan (02 §7.3). Executors: ffmpeg, the ImageIO pipeline and qpdf in the worker (P2-13).
+/// One step of a plan. Executors: ffmpeg, the ImageIO pipeline and qpdf in the worker.
 public enum Stage: Sendable, Codable, Equatable {
     case ffmpeg(FFmpegStage)
     case image(ImagePipelineSpec)
@@ -39,15 +39,15 @@ public enum Stage: Sendable, Codable, Equatable {
 }
 
 /// Something the result card tells the user about the output (10 §4.2: "Animation flattened to first frame").
-/// `svgRasterizedInPDF`: an SVG became a PDF page holding a picture of it, not vector art (D-M4-6). `longGIF`: a
-/// video longer than a minute became a GIF, which is large (03b §5.6); never a refusal. `hdrToneMapped`: an HDR
+/// `svgRasterizedInPDF`: an SVG became a PDF page holding a picture of it, not vector art. `longGIF`: a
+/// video longer than a minute became a GIF, which is large; never a refusal. `hdrToneMapped`: an HDR
 /// gain-map picture was saved in standard range. `passwordNotForPreview`: see the case.
 public enum PlanNote: Sendable, Codable, Hashable {
     case alphaFlattened, firstFrameOnly, svgRasterizedInPDF, hdrToneMapped
     case longGIF(seconds: Int)
     /// The content was another format than the extension said; it was converted as this one (G-8).
     case sniffed(FormatID)
-    /// A PDF locked with a password PDFKit, and so Preview on this Mac, cannot use (OWN-PDF-1); qpdf and other readers
+    /// A PDF locked with a password PDFKit, and so Preview on this Mac, cannot use; qpdf and other readers
     /// can. Planned for a password that is not ASCII, taken back when PDFKit opens the output after all.
     case passwordNotForPreview
 }
@@ -56,7 +56,7 @@ public enum PlanError: Error, Equatable, Sendable {
     case noStages, countMismatch, badWeights, noFrames, badQuality, badMethod, badScale
 }
 
-/// A pure, Codable plan (02 §7.3, ADR-06): stages with progress weights and one scheduler lane each, the output
+/// A pure, Codable plan (ADR-06): stages with progress weights and one scheduler lane each, the output
 /// format and the hidden staged file it writes. Invariant: at least one stage; stages, weights and lanes line up;
 /// weights are finite, positive and sum to 1.
 public struct ExecutionPlan: Sendable, Codable, Equatable {

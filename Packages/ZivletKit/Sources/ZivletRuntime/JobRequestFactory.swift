@@ -24,9 +24,9 @@ public struct RequestPlan: Sendable, Equatable {
     }
 }
 
-/// Dropped URLs → validated job requests (P1-33, 03a §4.3 location rule). The boundary check for drops: each URL
+/// Dropped URLs → validated job requests. The boundary check for drops: each URL
 /// must be a regular local file (not a symlink, FIFO or folder) with a known extension, a catalog pair to `target`
-/// and content that agrees (03a §3.2). Outputs go beside the
+/// and content that agrees. Outputs go beside the
 /// original, or into `fallbackFolder` (Downloads) when that folder is not writable (01-prd FR-17). A chosen
 /// fallback folder that is gone or read-only now (an unplugged drive) gives way to `downloads`; settings keep it.
 public struct JobRequestFactory: Sendable {
@@ -81,7 +81,7 @@ public struct JobRequestFactory: Sendable {
         }
     }
 
-    /// LOCK · UNLOCK's requests (plan 20f E2): a regular PDF file, whose content says PDF, within the size limit.
+    /// LOCK · UNLOCK's requests: a regular PDF file, whose content says PDF, within the size limit.
     public func protectRequests(for urls: [URL], spec: ProtectSpec) -> RequestPlan {
         var requests: [JobRequest] = []
         var rejections: [RequestRejection] = []

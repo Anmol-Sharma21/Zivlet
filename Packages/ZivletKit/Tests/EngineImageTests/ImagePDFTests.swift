@@ -7,7 +7,7 @@ import ZivletEngineKit
 
 @testable import EngineImage
 
-/// Images → PDF (03b §6.2, P1-10): JPEG bytes embedded unchanged, page = image size at its DPI (72 if absent),
+/// Images → PDF: JPEG bytes embedded unchanged, page = image size at its DPI (72 if absent),
 /// orientation applied once; a write that fails is not blamed on the input.
 @Suite("Images into PDF: JPEG passthrough, DPI page size, orientation, write failures")
 struct ImagePDFTests {

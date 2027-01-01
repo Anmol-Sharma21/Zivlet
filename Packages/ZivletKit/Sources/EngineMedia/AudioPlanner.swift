@@ -1,7 +1,7 @@
 import ZivletCore
 import ZivletEngineKit
 
-/// Audio targets from any audio source or the primary audio of a video (03b §5.4).
+/// Audio targets from any audio source or the primary audio of a video.
 enum AudioPlanner {
     static func plan(_ r: MediaPlanRequest) throws(MediaPlanError) -> FFmpegPlan {
         guard let audio = r.info.primaryAudio else { throw .noAudioTrack }

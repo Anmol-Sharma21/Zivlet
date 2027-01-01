@@ -3,7 +3,7 @@ import Testing
 
 @testable import ZivletSettings
 
-@Suite("HUD placement setting (OWN-HUD-1, design/19 §6)")
+@Suite("HUD placement setting")
 @MainActor
 struct HUDPlacementTests {
     // Each test uses `freshDefaults()` from SettingsStoreTests: a private suite, never `.standard`.

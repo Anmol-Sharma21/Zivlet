@@ -6,7 +6,7 @@ import ZivletWheelCore
 
 @testable import ZivletWheel
 
-@Suite("Petal shapes and wheel rendering (P0-42, 03a §2.2)")
+@Suite("Petal shapes and wheel rendering")
 struct WheelViewTests {
     let geometry = WheelGeometry.standard
     let rect = CGRect(x: 0, y: 0, width: 372, height: 372)

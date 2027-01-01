@@ -4,7 +4,7 @@ import Testing
 
 @testable import ZivletShelfCore
 
-@Suite("Box store (P2-141: boxes.json 0600, atomic, schema-versioned)")
+@Suite("Box store (boxes.json 0600, atomic, schema-versioned)")
 struct BoxStoreTests {
     private func mode(_ url: URL) throws -> Int? {
         try FileManager.default.attributesOfItem(atPath: url.path)[.posixPermissions] as? Int

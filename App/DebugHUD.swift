@@ -1,7 +1,7 @@
 #if DEBUG
     import AppKit
 
-    /// Dev drop logger surface (05 P0-43): a small non-activating panel at the bottom-right of the main screen that
+    /// Dev drop logger surface: a small non-activating panel at the bottom-right of the main screen that
     /// shows the last selection for 4 s. Debug builds only; Release just logs.
     final class DebugHUD {
         private static let size = NSSize(width: 360, height: 44)

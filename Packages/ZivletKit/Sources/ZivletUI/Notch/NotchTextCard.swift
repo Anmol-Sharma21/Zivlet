@@ -2,7 +2,7 @@ import SwiftUI
 import ZivletActions
 import ZivletNotch
 
-/// The island's text card (P2-104, 19b look): the saved glyph and "Text copied", up to three preview lines and the
+/// The island's text card: the saved glyph and "Text copied", up to three preview lines and the
 /// count line in the island's secondary ink, and the three buttons as island icon buttons.
 struct NotchTextCard: View {
     /// NFR-14: white at 0.8 over the black island.

@@ -3,7 +3,7 @@ import Testing
 
 @testable import ZivletShelfCore
 
-@Suite("Shelf library (OWN-APP-1, D-M5b-18)")
+@Suite("Shelf library")
 struct ShelfLibraryTests {
     @Test func theFirstDropMakesABoxNamedBox() throws {
         let (lib, report) = try ShelfLibrary().adding([ShelfFixtures.item("a")], to: .current, now: .t0)

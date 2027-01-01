@@ -2,7 +2,7 @@ import Foundation
 import ZivletCore
 import ZivletEngineKit
 
-/// Which frames a plan writes and as which type (03b §6.2, G-5): every page of a TIFF into a PDF; every frame of an
+/// Which frames a plan writes and as which type (G-5): every page of a TIFF into a PDF; every frame of an
 /// APNG or HEIC sequence into PNG (APNG), HEIC (a HEIC sequence, when ImageIO can write `public.heics`) or WebP;
 /// otherwise the first frame. Pure.
 extension ImagePlanner {

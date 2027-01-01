@@ -2,7 +2,7 @@ import AppKit
 import SwiftUI
 import ZivletCore
 
-/// Pages 2 and 3: the real trigger and wheel, tried on a sample file (03b §8.2).
+/// Pages 2 and 3: the real trigger and wheel, tried on a sample file.
 struct PracticePage: View {
     let model: OnboardingModel
     let modes: [WheelMode]

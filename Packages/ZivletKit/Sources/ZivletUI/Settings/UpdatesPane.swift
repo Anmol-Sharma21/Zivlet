@@ -2,8 +2,8 @@ import SwiftUI
 import ZivletEngineKit
 import ZivletSettings
 
-/// Updates (03b §8.1, 14 §6): Sparkle's two switches, Check Now and the channel. Until the feed and key exist the
-/// updater does not run (D-M4-11), so Check Now is disabled and says why.
+/// Updates: Sparkle's two switches, Check Now and the channel. Until the feed and key exist the
+/// updater does not run, so Check Now is disabled and says why.
 struct UpdatesPane: View {
     let model: SettingsModel
 

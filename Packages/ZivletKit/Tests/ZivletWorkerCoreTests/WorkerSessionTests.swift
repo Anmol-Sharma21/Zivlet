@@ -9,7 +9,7 @@ import ZivletIPC
 
 /// A retry after a broken session reuses its job id on a new session to the same worker, so the old session's end and
 /// its cancels must not reach it (G-M6-21).
-@Suite("Steps belong to the session that sent them (P2-01, G-M6-21)")
+@Suite("Steps belong to the session that sent them (G-M6-21)")
 struct WorkerSessionTests {
     @Test func endingASessionStopsOnlyItsOwnSteps() async throws {
         let rig = try WorkerRig()

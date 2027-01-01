@@ -13,8 +13,8 @@ extension SliceBuilder {
         return mixedFamilies(formats, families: families, caps)
     }
 
-    /// First format's targets that every other format can also produce, in that order (03a §2.6), and that an engine
-    /// here can make from each of them (plan 20f E11).
+    /// First format's targets that every other format can also produce, in that order, and that an engine
+    /// here can make from each of them.
     private func sameFamily(_ formats: [FormatID], _ caps: CapabilitySnapshot) -> WheelContent {
         let shared = sharedTargets(formats)
         let available = shared.filter { target in
@@ -25,7 +25,7 @@ extension SliceBuilder {
         return .empty(formats.count == 1 ? .unsupportedFile : .noCommonFormat)
     }
 
-    /// Zivlet addition (03a §2.6, 06 P0-8): union grouped by family, badged "k of n", only if ≤ 12 slots.
+    /// Zivlet addition: union grouped by family, badged "k of n", only if ≤ 12 slots.
     private func mixedFamilies(
         _ formats: [FormatID], families: [FormatFamily],
         _ caps: CapabilitySnapshot

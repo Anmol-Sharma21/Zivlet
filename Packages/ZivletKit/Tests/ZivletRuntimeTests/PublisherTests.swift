@@ -51,7 +51,7 @@ struct Sandbox {
     }
 }
 
-@Suite("Publisher: hidden staging, exclusive rename, collisions, quarantine (P1-30, 03a §4.3)")
+@Suite("Publisher: hidden staging, exclusive rename, collisions, quarantine")
 struct PublisherTests {
     let publisher = Publisher()
 

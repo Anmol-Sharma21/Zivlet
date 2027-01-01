@@ -2,7 +2,7 @@ import CoreGraphics
 import Vision
 
 /// The real Vision requests (macOS 26 Swift API). Not covered by `make test`: a first call compiles a model for
-/// minutes (plan 18 §3.2), so these run in `make ocr-check` only (D-M6-13).
+/// minutes, so these run in `make ocr-check` only.
 public struct VisionFrameworkOCR: VisionOCR {
     public init() {}
 

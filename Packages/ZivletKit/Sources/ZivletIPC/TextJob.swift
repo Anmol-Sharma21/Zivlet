@@ -2,7 +2,7 @@ import EngineVision
 import Foundation
 import ZivletCore
 
-/// One Copy Text job for the worker (P2-104, plan 18d D8): the dropped files by absolute path (D-M6-4) and the
+/// One Copy Text job for the worker: the dropped files by absolute path and the
 /// ordered recognition languages. Its progress travels as `WorkerEvent.progress` under `id`; `cancel(id)` stops it.
 public struct TextJob: Codable, Sendable, Equatable {
     /// More files than this in one drop are refused at the boundary.

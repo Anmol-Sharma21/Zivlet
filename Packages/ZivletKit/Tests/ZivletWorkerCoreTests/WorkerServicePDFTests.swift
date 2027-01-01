@@ -9,9 +9,9 @@ import ZivletIPC
 
 @testable import ZivletWorkerCore
 
-/// qpdf runs only in the worker (plan 20d C5, D-M7-16): the worker's service hosts the PDF engine; a service without
+/// qpdf runs only in the worker: the worker's service hosts the PDF engine; a service without
 /// it, like the app's in-process engines, refuses a PDF plan.
-@Suite("The worker hosts the PDF engine (P2-13)")
+@Suite("The worker hosts the PDF engine")
 struct WorkerServicePDFTests {
     private func pdfPlan(_ rig: WorkerRig) throws -> (JobID, ExecutionPlan) {
         let id = JobID()

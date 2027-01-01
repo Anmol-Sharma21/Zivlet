@@ -7,7 +7,7 @@ import os
 
 @testable import ZivletIPC
 
-/// P2-102's policy (plan 20c B7, D-M7-14): a password leaves no trace in the log, the diagnostics, file names or
+/// P2-102's policy: a password leaves no trace in the log, the diagnostics, file names or
 /// contents, or the command line and environment of a child. Each probe is first shown to catch a planted leak. The
 /// password is random per run, so a match cannot be a coincidence. Lock, Unlock and Change through the worker join
 /// these tests with stream E (E4–E7); today they cover the password's type, its wire form and the log.

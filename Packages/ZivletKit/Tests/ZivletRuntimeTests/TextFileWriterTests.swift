@@ -6,7 +6,7 @@ import ZivletCore
 
 @testable import ZivletRuntime
 
-@Suite("Save as text (P2-104, plan 18d D10): UTF-8 without BOM, LF, published beside the input")
+@Suite("Save as text: UTF-8 without BOM, LF, published beside the input")
 struct TextFileWriterTests {
     let dir: TempDir
 

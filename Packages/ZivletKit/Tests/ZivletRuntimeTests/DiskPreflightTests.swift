@@ -12,7 +12,7 @@ struct FixedFreeSpace: FreeSpaceReading {
     func freeBytes(at folder: URL) -> Int64? { bytes }
 }
 
-@Suite("Disk preflight before a job starts (P1-13, 03a §4.2, 10 §8.6)")
+@Suite("Disk preflight before a job starts")
 struct DiskPreflightTests {
     static let megabyte: Int64 = 1_024 * 1_024
 

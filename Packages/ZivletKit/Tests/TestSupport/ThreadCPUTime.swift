@@ -1,6 +1,6 @@
 import Darwin
 
-/// CPU time of the calling thread (D-M7-4): what a piece of work costs on, say, the main thread, which a loaded
+/// CPU time of the calling thread: what a piece of work costs on, say, the main thread, which a loaded
 /// scheduler cannot inflate, since time spent waiting for a core is not counted.
 public enum ThreadCPUTime {
     /// The calling thread's CPU time spent in `work`.

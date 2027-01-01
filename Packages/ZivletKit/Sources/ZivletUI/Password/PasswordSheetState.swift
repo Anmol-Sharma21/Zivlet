@@ -3,7 +3,7 @@ import Observation
 import SwiftUI
 import ZivletCore
 
-/// The sheet's live state (P2-101, plan 20c B4): the model and the text in the fields. Typing re-judges the model and
+/// The sheet's live state: the model and the text in the fields. Typing re-judges the model and
 /// tells the window (`modelChanged`); Apply takes the text as `JobSecret`s and empties the fields at once, so the
 /// typed text lives only while the window is open (the `String`s themselves are freed, not zeroed: best effort,
 /// D-M7-14).
@@ -44,7 +44,7 @@ public final class PasswordSheetState {
         model.offersRestrictions && restrictions != .none ? restrictions : nil
     }
 
-    /// Printing, copying and editing; the first restriction makes the owner password (D-M7-20), which then stays the
+    /// Printing, copying and editing; the first restriction makes the owner password, which then stays the
     /// same for this sheet. A generator that fails leaves the restrictions off.
     public func setRestrictions(_ chosen: PDFRestrictions) {
         guard model.offersRestrictions else { return }
@@ -83,7 +83,7 @@ public final class PasswordSheetState {
         if let announcement = model.announcement { announce(announcement) }
     }
 
-    /// Unlock becomes Change in the same window (FR-96).
+    /// Unlock becomes Change in the same window.
     public func switchToChange() {
         clearFields()
         show(model.switchedToChange())

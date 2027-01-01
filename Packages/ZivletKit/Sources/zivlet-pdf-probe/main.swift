@@ -5,7 +5,7 @@ import ZivletCore
 import ZivletEngineKit
 
 // Runs the qpdf smoke calls in a process of their own, so a test can read its standard output and error and expect
-// both empty (plan 20d C4). A dev tool: not shipped, not gated. It never prints; the exit status names the step that
+// both empty. A dev tool: not shipped, not gated. It never prints; the exit status names the step that
 // failed. Usage: zivlet-pdf-probe <input.pdf> <empty folder> [memory ceiling in bytes], with three lines on standard
 // input (never in the arguments): the input's password (empty for none), then the new user and owner passwords of the
 // locked output. A ceiling runs the check as the worker runs one: a step past it stops this process with SIGKILL.

@@ -5,7 +5,7 @@ import ZivletCore
 
 @testable import EngineVision
 
-@Suite("Warm-up state (P2-103, D-M6-16): once per OS build and language set, never looping within a launch")
+@Suite("Warm-up state: once per OS build and language set, never looping within a launch")
 struct WarmupStateTests {
     let hindi = TextWarmupRecord(osBuild: "26A1", languages: ["hi-Deva", "en-Latn"])
 
@@ -60,7 +60,7 @@ struct WarmupStateTests {
     }
 }
 
-@Suite("Vision warm-up (D-M6-16): three sizes in the production configuration")
+@Suite("Vision warm-up: three sizes in the production configuration")
 struct VisionWarmupTests {
     @Test func threeImagesAreRecognisedWithTheLanguages() async throws {
         let recognizer = RecordingRecognizer()

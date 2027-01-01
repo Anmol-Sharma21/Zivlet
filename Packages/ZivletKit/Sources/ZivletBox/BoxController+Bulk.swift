@@ -3,9 +3,9 @@ import ZivletActions
 import ZivletShelfCore
 import os
 
-/// The bulk commands (P2-142, 17e §2.3 "Bulk actions"): each works on the selection, or on every item when nothing is
+/// The bulk commands: each works on the selection, or on every item when nothing is
 /// selected. Items that cannot be used now are left out and listed on the result card. Results go to `onResult`,
-/// which the app forwards to the action toast at the notch or near the drop (D-M5a-3).
+/// which the app forwards to the action toast at the notch or near the drop.
 extension BoxController {
     /// The selection's usable items (or every one), in the box's order, with what cannot take part. The bookmarks
     /// are the truth, not a status from an earlier show: each target is resolved again now (0.02 ms an item), and one

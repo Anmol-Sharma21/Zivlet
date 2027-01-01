@@ -2,8 +2,8 @@ import Foundation
 import ZivletCore
 import ZivletEngineKit
 
-/// Runs conversion jobs (P1-31, 03a §4.1–4.2, 4.6). Each job is its own task; a batch fails per file and keeps going.
-/// Lanes bound concurrency per kind of work. Cancel reports `.cancelled` at once (03a §4.6: visible ≤ 100 ms); the
+/// Runs conversion jobs. Each job is its own task; a batch fails per file and keeps going.
+/// Lanes bound concurrency per kind of work. Cancel reports `.cancelled` at once (visible ≤ 100 ms); the
 /// task then tears its helper down and removes its staging, and any later state it reports is dropped.
 public actor JobScheduler {
     public nonisolated let events: AsyncStream<JobEvent>
@@ -27,7 +27,7 @@ public actor JobScheduler {
     }
 
     /// `batch` may be chosen by the caller, so it can prepare for the batch's events before submitting. `secrets` holds
-    /// the jobs' passwords (plan 20f E3): each job gets its own for its whole life and they are wiped when it ends.
+    /// the jobs' passwords: each job gets its own for its whole life and they are wiped when it ends.
     @discardableResult
     public func submit(_ requests: [JobRequest], as batch: BatchID = BatchID(), secrets: BatchSecrets? = nil)
         -> BatchID
@@ -42,7 +42,7 @@ public actor JobScheduler {
         return batch
     }
 
-    /// Memory pressure and Low Power (03a §4.2): narrows the lanes for jobs not yet admitted.
+    /// Memory pressure and Low Power: narrows the lanes for jobs not yet admitted.
     public func apply(_ load: SystemLoad) async {
         await services.gates.apply(load)
     }
@@ -70,7 +70,7 @@ public actor JobScheduler {
         while let task = tasks.values.first { await task.value }
     }
 
-    /// Quit (03a §4.2): cancel everything, wait up to `limit`. True when everything stopped in time. Polls rather
+    /// Quit: cancel everything, wait up to `limit`. True when everything stopped in time. Polls rather
     /// than awaiting the tasks, because a job that ignores cancellation must not hold quit past the limit.
     public func shutdown(within limit: Duration) async -> Bool {
         cancelAll()

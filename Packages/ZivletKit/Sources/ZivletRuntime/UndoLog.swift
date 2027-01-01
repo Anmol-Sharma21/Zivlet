@@ -2,7 +2,7 @@ import Darwin
 import Foundation
 import ZivletCore
 
-/// What identifies a file Zivlet wrote: inode, size and modification time (03a §4.7).
+/// What identifies a file Zivlet wrote: inode, size and modification time.
 public struct FileStamp: Sendable, Equatable {
     public let fileID: UInt64
     public let byteCount: Int64
@@ -42,7 +42,7 @@ public struct UndoOutput: Sendable, Equatable, Codable {
     var stamp: FileStamp { FileStamp(fileID: fileID, byteCount: byteCount, modified: modified) }
 }
 
-/// One undoable batch (03a §4.7): the outputs a conversion published, the items a Move put elsewhere, or the copies
+/// One undoable batch: the outputs a conversion published, the items a Move put elsewhere, or the copies
 /// a Copy to… made (schema 2).
 public struct UndoEntry: Sendable, Equatable, Codable {
     public enum Kind: Sendable, Equatable { case conversion, move, copy }
@@ -84,8 +84,8 @@ public struct UndoEntry: Sendable, Equatable, Codable {
     }
 }
 
-/// The undo history, newest first: the last 20 batches, each kept for 24 hours (03a §4.7). Immutable; every change
-/// returns a new log. Written as schema 2 (copies, D-M5b-13); a schema 1 file, without the key, reads the same.
+/// The undo history, newest first: the last 20 batches, each kept for 24 hours. Immutable; every change
+/// returns a new log. Written as schema 2 (copies); a schema 1 file, without the key, reads the same.
 public struct UndoLog: Sendable, Equatable, Codable {
     public static let capacity = 20
     public static let lifetime: TimeInterval = 24 * 60 * 60

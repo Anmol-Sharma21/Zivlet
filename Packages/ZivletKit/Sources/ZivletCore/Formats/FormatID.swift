@@ -9,12 +9,12 @@ public enum FormatID: String, CaseIterable, Codable, Sendable {
     case zip, tar, gz, rar
 }
 
-/// Mixing family for multi-file rules (03a §2.6): GIF mixes as video, PDF and slides as document.
+/// Mixing family for multi-file rules: GIF mixes as video, PDF and slides as document.
 public enum FormatFamily: String, CaseIterable, Codable, Sendable {
     case image, audio, video, document, spreadsheet, subtitle, archive
 }
 
-/// Pair-count category (03a §3.3). The category of a pair is its source's category.
+/// Pair-count category. The category of a pair is its source's category.
 public enum FormatCategory: String, CaseIterable, Codable, Sendable {
     case raster, svg, audio, video, gif, pdf, document, slides, spreadsheet, subtitle, archive
 }

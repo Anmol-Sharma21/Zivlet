@@ -2,7 +2,7 @@ import Testing
 
 @testable import EngineMedia
 
-@Suite("ffmpeg -progress parser (P1-07, 03a §4.5)")
+@Suite("ffmpeg -progress parser")
 struct FFmpegProgressTests {
     /// Two blocks as ffmpeg 8.1 prints them with `-progress pipe:1 -nostats` (speed has a leading space).
     static let transcript = """

@@ -7,9 +7,9 @@ import ZivletEngineKit
 
 @testable import EnginePDF
 
-/// Files built to hurt a parser (plan 20e D2, D-M7-18), in our own bytes: each stops at its limit, and a write leaves
+/// Files built to hurt a parser, in our own bytes: each stops at its limit, and a write leaves
 /// nothing behind.
-@Suite("Hostile PDFs stop at a limit (D-M7-18)")
+@Suite("Hostile PDFs stop at a limit")
 struct HostilePDFTests {
     private func nested(_ depth: Int) -> [String] {
         let open = String(repeating: "[", count: depth)

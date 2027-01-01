@@ -7,7 +7,7 @@ import ZivletEngineKit
 
 @testable import ZivletIPC
 
-/// A job's passwords travel with its own requests only (plan 20f E3, D-M7-14): each request of a protect job, and a
+/// A job's passwords travel with its own requests only: each request of a protect job, and a
 /// text or code job's request for a locked PDF, carries them; nothing else may. On the wire they are bytes inside
 /// `WireSecrets`, shown as `<password>` everywhere.
 @Suite("A job's passwords travel with its own requests only")

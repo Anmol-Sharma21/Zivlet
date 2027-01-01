@@ -2,8 +2,8 @@ import Foundation
 import ZivletCore
 import ZivletEngineKit
 
-/// Lock (P2-106, D-M7-20): AES-256 R6 and nothing weaker. Without restrictions the typed password is both user and
-/// owner (17a §3.1); with them the owner password is the random one the app made and showed once. Metadata is
+/// Lock: AES-256 R6 and nothing weaker. Without restrictions the typed password is both user and
+/// owner; with them the owner password is the random one the app made and showed once. Metadata is
 /// encrypted too. An input with any encryption is refused: LOCK · UNLOCK would have offered Unlock for it.
 extension PDFEngine {
     func lockStage(
@@ -40,7 +40,7 @@ extension PDFEngine {
 }
 
 extension R6Permissions {
-    /// The /P bits of the Lock sheet's three choices (17a §3.1): copying is extraction (accessibility stays on, so
+    /// The /P bits of the Lock sheet's three choices: copying is extraction (accessibility stays on, so
     /// screen readers keep working); editing is changing, annotating, filling forms and assembling.
     init(_ restrictions: PDFRestrictions?) {
         let chosen = restrictions ?? .none

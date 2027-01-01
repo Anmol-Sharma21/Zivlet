@@ -7,7 +7,7 @@ import ZivletRuntime
 
 @testable import ZivletUI
 
-@Suite("HUD layout (P1-40, 03a §4.5)")
+@Suite("HUD layout")
 struct HUDLayoutTests {
     let screen = CGRect(x: 0, y: 0, width: 1440, height: 900)
 
@@ -42,7 +42,7 @@ struct HUDLayoutTests {
     }
 }
 
-@Suite("HUD copy (P1-40)")
+@Suite("HUD copy")
 struct HUDCopyTests {
     @Test func workingLineHasNameIndexCountPercentAndETA() {
         let line = HUDCopy.working(
@@ -81,7 +81,7 @@ struct HUDCopyTests {
     }
 }
 
-@Suite("HUD appears quickly (P1-40: ≤ 50 ms)")
+@Suite("HUD appears quickly")
 @MainActor
 struct HUDTimingTests {
     @Test func firstFrameWithin50ms() throws {
@@ -129,7 +129,7 @@ struct HUDTimingTests {
         hud.close(c.batch)
     }
 
-    /// Every drop, not only the first, finds a panel already built (P1-40: only place and fill on the drop path).
+    /// Every drop, not only the first, finds a panel already built (only place and fill on the drop path).
     @Test func theSparePanelIsRebuiltAfterADrop() async throws {
         let hud = ResultHUD(screens: { [CGRect(x: -5000, y: -5000, width: 1440, height: 900)] }, clock: ManualClock())
         #expect(hud.hasSpare)
@@ -159,7 +159,7 @@ struct HUDKeyTests {
     }
 }
 
-@Suite("HUD text contrast over glass (NFR-14)")
+@Suite("HUD text contrast over glass")
 struct HUDInkTests {
     /// The glass may let the backdrop through untouched: a white desktop behind dark-mode white text, a black one
     /// behind light-mode black text. Primary and secondary text must still reach 4.5:1.

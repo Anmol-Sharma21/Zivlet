@@ -1,6 +1,6 @@
 import ZivletCore
 
-/// The non-modal result card (03b §7 "Failure UI"): one sentence, then one line per item, and optional details.
+/// The non-modal result card: one sentence, then one line per item, and optional details.
 public struct ActionCard: Sendable, Equatable {
     public let title: String
     public let lines: [String]
@@ -17,7 +17,7 @@ public struct ActionCard: Sendable, Equatable {
     func adding(_ more: [String]) -> ActionCard { ActionCard(title: title, lines: lines + more, detail: detail) }
 }
 
-/// A long action's working line (P2-104): what it says, how far it is when that is known, and the SF Symbol of what
+/// A long action's working line: what it says, how far it is when that is known, and the SF Symbol of what
 /// it makes (the island's tab shows it, as a batch shows its format family). It shows a ring, not the done check
 /// mark, and offers Cancel until its result takes its place.
 public struct WorkingStatus: Sendable, Equatable {
@@ -32,16 +32,16 @@ public struct WorkingStatus: Sendable, Equatable {
     }
 }
 
-/// What the HUD shows after an action (03b §7 "Success feedback"): a toast, with Undo when `undo` is set; a toast
+/// What the HUD shows after an action: a toast, with Undo when `undo` is set; a toast
 /// plus a card when part of the drop was left out or failed; a card alone; or nothing after a cancel. A toast may
 /// say how long it stays (`linger`), so the undo window it offers is the one the person gets: the Drop Box's Clear
-/// offers Undo for 10 s (D-M5b-21); nil keeps the presenters' own times.
+/// offers Undo for 10 s; nil keeps the presenters' own times.
 public enum ActionResult: Sendable, Equatable {
     case done(toast: String, undo: BatchID?, linger: Duration? = nil)
     case partial(toast: String, card: ActionCard, undo: BatchID?)
     case failed(ActionCard)
     case cancelled
-    /// Copy Text's result (P2-104): "Text copied" (or "Text found") with the text card below; no undo.
+    /// Copy Text's result: "Text copied" (or "Text found") with the text card below; no undo.
     case text(TextOutcome)
     /// A long action still running: its line and Cancel; no linger (its result replaces it).
     case working(WorkingStatus)

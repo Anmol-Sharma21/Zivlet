@@ -1,4 +1,4 @@
-// Zivlet's own small C interface to the qpdf library (plan 20d C4, D-M7-16). Swift imports only this header; qpdf's
+// Zivlet's own small C interface to the qpdf library. Swift imports only this header; qpdf's
 // C++ headers stay inside the shim. It is linked only into ZivletWorker.
 //
 // Passwords arrive as bytes with a length, never as a command line. The shim copies them only for as long as qpdf

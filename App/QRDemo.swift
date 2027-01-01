@@ -4,7 +4,7 @@
     import ZivletUI
     import os
 
-    /// DEBUG `-ZivletQRDemo <folder>` (plan 20b A10, 20g F3, exit row V9): READ QR through the drop path on the
+    /// DEBUG `-ZivletQRDemo <folder>`: READ QR through the drop path on the
     /// visible files of `<folder>`, which the script made, listed before anything is written there. What the run
     /// showed goes to `<folder>/qr.json`: each row's payload, file, caption and whether Open is offered, and the notes;
     /// or the toast or card when no window opened. The results window is logged as `QR demo: window <n> frame x y w h`;

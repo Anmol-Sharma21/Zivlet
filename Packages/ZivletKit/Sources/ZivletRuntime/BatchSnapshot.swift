@@ -32,7 +32,7 @@ public struct BatchItem: Sendable, Equatable {
     public let name: String
     public let state: JobState
     public let notes: [PlanNote]
-    /// Its share of the batch's progress: the source size in bytes (10 §8.2), at least 1.
+    /// Its share of the batch's progress: the source size in bytes, at least 1.
     public let weight: Double
     public let source: ItemSource?
 
@@ -55,11 +55,11 @@ public struct BatchItem: Sendable, Equatable {
     }
 }
 
-/// Everything the HUD shows for one drop (03a §4.5), rebuilt from scheduler events by a pure reducer.
+/// Everything the HUD shows for one drop, rebuilt from scheduler events by a pure reducer.
 public struct BatchSnapshot: Sendable, Equatable {
     public let batch: BatchID
     public let target: FormatID
-    /// LOCK · UNLOCK's mode for a protect batch (plan 20f E8); nil for a conversion.
+    /// LOCK · UNLOCK's mode for a protect batch; nil for a conversion.
     public let protect: ProtectSpec.Mode?
     public let items: [BatchItem]
     public let isFinished: Bool

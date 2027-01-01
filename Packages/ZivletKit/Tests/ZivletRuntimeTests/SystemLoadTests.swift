@@ -5,7 +5,7 @@ import ZivletEngineKit
 
 @testable import ZivletRuntime
 
-@Suite("Lane limits under memory pressure and Low Power (P1-12, 03a §4.2)")
+@Suite("Lane limits under memory pressure and Low Power")
 struct SystemLoadTests {
     static let base = LaneWidths.standard(performanceCores: 8)
 

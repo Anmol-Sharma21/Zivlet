@@ -15,7 +15,7 @@ final class HookLog {
     }
 }
 
-@Suite("Live samples for the tray and shake (D-M5b-16)")
+@Suite("Live samples for the tray and shake")
 struct TriggerHostLiveSampleTests {
     @Test func onlyLiveSamplesAreHandedOut() async {
         let rig = HostRig()

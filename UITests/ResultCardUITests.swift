@@ -1,6 +1,6 @@
 import XCTest
 
-/// Owner-run (D-M4-14): XCUITest drives the app through Accessibility, which needs an automation grant an
+/// Owner-run: XCUITest drives the app through Accessibility, which needs an automation grant an
 /// unattended runner cannot give. Run with `xcodebuild test -project Zivlet.xcodeproj -scheme Zivlet`.
 @MainActor
 final class ResultCardUITests: XCTestCase {

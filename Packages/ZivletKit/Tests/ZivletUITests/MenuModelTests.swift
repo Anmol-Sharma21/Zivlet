@@ -19,7 +19,7 @@ enum MenuFx {
     }
 }
 
-@Suite("Menu model (D4, 03b §8.3)")
+@Suite("Menu model (D4)")
 struct MenuModelTests {
     @Test func idleMenuHasTheFixedItemsInOrder() {
         let titles = MenuModel.make(state: .idle(bindings: .standard)).map(\.title)

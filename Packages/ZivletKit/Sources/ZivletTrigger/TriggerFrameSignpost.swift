@@ -1,6 +1,6 @@
 import os
 
-/// The `trigger→frame` signpost (P1-24, 10 §8.7): from the moment the trigger machine turns a tap into a wheel show
+/// The `trigger→frame` signpost: from the moment the trigger machine turns a tap into a wheel show
 /// to the wheel's first displayed frame. The trigger host (or the DEBUG demo) begins it; the wheel ends it from its
 /// first display-link callback. A new show before the frame ends the old interval first, so none is left open.
 @MainActor

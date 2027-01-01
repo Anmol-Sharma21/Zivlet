@@ -1,12 +1,12 @@
 import ZivletCore
 
-/// Palette dithering for GIF output (03b §5.6). The raw value is the ffmpeg `paletteuse` name.
+/// Palette dithering for GIF output. The raw value is the ffmpeg `paletteuse` name.
 public enum GIFDither: String, CaseIterable, Sendable, Codable {
     case sierra = "sierra2_4a"
     case bayer
 }
 
-/// User-facing media options (03b §5.4–5.6). Validated at the planner boundary.
+/// User-facing media options. Validated at the planner boundary.
 public struct MediaOptions: Sendable, Codable, Equatable {
     public let tier: QualityTier
     public let keepMetadata: Bool
@@ -36,7 +36,7 @@ public struct MediaOptions: Sendable, Codable, Equatable {
         self.gifDither = gifDither
     }
 
-    /// Defaults per target: `.best` for mov (03b §5.5), `.standard` for everything else.
+    /// Defaults per target: `.best` for mov, `.standard` for everything else.
     public static func defaults(for target: FormatID) -> MediaOptions {
         MediaOptions(tier: target == .mov ? .best : .standard)
     }

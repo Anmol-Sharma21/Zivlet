@@ -8,7 +8,7 @@ import ZivletRuntime
 
 @testable import ZivletUI
 
-/// G-M5a-1 (19b §6.2): a progress snapshot that draws nothing new stops before the board, so it neither publishes,
+/// G-M5a-1: a progress snapshot that draws nothing new stops before the board, so it neither publishes,
 /// nor reaches the host, nor refreshes the spoken value. Finishing and the next visible step always get through.
 @Suite("Notch HUD drops snapshots that draw nothing new (G-M5a-1)")
 @MainActor

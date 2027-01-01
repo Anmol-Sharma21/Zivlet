@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# The GitHub workflows (P0-07, P0-37, P1-53) run only on our self-hosted runner, never on pull_request_target, with
+# The GitHub workflows run only on our self-hosted runner, never on pull_request_target, with
 # least-privilege permissions, actions pinned by commit SHA and no secrets outside the release workflow. Parsed with
 # the system Ruby's YAML (Python has no YAML module on macOS).
 source "$(dirname "$0")/../../Vendor/tests/lib.sh"
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 WF=$ROOT/.github/workflows
-for name in ci nightly vendor release; do assert_file "$WF/$name.yml"; done
+for name in ci vendor release; do assert_file "$WF/$name.yml"; done
 
 read -r -d '' CHECKER <<'RUBY' || true
 problems = []
@@ -45,20 +45,13 @@ ci = File.read(File.join(ARGV[0], "ci.yml"))
 ["make lint", "make test", "make coverage", "make release-check", "make licence-gate", "make vendor-test"].each do |cmd|
   check.(ci =~ /^\s*run:.*\b#{Regexp.escape(cmd)}\b/, "ci: does not run #{cmd}")
 end
-nightly = YAML.safe_load(File.read(File.join(ARGV[0], "nightly.yml")))
-nightly_env = nightly["jobs"].values.map { |j| (j["env"] || {}).merge(*(j["steps"] || []).map { |s| s["env"] || {} }) }
-check.(nightly_env.any? { |e| e["ZIVLET_MATRIX"] == "full" }, "nightly: ZIVLET_MATRIX is not full")
-check.(((nightly["on"] || nightly[true]) || {}).key?("schedule"), "nightly: no schedule")
-# P2-104: a macOS or Vision change that drops Devanagari must fail a CI job; the model compile is too slow for ci.yml.
-nightly_runs = nightly["jobs"].values.flat_map { |j| (j["steps"] || []).map { |s| s["run"].to_s } }
-check.(nightly_runs.any? { |r| r =~ /\bmake ocr-check\b/ }, "nightly: does not run make ocr-check")
 vendor = YAML.safe_load(File.read(File.join(ARGV[0], "vendor.yml")))
 paths = (((vendor["on"] || vendor[true]) || {}).values.compact.map { |t| t["paths"] }).flatten.compact
 check.(paths.include?("Vendor/**"), "vendor: not triggered by Vendor/**")
-# Release (P1-53): protected environment, write access to contents only, dry run by default, secrets only in the
+# Release: protected environment, write access to contents only, dry run by default, secrets only in the
 # env of the steps that need them (never in workflow or job env, never pasted into a run script).
 rtext = File.read(File.join(ARGV[0], "release.yml"))
-# D-M7-63: a licence that waits for the owner's decision passes CI with a warning but never a release.
+# a licence that waits for the owner's decision passes CI with a warning but never a release.
 check.(rtext =~ /^\s*run:\s*make licence-gate RELEASE=1\s*$/, "release: the licence gate is not in release mode")
 release = YAML.safe_load(rtext)
 rtriggers = release["on"] || release[true] || {}

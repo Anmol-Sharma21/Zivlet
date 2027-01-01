@@ -1,6 +1,6 @@
 import AppKit
 
-/// AppKit entry point (14 §3.1): an accessory app with a status item, no Dock icon (`LSUIElement`).
+/// AppKit entry point: an accessory app with a status item, no Dock icon (`LSUIElement`).
 @main
 enum ZivletMain {
     static func main() {

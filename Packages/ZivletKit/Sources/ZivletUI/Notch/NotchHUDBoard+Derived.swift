@@ -4,7 +4,7 @@ import ZivletCore
 import ZivletNotchCore
 import ZivletRuntime
 
-// What the island shows for each display, derived from the items (design/19 §4.3, §5.5).
+// What the island shows for each display, derived from the items.
 extension NotchHUDBoard {
     /// The HUD's request: one item rests as its own surface (working → collapsed, a result → toast, a failure after
     /// its toast → collapsed); several rest collapsed. Hover reveals the card or the list. The board never guesses
@@ -30,7 +30,7 @@ extension NotchHUDBoard {
         return Self.line(item)
     }
 
-    /// The toast's text in two styles, as the toast draws it (19b D-NL7).
+    /// The toast's text in two styles, as the toast draws it.
     public func toastStyledLine(on display: UInt32) -> NotchToastLine? {
         guard request(on: display)?.resting == .toast, let item = items[display]?.first else { return nil }
         switch item.kind {
@@ -67,7 +67,7 @@ extension NotchHUDBoard {
         return count > Self.maxRows ? NotchHUDCopy.more(count - Self.maxRows) : nil
     }
 
-    /// The text the expanded island shows, as one spoken value (D-M5a-4): the item's line, or "3 jobs, 1 failed"
+    /// The text the expanded island shows, as one spoken value: the item's line, or "3 jobs, 1 failed"
     /// and each row.
     public func accessibilityValue(on display: UInt32) -> String {
         let list = ordered(on: display)

@@ -2,10 +2,10 @@ import Foundation
 import ZivletCore
 import ZivletEngineKit
 
-/// "Save as Text" and ⌥ Copy Text (P2-104): writes `<name> Text.txt` beside the input, or in the fallback folder when
+/// "Save as Text" and ⌥ Copy Text: writes `<name> Text.txt` beside the input, or in the fallback folder when
 /// the input's folder is read-only (01-prd FR-17). UTF-8 without a byte-order mark, LF line breaks. The text goes to
 /// a private staging file first and is published with the exclusive rename, so nothing is ever replaced; the input's
-/// quarantine is copied like any other output's (10 §8.5).
+/// quarantine is copied like any other output's.
 public struct TextFileWriter: Sendable {
     let publisher: Publisher
     let namer: OutputNamer

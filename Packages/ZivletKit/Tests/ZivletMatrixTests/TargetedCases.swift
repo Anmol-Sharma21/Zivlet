@@ -4,8 +4,8 @@ import Foundation
 import Testing
 import ZivletCore
 
-/// Pairs the one-fixture-per-source matrix cannot check (10g E2): multi-frame sources, multi-page TIFF → PDF, the
-/// SVG → PDF page size (D-M4-6) and the Web (sRGB) colour option. Each case first checks that its fixture really
+/// Pairs the one-fixture-per-source matrix cannot check: multi-frame sources, multi-page TIFF → PDF, the
+/// SVG → PDF page size and the Web (sRGB) colour option. Each case first checks that its fixture really
 /// has what it tests (more than one frame, a P3 profile), so it cannot pass with nothing to check.
 struct TargetedCase: Sendable, CustomTestStringConvertible {
     enum Check: Sendable {
