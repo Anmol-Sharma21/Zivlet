@@ -1,0 +1,95 @@
+name: Bug report
+description: Something in Zivlet doesn't work as it should
+title: "bug: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping to make Zivlet better. Issues are public, so please leave out passwords, private files and personal details.
+
+        If a file won't convert or open, use **Problem with a file** instead.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Include the exact words of any message you saw. Screenshots and recordings help.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Drag a photo in Finder
+        2. Tap ⇧
+        3. Drop it on PNG
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part of Zivlet?
+      options:
+        - Wheels (drag and tap)
+        - Converting
+        - PDF tools
+        - Lock and unlock
+        - Archives
+        - Copy Text or Read QR
+        - Drop Box
+        - Notch and result cards
+        - Finder right-click menu
+        - Actions (AirDrop, Copy to, Move to and others)
+        - Settings or menu bar
+        - Installing or opening the app
+        - Accessibility
+        - Something else
+    validations:
+      required: true
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: How often does it happen?
+      options:
+        - Every time
+        - Sometimes
+        - It happened once
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Zivlet version
+      description: Or the commit, if you built it yourself.
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Mac and macOS version
+      description: From the Apple menu, choose About This Mac.
+      placeholder: MacBook Pro 14-inch, M3, macOS 26.1
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics (optional)
+      description: In Zivlet, open Settings › Advanced and click Copy Diagnostics. Read it through before you paste it here.
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send
+      options:
+        - label: I searched the open and closed issues and didn't find this one.
+          required: true
+        - label: This report contains no passwords, private files or personal details.
+          required: true

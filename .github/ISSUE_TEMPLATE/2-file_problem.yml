@@ -1,0 +1,75 @@
+name: Problem with a file
+description: A file won't convert, open, lock or extract, or the result looks wrong
+title: "file: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public. **Don't attach private files or share passwords.** If you can, make a small sample file that shows the same problem.
+
+        If a file seems built to attack the app, [report it privately](https://github.com/Anmol-Sharma21/Zivlet/security/advisories/new) instead.
+  - type: input
+    id: from
+    attributes:
+      label: What kind of file is it?
+      placeholder: HEIC photo from an iPhone, 3 MB
+    validations:
+      required: true
+  - type: input
+    id: to
+    attributes:
+      label: What did you try to do with it?
+      placeholder: Convert to JPG, compress, lock, extract…
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: What went wrong?
+      options:
+        - Zivlet showed an error
+        - The result looks or sounds wrong
+        - Something is missing from the result
+        - The result won't open in another app
+        - It never finished
+        - The option I expected wasn't there
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Tell us more
+      description: Include the exact words of any message, and how the result differs from what you expected.
+    validations:
+      required: true
+  - type: input
+    id: other-apps
+    attributes:
+      label: Does the original open in other apps?
+      placeholder: Yes, in Preview
+  - type: textarea
+    id: sample
+    attributes:
+      label: Sample file (optional)
+      description: Drag in a file you're happy to make public, or say which app or device made the original.
+  - type: input
+    id: version
+    attributes:
+      label: Zivlet version
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Mac and macOS version
+      placeholder: MacBook Air, M2, macOS 26.1
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send
+      options:
+        - label: Nothing I attached is private, and I have the right to share it.
+          required: true

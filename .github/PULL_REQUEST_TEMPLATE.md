@@ -1,35 +1,42 @@
 ## Summary
 
-<!-- What does this change, and why? Link the issue: "Closes #123". -->
+<!-- What does this change, and why? For anything large, please open an issue first. -->
 
-## Type
+Closes #
 
-- [ ] feat
-- [ ] fix
-- [ ] refactor
-- [ ] docs
-- [ ] test
-- [ ] chore / perf / ci
+## Type of change
 
-## Test plan
+- [ ] New feature (`feat`)
+- [ ] Bug fix (`fix`)
+- [ ] Documentation (`docs`)
+- [ ] Refactoring, performance, tests or tooling (`refactor`, `perf`, `test`, `chore`, `ci`)
 
-<!-- CI runs on a self-hosted runner once it is registered. Until then run the following locally (or make ci-local) and paste the summary. -->
+## Screenshots
+
+<!-- For changes people can see: before and after, in light and dark mode. Use sample files, never private ones. Otherwise delete this section. -->
+
+## How it was tested
+
+<!-- What did you run and try by hand? Paste the test summary. For documentation only, say so. -->
 
 ```sh
 export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
 make lint test coverage app
 ```
 
-- [ ] I wrote the failing test first, then the implementation.
-- [ ] `make lint test coverage app` exits 0, and every gated module is at or above 80 % line coverage.
-- [ ] For UI or trigger changes: I tried it in a Debug build with a real Finder drag.
+- [ ] `make lint test coverage app` passes.
+- [ ] New behaviour has a test that failed before the change.
+- [ ] For changes to the wheel, drag or windows: I tried it in a Debug build with a real drag from Finder.
+- [ ] For changes to windows or controls: they work with the keyboard and VoiceOver.
 
 ## Checklist
 
-- [ ] **DCO:** every commit has a `Signed-off-by:` line (`git commit -s`), and I have the right to submit this work
-      under GPL-3.0-or-later ([Developer Certificate of Origin](https://developercertificate.org)).
+- [ ] Every commit is signed off (`git commit -s`) under the
+      [Developer Certificate of Origin](https://developercertificate.org), and I can share this work under
+      GPL-3.0-or-later.
 - [ ] Commit messages follow `<type>(<scope>): <description>`.
-- [ ] Clean room: no code, assets, sounds, icons, UI strings or screenshots from the reference app, and no code from
-      Open-Tangerine.
-- [ ] New or updated third-party components are listed in `THIRD_PARTY_NOTICES.md` with a GPL-3.0-compatible licence.
-- [ ] No telemetry or network calls; paths and file contents are not logged publicly.
+- [ ] The work is original, as the clean-room rule in
+      [CONTRIBUTING.md](https://github.com/Anmol-Sharma21/Zivlet/blob/main/CONTRIBUTING.md) asks.
+- [ ] New or updated third-party code is listed in `THIRD_PARTY_NOTICES.md` with a compatible licence.
+- [ ] No telemetry or new network requests, and no file paths, contents or passwords in logs.
+- [ ] The README and docs match the new behaviour.
