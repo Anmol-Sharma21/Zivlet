@@ -1,6 +1,6 @@
 import AppKit
 
-/// The island's window (D-N2): borderless and non-activating, above the menu bar (`.statusBar`) but below the wheel
+/// The island's window: borderless and non-activating, above the menu bar (`.statusBar`) but below the wheel
 /// and open menus, on every Space and in full screen, out of Mission Control's sweep and the window cycle. It becomes
 /// key only after a click into a non-button area or the menu command, never main; key changes and Escape go to the
 /// host instead of closing anything here.
@@ -23,7 +23,7 @@ public final class IslandPanel: NSPanel {
         becomesKeyOnlyIfNeeded = true
         isReleasedWhenClosed = false
         animationBehavior = .none
-        // Glass follows the window's appearance; the island is dark in Light mode too (19b D-NL2, P8).
+        // Glass follows the window's appearance; the island is dark in Light mode too (P8).
         appearance = NSAppearance(named: .darkAqua)
     }
 

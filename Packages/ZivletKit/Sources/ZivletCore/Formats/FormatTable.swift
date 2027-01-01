@@ -1,4 +1,4 @@
-// Format data (03a §3.1). UTIs verified with UTType(filenameExtension:) on macOS 27.0.
+// Format data. UTIs verified with UTType(filenameExtension:) on macOS 27.0.
 extension FormatRegistry {
     static let table: [Format] = image + audio + video + text + office + archives
 

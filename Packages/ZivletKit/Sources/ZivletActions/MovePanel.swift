@@ -14,7 +14,7 @@ extension FolderChoosing {
     }
 }
 
-/// The "Move Here" folder panel (P1-45, 03b §7 row 4), "Copy Here" for Copy to…: directories only, new folders
+/// The "Move Here" folder panel, "Copy Here" for Copy to…: directories only, new folders
 /// allowed, above the wheel, starting in the first item's folder. A free-standing panel, never an app-modal
 /// `runModal`; Cancel is silent.
 public struct MovePanel: FolderChoosing {

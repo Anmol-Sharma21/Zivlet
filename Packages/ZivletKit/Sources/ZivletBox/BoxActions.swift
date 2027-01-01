@@ -1,7 +1,7 @@
 import AppKit
 import ZivletActions
 
-/// The actions the box's bulk commands run (P2-142): the wheel's own actions, reused, never copied. Every one is a
+/// The actions the box's bulk commands run: the wheel's own actions, reused, never copied. Every one is a
 /// port, so the controller is tested with fakes and a private pasteboard.
 public struct BoxActions {
     public let sharePicker: any SharePicking

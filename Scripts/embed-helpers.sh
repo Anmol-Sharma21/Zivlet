@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Xcode post-build phase of target Zivlet (P1-50, D-M4-10, D-M4-11):
+# Xcode post-build phase of target Zivlet:
 #   Contents/Frameworks/Sparkle.framework           -> trimmed (no XPC services, arm64 only; Scripts/trim-sparkle.sh)
 #   Vendor/out/media-stage/Helpers/{ffmpeg,ffprobe} -> Contents/Helpers/
 #   Vendor/out/media-stage/Frameworks/*.dylib      -> Contents/Frameworks/
 #   Vendor/out/licenses/                            -> Contents/Resources/Licenses/   (when collected, A13)
 # then signs everything nested with Scripts/sign-app.sh --nested-only; Xcode signs the app itself afterwards.
-# Without a stage, Release fails and Debug warns: a Debug app still finds ZIVLET_FFMPEG_DIR or Homebrew (D-M3-19).
+# Without a stage, Release fails and Debug warns: a Debug app still finds ZIVLET_FFMPEG_DIR or Homebrew.
 # Release embeds a stage only when its KEY stamp equals `Vendor/cache-key.sh media` and it passes
 # Vendor/verify-media.sh, so a stage from another build or a cache is never signed as it came.
 set -euo pipefail
@@ -45,6 +45,6 @@ else
     echo "warning: $MESSAGE (this Debug app uses ZIVLET_FFMPEG_DIR or Homebrew instead)"
 fi
 
-# One signing path for Xcode builds and the release pipeline (D-M4-10): libraries, helpers, frameworks, inside-out.
+# One signing path for Xcode builds and the release pipeline: libraries, helpers, frameworks, inside-out.
 "$SRCROOT/Scripts/sign-app.sh" --nested-only "$IDENTITY" "$(dirname "$CONTENTS")" >/dev/null
 echo "Signed the nested code with ${IDENTITY}"

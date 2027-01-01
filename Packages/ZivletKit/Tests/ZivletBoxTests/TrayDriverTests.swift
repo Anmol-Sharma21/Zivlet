@@ -7,7 +7,7 @@ import ZivletTrigger
 
 @testable import ZivletBox
 
-@Suite("Tray driver: live samples to the tray and the shake (D-M5b-16)")
+@Suite("Tray driver: live samples to the tray and the shake")
 @MainActor
 struct TrayDriverTests {
     /// The off-screen notch display's housing centre (x −4100, top y −3831).

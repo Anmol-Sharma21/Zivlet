@@ -15,7 +15,7 @@ public struct FFmpegProgressEvent: Sendable, Equatable {
     }
 }
 
-/// Pure, immutable parser for `-progress pipe:1` (P1-07, 11 §8.3): feed one `key=value` line, get the next parser and,
+/// Pure, immutable parser for `-progress pipe:1`: feed one `key=value` line, get the next parser and,
 /// on each `progress=` line, an event. Only the keys it uses are kept, so foreign output cannot grow it.
 public struct FFmpegProgressParser: Sendable, Equatable {
     static let keptKeys: Set<String> = ["out_time_us", "speed", "total_size"]
@@ -52,7 +52,7 @@ public struct FFmpegProgressParser: Sendable, Equatable {
         return min(1, Double(out) / Double(expectedMicros))
     }
 
-    /// `(expected − out_time) / speed` (03a §4.5) once two seconds of output exist and the speed is meaningful.
+    /// `(expected − out_time) / speed` once two seconds of output exist and the speed is meaningful.
     public static func eta(_ event: FFmpegProgressEvent, expectedMicros: Int64?) -> Duration? {
         guard !event.isEnd, let expectedMicros, expectedMicros > 0, let out = event.outTimeMicros,
             out >= minimumOutputForETA, let speed = event.speed, speed > minimumSpeedForETA

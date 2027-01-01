@@ -1,7 +1,7 @@
 import Testing
 import ZivletNotchCore
 
-@Suite("Island motion (D-N5)")
+@Suite("Island motion")
 struct IslandMotionTests {
     @Test func springsWithoutReduceMotion() {
         #expect(IslandMotion(reduceMotion: false).expand == .spring(response: 0.38, damping: 0.78))

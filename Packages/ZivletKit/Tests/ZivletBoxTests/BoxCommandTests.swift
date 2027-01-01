@@ -7,7 +7,7 @@ import ZivletShelfCore
 
 @testable import ZivletBox
 
-@Suite("Remove, Move to Trash, Clear, Locate… and Remove missing (P2-142, D-M5b-12, D-M5b-21)")
+@Suite("Remove, Move to Trash, Clear, Locate… and Remove missing")
 @MainActor
 struct BoxCommandTests {
     /// A box of `files` plain references and one owned clipping, shown expanded.

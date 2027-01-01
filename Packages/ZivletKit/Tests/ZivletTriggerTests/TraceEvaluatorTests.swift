@@ -4,7 +4,7 @@ import ZivletCore
 
 @testable import ZivletTrigger
 
-@Suite("Trace evaluator (P2-197)")
+@Suite("Trace evaluator")
 struct TraceEvaluatorTests {
     /// A fixed rule, so these counts do not move when the provisional constants are tuned.
     let rule = NotchProximity.Config(margin: 40, dwell: .milliseconds(100), maxSpeed: 800, release: 24)

@@ -2,7 +2,7 @@ import Foundation
 import Testing
 import ZivletCore
 
-/// One file of the hostile corpus (P1-62): what it is dropped onto and how it must end.
+/// One file of the hostile corpus: what it is dropped onto and how it must end.
 struct HostileCase: Sendable, CustomTestStringConvertible {
     enum Outcome: Sendable, Equatable {
         /// Refused with exactly this error, before or during the job.

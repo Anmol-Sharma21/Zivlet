@@ -5,7 +5,7 @@ import ZivletCore
 
 @testable import ZivletWheelCore
 
-@Suite("Hit testing (P0-25, 03a §2.4)")
+@Suite("Hit testing")
 struct WheelHitTesterTests {
     let tester = WheelHitTester()
     let g = WheelGeometry.standard

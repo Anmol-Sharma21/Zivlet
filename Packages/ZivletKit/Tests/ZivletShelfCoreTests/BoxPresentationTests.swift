@@ -2,7 +2,7 @@ import Testing
 
 @testable import ZivletShelfCore
 
-@Suite("Box presentation (P2-55 states)")
+@Suite("Box presentation")
 struct BoxPresentationTests {
     @Test func escapeStepsDownOneState() {
         let open = BoxPresentation(base: .expanded)

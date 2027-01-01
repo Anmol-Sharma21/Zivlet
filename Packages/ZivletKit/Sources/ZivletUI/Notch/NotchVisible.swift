@@ -2,7 +2,7 @@ import Foundation
 import ZivletCore
 import ZivletRuntime
 
-/// Progress as the ring or the bar can draw it (19b §6.2): the fraction in whole steps of the drawn length, so a
+/// Progress as the ring or the bar can draw it: the fraction in whole steps of the drawn length, so a
 /// change smaller than one step is not a change. Pure; no clock, no AppKit.
 struct VisibleProgress: Sendable, Equatable {
     /// The most steps any island glyph gets: one per percent.
@@ -30,7 +30,7 @@ struct VisibleProgress: Sendable, Equatable {
     }
 }
 
-/// Everything about a batch that the island draws or speaks (19b §6.2): two snapshots with the same key look and read
+/// Everything about a batch that the island draws or speaks: two snapshots with the same key look and read
 /// the same, so the second one can stop before the board. Finishing, a failure, a new current file and a new percent
 /// or time left always change it.
 struct VisibleKey: Sendable, Equatable {
@@ -53,7 +53,7 @@ struct VisibleKey: Sendable, Equatable {
     let written: String?
 
     /// One pass over the items for the counts, one for the current item and one for the fraction; nothing is
-    /// allocated, since this runs for every progress snapshot (19b §6.2).
+    /// allocated, since this runs for every progress snapshot.
     init(_ snapshot: BatchSnapshot, ringSteps: Int, barSteps: Int) {
         let counts = Counts(snapshot.items)
         let current = snapshot.current

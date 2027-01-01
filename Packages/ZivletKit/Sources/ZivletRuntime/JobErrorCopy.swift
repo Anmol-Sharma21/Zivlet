@@ -13,8 +13,8 @@ public struct ErrorCopy: Sendable, Equatable {
     }
 }
 
-/// User copy for every `JobError` case (02 §9, 10 §8.4). Zivlet's own wording. It lives in the runtime until the
-/// ZivletUI module and its string catalog exist (index D-M3-12).
+/// User copy for every `JobError` case. Zivlet's own wording. It lives in the runtime until the
+/// ZivletUI module and its string catalog exist.
 public enum JobErrorCopy {
     static let stderrLines = 12
 
@@ -80,7 +80,7 @@ public enum JobErrorCopy {
         }
     }
 
-    /// Only Debug builds name the developer tool folders, so a Release binary holds no Homebrew path (P1-21).
+    /// Only Debug builds name the developer tool folders, so a Release binary holds no Homebrew path.
     static var mediaEngineHint: String {
         #if DEBUG
             "Developer builds look in ZIVLET_FFMPEG_DIR, /opt/homebrew/bin and /usr/local/bin."

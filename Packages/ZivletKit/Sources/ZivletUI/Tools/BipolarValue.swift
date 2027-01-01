@@ -1,6 +1,6 @@
 import Foundation
 
-/// A position on a bipolar slider (P2-30 "bipolar sliders fill from centre", plan 20b A3, D-M7-11): −1…1 with the
+/// A position on a bipolar slider (P2-30 "bipolar sliders fill from centre"): −1…1 with the
 /// neutral setting at 0, so the track fills from the centre toward the value. A value: steps return new ones.
 public struct BipolarValue: Sendable, Equatable {
     /// The arrow keys' step and the finer one with ⌥.

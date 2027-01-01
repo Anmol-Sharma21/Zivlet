@@ -5,7 +5,7 @@ import ZivletShelfCore
 
 @testable import ZivletBox
 
-@Suite("Box controller (P2-55, P2-141)")
+@Suite("Box controller")
 @MainActor
 struct BoxControllerTests {
     @Test func startResolvesNothing() async throws {
@@ -199,7 +199,7 @@ struct BoxControllerTests {
     }
 }
 
-@Suite("Marquee in the grid (17e §2.3)")
+@Suite("Marquee in the grid")
 @MainActor
 struct BoxMarqueeTests {
     @Test func aMarqueeSelectsTheCellsItCrosses() async throws {

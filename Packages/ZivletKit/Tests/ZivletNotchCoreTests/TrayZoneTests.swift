@@ -4,7 +4,7 @@ import ZivletCore
 
 @testable import ZivletNotchCore
 
-@Suite("Tray zone (D-M5b-9)")
+@Suite("Tray zone")
 struct TrayZoneTests {
     @Test func theRecordedNotchGivesTheHousingWidenedBy40() throws {
         #expect(

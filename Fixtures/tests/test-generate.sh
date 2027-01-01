@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # generate.sh makes the same fixtures twice (determinism), every media recipe opens in ffprobe, --check fails after a
-# fixture changes, and a set made by another ffmpeg skips the hash check and says so (P1-60, D-M4-15).
+# fixture changes, and a set made by another ffmpeg skips the hash check and says so.
 source "$(dirname "$0")/../../Vendor/tests/lib.sh"
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 GEN=$ROOT/Fixtures/generate.sh

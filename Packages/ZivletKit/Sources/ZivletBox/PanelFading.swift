@@ -1,6 +1,6 @@
 import AppKit
 
-/// How the Drop Box panel leaves (G-M5b-10, 19c D-BL12): its opacity goes to 0 over `seconds`, then `completion`
+/// How the Drop Box panel leaves (G-M5b-10): its opacity goes to 0 over `seconds`, then `completion`
 /// runs (the controller orders it out). `cancel` stops a fade and makes the panel fully opaque again. Tests use an
 /// instant or recording fader; the app animates with AppKit.
 @MainActor

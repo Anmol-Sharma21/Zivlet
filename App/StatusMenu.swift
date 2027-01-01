@@ -3,7 +3,7 @@ import ZivletCore
 import ZivletUI
 import ZivletWheel
 
-/// Status item and menu (14 §3.1, 03b §8.3). The menu is rebuilt from `MenuModel` each time it opens, so it always
+/// Status item and menu. The menu is rebuilt from `MenuModel` each time it opens, so it always
 /// shows the current state; each item's action goes to `perform`.
 final class StatusMenu: NSObject, NSMenuDelegate {
     private let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)

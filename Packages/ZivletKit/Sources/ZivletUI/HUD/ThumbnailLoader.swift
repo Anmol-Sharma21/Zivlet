@@ -1,7 +1,7 @@
 import AppKit
 import QuickLookThumbnailing
 
-/// The card's thumbnail (P1-41): Quick Look's, 64 pt, made off the main thread; nil when Quick Look has none.
+/// The card's thumbnail: Quick Look's, 64 pt, made off the main thread; nil when Quick Look has none.
 public enum ThumbnailLoader {
     public static let side: CGFloat = 64
 

@@ -2,7 +2,7 @@ import Foundation
 import ZivletCore
 import ZivletRuntime
 
-// Debug builds only: a canned finished batch for the owner-run UI test (D-M4-14).
+// Debug builds only: a canned finished batch for the owner-run UI test.
 #if DEBUG
     /// `-UITestFixture <dir>` shows the result card for one saved file in `<dir>` (Zivlet's own practice drawing), so
     /// the XCUITest target can check the card without a drag or a conversion.

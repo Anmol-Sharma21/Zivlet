@@ -4,7 +4,7 @@ import ZivletCore
 
 @testable import ZivletWheelCore
 
-@Suite("Wheel model reducer and selection (P0-27, 03a §2.4–2.6)")
+@Suite("Wheel model reducer and selection")
 struct WheelModelTests {
     let builder = SliceBuilder()
     var png: WheelModel {

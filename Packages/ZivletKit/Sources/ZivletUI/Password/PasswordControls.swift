@@ -1,7 +1,7 @@
 import SwiftUI
 import ZivletNotch
 
-/// The sheet's choice controls without the system accent (19b D-NL11, OWN-UI-1, D-M7-62): white on the system blue
+/// The sheet's choice controls without the system accent: white on the system blue
 /// falls under 4.5:1 (3.89:1 measured on the selected Printing segment), so the selected segment is white with black
 /// text and the checkboxes draw their mark in white. Every word then holds 4.5:1 on glass and the solid finish.
 enum PasswordChoiceLook {

@@ -5,7 +5,7 @@ import ZivletCore
 import ZivletShelfCore
 import os
 
-/// The Drop Box on screen (P2-55, P2-141): owns the library, the store, the panel, its presentation and the
+/// The Drop Box on screen: owns the library, the store, the panel, its presentation and the
 /// thumbnails. The BOX slice, the panel and the tray all add through it. Nothing is resolved at launch; the current
 /// box is resolved when the panel shows its items, stale bookmarks are refreshed and saved.
 public final class BoxController {
@@ -190,7 +190,7 @@ public final class BoxController {
         onChange()
     }
 
-    /// Resolves the current box once per show (P2-141 lazy resolution), off the main thread: the panel draws at once
+    /// Resolves the current box once per show, off the main thread: the panel draws at once
     /// with the statuses it last knew, and the new ones (and refreshed bookmarks, saved) arrive when ready.
     func resolveIfNeeded() {
         guard let shelf = current, resolvedBox != shelf.id else { return }

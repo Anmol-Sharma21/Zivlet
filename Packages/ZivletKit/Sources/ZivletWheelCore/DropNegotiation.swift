@@ -25,7 +25,7 @@ public enum DropNegotiation {
     }
 }
 
-/// Highlight tick throttle (03a §2.7): at most one tick per 35 ms; a request older than 150 ms when it reaches the
+/// Highlight tick throttle: at most one tick per 35 ms; a request older than 150 ms when it reaches the
 /// player is dropped instead of played late.
 public struct FeedbackGate: Sendable, Equatable {
     public let minimumSpacing: Duration

@@ -8,12 +8,12 @@ import ZivletSettings
 import ZivletUI
 import os
 
-/// Copy Text from the wheel (P2-104, plan 18d D12): the languages from the setting, the person's languages and
+/// Copy Text from the wheel: the languages from the setting, the person's languages and
 /// keyboards and this Mac's Vision; the working line with Cancel where the placement says; the job in the worker
 /// (`TextService`); the clipboard; with ⌥ one `.txt` per input, written off the main thread; then the text card (with
 /// notes for files not read, a refused clipboard or files not saved), "No text found" or the error's sentence. The
 /// card's buttons copy again, save the files, or open Show All. After onboarding it warms text recognition up once
-/// per OS build and language set (D-M6-16), one warm-up at a time. The text itself is never logged or stored (D14).
+/// per OS build and language set, one warm-up at a time. The text itself is never logged or stored (D14).
 final class ToolWiring {
     private let logger = Logger(subsystem: "app.zivlet.Zivlet", category: "actions")
     private let text: TextService
@@ -123,7 +123,7 @@ final class ToolWiring {
         }
     }
 
-    /// Each locked PDF asks for its password and runs as its own job (P2-107, plan 20f E10), keyed by its place in the
+    /// Each locked PDF asks for its password and runs as its own job, keyed by its place in the
     /// drop. One the person cancels stays skipped; an error other than "still locked" takes the file's place as its own
     /// skip, never as a wrong password; a cancelled job ends Copy Text.
     private func unlocking(_ recognized: RecognizedText, urls: [URL], languages: [LanguageTag], near point: CGPoint?)

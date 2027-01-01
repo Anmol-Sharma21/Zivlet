@@ -2,7 +2,7 @@ import Foundation
 import ZivletActions
 import ZivletShelfCore
 
-/// Every string the Drop Box shows (19c §5), in Zivlet's own words. Counts use the actions' plural rule; sizes are
+/// Every string the Drop Box shows, in Zivlet's own words. Counts use the actions' plural rule; sizes are
 /// decimal, as Finder shows them.
 nonisolated enum BoxCopy {
     static let empty = "Drop files here"

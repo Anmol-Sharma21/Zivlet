@@ -6,7 +6,7 @@ import ZivletUI
 import os
 
 /// Wires a drop on an action petal to `ActionService` and its result to the action HUD or the notch island, by the
-/// placement at the time of the drop (P1-44, P1-45, D-M5a-3). The BOX slice adds to the Drop Box (P2-55 §9.5), so no
+/// placement at the time of the drop. The BOX slice adds to the Drop Box, so no
 /// action is hidden any more. The terminal is the one chosen in Settings.
 final class ActionWiring {
     static let unavailableActions: Set<ActionID> = []

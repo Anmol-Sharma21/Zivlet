@@ -3,7 +3,7 @@ import ZivletCore
 import ZivletEngineKit
 import ZivletIPC
 
-/// An `Engine` whose work runs in the worker (P2-01, plan 18c C5). `handles` and `availability` answer from the
+/// An `Engine` whose work runs in the worker. `handles` and `availability` answer from the
 /// capabilities the worker reported for this engine; `prepare`, `execute` and `verify` go through the connection.
 /// Each `execute` call gets its own id for event routing and cancel (a plan does not carry its job id); spawned PIDs
 /// and progress reach the context as the worker reports them.
@@ -34,7 +34,7 @@ public struct RemoteEngine: Engine {
         try await verify(output, plan: plan, secrets: nil)
     }
 
-    /// The job's passwords go with each of its own requests, and with nothing else (plan 20f E3).
+    /// The job's passwords go with each of its own requests, and with nothing else.
     public func prepare(_ request: JobRequest, workspace: JobWorkspace, secrets: JobSecrets?) async throws(JobError)
         -> ExecutionPlan
     {
@@ -52,7 +52,7 @@ public struct RemoteEngine: Engine {
     }
 }
 
-/// An engine whose steps may run in the worker: its jobs go through the worker's isolation (D-M7-66).
+/// An engine whose steps may run in the worker: its jobs go through the worker's isolation.
 protocol WorkerHosted {
     var workerIsolation: WorkerIsolation { get }
 }

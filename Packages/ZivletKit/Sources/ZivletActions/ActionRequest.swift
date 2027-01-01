@@ -36,7 +36,7 @@ public struct RejectedItem: Sendable, Equatable {
     }
 }
 
-/// One action on the dropped items, validated at the boundary (03b §7 "Non-file URLs"): only `file:` URLs whose
+/// One action on the dropped items, validated at the boundary: only `file:` URLs whose
 /// path exists (`lstat`, so a dangling symlink still counts) are kept, standardized (`.` and `..` removed, the
 /// spelling otherwise kept, so `/private/etc` stays as dropped) and de-duplicated in drop order.
 /// Everything else is listed in `rejected` so the result card can name it.

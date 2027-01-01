@@ -1,6 +1,6 @@
-// Tool data (06b Task 4b, 03a §4.4). Symbol names are Zivlet's own choice.
+// Tool data (06b Task 4b). Symbol names are Zivlet's own choice.
 extension ToolCatalog {
-    /// The tools one format family shows for one item and for several, each marked visible or extra (P2-100).
+    /// The tools one format family shows for one item and for several, each marked visible or extra.
     struct ApplicabilityRow: Sendable {
         struct Entry: Sendable, Hashable {
             let id: ToolID
@@ -18,7 +18,7 @@ extension ToolCatalog {
         func entries(count: Int) -> [Entry] { count >= 2 ? multi : single }
     }
 
-    /// D-M6-17: every current tool is visible by default; a tool moves to `.extra` only when its list would pass 12.
+    /// every current tool is visible by default; a tool moves to `.extra` only when its list would pass 12.
     static let applicability: [ApplicabilityRow] = [
         .init(
             formats: [.jpg, .png, .webp, .heic, .tiff],
@@ -95,7 +95,7 @@ extension ToolCatalog {
         .jpg, .png, .webp, .heic, .tiff, .avif, .bmp, .dng, .svg, .gif, .pdf,
     ]
 
-    /// COPY TEXT (P2-104) reads raster images, GIF and PDF pages; SVG gets none (17 §8.1).
+    /// COPY TEXT reads raster images, GIF and PDF pages; SVG gets none.
     private static let copyTextAccepts: Set<FormatID> = [
         .jpg, .png, .webp, .heic, .tiff, .avif, .bmp, .dng, .gif, .pdf,
     ]

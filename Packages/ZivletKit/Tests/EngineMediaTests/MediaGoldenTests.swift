@@ -4,7 +4,7 @@ import ZivletEngineKit
 
 @testable import EngineMedia
 
-@Suite("Media planner goldens (P1-02/P1-05 early, 03b §5.4–5.7)")
+@Suite("Media planner goldens")
 struct MediaGoldenTests {
     static let cases: [(String, MediaPlanRequest, Lane)] = [
         ("mp4-h264-aac__mov", Fx.request(.mp4, .mov, Fx.info(Fx.video(0, "h264"), Fx.audio(1, "aac"))), .remux),

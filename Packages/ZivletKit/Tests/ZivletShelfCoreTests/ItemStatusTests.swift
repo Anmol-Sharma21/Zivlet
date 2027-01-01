@@ -3,7 +3,7 @@ import Testing
 
 @testable import ZivletShelfCore
 
-@Suite("Item status from a bookmark (D-M5b-3)")
+@Suite("Item status from a bookmark")
 struct ItemStatusTests {
     @Test func aResolvedPathOutsideTheTrashIsPresent() {
         let r = Resolution.resolved(path: "/Users/u/Desktop/a.txt", stale: false)
@@ -50,7 +50,7 @@ struct ItemStatusTests {
     }
 }
 
-@Suite("Resolving a box (D-M5b-3): stale items are refreshed, nothing else changes")
+@Suite("Resolving a box: stale items are refreshed, nothing else changes")
 struct ShelfResolveTests {
     @Test func aStaleItemGetsAFreshBookmarkAndPath() throws {
         let item = try ShelfFixtures.item("a.txt", path: "/old/a.txt")

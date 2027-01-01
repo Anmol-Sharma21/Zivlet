@@ -3,7 +3,7 @@ import Testing
 
 @testable import ZivletNotch
 
-@Suite("Island panel (D-N2)")
+@Suite("Island panel")
 @MainActor
 struct IslandPanelTests {
     @Test func nonActivatingAboveTheMenuBarOnEverySpace() {

@@ -7,7 +7,7 @@
 
     @testable import ZivletBox
 
-    @Suite("Tray debug previews (D-M5b-20)")
+    @Suite("Tray debug previews")
     @MainActor
     struct TrayPreviewTests {
         @Test(arguments: [

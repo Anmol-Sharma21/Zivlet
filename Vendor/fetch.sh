@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Downloads every source named in Vendor/versions.lock, verifies its SHA-256 and extracts it (P0-36, 04 §6).
+# Downloads every source named in Vendor/versions.lock, verifies its SHA-256 and extracts it.
 # Usage: Vendor/fetch.sh [--lock FILE] [--downloads DIR] [--src DIR] [--only NAME]
 # Each tarball lands in its own directory <downloads>/<name>-<version>/ and is extracted into a fresh
 # <src>/<name>-<version>/. Nothing downloaded is executed here; bsdtar refuses absolute and `..` member paths.

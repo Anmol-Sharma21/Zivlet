@@ -4,7 +4,7 @@ import ZivletCore
 import ZivletEngineKit
 import ZivletIPC
 
-@Suite("Worker messages survive the wire (P2-01, 02 §7.5)")
+@Suite("Worker messages survive the wire")
 struct IPCRoundTripTests {
     @Test(arguments: IPCFixtures.requests)
     func everyRequestSurvivesTheWire(_ request: WorkerRequest) throws {
@@ -28,12 +28,12 @@ struct IPCRoundTripTests {
         #expect(Envelope(WorkerRequest.ping).protocolVersion == WorkerProtocol.version)
     }
 
-    /// Read QR's request and replies changed the shape (plan 20b A8): version 3 was Copy Text's.
+    /// Read QR's request and replies changed the shape: version 3 was Copy Text's.
     @Test func readingCodesBumpedTheProtocolVersion() {
         #expect(WorkerProtocol.version > 3)
     }
 
-    /// A plan's qpdf stage changed the shape (plan 20d C5): version 4 was Read QR's.
+    /// A plan's qpdf stage changed the shape: version 4 was Read QR's.
     @Test func thePDFStageBumpedTheProtocolVersion() {
         #expect(WorkerProtocol.version > 4)
         #expect(WorkerProtocol.version > 5)

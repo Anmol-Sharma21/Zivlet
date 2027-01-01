@@ -3,7 +3,7 @@ import Testing
 
 @testable import ZivletActions
 
-@Suite("Move Here panel set-up (P1-45)")
+@Suite("Move Here panel set-up")
 struct MovePanelTests {
     @Test func thePanelChoosesOneFolderAndStartsBesideTheFirstItem() {
         let panel = NSOpenPanel()

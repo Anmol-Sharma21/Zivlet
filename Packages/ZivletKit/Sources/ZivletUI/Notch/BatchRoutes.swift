@@ -1,7 +1,7 @@
 import CoreGraphics
 import ZivletCore
 
-/// Which presenter shows each batch (D-M5a-8, design/19 §7). The placement is chosen at the drop, but snapshots
+/// Which presenter shows each batch. The placement is chosen at the drop, but snapshots
 /// arrive by `BatchID` and the ID comes back asynchronously, so each drop enqueues a pending route (point, time,
 /// route) and the first snapshot of an unknown batch claims the oldest one; later snapshots look the route up. A
 /// retry enqueues its source batch's route with the new anchor. A batch nobody prepared takes the default route.
@@ -18,7 +18,7 @@ public struct BatchRoutes: Sendable, Equatable {
 
     struct Pending: Sendable, Equatable {
         let point: CGPoint?
-        /// When the drop happened, on the caller's monotonic clock (D-M5a-8).
+        /// When the drop happened, on the caller's monotonic clock.
         let at: Duration
         let route: Route
     }

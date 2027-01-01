@@ -3,7 +3,7 @@ import Foundation
 import ZivletCore
 import ZivletIPC
 
-/// Copy Text in the worker (P2-103, P2-104): each input is read as a PDF (`PDFTextSource`) or an image
+/// Copy Text in the worker: each input is read as a PDF (`PDFTextSource`) or an image
 /// (`ImageTextSource`), the pages are combined by `TextAssembly`, and progress is the share of inputs done (a PDF's
 /// pages split its share). A file that cannot be read is skipped and named (`SkippedFile`), and the others are kept;
 /// a cancel, or an error that is not about one file, stops the job. Cancellation is checked between files and inside
@@ -23,7 +23,7 @@ public struct TextReader: Sendable {
         self.maximumPixels = maximumPixels
     }
 
-    /// `secrets` opens locked PDFs among the inputs (P2-107, plan 20f E10); the caller wipes them after the job.
+    /// `secrets` opens locked PDFs among the inputs; the caller wipes them after the job.
     public func read(
         _ job: TextJob, secrets: JobSecrets? = nil, progress: @escaping @Sendable (Double) -> Void
     ) async throws(TextError) -> RecognizedText {
@@ -61,7 +61,7 @@ public struct TextReader: Sendable {
         ]
     }
 
-    /// The one-time warm-up (D-M6-16).
+    /// The one-time warm-up.
     public func warmUp(_ languages: [LanguageTag]) async throws(TextError) {
         try await VisionWarmup.run(recognizer: recognizer, languages: languages)
     }

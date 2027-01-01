@@ -6,7 +6,7 @@ import ZivletNotchCore
 
 @testable import ZivletNotch
 
-@Suite("Island hosts (D-N8, design/19 §5.2)")
+@Suite("Island hosts")
 @MainActor
 struct IslandHostsTests {
     @Test func aPrewarmedHostExistsForEveryDisplayAtLaunch() throws {

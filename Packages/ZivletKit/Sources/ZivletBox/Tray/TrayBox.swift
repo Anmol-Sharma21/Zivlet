@@ -1,7 +1,7 @@
 import AppKit
 import ZivletActions
 
-/// The box behind the notch tray (P2-143, design/19 §8): what the tray shows and what it asks the box to do.
+/// The box behind the notch tray: what the tray shows and what it asks the box to do.
 /// `BoxController` is the real one; the tray's tests use a fake.
 public protocol TrayBox: AnyObject {
     /// The current box as the compact view draws it: items, totals, thumbnails.
@@ -15,7 +15,7 @@ public protocol TrayBox: AnyObject {
     func prepareTray(redraw: @escaping () -> Void)
     /// A result for the action toast or card (what a tray drop left out).
     func report(_ result: ActionResult)
-    /// A drop at the notch into the current box, inside `performDragOperation` (OWN-APP-1).
+    /// A drop at the notch into the current box, inside `performDragOperation`.
     func addDrop(_ pasteboard: NSPasteboard) async -> TrayAdded
     /// Undo on the "Added 3" toast: exactly the items that drop added leave the box.
     func undoAdd(_ ids: [UUID])

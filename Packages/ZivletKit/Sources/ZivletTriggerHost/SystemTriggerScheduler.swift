@@ -50,7 +50,7 @@ public final class SystemTriggerScheduler: TriggerScheduling {
         for event in wanted.subtracting(installedEvents) { monitors[event] = install(event) }
     }
 
-    /// Global monitors see other apps' events; local monitors see drags that start in our own windows (14 §1.4).
+    /// Global monitors see other apps' events; local monitors see drags that start in our own windows.
     private func install(_ event: MonitoredEvent) -> [Any] {
         let mask = Self.mask(for: event)
         let global = NSEvent.addGlobalMonitorForEvents(matching: mask) { [weak self] _ in

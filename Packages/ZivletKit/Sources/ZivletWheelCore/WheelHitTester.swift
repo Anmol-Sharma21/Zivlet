@@ -7,7 +7,7 @@ public enum HitResult: Sendable, Equatable {
     case outside
 }
 
-/// Pure hit-testing (03a §2.4). Points are relative to the wheel centre, y up.
+/// Pure hit-testing. Points are relative to the wheel centre, y up.
 public struct WheelHitTester: Sendable {
     public let geometry: WheelGeometry
     public init(geometry: WheelGeometry = .standard) { self.geometry = geometry }
@@ -28,7 +28,7 @@ public struct WheelHitTester: Sendable {
         return .slot(slot)
     }
 
-    /// Exact petal containment (03a §2.4): inside the petal annulus and outside both 4 pt gap bands.
+    /// Exact petal containment: inside the petal annulus and outside both 4 pt gap bands.
     public func petalContains(_ p: Point2D, slot: Int, count: Int) -> Bool {
         let r = (p.x * p.x + p.y * p.y).squareRoot()
         guard r >= geometry.petalInner, r <= geometry.petalOuter, count >= 1 else { return false }

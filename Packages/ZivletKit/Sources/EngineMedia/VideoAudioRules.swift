@@ -1,6 +1,6 @@
 import ZivletCore
 
-/// Audio streams inside a video target (03b §5.3, §5.5): which are mapped, copied or re-encoded.
+/// Audio streams inside a video target: which are mapped, copied or re-encoded.
 enum VideoAudioRules {
     static let legacyMaxChannels = 2
     static let wmvMaxSampleRate = AudioEncoders.maxSampleRate

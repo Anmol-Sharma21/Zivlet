@@ -1,9 +1,9 @@
-/// Kind of one probed stream (03b §5.1).
+/// Kind of one probed stream.
 public enum StreamKind: String, Sendable, Codable {
     case video, audio, subtitle, attachment, data
 }
 
-/// One stream as reported by the probe (03b §5.1). Immutable; derived predicates are computed.
+/// One stream as reported by the probe. Immutable; derived predicates are computed.
 public struct StreamInfo: Sendable, Codable, Equatable {
     public let index: Int
     public let kind: StreamKind
@@ -83,7 +83,7 @@ public struct StreamInfo: Sendable, Codable, Equatable {
     }
 }
 
-/// A probed file (03b §5.1): container name, duration and streams in index order.
+/// A probed file: container name, duration and streams in index order.
 public struct MediaInfo: Sendable, Codable, Equatable {
     public let formatName: String
     public let durationMicros: Int64?

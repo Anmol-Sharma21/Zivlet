@@ -19,7 +19,7 @@ final class ConcurrencyMeter: Sendable {
     var peak: Int { state.withLock { $0.peak } }
 }
 
-@Suite("AsyncSemaphore and lane widths (P1-12, 03a §4.2)")
+@Suite("AsyncSemaphore and lane widths")
 struct AsyncSemaphoreTests {
     @Test func aHundredWaitersNeverExceedTheWidth() async throws {
         let semaphore = AsyncSemaphore(width: 3)

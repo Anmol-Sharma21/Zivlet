@@ -13,7 +13,7 @@ public protocol SharingService: AnyObject {
     func perform(_ items: [URL], completion: @escaping (SharingOutcome) -> Void)
 }
 
-/// AirDrop (P1-44, 03b §7 row 1): an availability check first, then the system AirDrop sheet. Cancelling the sheet
+/// AirDrop: an availability check first, then the system AirDrop sheet. Cancelling the sheet
 /// is silent; any other failure keeps its code for "Show details".
 public struct AirDropAction {
     private let service: (any SharingService)?

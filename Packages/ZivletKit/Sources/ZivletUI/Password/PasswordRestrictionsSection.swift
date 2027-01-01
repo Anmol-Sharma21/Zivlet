@@ -2,9 +2,9 @@ import SwiftUI
 import ZivletCore
 import ZivletNotch
 
-/// Lock's restrictions (17a §3.1, D-M7-20; OWN-UI-1): printing, copying and editing. Choosing any shows the owner
+/// Lock's restrictions: printing, copying and editing. Choosing any shows the owner
 /// password the app made, once, with Copy, and the line saying restrictions are not security. White and white at 0.8 on
-/// the dark surface, as the rest of the sheet; the choices draw no accent colour (D-M7-62). VoiceOver reads the owner
+/// the dark surface, as the rest of the sheet; the choices draw no accent colour. VoiceOver reads the owner
 /// password as the value of its caption.
 struct PasswordRestrictionsSection: View {
     static let printingValues: [PDFRestrictions.Printing] = [.none, .low, .full]

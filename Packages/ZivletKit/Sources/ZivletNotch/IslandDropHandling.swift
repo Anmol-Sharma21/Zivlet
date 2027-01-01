@@ -1,6 +1,6 @@
 import AppKit
 
-/// A client that takes drops on the island (design/19 §8, D-M5b-7): the host registers `dragTypes` on its content
+/// A client that takes drops on the island: the host registers `dragTypes` on its content
 /// view only while the client's drop target is the applied surface, and hands it AppKit's dragging info. Nothing here
 /// names files: what the types are and what a drop becomes is the client's business.
 public protocol IslandDropHandling: AnyObject {

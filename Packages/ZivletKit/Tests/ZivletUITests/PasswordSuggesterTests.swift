@@ -4,8 +4,8 @@ import ZivletCore
 
 @testable import ZivletUI
 
-/// Suggest (P2-101, plan 20c B5, D-M7-27): a strong password fills both fields, revealed. Automation only ever uses the
-/// fake; the system's generator is tried by the owner (OS-M7-4).
+/// Suggest: a strong password fills both fields, revealed. Automation only ever uses the
+/// fake; the system's generator is tried by the owner.
 @Suite("Suggest a strong password")
 @MainActor
 struct PasswordSuggesterTests {

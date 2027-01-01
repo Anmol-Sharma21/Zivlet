@@ -2,7 +2,7 @@ import Foundation
 import ImageIO
 import ZivletCore
 
-/// Decode caps (10 §8.9), enforced by the pipeline on the image source it actually decodes: every frame is checked
+/// Decode caps, enforced by the pipeline on the image source it actually decodes: every frame is checked
 /// before it is decoded (a small first page must not admit huge later ones, and a file swapped after the probe is
 /// checked again), and all frames of one job share `perJob`.
 public struct PixelLimits: Sendable, Equatable {

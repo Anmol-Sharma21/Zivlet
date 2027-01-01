@@ -3,9 +3,9 @@ import ZivletActions
 import ZivletNotch
 import ZivletNotchCore
 
-/// A drop at the notch (NB7, OWN-APP-1): the same intake as the panel, into the current box, then "Added 3" with Undo
+/// A drop at the notch (NB7): the same intake as the panel, into the current box, then "Added 3" with Undo
 /// or the reason nothing was added, then back to rest. Before the drop only the drag's types and item count are read
-/// (D-M5b-4).
+///.
 extension TrayClient: IslandDropHandling {
     public var dragTypes: [NSPasteboard.PasteboardType] { BoxDropView.types }
 
@@ -40,7 +40,7 @@ extension TrayClient: IslandDropHandling {
         boxChanged()
     }
 
-    /// A drag out of the compact view's strip holds the island until it ends (D-N13).
+    /// A drag out of the compact view's strip holds the island until it ends.
     func stripDrag(_ began: Bool, display: UInt32) {
         if began { hosts.dragBegan(on: display) } else { hosts.dragEnded(on: display) }
     }
@@ -122,7 +122,7 @@ extension String {
     }
 }
 
-/// A drop's result at the notch (19c §4.2): "Added 3" with Undo, or the refusal with the triangle.
+/// A drop's result at the notch: "Added 3" with Undo, or the refusal with the triangle.
 struct TrayToastModel: Equatable {
     let display: UInt32
     let text: String

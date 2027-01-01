@@ -6,7 +6,7 @@ import ZivletRuntime
 
 @testable import ZivletUI
 
-/// LOCK · UNLOCK's results near the drop and at the notch (plan 20f E8): the line, the usual buttons, the notes.
+/// LOCK · UNLOCK's results near the drop and at the notch: the line, the usual buttons, the notes.
 @Suite("Lock and unlock results on the card and the island")
 @MainActor
 struct ProtectCardTests {

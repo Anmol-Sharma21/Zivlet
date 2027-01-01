@@ -1,7 +1,7 @@
 import Testing
 import ZivletIPC
 
-@Suite("Each side requires the other's team, or its signing identifier when ad-hoc (D-M6-7)")
+@Suite("Each side requires the other's team, or its signing identifier when ad-hoc")
 struct PeerPolicyTests {
     @Test func aBuildWithATeamRequiresTheSameTeamAndTheIdentifier() {
         let own = SigningIdentity(teamID: "ABCDE12345", identifier: WorkerPeerPolicy.appIdentifier)

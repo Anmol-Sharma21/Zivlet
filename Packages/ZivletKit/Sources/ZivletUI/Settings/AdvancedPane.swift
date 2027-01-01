@@ -2,7 +2,7 @@ import SwiftUI
 import ZivletEngineKit
 import ZivletSettings
 
-/// Advanced (03b §8.1): the helper versions, diagnostics and the acknowledgements.
+/// Advanced: the helper versions, diagnostics and the acknowledgements.
 struct AdvancedPane: View {
     let model: SettingsModel
 

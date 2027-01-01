@@ -31,7 +31,7 @@ final class FakeBoxBookmarks: BookmarkMaking, BookmarkResolving, @unchecked Send
     }
 }
 
-/// A bookmark maker that fails the test when called: pre-drop reads must stay on the pasteboard (D-M5b-4).
+/// A bookmark maker that fails the test when called: pre-drop reads must stay on the pasteboard.
 struct FailingBookmarks: BookmarkMaking {
     func bookmark(for url: URL) throws(ShelfError) -> Data {
         Issue.record("a bookmark was made before the drop")

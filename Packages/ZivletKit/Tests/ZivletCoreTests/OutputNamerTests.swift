@@ -2,7 +2,7 @@ import Testing
 
 @testable import ZivletCore
 
-@Suite("OutputNamer (P0-16, 03a §4.4)")
+@Suite("OutputNamer")
 struct OutputNamerTests {
     let namer = OutputNamer()
 

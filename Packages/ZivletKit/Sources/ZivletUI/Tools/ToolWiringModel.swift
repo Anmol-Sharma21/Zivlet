@@ -2,7 +2,7 @@ import EngineVision
 import Foundation
 import ZivletActions
 
-/// The pure part of Copy Text's wiring (P2-104, plan 18d D12): the working line, the result for the presenters and
+/// The pure part of Copy Text's wiring: the working line, the result for the presenters and
 /// Zivlet's own sentence for every error. The app's `ToolWiring` does the side effects.
 public enum ToolWiringModel {
     public static let preparing = "Preparing text recognition (one time)…"
@@ -14,7 +14,7 @@ public enum ToolWiringModel {
     public static let workingSymbol = "text.viewfinder"
 
     /// Until the first page or file is read, a job that waits for the one-time preparation says so; the preparation
-    /// happens inside Vision's first request and reports no progress, so the line has no percent until then (D-M6-20).
+    /// happens inside Vision's first request and reports no progress, so the line has no percent until then.
     /// From the first progress on, the percent. A job never times out.
     public static func workingLine(warmupDone: Bool, fraction: Double?) -> String {
         guard let fraction else { return warmupDone ? recognising : preparing }
@@ -30,7 +30,7 @@ public enum ToolWiringModel {
     /// ⌥ writes one `.txt` per input beside it.
     public static func writesFiles(optionHeld: Bool) -> Bool { optionHeld }
 
-    /// The text card with notes for what went wrong beside it; "No text found" (not an error, P2-104); or, when no
+    /// The text card with notes for what went wrong beside it; "No text found" (not an error); or, when no
     /// file could be read, a card naming each. `sources` are the inputs in drop order.
     public static func result(
         _ text: RecognizedText, sources: [URL], delivery: TextDelivery = .copied, skipsHindi: Bool = false
@@ -158,7 +158,7 @@ enum TextCopy {
     }
 }
 
-/// The pure part of READ QR's wiring (P2-51, plan 20b A10): the working line, what the job's end shows and the log
+/// The pure part of READ QR's wiring: the working line, what the job's end shows and the log
 /// line. The app's `CodeWiring` does the side effects.
 public enum CodeToolModel {
     public static let reading = "Reading codes…"
@@ -187,7 +187,7 @@ public enum CodeToolModel {
         }
     }
 
-    /// Counts only: never a file name, never a payload (NFR-6).
+    /// Counts only: never a file name, never a payload.
     public static func logLine(_ result: Result<[FileCodes], CodeError>) -> String {
         switch result {
         case .failure(let error): return error.logDescription

@@ -2,7 +2,7 @@ import CZivletPDF
 import Foundation
 import ZivletCore
 
-/// What an R6 (AES-256) output allows; every permission on by default (no restrictions, 17a §3.1).
+/// What an R6 (AES-256) output allows; every permission on by default (no restrictions).
 public struct R6Permissions: Sendable, Equatable {
     public enum Printing: Sendable, Equatable { case full, low, none }
 
@@ -53,7 +53,7 @@ public struct R6Parameters: Sendable, Equatable {
     }
 }
 
-/// Writes PDFs through the shim (plan 20d C4). RC4 and AES-128 are never written: the only encryption is R6.
+/// Writes PDFs through the shim. RC4 and AES-128 are never written: the only encryption is R6.
 public enum QPDFWriterBridge {
     public enum Mode: Sendable, Equatable {
         /// The input's own encryption (none stays none).

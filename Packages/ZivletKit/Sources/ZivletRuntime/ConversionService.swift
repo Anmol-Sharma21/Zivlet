@@ -6,7 +6,7 @@ import ZivletEngineKit
 import ZivletIPC
 import os
 
-/// The one entry point the app uses (P1-33): dropped URLs + target → a batch, observed as `BatchSnapshot`s.
+/// The one entry point the app uses: dropped URLs + target → a batch, observed as `BatchSnapshot`s.
 /// Refused items appear in the snapshot as failed rows, so a drop always ends with a finished snapshot.
 public actor ConversionService {
     public nonisolated let snapshots: AsyncStream<BatchSnapshot>
@@ -47,7 +47,7 @@ public actor ConversionService {
     }
 
     /// The production wiring: the image engine in the worker when it is there and sound, else in-process (P2-01,
-    /// D-M6-9); the media engine in-process (ffmpeg is already its own process, D-M6-5); standard lanes, job records
+    /// D-M6-9); the media engine in-process (ffmpeg is already its own process); standard lanes, job records
     /// on disk, live system load.
     public static func standard(worker: WorkerSelection = .standard()) -> ConversionService {
         let caches = URL.cachesDirectory.appending(
@@ -67,7 +67,7 @@ public actor ConversionService {
         return await worker.status
     }
 
-    /// The `drop→admit` signpost covers checking the drop and handing its jobs to the scheduler (10 §8.7).
+    /// The `drop→admit` signpost covers checking the drop and handing its jobs to the scheduler.
     @discardableResult
     public func convert(_ urls: [URL], to target: FormatID) async -> BatchID {
         let signposter = JobSignposts.signposter
@@ -84,7 +84,7 @@ public actor ConversionService {
     }
 
     /// Catalog targets that no engine can produce from any source on this machine, for the wheel's capability
-    /// snapshot (03a §3.5, FR-08): no libvorbis hides OGG, no WebP encoder hides WEBP, document targets stay hidden
+    /// snapshot: no libvorbis hides OGG, no WebP encoder hides WEBP, document targets stay hidden
     /// until their engines exist.
     public func unavailableTargets(catalog: ConversionCatalog = .standard) async -> Set<FormatID> {
         var available: Set<FormatID> = []
@@ -95,8 +95,8 @@ public actor ConversionService {
         return catalog.distinctTargets.subtracting(available)
     }
 
-    /// The catalog pairs an engine handles and can run here (plan 20f E11, G-M7-2), so the wheel offers a conversion
-    /// only for sources that have one: a PDF shows none until an engine reads PDFs (P2-12).
+    /// The catalog pairs an engine handles and can run here (G-M7-2), so the wheel offers a conversion
+    /// only for sources that have one: a PDF shows none until an engine reads PDFs.
     public func availablePairs(catalog: ConversionCatalog = .standard) async -> Set<ConversionPair> {
         var available: Set<ConversionPair> = []
         for pair in catalog.pairs {
@@ -113,7 +113,7 @@ public actor ConversionService {
         return versions
     }
 
-    /// Re-submits the failed items of a finished batch to the same target (P1-41); nil when it has none (or is
+    /// Re-submits the failed items of a finished batch to the same target; nil when it has none (or is
     /// no longer remembered).
     public func retry(_ batch: BatchID) async -> BatchID? {
         guard let entry = retryable.first(where: { $0.batch == batch }) else { return nil }
@@ -121,8 +121,8 @@ public actor ConversionService {
         return await convert(entry.urls, to: entry.target)
     }
 
-    /// LOCK · UNLOCK's jobs (plan 20f E7): one per PDF with that file's secrets, shown like any batch; returns each
-    /// file's final state. The secrets of refused files are wiped at once; the rest as each job ends (D-M7-14).
+    /// LOCK · UNLOCK's jobs: one per PDF with that file's secrets, shown like any batch; returns each
+    /// file's final state. The secrets of refused files are wiped at once; the rest as each job ends.
     public func protect(_ files: [URL], spec: ProtectSpec, secrets: [URL: JobSecrets]) async -> [URL: JobState] {
         listen()
         let batch = BatchID()
@@ -162,8 +162,8 @@ public actor ConversionService {
         return entry.retry
     }
 
-    /// What each dropped PDF is, read in the worker without a password (plan 20f E9). With no worker, each is refused
-    /// as the PDF engine missing: a PDF is never read with qpdf in the app (D-M7-16).
+    /// What each dropped PDF is, read in the worker without a password. With no worker, each is refused
+    /// as the PDF engine missing: a PDF is never read with qpdf in the app.
     public func inspectPDFs(_ files: [URL]) async -> [PDFInspection] {
         guard let worker, case .worker(let connection, _) = await worker.choice() else {
             return files.map { _ in .refused(.engineMissing(.pdf)) }
@@ -184,7 +184,7 @@ public actor ConversionService {
         await scheduler.cancel(batch: batch)
     }
 
-    /// Quit: cancel everything and wait at most `limit` (03a §4.2), then end the worker session.
+    /// Quit: cancel everything and wait at most `limit`, then end the worker session.
     public func shutdown(within limit: Duration) async -> Bool {
         let stopped = await scheduler.shutdown(within: limit)
         worker?.workerConnection.close()

@@ -2,7 +2,7 @@ import AppKit
 import ZivletShelfCore
 import os
 
-/// Adding to the box (P2-141): the BOX slice, a drop on the panel and a drop at the notch. The destination box is
+/// Adding to the box: the BOX slice, a drop on the panel and a drop at the notch. The destination box is
 /// chosen before the intake writes anything, so owned copies land in the folder of the box that keeps them; whatever
 /// the library then does not take (duplicates, over the cap, too many boxes) goes to the Trash, so storage never
 /// holds a copy no item points at.
@@ -23,7 +23,7 @@ extension BoxController {
         return outcome
     }
 
-    /// The panel's and the tray's drop: always the current box (OWN-APP-1), the box the person is looking at.
+    /// The panel's and the tray's drop: always the current box, the box the person is looking at.
     func intakeDrop(_ pasteboard: NSPasteboard) async -> TrayAdded {
         let box = destination(newBox: false)
         let result = await intake.receive(from: pasteboard, box: box)

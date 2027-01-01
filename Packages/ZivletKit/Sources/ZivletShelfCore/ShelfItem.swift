@@ -1,6 +1,6 @@
 import Foundation
 
-/// One file in a box (P2-141, 17e §2.3). Immutable and valid by construction: every initializer, the decoder and
+/// One file in a box. Immutable and valid by construction: every initializer, the decoder and
 /// every edit run the same rules, so a value read from `boxes.json` is as safe as one made from a drop.
 public struct ShelfItem: Sendable, Equatable, Codable, Identifiable {
     /// A reference points at the person's own file; an owned copy lives in the box's folder (promises, clippings).

@@ -1,4 +1,4 @@
-/// Immutable lookup over the format table: by id, by file name, by UTI (P0-10).
+/// Immutable lookup over the format table: by id, by file name, by UTI.
 /// Invariant: every `FormatID` appears exactly once, so `format(_:)` is total.
 public struct FormatRegistry: Sendable {
     /// The built-in table; `CatalogValidationTests` checks it against `init(formats:)`.

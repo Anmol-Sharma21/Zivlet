@@ -41,7 +41,7 @@ func outcome(_ call: @Sendable () async throws(JobError) -> StagedOutput) async 
     }
 }
 
-@Suite("The worker connection notices a crash and reopens (P2-01, D-M6-2)")
+@Suite("The worker connection notices a crash and reopens")
 struct WorkerConnectionTests {
     @Test func aPingCrossesTheLoopback() async throws {
         let transport = LoopbackTransport(service: .scripted())

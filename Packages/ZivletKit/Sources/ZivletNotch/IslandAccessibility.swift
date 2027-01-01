@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// The island group's accessibility text and callbacks, set by its host (design/19 §5.5, D-N12). Kept apart from the
-/// chrome's model so a new spoken value (progress) redraws only the accessibility modifier, not the island (19b §6.2).
+/// The island group's accessibility text and callbacks, set by its host. Kept apart from the
+/// chrome's model so a new spoken value (progress) redraws only the accessibility modifier, not the island.
 @Observable
 final class IslandAccessibilityModel {
     var label = ""

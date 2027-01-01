@@ -5,7 +5,7 @@ import ZivletNotchCore
 
 @testable import ZivletBox
 
-@Suite("Drop Box tokens (19c §3)")
+@Suite("Drop Box tokens")
 struct BoxLookTests {
     private let worst = IslandLook.worstGlassLuminance
     private var solid: Double { IslandInk.luminance(IslandLook.solidGrey) }
@@ -60,7 +60,7 @@ struct BoxLookTests {
     }
 }
 
-@Suite("Drop Box finish (19c D-BL1, D-BL2)")
+@Suite("Drop Box finish")
 struct BoxFinishTests {
     @Test(arguments: [
         (false, false, BoxFinish.glass), (true, false, .solid), (false, true, .contrast), (true, true, .contrast),

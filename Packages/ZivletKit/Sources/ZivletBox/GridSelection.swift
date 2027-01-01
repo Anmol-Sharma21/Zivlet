@@ -1,7 +1,7 @@
 import Foundation
 import ZivletCore
 
-/// Which items are selected (17e §2.3): click, ⇧-click for a range from the anchor, ⌘-click to toggle, arrows by
+/// Which items are selected: click, ⇧-click for a range from the anchor, ⌘-click to toggle, arrows by
 /// one item or one row, ⌘A, and the marquee. Pure; the order of the box's items is passed in.
 nonisolated public struct GridSelection: Sendable, Equatable {
     public enum Direction: Sendable, Equatable {
@@ -85,7 +85,7 @@ nonisolated public struct GridSelection: Sendable, Equatable {
     }
 }
 
-/// Type to select (17e §2.3): letters typed within 0.8 s of each other build one prefix; the first item whose name
+/// Type to select: letters typed within 0.8 s of each other build one prefix; the first item whose name
 /// starts with it, ignoring case, is selected. The time comes from the caller, so tests use a manual clock.
 nonisolated public struct TypeSelect: Sendable, Equatable {
     public static let reset = 0.8

@@ -3,7 +3,7 @@ import ZivletCore
 
 @testable import ZivletWheelCore
 
-@Suite("Drag-operation negotiation and feedback gate (P0-28, 03a §2.5, §2.7)")
+@Suite("Drag-operation negotiation and feedback gate")
 struct DropNegotiationTests {
     static let masks: [DragOperations] = (0..<16).map { bits in
         let pairs: [(Int, DragOperations)] = [(1, .copy), (2, .link), (4, .generic), (8, .move)]

@@ -4,7 +4,7 @@ import ZivletCore
 
 @testable import ZivletBox
 
-@Suite("Grid selection: click, ⇧, ⌘, arrows, marquee (17e §2.3)")
+@Suite("Grid selection: click, ⇧, ⌘, arrows, marquee")
 struct GridSelectionTests {
     private let ids = (0..<12).map { _ in UUID() }
 

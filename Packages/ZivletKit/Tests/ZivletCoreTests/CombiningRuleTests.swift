@@ -2,9 +2,9 @@ import Testing
 
 @testable import ZivletCore
 
-/// Mixed selections (P2-100, FR-91): a same-family mix keeps the intersection of its lists; otherwise the wheel
+/// Mixed selections: a same-family mix keeps the intersection of its lists; otherwise the wheel
 /// shows the tools whose accepted formats cover every item.
-@Suite("Combining rule for mixed selections (P2-100)")
+@Suite("Combining rule for mixed selections")
 struct CombiningRuleTests {
     struct Row: Sendable, CustomTestStringConvertible {
         let formats: [FormatID]
@@ -64,7 +64,7 @@ struct CombiningRuleTests {
         let images = FormatID.allCases.filter { FormatRegistry.standard.format($0).family == .image }
         #expect(ToolCatalog.standard.spec(.qrScan).accepts == Set(images + [.gif, .pdf]))
         #expect(ToolCatalog.standard.spec(.copyText).accepts == Set(images + [.gif, .pdf]).subtracting([.svg]))
-        // LOCK · UNLOCK names PDF alone (D-M7-19), so it never shows for a mix of families.
+        // LOCK · UNLOCK names PDF alone, so it never shows for a mix of families.
         #expect(ToolCatalog.standard.spec(.protect).accepts == [.pdf])
         let others = ToolCatalog.standard.specs.filter { ![.qrScan, .copyText, .protect].contains($0.id) }
         #expect(others.allSatisfy { $0.accepts == nil })

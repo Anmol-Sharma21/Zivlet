@@ -10,7 +10,7 @@ import ZivletTrigger
 
 @testable import ZivletBox
 
-@Suite("Tray drop, toast and compact view (P2-143, NB7)")
+@Suite("Tray drop, toast and compact view (NB7)")
 @MainActor
 struct TrayDropTests {
     private func files(_ rig: BoxRig, _ count: Int) throws -> [URL] {

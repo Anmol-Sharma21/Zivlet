@@ -1,6 +1,6 @@
 import ZivletCore
 
-/// Why an action could not run, in Zivlet's own words (03b §7 "Errors").
+/// Why an action could not run, in Zivlet's own words.
 public enum ActionError: Error, Sendable, Equatable {
     /// None of the dropped items is a file or folder on this Mac.
     case nothingLocal(ActionID)

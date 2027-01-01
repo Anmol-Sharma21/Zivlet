@@ -2,10 +2,10 @@ import CZivletPDF
 import Foundation
 import ZivletCore
 
-/// Reads PDFs through the shim (plan 20d C4); only the worker links it (D-M7-16). Never prints, never logs.
+/// Reads PDFs through the shim; only the worker links it. Never prints, never logs.
 public enum QPDFDocumentReader {
     /// Reads every object, decodes every stream and parses every page; returns the warning count, or throws
-    /// `.damaged` when the document has errors (qpdf's --check without its output, D-M7-16).
+    /// `.damaged` when the document has errors (qpdf's --check without its output).
     @discardableResult
     public static func check(
         _ url: URL, password: JobSecret?, limits: QPDFLimits = .standard

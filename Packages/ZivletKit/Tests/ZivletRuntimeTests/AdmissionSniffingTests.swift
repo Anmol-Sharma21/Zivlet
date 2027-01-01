@@ -28,7 +28,7 @@ enum Signature {
     }
 }
 
-@Suite("Admission sniffs content and takes regular files only (G-8, 03a §3.2)")
+@Suite("Admission sniffs content and takes regular files only (G-8)")
 struct AdmissionSniffingTests {
     @Test func aPNGNamedJPGIsConvertedAsPNGAndSaysSo() throws {
         let box = try Sandbox()

@@ -2,7 +2,7 @@ import Testing
 import ZivletNotchCore
 
 extension IslandRequest {
-    /// Test helpers only: no tray or picker code exists in M5a (D-M5a-7).
+    /// Test helpers only: no tray or picker code exists in M5a.
     static func tray(_ resting: IslandSurface, display: UInt32 = 1) -> IslandRequest {
         IslandRequest(client: .tray, display: display, resting: resting, hoverSurface: .expanded)
     }
@@ -12,7 +12,7 @@ extension IslandRequest {
     }
 }
 
-@Suite("Island arbiter (P2-115: one island, several users)")
+@Suite("Island arbiter (one island, several users)")
 struct IslandArbiterTests {
     @Test func theHighestPriorityRequestWins() {
         let a = IslandArbiter().updating(.hud, .hud(.collapsed)).updating(.tray, .tray(.expanded))
@@ -50,7 +50,7 @@ struct IslandArbiterTests {
     }
 }
 
-@Suite("Arbiter: a tray at rest never hides the HUD (D-M5b-6)")
+@Suite("Arbiter: a tray at rest never hides the HUD")
 struct IslandArbiterRestTests {
     @Test func theHUDsTabBeatsTheTraysSensor() {
         let a = IslandArbiter().updating(.tray, .tray(.sensor)).updating(.hud, .hud(.collapsed))

@@ -9,9 +9,9 @@ let strict: [SwiftSetting] = [
     .enableUpcomingFeature("MemberImportVisibility"),
     .treatAllWarnings(as: .error),
 ]
-// AppKit/SwiftUI shell modules: main-actor by default (02 §6.1, SE-0466).
+// AppKit/SwiftUI shell modules: main-actor by default (SE-0466).
 let shell: [SwiftSetting] = strict + [.defaultIsolation(MainActor.self)]
-// qpdf's headers, which only the CZivletPDF shim includes (no module map: Swift never imports qpdf, D-M7-16).
+// qpdf's headers, which only the CZivletPDF shim includes (no module map: Swift never imports qpdf).
 let qpdfHeaders = Context.packageDirectory + "/../../Vendor/out/CQPDF.xcframework/macos-arm64/Headers/CQPDF"
 
 let package = Package(
@@ -26,8 +26,8 @@ let package = Package(
                 "ZivletNotchCore", "ZivletNotch", "ZivletShelfCore", "ZivletBox", "ZivletIPC",
                 "ZivletWorkerCore", "EngineVision",
             ]),
-        // What ZivletWorker.xpc links (P2-01): the image and PDF engines and the worker's service, nothing of the app
-        // shell. EnginePDF (qpdf) is linked only here, never into the app (D-M7-16).
+        // What ZivletWorker.xpc links: the image and PDF engines and the worker's service, nothing of the app
+        // shell. EnginePDF (qpdf) is linked only here, never into the app.
         .library(
             name: "ZivletWorkerKit",
             targets: [
@@ -41,61 +41,61 @@ let package = Package(
         .target(name: "ZivletWheelCore", dependencies: ["ZivletCore"], swiftSettings: strict),
         .target(name: "ZivletTriggerHost", dependencies: ["ZivletTrigger"], swiftSettings: shell),
         .target(name: "ZivletWheel", dependencies: ["ZivletWheelCore", "ZivletTrigger"], swiftSettings: shell),
-        // The notch island (design/19, D-N1): pure geometry, layout, machine, arbiter; the AppKit panel and hosts.
+        // The notch island: pure geometry, layout, machine, arbiter; the AppKit panel and hosts.
         .target(name: "ZivletNotchCore", dependencies: ["ZivletCore"], swiftSettings: strict),
         .target(name: "ZivletNotch", dependencies: ["ZivletNotchCore"], swiftSettings: shell),
-        // The Drop Box's data (D-M5b-1): boxes, items, bookmarks, the store and plans; Foundation only.
+        // The Drop Box's data: boxes, items, bookmarks, the store and plans; Foundation only.
         .target(name: "ZivletShelfCore", dependencies: ["ZivletCore"], swiftSettings: strict),
         .target(name: "ZivletEngineKit", dependencies: ["ZivletCore"], swiftSettings: strict),
         .target(name: "EngineMedia", dependencies: ["ZivletEngineKit"], swiftSettings: strict),
-        // The worker's messages, their protocol version, request validation and the peer rule (P2-01, plan 18c).
+        // The worker's messages, their protocol version, request validation and the peer rule.
         .target(
             name: "ZivletIPC", dependencies: ["ZivletCore", "ZivletEngineKit", "EngineVision"], swiftSettings: strict),
-        // The worker's service without XPC: validation, engines, cancel and the idle exit (P2-01, plan 18c C3).
+        // The worker's service without XPC: validation, engines, cancel and the idle exit.
         .target(
             name: "ZivletWorkerCore", dependencies: ["ZivletIPC", "ZivletCore", "ZivletEngineKit", "EngineVision"],
             swiftSettings: strict),
-        // Built by Vendor/ensure-native.sh before every make target that reads this manifest (D-M4-9).
+        // Built by Vendor/ensure-native.sh before every make target that reads this manifest.
         .binaryTarget(name: "CWebP", path: "../../Vendor/out/CWebP.xcframework"),
         .binaryTarget(name: "CZivletSVG", path: "../../Vendor/out/CZivletSVG.xcframework"),
         .target(name: "EngineImage", dependencies: ["ZivletEngineKit", "CWebP", "CZivletSVG"], swiftSettings: strict),
-        // qpdf 12 with libjpeg-turbo, static, native crypto only (P2-13, D-M7-16); Vendor/ensure-native.sh builds it.
+        // qpdf 12 with libjpeg-turbo, static, native crypto only; Vendor/ensure-native.sh builds it.
         .binaryTarget(name: "CQPDF", path: "../../Vendor/out/CQPDF.xcframework"),
-        // Our own C++ shim with a C header around qpdf, so Swift needs no C++ interop (plan 20d C4).
+        // Our own C++ shim with a C header around qpdf, so Swift needs no C++ interop.
         .target(
             name: "CZivletPDF", dependencies: ["CQPDF"],
             cxxSettings: [.unsafeFlags(["-I", qpdfHeaders])],
             linkerSettings: [.linkedLibrary("c++"), .linkedLibrary("z")]),
-        // PDF structure, passwords and encryption through the shim; hosted only by the worker (P2-13, D-M7-16).
+        // PDF structure, passwords and encryption through the shim; hosted only by the worker.
         .target(
             name: "EnginePDF", dependencies: ["CZivletPDF", "ZivletCore", "ZivletEngineKit"], swiftSettings: strict),
-        // Vision text recognition and PDF text for Copy Text (P2-51 base, P2-103); its calls run only in the worker.
+        // Vision text recognition and PDF text for Copy Text; its calls run only in the worker.
         .target(name: "EngineVision", dependencies: ["ZivletCore", "ZivletEngineKit"], swiftSettings: strict),
         .target(
             name: "ZivletRuntime",
             dependencies: ["ZivletEngineKit", "EngineMedia", "EngineImage", "ZivletIPC", "EngineVision"],
             swiftSettings: strict),
-        // Copy, Copy Path, AirDrop, Move, Terminal (02 §6): AppKit side effects behind small ports.
+        // Copy, Copy Path, AirDrop, Move, Terminal: AppKit side effects behind small ports.
         .target(name: "ZivletActions", dependencies: ["ZivletCore", "ZivletRuntime"], swiftSettings: shell),
-        // The Drop Box's panel, views, intake and controller (D-M5b-1), and the notch tray that drives it (stream D).
+        // The Drop Box's panel, views, intake and controller, and the notch tray that drives it (stream D).
         .target(
             name: "ZivletBox",
             dependencies: [
                 "ZivletCore", "ZivletShelfCore", "ZivletActions", "ZivletRuntime", "ZivletNotchCore", "ZivletNotch",
                 "ZivletTrigger",
             ], swiftSettings: shell),
-        // Versioned, validated settings values and their UserDefaults store (03b §8.1); no AppKit.
+        // Versioned, validated settings values and their UserDefaults store; no AppKit.
         .target(name: "ZivletSettings", dependencies: ["ZivletTrigger", "ZivletCore"], swiftSettings: strict),
-        // The app shell's windows and panels: Settings, the status menu model, onboarding, the HUD (14 §3).
+        // The app shell's windows and panels: Settings, the status menu model, onboarding, the HUD.
         .target(
             name: "ZivletUI",
             dependencies: [
                 "ZivletCore", "ZivletTrigger", "ZivletWheelCore", "ZivletEngineKit", "ZivletRuntime", "ZivletActions",
                 "ZivletSettings", "ZivletNotchCore", "ZivletNotch", "EngineVision",
             ], swiftSettings: shell),
-        // Writes the image fixtures for Fixtures/generate.sh (P1-60, D-M4-15); a dev tool, not shipped or gated.
+        // Writes the image fixtures for Fixtures/generate.sh; a dev tool, not shipped or gated.
         .executableTarget(name: "zivlet-fixtures", dependencies: ["CWebP", "DNGFixture"], swiftSettings: strict),
-        // Times one engine conversion for Scripts/bench.sh (P1-63); a dev tool, not shipped or gated.
+        // Times one engine conversion for Scripts/bench.sh; a dev tool, not shipped or gated.
         .executableTarget(
             name: "zivlet-bench", dependencies: ["ZivletCore", "ZivletEngineKit", "EngineImage", "EngineMedia"],
             swiftSettings: strict),
@@ -103,7 +103,7 @@ let package = Package(
         .executableTarget(
             name: "zivlet-traces", dependencies: ["ZivletTrigger", "ZivletCore", "ZivletNotchCore"],
             swiftSettings: strict),
-        // Runs the qpdf smoke calls in a process of their own, for the test that expects no output (plan 20d C4); a
+        // Runs the qpdf smoke calls in a process of their own, for the test that expects no output; a
         // dev tool, not shipped or gated.
         .executableTarget(
             name: "zivlet-pdf-probe", dependencies: ["EnginePDF", "ZivletCore", "ZivletEngineKit"],
@@ -121,12 +121,12 @@ let package = Package(
         .target(
             name: "EngineTestSupport", dependencies: ["ZivletEngineKit"], path: "Tests/EngineTestSupport",
             swiftSettings: strict),
-        // The CER tool and the 12 Hindi + English OCR fixtures rendered at test time (plan 18d, D-M6-11, D-M6-12).
+        // The CER tool and the 12 Hindi + English OCR fixtures rendered at test time.
         .target(
             name: "OCRTestSupport", path: "Tests/OCRTestSupport", resources: [.copy("Resources/ocr-fixtures.json")],
             swiftSettings: strict),
 
-        // Seeded synthetic drags and the recorded-trace reader for the shake and proximity tests (D-M5b-15, P2-197).
+        // Seeded synthetic drags and the recorded-trace reader for the shake and proximity tests.
         .target(
             name: "DragTraceSupport",
             dependencies: ["ZivletTrigger", "ZivletCore", "ZivletNotchCore", "TestSupport", "NotchTestSupport"],
@@ -212,7 +212,7 @@ let package = Package(
                 "ZivletNotch", "ZivletNotchCore", "ZivletTrigger", "TestSupport", "NotchTestSupport",
             ],
             swiftSettings: shell),
-        // Real-time budgets (D-M7-3): judged only by Scripts/timing.sh below the load limit, with ZIVLET_TIMING=1.
+        // Real-time budgets: judged only by Scripts/timing.sh below the load limit, with ZIVLET_TIMING=1.
         .testTarget(
             name: "ZivletTimingTests",
             dependencies: [
@@ -226,7 +226,7 @@ let package = Package(
                 "EnginePDF", "EngineTestSupport", "TestSupport", "ZivletCore", "ZivletEngineKit", "zivlet-pdf-probe",
             ],
             swiftSettings: strict),
-        // The 161-pair matrix through the real pipeline (P1-61); conversions run only with ZIVLET_MATRIX=subset|full.
+        // The 161-pair matrix through the real pipeline; conversions run only with ZIVLET_MATRIX=subset|full.
         .testTarget(
             name: "ZivletMatrixTests",
             dependencies: ["ZivletRuntime", "ZivletCore", "ZivletEngineKit", "EngineMedia", "EngineImage"],

@@ -106,7 +106,7 @@ enum BlockingThread {
 }
 
 /// How a child's process group is signalled on cancel, and when its leader exits: a seam so tests can see the order
-/// of a teardown and time its steps (D-M7-6). The default sends the signals with `killpg` and observes nothing.
+/// of a teardown and time its steps. The default sends the signals with `killpg` and observes nothing.
 public protocol ChildSignalling: Sendable {
     func signalGroup(_ group: pid_t, _ signal: Int32)
     /// The leader exited (not yet reaped); `signal` is the one that ended it, nil when it exited by itself.

@@ -12,7 +12,7 @@ configFiles:
 packages:
   ZivletKit:
     path: Packages/ZivletKit
-  # P1-53, D-M4-11: Sparkle 2 (MIT). Its SwiftPM binary target is checksum-verified by SwiftPM.
+  # Sparkle 2 (MIT). Its SwiftPM binary target is checksum-verified by SwiftPM.
   Sparkle:
     url: https://github.com/sparkle-project/Sparkle
     exactVersion: 2.10.0
@@ -26,7 +26,7 @@ targets:
         product: ZivletKit
       - package: Sparkle
         product: Sparkle
-      # P2-01: copied into Contents/XPCServices; Scripts/sign-app.sh re-signs it in the embed phase.
+      # copied into Contents/XPCServices; Scripts/sign-app.sh re-signs it in the embed phase.
       - target: ZivletWorker
         embed: true
     info:
@@ -40,7 +40,7 @@ targets:
         LSMinimumSystemVersion: "26.0"
         LSApplicationCategoryType: public.app-category.utilities
         NSHumanReadableCopyright: "Copyright © 2026 Zivlet contributors. GPL-3.0-or-later."
-        # Sparkle (D-M4-11): the updater starts only when both values are real (UpdaterConfiguration); checks and
+        # Sparkle: the updater starts only when both values are real (UpdaterConfiguration); checks and
         # downloads follow Settings › Updates, so the plist defaults are off and Sparkle never asks on its own.
         SUFeedURL: $(ZIVLET_FEED_URL)
         SUPublicEDKey: $(SPARKLE_PUBLIC_ED_KEY)
@@ -55,7 +55,7 @@ targets:
         SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
         # The embed phase reads Vendor/out/media-stage, which the script sandbox would hide.
         ENABLE_USER_SCRIPT_SANDBOXING: NO
-    # P1-50, D-M4-10: copy and sign the vendored helpers before Xcode signs the app. Runs on every build (about
+    # copy and sign the vendored helpers before Xcode signs the app. Runs on every build (about
     # a second) so a rebuilt stage is never missed; without a stage, Debug warns and Release fails.
     postBuildScripts:
       - name: Embed media helpers
@@ -65,7 +65,7 @@ targets:
         # an input orders the two.
         inputFiles:
           - $(BUILT_PRODUCTS_DIR)/$(FRAMEWORKS_FOLDER_PATH)/Sparkle.framework
-  # P2-01 (plan 18c C9): the out-of-process engine worker. Hardened runtime from Base.xcconfig, no entitlements: the
+  # the out-of-process engine worker. Hardened runtime from Base.xcconfig, no entitlements: the
   # library-validation exception the app needs for Sparkle is turned off here (the worker loads only system libraries).
   ZivletWorker:
     type: xpc-service
@@ -83,7 +83,7 @@ targets:
         RUNTIME_EXCEPTION_DISABLE_LIBRARY_VALIDATION: NO
         CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
         SKIP_INSTALL: YES
-  # Owner-run (D-M4-14): needs an Accessibility/automation grant; not part of make test.
+  # Owner-run: needs an Accessibility/automation grant; not part of make test.
   ZivletUITestsApp:
     type: bundle.ui-testing
     platform: macOS

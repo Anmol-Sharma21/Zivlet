@@ -1,7 +1,7 @@
 import Foundation
 import ZivletCore
 
-/// One box (P2-141, 17e §2.3): its items in order, where its panel sits and how it shows them. Immutable: every
+/// One box: its items in order, where its panel sits and how it shows them. Immutable: every
 /// edit returns a new box and leaves the receiver as it was.
 public struct Shelf: Sendable, Equatable, Codable, Identifiable {
     public enum ViewMode: String, Sendable, Codable, CaseIterable {
@@ -17,7 +17,7 @@ public struct Shelf: Sendable, Equatable, Codable, Identifiable {
     public let dock: DockEdge?
     public let viewMode: ViewMode
     public let updatedAt: Date
-    /// How the panel was shown when it was last saved, so a relaunch restores it (P2-55 §9.5). Schema 1 files
+    /// How the panel was shown when it was last saved, so a relaunch restores it. Schema 1 files
     /// without the field, or with a value this Zivlet does not know, read as hidden.
     public let shown: BoxPresentation.Base
 

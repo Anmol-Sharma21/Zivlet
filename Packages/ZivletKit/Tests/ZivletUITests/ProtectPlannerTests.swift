@@ -7,7 +7,7 @@ import ZivletRuntime
 
 @testable import ZivletUI
 
-/// After a drop on LOCK · UNLOCK the worker's pre-flight picks the mode (D-M7-19): none encrypted → Lock; all → Unlock
+/// After a drop on LOCK · UNLOCK the worker's pre-flight picks the mode: none encrypted → Lock; all → Unlock
 /// (Change is a mode inside it); mixed → Lock for the plain ones, the locked ones left as they are; files that only
 /// have restrictions → the owner-needed sheet.
 @Suite("LOCK · UNLOCK picks its sheet from the drop")

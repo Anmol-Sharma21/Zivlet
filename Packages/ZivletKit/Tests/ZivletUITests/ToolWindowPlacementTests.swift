@@ -3,7 +3,7 @@ import Testing
 
 @testable import ZivletUI
 
-@Suite("The tool window opens at the wheel's place, inside the screen (P2-30, plan 20b A2)")
+@Suite("The tool window opens at the wheel's place, inside the screen")
 struct ToolWindowPlacementTests {
     static let screen = CGRect(x: 0, y: 0, width: 1440, height: 875)
     static let size = CGSize(width: 340, height: 200)

@@ -30,7 +30,7 @@ final class TempItems {
     }
 }
 
-@Suite("Drag payload: pasteboard URLs → selection items (03a §1.6)")
+@Suite("Drag payload: pasteboard URLs → selection items")
 struct DragPayloadTests {
     let pasteboard = NSPasteboard.withUniqueName()
 
@@ -132,7 +132,7 @@ struct DemoScenarioTests {
         #expect(demo.payload.hubItems.first?.byteCount == nil)
     }
 
-    /// The bench (P1-63) times trigger→frame over 50 shows in one launch.
+    /// The bench times trigger→frame over 50 shows in one launch.
     @Test func theWheelCanBeShownRepeatedly() throws {
         let once = try #require(try DemoScenario.parse(arguments: ["S", "-ZivletDemoWheel", "convert"]))
         #expect(once.repeats == 1)

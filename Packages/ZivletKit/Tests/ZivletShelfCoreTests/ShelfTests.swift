@@ -4,7 +4,7 @@ import ZivletCore
 
 @testable import ZivletShelfCore
 
-@Suite("Shelf (P2-141): add, de-dup, caps, totals")
+@Suite("Shelf: add, de-dup, caps, totals")
 struct ShelfTests {
     @Test func theSameFileTwiceIsAddedOnce() throws {
         let a = try ShelfFixtures.item("a.txt", identity: FileIdentity(volumeUUID: "V", fileID: 7))

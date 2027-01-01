@@ -3,7 +3,7 @@ import Testing
 
 @testable import ZivletShelfCore
 
-@Suite("Shelf item (P2-141): immutable, validated at the boundary")
+@Suite("Shelf item: immutable, validated at the boundary")
 struct ShelfItemTests {
     @Test func aValidItemKeepsItsValues() throws {
         let item = try ShelfFixtures.item("photo.heic", size: 2_100_000)

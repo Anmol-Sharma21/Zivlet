@@ -9,8 +9,8 @@ import ZivletEngineKit
 
 @testable import EnginePDF
 
-/// The qpdf-first rule (plan 20e D4, D-PDF-3): a PDF that PDFKit or Quartz wrote is rewritten and checked by qpdf.
-@Suite("Quartz and PDFKit output is rewritten by qpdf (D-PDF-3)")
+/// The qpdf-first rule: a PDF that PDFKit or Quartz wrote is rewritten and checked by qpdf.
+@Suite("Quartz and PDFKit output is rewritten by qpdf")
 struct PDFRewriteTests {
     /// The bytes qpdf writes on a PDF's second line; Quartz writes others.
     static let qpdfMarker = Data([0x25, 0xBF, 0xF7, 0xA2, 0xFE])
@@ -89,7 +89,7 @@ struct PDFRewriteTests {
 }
 
 /// `PDFRewritingEngine` adds the rule to an engine that writes through Quartz, leaving everything else to it.
-@Suite("An engine that writes through Quartz, with the rewrite added (D-PDF-3)")
+@Suite("An engine that writes through Quartz, with the rewrite added")
 struct PDFRewritingEngineTests {
     /// Writes a Quartz PDF, or a plain text "image", as its plan says.
     struct QuartzEngine: Engine {

@@ -1,7 +1,7 @@
 import SwiftUI
 import ZivletActions
 
-/// One grid cell (19c §3.2): the 48 pt thumbnail over one white 11 pt line that gives way in the middle; a white
+/// One grid cell: the 48 pt thumbnail over one white 11 pt line that gives way in the middle; a white
 /// 0.14 fill when selected. The cell carries its drag: the selection when it is selected, else the item.
 struct BoxCell: View {
     static let nameTruncation = Text.TruncationMode.middle
@@ -34,7 +34,7 @@ struct BoxCell: View {
     }
 }
 
-/// One item for VoiceOver (19c §6): its spoken line, selected or not, and actions, since the mouse handling that
+/// One item for VoiceOver: its spoken line, selected or not, and actions, since the mouse handling that
 /// selects is hidden inside the element: press toggles the item in the selection, and Quick Look, Remove from Box
 /// and (for a missing item) Locate… act on it alone. Its coming on screen and leaving drive the thumbnails.
 struct BoxItemAccessibility: ViewModifier {
@@ -64,7 +64,7 @@ struct BoxItemAccessibility: ViewModifier {
     }
 }
 
-/// The white 0.14 rounded fill behind a selected cell or row (19c D-BL6).
+/// The white 0.14 rounded fill behind a selected cell or row.
 struct BoxSelectionFill: View {
     let isSelected: Bool
 
@@ -101,7 +101,7 @@ struct BoxItemDrag: View {
     }
 }
 
-/// The context menu (17e §2.3): the bar's and the overflow's commands, acting on the selection or every item.
+/// The context menu: the bar's and the overflow's commands, acting on the selection or every item.
 struct BoxContextMenu: ViewModifier {
     let press: (BoxPress) -> Void
 

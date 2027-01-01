@@ -1,6 +1,6 @@
 import ZivletCore
 
-/// Which host event produced an input sample (03a §1.2).
+/// Which host event produced an input sample.
 public enum SampleSource: String, Sendable, Codable {
     case mouseDown, mouseDragged, mouseUp, frame, flagsChanged
 }
@@ -72,7 +72,7 @@ public enum TriggerEffect: Sendable, Equatable {
     case hide(HideReason)
 }
 
-/// Tunable numbers and bindings (03a §1.5). Defaults are the Zivlet values.
+/// Tunable numbers and bindings. Defaults are the Zivlet values.
 public struct TriggerConfig: Sendable, Equatable {
     public let bindings: TriggerBindings
     public let honorsModifierHeldAtDragStart: Bool

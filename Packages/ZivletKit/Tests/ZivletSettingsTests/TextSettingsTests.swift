@@ -4,7 +4,7 @@ import ZivletCore
 
 @testable import ZivletSettings
 
-@Suite("Text recognition settings (P2-103, plan 18d D7): what the warm-up was done for")
+@Suite("Text recognition settings: what the warm-up was done for")
 @MainActor
 struct TextSettingsTests {
     @Test func nothingIsWarmedByDefault() throws {
@@ -33,7 +33,7 @@ struct TextSettingsTests {
         #expect(SettingsStore(defaults: defaults).current.text == TextGroup())
     }
 
-    /// OWN-TEXT-1: Hindi then English for everyone, so Devanagari is read on a Mac with no Hindi set up.
+    /// Hindi then English for everyone, so Devanagari is read on a Mac with no Hindi set up.
     @Test func theLanguageChoiceDefaultsToHindiAndEnglish() throws {
         #expect(SettingsStore(defaults: try freshDefaults()).current.text.language == .hindiAndEnglish)
     }

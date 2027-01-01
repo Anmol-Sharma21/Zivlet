@@ -7,7 +7,7 @@ import ZivletRuntime
 @testable import ZivletUI
 
 #if DEBUG
-    /// The states the owner reviews before merge (OWN-UI-1) that the first preview set left out (19b §5), and the
+    /// The states the owner reviews before merge that the first preview set left out, and the
     /// fast progress input of the idle-CPU rows.
     @Suite("Island preview: every state of 19b §5 (DEBUG)")
     struct IslandPreviewStatesTests {

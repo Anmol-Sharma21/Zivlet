@@ -3,7 +3,7 @@ import Foundation
 import Synchronization
 import ZivletEngineKit
 
-/// What the system says about memory and power, the input to lane limits (03a §4.2, 10 §8.1).
+/// What the system says about memory and power, the input to lane limits.
 public struct SystemLoad: Sendable, Equatable {
     public enum Memory: Sendable, Equatable { case normal, warning, critical }
 

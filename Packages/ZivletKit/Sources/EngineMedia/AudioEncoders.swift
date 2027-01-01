@@ -1,6 +1,6 @@
 import ZivletCore
 
-/// Audio target table (03b §5.4): copy sets, encoders per quality tier, container flags.
+/// Audio target table: copy sets, encoders per quality tier, container flags.
 enum AudioEncoders {
     enum Endian: String { case little = "le", big = "be" }
 

@@ -4,7 +4,7 @@ import ZivletCore
 import ZivletEngineKit
 import os
 
-/// Staging and atomic publication (P1-30, 03a §4.3, ADR-08). A job writes one file inside its own private hidden
+/// Staging and atomic publication (ADR-08). A job writes one file inside its own private hidden
 /// folder, `<destination>/.zivlet-<job id>/staged.<ext>` (G-16), created exclusively so two jobs never share it and
 /// on the destination's volume so publishing is one rename. Publishing copies the input's quarantine onto it, then
 /// `renamex_np(RENAME_EXCL)` claims `<base>.<ext>`, `<base> 2.<ext>`, …: an existing file (the source included) is
@@ -42,7 +42,7 @@ public struct Publisher: Sendable {
     }
 
     /// Publishes a staged file under `name` in `folder` with the exclusive rename and the counter rule; Copy Text's
-    /// `.txt` files use it directly (P2-104).
+    /// `.txt` files use it directly.
     public func publish(_ output: StagedOutput, as name: OutputName, in folder: URL, quarantine: Data?)
         throws(JobError) -> PublishedOutput
     {
@@ -102,7 +102,7 @@ public struct Publisher: Sendable {
         }
     }
 
-    /// The `com.apple.quarantine` value of a file, or nil when it has none (10 §8.5: propagated, never stripped).
+    /// The `com.apple.quarantine` value of a file, or nil when it has none (propagated, never stripped).
     public static func quarantine(of url: URL) -> Data? {
         let size = getxattr(url.path, quarantineName, nil, 0, 0, 0)
         guard size > 0 else { return nil }

@@ -2,7 +2,7 @@ import Foundation
 import Synchronization
 import ZivletCore
 
-/// Engine → runtime progress channel (02 §6.2, 03a §4.5): throttled to one delivery per `interval` (10 Hz), fractions
+/// Engine → runtime progress channel: throttled to one delivery per `interval` (10 Hz), fractions
 /// never decrease (a lower one is dropped), the first report and the final 1.0 always pass, and indeterminate
 /// (bytes-only) progress passes at the same rate until a fraction is known. Safe to call from any thread.
 public struct ProgressSink: Sendable {

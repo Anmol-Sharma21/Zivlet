@@ -1,6 +1,6 @@
 import ZivletCore
 
-/// Fixed argv pieces in canonical order (03b §5.2).
+/// Fixed argv pieces in canonical order.
 enum FFmpegArgs {
     static func prefix(demuxer: String, source: String) -> [String] {
         [
@@ -24,7 +24,7 @@ enum FFmpegArgs {
         return argv.dropLast() + ["-fs", String(limit), argv[argv.count - 1]]
     }
 
-    /// Forced demuxer per sniffed source format (10 §8.9 challenge).
+    /// Forced demuxer per sniffed source format.
     static func demuxer(for format: FormatID) -> String {
         switch format {
         case .mp4, .mov, .m4a: "mov"
@@ -45,9 +45,9 @@ enum FFmpegArgs {
     }
 
     static let evenDimensions = "scale=trunc(iw/2)*2:trunc(ih/2)*2"
-    /// HDR → SDR (03b §5.2) with the input signal named, so zscale never has to guess it from container tags. The
+    /// HDR → SDR with the input signal named, so zscale never has to guess it from container tags. The
     /// first step also names its output primaries: on an untagged frame zscale otherwise copies "unknown" from the
-    /// frame and fails with "no path between colorspaces" (seen with the bundled build, D-M4-12).
+    /// frame and fails with "no path between colorspaces" (seen with the bundled build).
     static func toneMapToSDR(_ signal: HDRSignal) -> String {
         "zscale=tin=\(signal.transfer):min=\(signal.matrix):pin=\(signal.primaries)"
             + ":t=linear:npl=100:p=\(signal.primaries),"
@@ -55,7 +55,7 @@ enum FFmpegArgs {
     }
 }
 
-/// The transfer, matrix and primaries of an HDR stream in zscale's names (D-M4-12). Only names on the lists are
+/// The transfer, matrix and primaries of an HDR stream in zscale's names. Only names on the lists are
 /// taken from the probe; anything else (missing, unknown or hostile) becomes BT.2020, which every PQ or HLG stream
 /// Zivlet meets uses, so a probe value can never add to the filter graph.
 struct HDRSignal: Sendable, Equatable {

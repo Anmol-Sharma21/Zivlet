@@ -3,7 +3,7 @@ import Synchronization
 import ZivletCore
 import ZivletEngineKit
 
-/// A PDF engine for the secrets tests (plan 20f E3): it takes protect jobs (`pdf → pdf`), records what each step was
+/// A PDF engine for the secrets tests: it takes protect jobs (`pdf → pdf`), records what each step was
 /// given, and keeps the secret objects so a test can see them wiped afterwards. It writes a few bytes and never runs
 /// qpdf.
 public final class SecretEngine: Engine, @unchecked Sendable {

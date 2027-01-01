@@ -3,7 +3,7 @@ import Testing
 import ZivletCore
 import ZivletEngineKit
 
-/// Every pair of the Phase 1 set plus SVG through the real pipeline with the E1 fixtures (P1-61). Opt-in:
+/// Every pair of the Phase 1 set plus SVG through the real pipeline with the E1 fixtures. Opt-in:
 /// `ZIVLET_MATRIX=subset` (PRs) or `full` (nightly); `make matrix` sets it and uses the vendored ffmpeg.
 @Suite("Pair matrix (opt-in: ZIVLET_MATRIX)", .enabled(if: MatrixEnvironment.isEnabled), .timeLimit(.minutes(5)))
 struct MatrixTests {

@@ -19,7 +19,7 @@ public struct SystemWorkspace: WorkspaceOpening {
     }
 }
 
-/// Open in Terminal (P1-45, 03b §7 row 6): the folders for the items, in the terminal chosen in Settings.
+/// Open in Terminal: the folders for the items, in the terminal chosen in Settings.
 public struct TerminalAction {
     private let workspace: any WorkspaceOpening
 

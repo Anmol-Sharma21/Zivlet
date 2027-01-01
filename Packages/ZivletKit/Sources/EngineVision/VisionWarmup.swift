@@ -2,8 +2,8 @@ import CoreGraphics
 import CoreText
 import Foundation
 
-/// The one-time warm-up (D-M6-16): Vision compiles its model per configuration and per input-size bucket on first
-/// use, which took minutes on the build Mac (plan 18 §3.2), so three generated images are read once in the
+/// The one-time warm-up: Vision compiles its model per configuration and per input-size bucket on first
+/// use, which took minutes on the build Mac, so three generated images are read once in the
 /// production configuration: 64 px, 1024 px and a 2550 × 3300 page, each with one line per language. The worker
 /// runs it at `.utility` priority.
 public enum VisionWarmup {

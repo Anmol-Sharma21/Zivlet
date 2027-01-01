@@ -1,7 +1,7 @@
 import AppKit
 import QuartzCore
 
-/// Display-rate ticks while a drag is live (14 §1.3 step 2): `NSScreen.displayLink` on the screen under the pointer
+/// Display-rate ticks while a drag is live: `NSScreen.displayLink` on the screen under the pointer
 /// (60–120 Hz). Without a screen it falls back to a main-queue timer.
 final class FrameSampler: NSObject {
     var onFrame: () -> Void = {}

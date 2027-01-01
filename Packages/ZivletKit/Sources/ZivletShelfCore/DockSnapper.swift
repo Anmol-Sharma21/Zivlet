@@ -1,6 +1,6 @@
 import ZivletCore
 
-/// Edge docking for the Drop Box panel (17e §2.1, 19c §3.3): a panel let go within 28 pt of the left or right edge
+/// Edge docking for the Drop Box panel: a panel let go within 28 pt of the left or right edge
 /// of the visible frame docks there; a docked panel stays docked until pulled more than 48 pt away; a press that
 /// moves less than 8 pt is a click, not a move. Pure; frames are in global points, AppKit orientation.
 public enum DockSnapper {

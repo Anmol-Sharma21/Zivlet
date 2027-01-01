@@ -13,7 +13,7 @@ public struct HelperReport: Sendable, Equatable {
     }
 }
 
-/// Everything Copy Diagnostics puts in its report (P1-48, 10 §8.7), gathered by `DiagnosticsCollector`. Values only.
+/// Everything Copy Diagnostics puts in its report, gathered by `DiagnosticsCollector`. Values only.
 public struct DiagnosticsSources: Sendable, Equatable {
     public let version: String
     public let build: String
@@ -30,7 +30,7 @@ public struct DiagnosticsSources: Sendable, Equatable {
     public let home: String
     /// One line per display (`DisplayGeometry.diagnosticsLine`), the menu-bar display first.
     public let displays: [String]
-    /// The notch latch (design/19 §3.2): this Mac has shown a built-in display with a notch.
+    /// The notch latch: this Mac has shown a built-in display with a notch.
     public let builtInNotchSeen: Bool
     /// Where conversions run (`WorkerStatus.line`): the worker's pid or the in-process reason, never a path.
     public let worker: String
@@ -96,7 +96,7 @@ public enum DiagnosticsError: Error, Equatable {
     case missing(String)
 }
 
-/// The Copy Diagnostics text (P1-48): one `## ` section per source, every path reduced to its last component, the
+/// The Copy Diagnostics text: one `## ` section per source, every path reduced to its last component, the
 /// log cut to its last 200 lines. Pure: nothing is read, and nothing is ever sent anywhere.
 public enum Diagnostics {
     public static let logLimit = 200

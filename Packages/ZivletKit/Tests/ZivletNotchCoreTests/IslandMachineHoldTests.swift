@@ -1,7 +1,7 @@
 import Testing
 import ZivletNotchCore
 
-@Suite("Island machine: holds by focus and drag (D-N13, D-M5a-4)")
+@Suite("Island machine: holds by focus and drag")
 struct IslandMachineHoldTests {
     let t0 = Duration.seconds(100)
 

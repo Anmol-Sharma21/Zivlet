@@ -1,6 +1,6 @@
 import Foundation
 
-/// Checks on a typed password that need no UI (plan 20c B2). All local: nothing is sent anywhere (D-M7-28).
+/// Checks on a typed password that need no UI. All local: nothing is sent anywhere.
 public enum PasswordRules {
     /// The strength hint's three steps.
     public enum Strength: Sendable, Equatable, CaseIterable {

@@ -6,7 +6,7 @@ public enum ThemeChoice: String, Sendable, Codable, CaseIterable {
     case glass, solid
 }
 
-/// Trigger group (03a §1.5, 03b §8.1): which modifier opens which wheel, the re-tap rule, the held-at-start rule and
+/// Trigger group: which modifier opens which wheel, the re-tap rule, the held-at-start rule and
 /// Pause.
 public struct TriggerGroup: Sendable, Equatable {
     public var bindings = TriggerBindings.standard
@@ -17,7 +17,7 @@ public struct TriggerGroup: Sendable, Equatable {
     public init() {}
 }
 
-/// Feedback group (03a §2.7): separate Sound and Haptics toggles, both on, and the theme.
+/// Feedback group: separate Sound and Haptics toggles, both on, and the theme.
 public struct FeedbackGroup: Sendable, Equatable, Codable {
     public var sound = true
     public var haptics = true
@@ -26,7 +26,7 @@ public struct FeedbackGroup: Sendable, Equatable, Codable {
     public init() {}
 }
 
-/// Output group (03a §4.5, 01-prd FR-17): reveal in Finder, and where results go when the source folder is read-only.
+/// Output group: reveal in Finder, and where results go when the source folder is read-only.
 /// `fallbackFolder` is an absolute path; it may not exist right now (checked where it is used).
 public struct OutputGroup: Sendable, Equatable, Codable {
     public var revealResults = true
@@ -35,7 +35,7 @@ public struct OutputGroup: Sendable, Equatable, Codable {
     public init() {}
 }
 
-/// Actions group (03b §7): the terminal's bundle identifier.
+/// Actions group: the terminal's bundle identifier.
 public struct ActionsGroup: Sendable, Equatable, Codable {
     public static let standardTerminal = "com.apple.Terminal"
 
@@ -44,7 +44,7 @@ public struct ActionsGroup: Sendable, Equatable, Codable {
     public init() {}
 }
 
-/// Updates group (14 §6): Sparkle's two switches.
+/// Updates group: Sparkle's two switches.
 public struct UpdatesGroup: Sendable, Equatable, Codable {
     public var automaticChecks = true
     public var automaticDownloads = false
@@ -52,7 +52,7 @@ public struct UpdatesGroup: Sendable, Equatable, Codable {
     public init() {}
 }
 
-/// Onboarding group (03b §8.2): resumable page, completion, and the coach's remaining real drags.
+/// Onboarding group: resumable page, completion, and the coach's remaining real drags.
 public struct OnboardingGroup: Sendable, Equatable, Codable {
     public static let practiceDrags = 3
     public static let pageCount = 7
@@ -64,7 +64,7 @@ public struct OnboardingGroup: Sendable, Equatable, Codable {
     public init() {}
 }
 
-/// Every setting (03b §8.1; the HUD group from design/19 §6; the box group from D-M5b-19). A value: change it with `with(_:_:)`, which returns a copy, and hand the copy to
+/// Every setting (the HUD group from design/19 §6; the box group from D-M5b-19). A value: change it with `with(_:_:)`, which returns a copy, and hand the copy to
 /// `SettingsStore.update`.
 public struct Settings: Sendable, Equatable {
     public var trigger = TriggerGroup()
@@ -90,7 +90,7 @@ public struct Settings: Sendable, Equatable {
 }
 
 extension Settings: Encodable {
-    /// Every group as sorted, indented JSON with plain slashes, for Copy Diagnostics (P1-48), which removes the
+    /// Every group as sorted, indented JSON with plain slashes, for Copy Diagnostics, which removes the
     /// folder names before anything leaves the app.
     public var diagnosticsJSON: String {
         let encoder = JSONEncoder()

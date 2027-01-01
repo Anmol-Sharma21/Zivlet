@@ -5,8 +5,8 @@ import Testing
 import ZivletCore
 import ZivletEngineKit
 
-/// Properties every matrix output must have (P1-61): it decodes; sizes, colour, alpha and frames are kept where the
-/// target can hold them; durations agree within max(0.25 s, 1 %) (D-M3-16); codecs, channels and rates follow the
+/// Properties every matrix output must have: it decodes; sizes, colour, alpha and frames are kept where the
+/// target can hold them; durations agree within max(0.25 s, 1 %); codecs, channels and rates follow the
 /// target rules of 03b §5.4–§5.6 and 11 §10.1.
 enum PropertyChecks {
     static let durationFloor = 0.25
@@ -109,7 +109,7 @@ enum PropertyChecks {
             Issue.record("no picture")
             return
         }
-        // Odd sizes are cut to even ones (03b §5.2).
+        // Odd sizes are cut to even ones.
         #expect(input.width - size.width <= 1 && input.height - size.height <= 1, "size \(size.width)×\(size.height)")
         #expect(size.width <= input.width && size.height <= input.height)
         let rules = VideoRules(pair: pair, sourceVideo: source.video?.codec ?? "")

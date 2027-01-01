@@ -1,6 +1,6 @@
 import CZivletPDF
 
-/// Why a qpdf call failed (plan 20d C4). The worker turns these into job errors with their own copy (stream E); none
+/// Why a qpdf call failed. The worker turns these into job errors with their own copy (stream E); none
 /// of them carries a path, a password or qpdf's message text.
 public enum PDFEngineError: Error, Sendable, Equatable {
     /// The password given, or no password, opens the file neither as user nor as owner.

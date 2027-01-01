@@ -6,7 +6,7 @@ extension IslandLayout.Metrics {
 }
 
 extension IslandLayout {
-    /// Where a resting file drag opens the tray (D-M5b-9), in global points with y up. On a display with a housing:
+    /// Where a resting file drag opens the tray, in global points with y up. On a display with a housing:
     /// the housing widened by `margin` on each side, as tall as the housing, at the top edge. Without one: the
     /// menu-bar band above the pill, the pill's collapsed width plus `margin` on each side, centred. The caller passes
     /// `NotchProximity.Config.margin`, so the constant lives in one place. A negative margin counts as none.

@@ -132,7 +132,7 @@ enum SmokeCases {
                 + ["-bsf:v", "hevc_metadata=transfer_characteristics=16:colour_primaries=9:matrix_coefficients=9"],
             .mov, .webm, Fx.info(Fx.video(0, "hevc", 64, 64, fps: 10, pixFmt: "yuv420p10le", hdr: true)),
             streams: ["video:vp9"], requires: ["hevc_videotoolbox", "zscale", "tonemap", "libvpx-vp9"]),
-        // No colour tags in the bitstream or container; only the probe facts say PQ (D-M4-12).
+        // No colour tags in the bitstream or container; only the probe facts say PQ.
         SmokeCase(
             "mov-hdr-untagged__webm",
             synth: video + ["-c:v", "hevc_videotoolbox", "-profile:v", "main10", "-pix_fmt", "p010le"],

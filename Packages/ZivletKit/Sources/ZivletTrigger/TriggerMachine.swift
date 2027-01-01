@@ -1,6 +1,6 @@
 import ZivletCore
 
-/// Pure trigger state machine (03a §1.4). Transition numbers T1…T19 refer to that table.
+/// Pure trigger state machine. Transition numbers T1…T19 refer to that table.
 public struct TriggerMachine: Sendable, Equatable {
     public let config: TriggerConfig
     public let state: TriggerState

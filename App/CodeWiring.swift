@@ -6,12 +6,12 @@ import ZivletRuntime
 import ZivletUI
 import os
 
-/// READ QR from the wheel (P2-51, plan 20b A10, D-M7-13): the working line with Cancel where the placement says, the
+/// READ QR from the wheel: the working line with Cancel where the placement says, the
 /// job in the worker (`CodeService`), then the results window at the drop, "No codes found", a card for files not
-/// read, or nothing after a cancel. A locked PDF asks for its password once (P2-107, plan 20f E10); one left locked is
+/// read, or nothing after a cancel. A locked PDF asks for its password once; one left locked is
 /// listed as "Needs a password". Codes
 /// are copied only when the person presses Copy or Copy All, and a link opens only when they press Open. Payloads
-/// and file names are never logged (NFR-6).
+/// and file names are never logged.
 @MainActor
 final class CodeWiring {
     private let logger = Logger(subsystem: "app.zivlet.Zivlet", category: "actions")
@@ -22,7 +22,7 @@ final class CodeWiring {
     /// Asks for a locked PDF's password (set once the password sheet exists).
     var prompter: (any PasswordPrompting)?
     #if DEBUG
-        /// The DEBUG Read QR demo's report (plan 20g F3): what each run showed, before it is shown.
+        /// The DEBUG Read QR demo's report: what each run showed, before it is shown.
         var outcomeObserver: (@MainActor (CodeToolModel.Outcome) -> Void)?
     #endif
 
@@ -62,7 +62,7 @@ final class CodeWiring {
         }
     }
 
-    /// Each locked PDF asks for its password; its own job then replaces its line (plan 20f E10). An error other than
+    /// Each locked PDF asks for its password; its own job then replaces its line. An error other than
     /// "still locked" becomes that file's line, never a wrong password; a cancelled job ends Read QR.
     private func unlocking(_ result: Result<[FileCodes], CodeError>, urls: [URL], near point: CGPoint?) async
         -> Result<[FileCodes], CodeError>

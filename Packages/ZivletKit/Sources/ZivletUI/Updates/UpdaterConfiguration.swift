@@ -1,6 +1,6 @@
 import Foundation
 
-/// Whether this build may start Sparkle (P1-53, D-M4-11). The feed URL and the EdDSA public key come from the app's
+/// Whether this build may start Sparkle. The feed URL and the EdDSA public key come from the app's
 /// Info.plist (`SUFeedURL`, `SUPublicEDKey`, set from the xcconfig). Until the owner sets a real feed and key (owner
 /// steps O-2, O-3) the updater is not started, so nothing in Zivlet can reach a network.
 public enum UpdaterConfiguration: Sendable, Equatable {

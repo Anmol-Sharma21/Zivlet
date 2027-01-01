@@ -1,5 +1,5 @@
 extension OutputNamer {
-    /// Options that pick a tool's suffix variant (03a §4.4).
+    /// Options that pick a tool's suffix variant.
     public struct ToolNaming: Sendable, Equatable {
         public let metadata: MetadataNaming
         public let speed: Double
@@ -27,7 +27,7 @@ extension OutputNamer {
         return OutputName(stem: "\(baseName(of: fileName)) \(suffix)", validExtension: ext)
     }
 
-    /// LOCK · UNLOCK (D-PDF-6): `<base> Locked.pdf` for Lock and Change, `<base> Unlocked.pdf` for Unlock. A name that
+    /// LOCK · UNLOCK: `<base> Locked.pdf` for Lock and Change, `<base> Unlocked.pdf` for Unlock. A name that
     /// already ends in the other word has it replaced, not appended (`Report Locked.pdf` → `Report Unlocked.pdf`).
     public func protect(source fileName: String, mode: ProtectSpec.Mode) -> OutputName {
         let base = baseName(of: fileName)

@@ -4,7 +4,7 @@ import ImageIO
 import ZivletCore
 import ZivletEngineKit
 
-/// Executes a spec whose source is an SVG (D-M4-6): zivlet-svg renders it once, then the pixels go to ImageIO for
+/// Executes a spec whose source is an SVG: zivlet-svg renders it once, then the pixels go to ImageIO for
 /// JPEG, PNG, HEIC, TIFF, AVIF and BMP, to `WebPWriter` for WebP, or onto one PDF page the size of the drawing.
 enum SVGPipeline {
     /// True when the drawing was flattened and had a transparent pixel.

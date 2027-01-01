@@ -1,7 +1,7 @@
 import SwiftUI
 import ZivletNotchCore
 
-/// Draws an `IslandFinish` inside the island's shape (19b D-NL1 … D-NL3): solid black; Liquid Glass under a black
+/// Draws an `IslandFinish` inside the island's shape: solid black; Liquid Glass under a black
 /// scrim; or the solid grey of Reduce Transparency and Increase Contrast. Below a housing the top stays black down to
 /// the housing's bottom edge and fades into the finish over `IslandLook.fade`, so the housing and the island read as
 /// one piece. The Increase Contrast outline is drawn inside the edge, open along the screen edge on a notch display.
@@ -20,9 +20,9 @@ struct IslandFinishView: View {
     }
 }
 
-/// The fill of a finish in any shape (19b D-NL1 … D-NL3): black, Liquid Glass under the black scrim, or the solid grey
+/// The fill of a finish in any shape: black, Liquid Glass under the black scrim, or the solid grey
 /// of Reduce Transparency and Increase Contrast, with the housing band on top when there is one. Shared by the island
-/// and the Drop Box (plan 16 D-M5b-22); each draws its own outline.
+/// and the Drop Box; each draws its own outline.
 public struct SurfaceFill<S: InsettableShape>: View {
     public let finish: IslandFinish
     public let shape: S

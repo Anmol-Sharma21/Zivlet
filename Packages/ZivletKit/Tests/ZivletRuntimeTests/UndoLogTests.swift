@@ -5,7 +5,7 @@ import ZivletEngineKit
 
 @testable import ZivletRuntime
 
-@Suite("Undo log: entries, revert plans, persistence and history (P1-15, 03a §4.7)")
+@Suite("Undo log: entries, revert plans, persistence and history")
 struct UndoLogTests {
     static let start = Date(timeIntervalSince1970: 1_800_000_000)
 
@@ -119,7 +119,7 @@ struct UndoLogTests {
     }
 }
 
-@Suite("Undo history: record a batch, undo it once, keep it across launches (P1-15)")
+@Suite("Undo history: record a batch, undo it once, keep it across launches")
 struct UndoHistoryTests {
     final class Mover: @unchecked Sendable {
         private(set) var moved: [URL] = []

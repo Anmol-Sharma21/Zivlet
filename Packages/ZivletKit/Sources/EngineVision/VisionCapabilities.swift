@@ -8,7 +8,7 @@ public protocol VisionLanguageSource: Sendable {
     func supportedLanguages() -> [LanguageTag]
 }
 
-/// The documents request's own list (the accurate text request supports the same set, plan 18 §3.2). Reading it
+/// The documents request's own list (the accurate text request supports the same set). Reading it
 /// compiles no model.
 public struct VisionDocumentLanguages: VisionLanguageSource {
     public init() {}
@@ -18,7 +18,7 @@ public struct VisionDocumentLanguages: VisionLanguageSource {
     }
 }
 
-/// What this Mac's Vision can read (P2-103, OWN-OCR-1). Hindi counts as present when any language has the code `hi`
+/// What this Mac's Vision can read. Hindi counts as present when any language has the code `hi`
 /// (the Swift API reports `hi-Deva-IN`). Codable so the worker can report it to the app.
 public struct VisionCapabilities: Codable, Sendable, Equatable {
     public let languages: [LanguageTag]

@@ -2,7 +2,7 @@ import Darwin
 import Foundation
 import ZivletCore
 
-/// The limits on a PDF Zivlet will touch (P2-105, D-M7-18), so a hostile file costs a refusal, not the worker. The app
+/// The limits on a PDF Zivlet will touch, so a hostile file costs a refusal, not the worker. The app
 /// checks the size first, from the drop; the worker checks it again and sets the rest on qpdf before each document.
 public enum PDFLimits {
     /// 512 MB as Finder counts it, so the refusal's words match what a person sees.
@@ -20,7 +20,7 @@ public enum PDFLimits {
     public static let maxStreamFilters: UInt32 = 25
     /// Past this many warnings a file counts as damaged for a write; pre-flight still reads and reports it.
     public static let maxWarnings: UInt32 = 100
-    /// What the worker may hold while a qpdf step runs (D-M7-44): 651 MB was measured at the structural limit, and the
+    /// What the worker may hold while a qpdf step runs: 651 MB was measured at the structural limit, and the
     /// rest is room for other jobs. It stands behind the limits above, which leave a file of numbers or a Flate bomb
     /// free to grow.
     public static let maxWorkerFootprint: Int64 = 3_000_000_000

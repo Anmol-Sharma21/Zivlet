@@ -1,4 +1,4 @@
-# Release (P1-53). A v* tag, or a manual run, builds the release on the project's release runner (owner step O-4):
+# Release. A v* tag, or a manual run, builds the release on the project's release runner (owner step O-4):
 # Release archive, inside-out signing, signature gate, notarization, DMG, size gate, corresponding source, SBOM,
 # dSYMs, signed appcast, a clean-VM smoke test, and a draft GitHub release. Manual runs are dry runs by default. A dry
 # run, or any missing owner input (O-1 Developer ID and notary key, O-2 Sparkle key, O-3 download location), signs

@@ -2,7 +2,7 @@ import Foundation
 import ZivletCore
 import ZivletEngineKit
 
-/// What the result HUD says for a batch (01-prd FR-14, 03a §4.5): Zivlet's own wording, derived purely from a
+/// What the result HUD says for a batch (01-prd FR-14): Zivlet's own wording, derived purely from a
 /// snapshot so the view stays a thin renderer.
 public struct BatchPresentation: Sendable, Equatable {
     public enum Phase: Sendable, Equatable { case working, succeeded, partial, failed, cancelled }

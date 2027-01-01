@@ -40,7 +40,7 @@ nonisolated final class Finishes: @unchecked Sendable {
     func record(_ outcome: PromiseOutcome) { lock.withLock { outcomes.append(outcome) } }
 }
 
-@Suite("Receiving file promises ends, once (D-M5b-5)")
+@Suite("Receiving file promises ends, once")
 struct PromiseCollectorTests {
     let a = URL(filePath: "/box/a.eml")
     let b = URL(filePath: "/box/b.eml")

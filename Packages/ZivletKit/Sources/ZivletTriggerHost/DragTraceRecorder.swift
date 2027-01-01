@@ -3,7 +3,7 @@
     import ZivletCore
     import ZivletTrigger
 
-    /// Records file drags for the proximity and shake replays (P2-197, D-M5b-10). Debug builds only, and only when
+    /// Records file drags for the proximity and shake replays. Debug builds only, and only when
     /// launched with `-ZivletRecordDragTraces normal|notch`: it keeps the live samples of one drag and, when the drag
     /// ends, writes one validated `DragTrace` (timings, positions, the button and the display's geometry; nothing
     /// about files) into its folder: 0700, each file 0600, `<yyyyMMdd-HHmmss>-<label>-<n>.json`. A drag over 20,000

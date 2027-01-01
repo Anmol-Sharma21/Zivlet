@@ -4,7 +4,7 @@ import OCRTestSupport
 import TestSupport
 import Testing
 
-@Suite("OCR fixtures (D-M6-11): the manifest is validated and the 12 images are rendered at test time")
+@Suite("OCR fixtures: the manifest is validated and the 12 images are rendered at test time")
 struct OCRFixtureRenderTests {
     @Test func theManifestHasTwelveUniqueFixtures() throws {
         let manifest = try OCRFixtures.manifest()

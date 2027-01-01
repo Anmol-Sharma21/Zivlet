@@ -2,13 +2,13 @@ import Foundation
 import ZivletCore
 
 /// What the sheet asks for: a new password (Lock), the file's password (Unlock), the current and a new one (Change),
-/// the owner password of a file with restrictions (17a §3.2's [challenge]), or a locked file's password only so another
+/// the owner password of a file with restrictions, or a locked file's password only so another
 /// tool can read it (Open: Copy Text and Read QR, which never change the file).
 public enum PasswordMode: Sendable, Equatable {
     case lock, unlock, change, ownerNeeded, open
 }
 
-/// A wrong password: each attempt shakes the field once, with no limit and no delay (17b §3.2).
+/// A wrong password: each attempt shakes the field once, with no limit and no delay.
 public enum PasswordFailure: Sendable, Equatable {
     case wrong(attempt: Int)
 }
@@ -48,7 +48,7 @@ struct PasswordFacts: Sendable, Equatable {
     }
 }
 
-/// The password sheet's state (P2-101, plan 20c B3), a value: every edit returns a new one. It drives the tool
+/// The password sheet's state, a value: every edit returns a new one. It drives the tool
 /// window's shell (`window`) and the sheet's own content; the view owns the typed text and hands a `JobSecret` to the
 /// job when Apply is pressed.
 public struct PasswordSheetModel: Sendable, Equatable {
@@ -108,12 +108,12 @@ public struct PasswordSheetModel: Sendable, Equatable {
         return copy(failure: .wrong(attempt: attempt))
     }
 
-    /// The same window as Change: Current, New and Confirm (FR-96), with the fields empty again.
+    /// The same window as Change: Current, New and Confirm, with the fields empty again.
     public func switchedToChange() -> PasswordSheetModel {
         copy(mode: .change, revealed: [], failure: .some(nil), facts: .empty)
     }
 
-    /// The second sheet (17b §3.3): only the files that did not open, fields empty, no failure yet.
+    /// The second sheet: only the files that did not open, fields empty, no failure yet.
     public func retry(names: [String]) -> PasswordSheetModel {
         PasswordSheetModel(
             mode: mode, files: names, sameForAll: names.count > 1, revealed: [], failure: nil, retryList: names,

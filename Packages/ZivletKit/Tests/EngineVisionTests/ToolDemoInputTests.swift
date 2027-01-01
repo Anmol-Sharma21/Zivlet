@@ -4,7 +4,7 @@ import Testing
 
 @testable import EngineVision
 
-/// The inputs of the Read QR and locked-input demos (plan 20g F3, exit rows V9 and V10), made here in our own words:
+/// The inputs of the Read QR and locked-input demos (exit rows V9 and V10), made here in our own words:
 /// with `ZIVLET_QR_DUMP=<folder>` a QR web link as `inputs/Menu.png`, a Code 128 ticket as `inputs/Label.png` and a
 /// one-page PDF with a QR text as `inputs/Poster.pdf`, and `expected-codes.txt` (payload, a tab, whether Open is
 /// offered); with `ZIVLET_LOCKED_TEXT_DUMP=<folder>` a two-page locked PDF as `Locked.pdf` and the text Copy Text must

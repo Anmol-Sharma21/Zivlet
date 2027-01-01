@@ -1,4 +1,4 @@
-/// How a proximity rule does on a set of traces (P2-197): the share of `notch` traces that opened the tray, and the
+/// How a proximity rule does on a set of traces: the share of `notch` traces that opened the tray, and the
 /// number of `normal` traces that opened it although they should not.
 public struct ProximityScore: Sendable, Equatable {
     public let notchBound: Int

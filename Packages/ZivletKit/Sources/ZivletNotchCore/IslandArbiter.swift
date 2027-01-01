@@ -1,6 +1,6 @@
-/// One island per display, several clients (design/19 §4.1, §8): each client's latest request per display is kept.
+/// One island per display, several clients: each client's latest request per display is kept.
 /// Requests that rest on a visible surface come first, by priority (picker > tray > HUD); only when there is none
-/// does the highest-priority sensor win, so a tray at rest never hides the HUD's progress (D-M5b-6); requests that
+/// does the highest-priority sensor win, so a tray at rest never hides the HUD's progress; requests that
 /// rest hidden come last. A withdrawn request hands the island back to the next. The machine of a display receives
 /// `.request(winner)` whenever the winner changes.
 public struct IslandArbiter: Sendable, Equatable {

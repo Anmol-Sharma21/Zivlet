@@ -8,7 +8,7 @@ import ZivletEngineKit
 
 @testable import EnginePDF
 
-/// Change password (P2-106, D-M7-22): a new user password, written as R6 AES-256 whatever the input had; the owner
+/// Change password: a new user password, written as R6 AES-256 whatever the input had; the owner
 /// password and the restrictions stay when the owner password was typed as the current one.
 @Suite("Change password writes the new one and keeps what it may")
 struct ChangePasswordTests {

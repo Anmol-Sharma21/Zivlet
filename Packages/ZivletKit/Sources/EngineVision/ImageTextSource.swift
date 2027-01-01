@@ -2,7 +2,7 @@ import CoreGraphics
 import Foundation
 import ImageIO
 
-/// The text of one image file (P2-104). The header is checked before any decode: more than 200 MP (the image
+/// The text of one image file. The header is checked before any decode: more than 200 MP (the image
 /// engine's per-frame limit, `ImagePlanner.maxPixels`) is refused. The image is decoded with its EXIF orientation
 /// applied, its longest side capped at 8192 px and its area at 25 MP, so one large photo cannot hold hundreds of MB
 /// in the worker (a rendered PDF page is capped at 16 MP; a photo keeps a little more, for small text).

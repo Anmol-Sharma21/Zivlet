@@ -25,23 +25,23 @@ struct JobServices: Sendable {
     let clock: @Sendable () -> Duration
 }
 
-/// One job, Request → Probe → Plan → Admit → Execute → Verify → Publish (03a §4.1), each step producing one immutable
+/// One job, Request → Probe → Plan → Admit → Execute → Verify → Publish, each step producing one immutable
 /// value. Every failure ends in a terminal state with the staging file and the job record removed.
 struct JobPipeline: Sendable {
     static let logger = Logger(subsystem: "app.zivlet.Zivlet", category: "scheduler")
 
     let services: JobServices
     let request: JobRequest
-    /// The job's passwords (plan 20f E3), lent to each step; the batch wipes them when the job ends.
+    /// The job's passwords, lent to each step; the batch wipes them when the job ends.
     let secrets: JobSecrets?
     let report: @Sendable (JobState) async -> Void
     /// Moves the job to `.publishing` unless it was cancelled first; false means "do not publish".
     let beginPublishing: @Sendable () async -> Bool
     let noted: @Sendable ([PlanNote]) async -> Void
 
-    /// `@concurrent`: the job runs on the global executor, never on the scheduler actor (02 §6.2). A worker crash
+    /// `@concurrent`: the job runs on the global executor, never on the scheduler actor. A worker crash
     /// gets one more attempt from the start, behind the retry gate so retries run one at a time, and with the worker
-    /// to itself (D-M7-66), so a second crash is its own file's and names it (P2-01). Other failures end the job at
+    /// to itself, so a second crash is its own file's and names it. Other failures end the job at
     /// once. A job for the worker's engines holds the worker's shared permit for its whole first attempt.
     @concurrent func run() async -> JobState {
         await report(.preparing)
@@ -197,7 +197,7 @@ struct JobPipeline: Sendable {
         return engine
     }
 
-    /// M3 estimates the output at the source's size (index D-M3-13); the 512 MB reserve covers growth such as
+    /// M3 estimates the output at the source's size; the 512 MB reserve covers growth such as
     /// MP3 → WAV until plans carry their own estimates.
     private func checkFreeSpace() throws(JobError) {
         try DiskPreflight.check(

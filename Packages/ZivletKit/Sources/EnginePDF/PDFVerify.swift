@@ -2,12 +2,12 @@ import Foundation
 import ZivletCore
 import ZivletEngineKit
 
-/// P2-105's verify (plan 20e D3, D-M7-23, D-PDF-3): never trust a write. Every PDF output passes the shim's check (qpdf's
+/// P2-105's verify: never trust a write. Every PDF output passes the shim's check (qpdf's
 /// `--check` without its password echo) with the page count of the input, then a re-open that holds it to each
 /// expectation, then a re-open by PDFKit, the reader the person will use. It runs in the worker only.
 public enum PDFVerify {
     /// `secrets` holds what the job set: a `.locked` output opens with `newUser` and `owner`, a `.preserved` one with
-    /// `input`. A password PDFKit cannot use is a note on the result, not a failure (OWN-PDF-1).
+    /// `input`. A password PDFKit cannot use is a note on the result, not a failure.
     public static func verify(
         _ output: URL, pageCount: Int, expect expectations: [PDFExpectation], secrets: JobSecrets? = nil,
         limits: QPDFLimits = .standard

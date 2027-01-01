@@ -12,7 +12,7 @@ final class SignalLog {
     var frames: Int { signals.count { $0 == .event(.frame) } }
 }
 
-@Suite("System adapters: real AppKit reads, monitors and timers (P0-40)", .serialized)
+@Suite("System adapters: real AppKit reads, monitors and timers", .serialized)
 struct SystemAdapterTests {
     let pasteboard = NSPasteboard.withUniqueName()
 

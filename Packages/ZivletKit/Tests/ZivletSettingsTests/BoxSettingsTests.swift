@@ -3,7 +3,7 @@ import Testing
 
 @testable import ZivletSettings
 
-@Suite("Box settings (D-M5b-19)")
+@Suite("Box settings")
 @MainActor
 struct BoxSettingsTests {
     @Test func defaultsFollowTheOwnersChoices() throws {

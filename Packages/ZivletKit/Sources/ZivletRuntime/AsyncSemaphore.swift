@@ -1,7 +1,7 @@
 import ZivletCore
 import ZivletEngineKit
 
-/// Cancellation-aware counting semaphore (P1-12, 14 §5.2). Waiters are served first in, first out. A waiter whose
+/// Cancellation-aware counting semaphore. Waiters are served first in, first out. A waiter whose
 /// task is cancelled throws `JobError.cancelled` and never holds a permit. `width` is the configured size; the
 /// current `limit` can be lowered (0 pauses admission) or restored at any time, and never preempts a held permit.
 public actor AsyncSemaphore {

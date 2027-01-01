@@ -3,7 +3,7 @@ import Testing
 import ZivletCore
 import ZivletEngineKit
 
-@Suite("Limits for hostile PDFs (D-M7-18)")
+@Suite("Limits for hostile PDFs")
 struct PDFLimitsTests {
     @Test func theValuesAreTheDecision() {
         #expect(PDFLimits.maxInputBytes == 512_000_000)

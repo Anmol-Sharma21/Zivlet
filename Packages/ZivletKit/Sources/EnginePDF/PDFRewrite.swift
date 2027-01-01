@@ -2,7 +2,7 @@ import Darwin
 import Foundation
 import ZivletEngineKit
 
-/// The qpdf-first rule (D-PDF-3, plan 20e D4): PDFKit and Quartz leave files that need repair, so every PDF they wrote
+/// The qpdf-first rule: PDFKit and Quartz leave files that need repair, so every PDF they wrote
 /// goes through qpdf before anyone sees it. A later PDFKit writer (Organize, Compress, Merge) calls this too, and
 /// `Scripts/check-pdf-writes.sh` fails the build on one that is not named there.
 public enum PDFRewrite {

@@ -2,7 +2,7 @@ import SwiftUI
 import ZivletNotch
 import ZivletNotchCore
 
-/// The toast row (19b §5, D-NL7, D-NL8): the check mark, the error glyph, the action's glyph or a working action's
+/// The toast row: the check mark, the error glyph, the action's glyph or a working action's
 /// ring, a primary line and a secondary one in two styles (no separator), and Undo or Cancel as an icon button when
 /// the item offers it. The primary line gives way first; the secondary line keeps its width. VoiceOver reads the
 /// board's spoken form.

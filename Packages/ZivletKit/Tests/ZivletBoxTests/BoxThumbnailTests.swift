@@ -5,9 +5,9 @@ import ZivletShelfCore
 
 @testable import ZivletBox
 
-/// The controller's thumbnails (19c D-BL11): asked for by the cells on screen, kept only in the cache, and drawn
+/// The controller's thumbnails: asked for by the cells on screen, kept only in the cache, and drawn
 /// once per turn however many arrive.
-@Suite("Box thumbnails from the cells on screen (D-M5b-14)")
+@Suite("Box thumbnails from the cells on screen")
 @MainActor
 struct BoxThumbnailTests {
     static func shownBox(_ rig: BoxRig, files: Int, ext: String = "txt") async throws -> BoxController {

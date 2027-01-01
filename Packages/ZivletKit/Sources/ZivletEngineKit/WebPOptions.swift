@@ -1,6 +1,6 @@
 import Foundation
 
-/// libwebp settings for one WebP output (03b §6.2 row `webp`, P1-09): lossy `quality` 0…100 and `method` 0…6 as
+/// libwebp settings for one WebP output: lossy `quality` 0…100 and `method` 0…6 as
 /// libwebp names them, sharp RGB → YUV, exact RGB under transparent pixels, frames written as an animation, and
 /// which source metadata chunks are carried. Invariant: quality in 0...100, method in 0...6.
 public struct WebPOptions: Sendable, Codable, Equatable {

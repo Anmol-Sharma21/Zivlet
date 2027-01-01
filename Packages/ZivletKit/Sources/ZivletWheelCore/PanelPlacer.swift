@@ -21,7 +21,7 @@ public struct PanelPlacement: Sendable, Equatable {
     public let offset: Point2D
 }
 
-/// Pure placement (03a §2.1, 01-prd FR-24 P1): centre on the pointer, shift only so the disk (r 125.92) plus an 8 pt
+/// Pure placement: centre on the pointer, shift only so the disk (r 125.92) plus an 8 pt
 /// margin stays inside the screen's `visibleFrame`.
 public struct PanelPlacer: Sendable {
     public let geometry: WheelGeometry

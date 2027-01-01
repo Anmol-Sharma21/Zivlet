@@ -6,12 +6,12 @@ import ZivletSettings
 import ZivletShelfCore
 import os
 
-/// The Drop Box in the app (P2-55, P2-141): one controller over the standard stores, restored at launch and saved at
+/// The Drop Box in the app: one controller over the standard stores, restored at launch and saved at
 /// quit; the BOX slice's adapter; the menu command; drop results and save errors shown as action toasts and cards.
 /// Settings › Drop Box: "BOX on the wheel adds to" decides the slice's box here (a drop on the panel or at the notch
-/// always goes to the box it lands on, OWN-APP-1) and "Clear items" is the controller's auto-clear policy; "Open at
+/// always goes to the box it lands on) and "Clear items" is the controller's auto-clear policy; "Open at
 /// the notch while dragging" and "Shake to open" are read by the tray and its driver. A change to Reduce
-/// Transparency, Increase Contrast or Reduce Motion redraws a shown panel at once (19c §6).
+/// Transparency, Increase Contrast or Reduce Motion redraws a shown panel at once.
 final class BoxWiring {
     static let logger = Logger(subsystem: "app.zivlet.Zivlet", category: "hud")
     /// Undo on the Clear toast put the items back.

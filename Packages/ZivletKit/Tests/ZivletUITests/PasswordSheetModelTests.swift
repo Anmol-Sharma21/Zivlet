@@ -3,7 +3,7 @@ import ZivletCore
 
 @testable import ZivletUI
 
-/// The password sheet's states (P2-101, plan 20c B3): what Apply says, which fields and notes show, wrong attempts,
+/// The password sheet's states: what Apply says, which fields and notes show, wrong attempts,
 /// the batch switch and the second sheet. The model holds facts about the typed text, never the text.
 @Suite("The password sheet's states")
 struct PasswordSheetModelTests {

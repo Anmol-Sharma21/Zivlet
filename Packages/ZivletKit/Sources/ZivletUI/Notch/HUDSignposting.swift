@@ -7,7 +7,7 @@ struct HUDSignpostInterval {
 }
 
 /// The HUD's signpost intervals (`drop→island`, which X2 reads from the log); a seam so a test can see each interval
-/// begun and ended once (D-M7-4).
+/// begun and ended once.
 protocol HUDSignposting {
     func begin(_ name: StaticString) -> HUDSignpostInterval
     func end(_ interval: HUDSignpostInterval)

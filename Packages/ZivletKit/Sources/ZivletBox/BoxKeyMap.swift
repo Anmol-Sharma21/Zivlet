@@ -40,7 +40,7 @@ nonisolated public struct BoxKeyStroke: Sendable, Equatable {
     }
 }
 
-/// What a key asks the box to do (17e §2.3).
+/// What a key asks the box to do.
 nonisolated public enum BoxCommand: Sendable, Equatable {
     case selectAll, quickLook, copy, copyPaths, moveTo, copyTo, share, remove, trash, newBox, grid, list, collapse
     case move(GridSelection.Direction, extend: Bool)

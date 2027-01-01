@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The finished batch's card on today's glass panel near the drop (P1-41).
+/// The finished batch's card on today's glass panel near the drop.
 struct ResultCard: View {
     let model: ResultCardModel
     let state: CardState

@@ -2,10 +2,10 @@ import Foundation
 import ZivletCore
 import ZivletEngineKit
 
-/// Change password (P2-106, D-M7-22). The current password opens the file (each Unicode form, as Unlock tries); a file
+/// Change password. The current password opens the file (each Unicode form, as Unlock tries); a file
 /// with restrictions needs its owner password, which then stays the owner password, with the same restrictions. A
 /// file without restrictions gets the new password as both. The output is always R6 AES-256, so an RC4 or AES-128
-/// input is upgraded; the owner password is known in both cases, so nothing weaker is ever kept (P2-107).
+/// input is upgraded; the owner password is known in both cases, so nothing weaker is ever kept.
 extension PDFEngine {
     func changeStage(_ source: URL, secrets: JobSecrets?) throws(JobError) -> (PDFStage, [PlanNote]) {
         let newUser = try Self.required(secrets?.newUser)
@@ -43,7 +43,7 @@ extension PDFEngine {
 }
 
 extension R6Permissions {
-    /// The R6 form of what a file allows, so Change can keep it (D-M7-22).
+    /// The R6 form of what a file allows, so Change can keep it.
     init(_ bits: PDFPermissions) {
         let printing: Printing =
             bits.contains(.printHighQuality) ? .full : bits.contains(.printLowQuality) ? .low : .none

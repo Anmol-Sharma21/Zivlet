@@ -8,9 +8,9 @@ public enum MenuAction: Sendable, Equatable {
     case reveal(BatchID)
     case undo(BatchID)
     case settings, practice, togglePause, checkForUpdates, about, quit
-    /// Opens the notch island with the keyboard (D-N12).
+    /// Opens the notch island with the keyboard.
     case showProgress
-    /// Opens the Drop Box panel (P2-55, 17e §2.3).
+    /// Opens the Drop Box panel.
     case showDropBox
 }
 
@@ -74,7 +74,7 @@ public struct MenuState: Sendable, Equatable {
     }
 }
 
-/// The status menu (03b §8.3): state line, key summary, running batches, recent results, then the fixed commands.
+/// The status menu: state line, key summary, running batches, recent results, then the fixed commands.
 public enum MenuModel {
     public static let nameLimit = 38
     public static let recentLimit = 10

@@ -2,7 +2,7 @@ import AppKit
 import ZivletShelfCore
 
 #if DEBUG
-    /// Made-up boxes for the debug previews (D-M5b-20): names, sizes and statuses only, with type icons; no file is
+    /// Made-up boxes for the debug previews: names, sizes and statuses only, with type icons; no file is
     /// read and nothing is saved.
     public enum BoxPreview {
         static let names: [(String, Int64)] = [

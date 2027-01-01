@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Sparkle appcast for the DMGs in a directory (P1-53): Sparkle's generate_appcast from the pinned tarball
+# Sparkle appcast for the DMGs in a directory: Sparkle's generate_appcast from the pinned tarball
 # (Vendor/sparkle-tools.sh) writes <dir>/appcast.xml with EdDSA-signed items, deltas against the previous two
 # versions present, and the release notes of each version (docs/release-notes/<version>.md, copied next to its DMG
 # and embedded as Markdown). "Stable" is Sparkle's default channel, so items carry no channel element.

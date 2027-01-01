@@ -18,7 +18,7 @@ nonisolated final class SandboxTrash: @unchecked Sendable {
     }
 }
 
-@Suite("Move executor on real files (P1-45)")
+@Suite("Move executor on real files")
 struct MoveExecutorTests {
     let dir: TempDir
     let trash: SandboxTrash

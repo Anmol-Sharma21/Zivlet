@@ -15,7 +15,7 @@ public enum OCRFixtureError: Error, Equatable, Sendable {
     case renderFailed(String)
 }
 
-/// The 12 Hindi + English fixtures (plan 18d, D-M6-11): sentences written for Zivlet, drawn at test time with fonts
+/// The 12 Hindi + English fixtures: sentences written for Zivlet, drawn at test time with fonts
 /// that ship with macOS. Nothing but the manifest is committed.
 public enum OCRFixtures {
     /// The fonts a fixture may name, by PostScript name; all ship with macOS.

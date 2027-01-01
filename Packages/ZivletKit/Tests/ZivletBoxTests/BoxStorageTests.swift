@@ -5,7 +5,7 @@ import ZivletShelfCore
 
 @testable import ZivletBox
 
-@Suite("Box storage, Empty Box Storage and auto-clear (P2-141, P2-142, OWN-APP-3)")
+@Suite("Box storage, Empty Box Storage and auto-clear")
 @MainActor
 struct BoxStorageTests {
     /// Adds an owned clipping to the current box (or a new one).

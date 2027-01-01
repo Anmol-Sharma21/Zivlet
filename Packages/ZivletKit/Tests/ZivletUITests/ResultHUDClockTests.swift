@@ -5,7 +5,7 @@ import ZivletCore
 
 @testable import ZivletUI
 
-@Suite("ResultHUD lingers survive system sleep (D-N11)")
+@Suite("ResultHUD lingers survive system sleep")
 @MainActor
 struct ResultHUDClockTests {
     @Test func aWakeBeforeTheDeadlineReschedulesAndTheCardStillLeaves() async throws {

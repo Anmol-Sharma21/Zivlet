@@ -1,7 +1,7 @@
 import AppKit
 import SwiftUI
 
-/// The onboarding window (03b §8.2): 720 × 480, not resizable, centred.
+/// The onboarding window: 720 × 480, not resizable, centred.
 public final class OnboardingWindowController: NSWindowController {
     public init(model: OnboardingModel) {
         let hosting = NSHostingController(rootView: OnboardingView(model: model))

@@ -4,8 +4,8 @@ import ZivletShelfCore
 @testable import ZivletBox
 
 /// SwiftUI builds no accessibility tree without an assistive client, so the tree's text is a pure value the views
-/// read; these tests check that value (19c §6).
-@Suite("Box accessibility (19c §6)")
+/// read; these tests check that value.
+@Suite("Box accessibility")
 @MainActor
 struct BoxAccessibilityTests {
     @Test func thePanelIsOneListWithARowPerItem() {

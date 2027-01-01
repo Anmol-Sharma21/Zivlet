@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Signs Zivlet.app inside-out (P0-38, 11 §7.2): libraries in Contents/Frameworks, then the helpers in
+# Signs Zivlet.app inside-out: libraries in Contents/Frameworks, then the helpers in
 # Contents/Helpers (identifier app.zivlet.helper.<name>), then nested frameworks (their inner bundles and
 # executables first), then the XPC services in Contents/XPCServices (the worker, app.zivlet.Zivlet.Worker, plan 18c:
 # no entitlements in any build, as it loads only system libraries), then the app with Config/Zivlet.entitlements. Always the hardened runtime; a secure timestamp
@@ -65,7 +65,7 @@ sign_frameworks() {
     done
 }
 
-# Each service with its bundle identifier and no entitlements (02 §2.1: the worker has none).
+# Each service with its bundle identifier and no entitlements (the worker has none).
 sign_xpc_services() {
     local service identifier
     for service in "$CONTENTS"/XPCServices/*.xpc; do

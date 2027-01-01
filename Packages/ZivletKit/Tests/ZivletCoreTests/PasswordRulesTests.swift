@@ -2,7 +2,7 @@ import Foundation
 import Testing
 import ZivletCore
 
-/// The checks a password needs before any job (plan 20c B2, D-M7-28): strength, R6's byte limit, ASCII for the
+/// The checks a password needs before any job: strength, R6's byte limit, ASCII for the
 /// non-English-letters note, and the Unicode forms of the silent retry.
 @Suite("Password rules: strength, length, ASCII and Unicode forms")
 struct PasswordRulesTests {

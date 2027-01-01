@@ -17,7 +17,7 @@ public struct SubprocessRequest: Sendable, Equatable {
     public let environment: [String: String]
     /// Bytes of stdout kept; the rest is still read (and streamed as lines) but dropped.
     public let stdoutLimit: Int
-    /// Bytes kept from the end of stderr (10 §8.3: 64 KB tail).
+    /// Bytes kept from the end of stderr.
     public let stderrTailLimit: Int
     /// The profile the helper runs under; nil runs it as it is (helpers that read no untrusted file).
     public let sandbox: HelperSandbox?
@@ -78,7 +78,7 @@ extension SubprocessError {
     }
 }
 
-/// The child environment (10 §8.9): nothing inherited from the app.
+/// The child environment: nothing inherited from the app.
 public enum ChildEnvironment {
     public static func fixed(temporaryDirectory: String = NSTemporaryDirectory()) -> [String: String] {
         [
@@ -101,7 +101,7 @@ public protocol ProcessRunning: Sendable {
 /// SIGINT to the group, then SIGKILL after `teardownGrace`; after the leader exits, any member left is SIGKILLed.
 public struct SubprocessRunner: ProcessRunning {
     public let teardownGrace: Duration
-    /// Sends the teardown's signals; tests record them (D-M7-6).
+    /// Sends the teardown's signals; tests record them.
     let signalling: any ChildSignalling
 
     public init(teardownGrace: Duration = .seconds(1), signalling: any ChildSignalling = GroupSignals()) {

@@ -4,7 +4,7 @@ import ZivletCore
 import ZivletUI
 import os
 
-/// The tool window in the app (P2-30, plan 20b A5): one `ToolWindow`, made when a window tool first needs it, driven
+/// The tool window in the app: one `ToolWindow`, made when a window tool first needs it, driven
 /// by `ToolWindowCoordinator`. `contents` gives each window tool its content; none has one yet (Lock · Unlock joins
 /// in stream E), so every editor tool still falls through to the DEBUG note. A refusal (a single-file tool with
 /// several files) goes to the action presenter, near the drop or on the island as the placement says.

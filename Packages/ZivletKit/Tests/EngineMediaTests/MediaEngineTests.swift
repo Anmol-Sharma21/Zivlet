@@ -7,7 +7,7 @@ import ZivletEngineKit
 
 @testable import EngineMedia
 
-@Suite("MediaEngine prepare / execute / verify with a scripted ffmpeg (P1-23)")
+@Suite("MediaEngine prepare / execute / verify with a scripted ffmpeg")
 struct MediaEngineTests {
     static let wav = ProbeJSON.file(
         "wav", duration: "\"1.0\"",
@@ -268,7 +268,7 @@ struct MediaEngineTests {
     }
 }
 
-@Suite("Every one of the 104 media pairs plans, and capability gaps are typed (P1-23)")
+@Suite("Every one of the 104 media pairs plans, and capability gaps are typed")
 struct MediaPairSweepTests {
     static let registry = FormatRegistry.standard
     static let pairs = ConversionCatalog.standard.pairs.filter { pair in

@@ -1,4 +1,4 @@
-/// Accessibility focus, drags from the island, the menu command, the keyboard and the wheel (design/19 §4.2, §5.1,
+/// Accessibility focus, drags from the island, the menu command, the keyboard and the wheel (design/19 §4.2,
 /// §5.4, D-N12, D-N13).
 extension IslandMachine {
     /// Focus opens the card at once (no intent delay) and holds it; while the wheel shows, or on a drop target, it
@@ -42,7 +42,7 @@ extension IslandMachine {
         effects.key = .becomeKey
     }
 
-    /// A click into the card's text lets the panel become key (D-M4-16).
+    /// A click into the card's text lets the panel become key.
     mutating func clicked(into effects: inout EffectList) {
         guard surface != .hidden, !isKeyed else { return }
         isKeyed = true

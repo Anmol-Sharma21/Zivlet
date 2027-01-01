@@ -32,8 +32,8 @@ public enum LockedOutcome<Value, Failure: Error> {
 
 extension LockedOutcome: Equatable where Value: Equatable, Failure: Equatable {}
 
-/// A locked PDF in Copy Text or Read QR (P2-107, plan 20f E10, D-M7-24): one Open sheet per locked file, near the
-/// working line, which asks for the file's password only (no Change: these tools never change the file, D-M7-61); each
+/// A locked PDF in Copy Text or Read QR: one Open sheet per locked file, near the
+/// working line, which asks for the file's password only (no Change: these tools never change the file); each
 /// password runs that file's own job, which carries it to the worker and wipes it when it ends. A password that does
 /// not open the file (the job still says locked) brings the second sheet, which shakes, with no attempt limit; Cancel
 /// skips the file. Any other error ends the asking for that file and is reported as itself, never as a wrong password;

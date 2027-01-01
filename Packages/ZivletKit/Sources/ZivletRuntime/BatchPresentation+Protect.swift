@@ -1,7 +1,7 @@
 import Foundation
 import ZivletCore
 
-/// LOCK · UNLOCK's words (plan 20f E8): the card says what happened rather than "Saved", lists files a mixed drop left
+/// LOCK · UNLOCK's words: the card says what happened rather than "Saved", lists files a mixed drop left
 /// as they were (not failures), and counts files whose password did not open them.
 extension ProtectSpec.Mode {
     /// The card's line once the job is done.
@@ -38,7 +38,7 @@ extension BatchPresentation {
         snapshot.protect?.workingTitle ?? "Converting to \(registry.format(snapshot.target).wheelLabel)"
     }
 
-    /// A finished protect batch. Inputs already locked in a Lock drop are notes, not failures (D-M7-19).
+    /// A finished protect batch. Inputs already locked in a Lock drop are notes, not failures.
     static func protect(_ snapshot: BatchSnapshot, mode: ProtectSpec.Mode, notes: [String]) -> BatchPresentation {
         let saved = snapshot.outputs
         let leftAlone = snapshot.items.filter { $0.state == .failed(.alreadyEncrypted) }
@@ -82,7 +82,7 @@ extension BatchPresentation {
             notes: failed.isEmpty ? [] : notes, detail: copy.detail)
     }
 
-    /// The card's line for files that stayed locked (17b §3.3).
+    /// The card's line for files that stayed locked.
     public static func notUnlockedLine(_ count: Int) -> String {
         count == 1 ? "1 file not unlocked" : "\(count) files not unlocked"
     }

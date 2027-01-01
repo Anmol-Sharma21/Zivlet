@@ -2,7 +2,7 @@ import SwiftUI
 import ZivletCore
 import ZivletNotch
 
-/// The tab's left end (19b D-NL10): the target's family symbol, a working action's own symbol, or the check mark of
+/// The tab's left end: the target's family symbol, a working action's own symbol, or the check mark of
 /// a done action.
 struct NotchTabIcon: View {
     let icon: TabContent.Icon
@@ -36,7 +36,7 @@ struct NotchFamilySymbol: View {
     var body: some View { NotchSymbol(name: NotchSymbol.name(for: family)) }
 }
 
-/// The progress ring (19b §3.3, D-NL11): 16 pt, a 2.5 pt line, fill white on a white 0.3 track, so it meets the 3:1
+/// The progress ring: 16 pt, a 2.5 pt line, fill white on a white 0.3 track, so it meets the 3:1
 /// of WCAG 1.4.11 on black, glass and the solid finish.
 struct NotchRing: View {
     let fraction: Double
@@ -53,7 +53,7 @@ struct NotchRing: View {
     }
 }
 
-/// The stepped glyph of a job of unknown length (D-N7): a quarter arc that moves one of eight steps at a time, so
+/// The stepped glyph of a job of unknown length: a quarter arc that moves one of eight steps at a time, so
 /// it redraws at most four times a second instead of spinning.
 struct NotchSteps: View {
     static let positions = 8
@@ -102,7 +102,7 @@ struct NotchSymbol: View {
             .accessibilityHidden(true)
     }
 
-    /// A done action shows the check mark: the result does not say which action ran (19b D-NL10). A working toast
+    /// A done action shows the check mark: the result does not say which action ran. A working toast
     /// draws the tab's ring instead (`NotchToast`); its name here is only the stepped glyph's still form.
     static func name(for glyph: ToastGlyph) -> String {
         switch glyph {
@@ -113,7 +113,7 @@ struct NotchSymbol: View {
         }
     }
 
-    /// The target's format family (19b §3.3).
+    /// The target's format family.
     static func name(for family: FormatFamily) -> String {
         switch family {
         case .image: "photo"

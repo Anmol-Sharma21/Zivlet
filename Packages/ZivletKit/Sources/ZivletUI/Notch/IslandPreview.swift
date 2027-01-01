@@ -4,11 +4,11 @@ import ZivletCore
 import ZivletEngineKit
 import ZivletRuntime
 
-// Debug builds, and the optimised CPU measurement build of `make notch-idle CONFIG=release` (D-ND3): a shipped
+// Debug builds, and the optimised CPU measurement build of `make notch-idle CONFIG=release`: a shipped
 // Release build must not show made-up jobs, and `make release-check` fails when its binary has the flag.
 #if DEBUG || ZIVLET_ISLAND_PREVIEW
     /// `-ZivletIslandPreview <state>` puts made-up jobs on the Notch HUD without a drop or a conversion, for the demo
-    /// screenshots and the idle-CPU rows (plan 12b N13, plan 14 D18): a job resting at 40 %, a job whose progress
+    /// screenshots and the idle-CPU rows: a job resting at 40 %, a job whose progress
     /// changes ten times a second (slowly, or fast enough to outrun the 250 ms floor), a job of unknown length, the
     /// working card opened, a saved result and a failure (each shown as its toast, then opened as its card), the same
     /// two left as toasts, an action's toast with Undo, a list of seven jobs with one failed, and since the design
@@ -52,7 +52,7 @@ import ZivletRuntime
         /// The demo presses Show Details once the card is open.
         public var showsDetails: Bool { self == .failureDetails }
 
-        /// How often `.progress` and `.fastProgress` send a new snapshot (the 10 Hz input of D-N7); nil otherwise.
+        /// How often `.progress` and `.fastProgress` send a new snapshot; nil otherwise.
         public var tick: Duration? { [.progress, .fastProgress].contains(self) ? .milliseconds(100) : nil }
 
         /// The action the state shows: a done move with Undo, or a move that left five of nine files; else nil.

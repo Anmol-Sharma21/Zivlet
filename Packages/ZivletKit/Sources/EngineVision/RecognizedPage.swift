@@ -1,4 +1,4 @@
-/// The writing systems found in recognised text; Devanagari is called Hindi in the interface (plan 18d D6).
+/// The writing systems found in recognised text; Devanagari is called Hindi in the interface.
 public enum Script: String, Codable, Sendable, Hashable, CaseIterable {
     case devanagari, latin, other
 }

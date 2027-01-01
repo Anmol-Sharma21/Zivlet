@@ -3,7 +3,7 @@ import Testing
 
 @testable import ZivletUI
 
-@Suite("Read QR's Open is for web links only (P2-51, plan 20b A9)")
+@Suite("Read QR's Open is for web links only")
 struct CodeLinkTests {
     @Test(arguments: ["https://a.b/c", "http://x", "HTTPS://X.Y", "https://zivlet.app/test?q=1#top"])
     func webLinksWithAHostCanBeOpened(payload: String) throws {

@@ -44,6 +44,7 @@ Everything runs on your Mac. There is no account, no telemetry and no cloud serv
 - [Supported formats](#supported-formats)
 - [Privacy and safety](#privacy-and-safety)
 - [What's next](#whats-next)
+- [Documentation](#documentation)
 - [Build from source](#build-from-source)
 - [Contributing and security](#contributing-and-security)
 - [Licence](#licence)
@@ -176,8 +177,9 @@ Prefer a menu? Right-click in Finder.
 
 - **On files:** convert them, run a tool, or use AirDrop, the Drop Box, Copy to, Move to, Copy Path and Open in
   Terminal.
-- **In a folder:** create a **New Folder** or a **New File**: text, Markdown, rich text, Word, Excel, PowerPoint, Pages,
-  Numbers, CSV, JSON, HTML, or any name you type.
+- **On an empty spot:** create a **New File**: text, Markdown, rich text, Word, Excel, PowerPoint, Pages, Numbers, CSV,
+  JSON or HTML. Or choose **Other…** and type any name, such as `todo.yaml`.
+- **On a folder:** create a **New Folder** or a **New File** inside it.
 
 ### Made for the Mac
 
@@ -234,6 +236,11 @@ Zivlet keeps growing. These features are planned, and every one of them will run
 - **More languages** for the app.
 
 Have an idea? [Open an issue](https://github.com/Anmol-Sharma21/Zivlet/issues).
+
+## Documentation
+
+- [User guide](docs/README.md): every feature, step by step
+- [How Zivlet works](docs/how-it-works.md): what happens to a file, the engines, and how your originals are kept safe
 
 ## Build from source
 

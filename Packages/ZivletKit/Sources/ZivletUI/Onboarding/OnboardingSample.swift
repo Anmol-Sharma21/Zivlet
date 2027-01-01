@@ -4,7 +4,7 @@ import Foundation
 import ImageIO
 import UniformTypeIdentifiers
 
-/// The practice file (P1-47): drawn by Zivlet at first use, so no image is bundled. A 512 × 320 PNG with a
+/// The practice file: drawn by Zivlet at first use, so no image is bundled. A 512 × 320 PNG with a
 /// gradient and the word "Practice".
 public enum OnboardingSample {
     public static let fileName = "practice.png"

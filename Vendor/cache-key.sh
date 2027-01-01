@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Prints the cache key of the vendor outputs (11a §6.6): SHA-256 over the build inputs and `xcodebuild -version`.
+# Prints the cache key of the vendor outputs: SHA-256 over the build inputs and `xcodebuild -version`.
 # Usage: Vendor/cache-key.sh [--root REPO] [all|media|CWebP|CZivletSVG|CQPDF]     (default: all)
 #   media       FFmpeg stage: the pins of its sources, build-media.sh, encoders.txt, stage-media.sh
 #   CWebP       the libwebp pin, build-media.sh, build-native.sh, xcframework.sh

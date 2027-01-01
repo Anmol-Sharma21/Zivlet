@@ -1,4 +1,4 @@
-/// One file format Zivlet reads or writes (03a §3.1). Immutable value; the data lives in `FormatTable.swift`.
+/// One file format Zivlet reads or writes. Immutable value; the data lives in `FormatTable.swift`.
 /// Invariant: at least one valid extension and one content type, enforced by `init` (package data) and by decoding.
 public struct Format: Sendable, Hashable, Codable {
     public let id: FormatID
@@ -9,7 +9,7 @@ public struct Format: Sendable, Hashable, Codable {
     public let extensions: [String]
     /// Uniform type identifiers. The first is the preferred one.
     public let contentTypes: [String]
-    /// A directory bundle accepted as one file (pages, rtfd; 03a §3.1).
+    /// A directory bundle accepted as one file (pages, rtfd).
     public let isPackage: Bool
 
     /// Package-only: the format table is static data checked by tests; other callers obtain formats by decoding.
@@ -29,7 +29,7 @@ public struct Format: Sendable, Hashable, Codable {
 
     public var canonicalExtension: String { extensions[0] }
 
-    /// Upper-case extension shown on a wheel slice; gz reads "GZIP" (03a §3.1).
+    /// Upper-case extension shown on a wheel slice; gz reads "GZIP".
     public var wheelLabel: String { id == .gz ? "GZIP" : id.rawValue.uppercased() }
 
     public var isInput: Bool { role != .outputOnly }

@@ -6,14 +6,14 @@ import ZivletEngineKit
 import ZivletIPC
 import os
 
-/// The worker's logic, free of XPC (P2-01, plan 18c C3): every request is validated (`WorkerRequestValidator`),
+/// The worker's logic, free of XPC: every request is validated (`WorkerRequestValidator`),
 /// then answered by a hosted engine. `execute`, `prepare`, text jobs and the text warm-up run in a child task kept by
 /// job id and the session that sent it, so `cancel(job)` and the end of that session stop them and nothing else: a
 /// retry reuses its job id on a new session (G-M6-21). A cancel can be handled before its request (they are separate
 /// messages), so a cancel for a job that is not running is remembered for its session and the job, when it comes, is
 /// answered as cancelled without starting. Progress and spawned PIDs go out as events while the step runs; they are
 /// best-effort and may reach the app after the reply. Every engine error comes back as `.failed(JobError)`. The idle
-/// timer is disarmed while any request is being handled and armed again when the last one ends (D-M6-10).
+/// timer is disarmed while any request is being handled and armed again when the last one ends.
 public actor WorkerService {
     public typealias EventSink = @Sendable (WorkerEvent) -> Void
     static let logger = Logger(subsystem: "app.zivlet.Zivlet", category: "scheduler")
@@ -134,7 +134,7 @@ public actor WorkerService {
     private func engine(_ id: EngineID) -> (any Engine)? { engines.first { $0.id == id } }
 
     /// Text jobs and the warm-up run as tracked steps (so cancel and the session's end reach them); the warm-up at
-    /// `.utility` (D-M6-16).
+    /// `.utility`.
     private func answerText(
         _ request: WorkerRequest, session: WorkerSessionID, reader: TextReader, events: @escaping EventSink
     ) async -> WorkerReply {
@@ -245,7 +245,7 @@ public actor WorkerService {
         return WorkerCapabilities(engines: entries)
     }
 
-    /// A step's passwords exist in the worker only while that step runs (D-M7-14): rebuilt from the request, lent to
+    /// A step's passwords exist in the worker only while that step runs: rebuilt from the request, lent to
     /// the step, wiped when it ends however it ends.
     private static func withSecrets(
         _ wire: WireSecrets?, _ step: (JobSecrets?) async -> WorkerReply

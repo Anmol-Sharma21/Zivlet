@@ -41,7 +41,7 @@ enum DragTraceFixtures {
     ]
 }
 
-@Suite("Drag traces (P2-197 recordings)")
+@Suite("Drag traces")
 struct DragTraceTests {
     @Test func aValidTraceDecodes() throws {
         let trace = try JSONDecoder().decode(DragTrace.self, from: Data(DragTraceFixtures.valid.utf8))

@@ -1,7 +1,7 @@
 import SwiftUI
 import ZivletNotch
 
-/// A box button: an SF Symbol in the island's 28 pt round hit area (19b D-NL9, 19c D-BL5), with its words as tooltip
+/// A box button: an SF Symbol in the island's 28 pt round hit area, with its words as tooltip
 /// and accessibility label.
 struct BoxIconButton: View {
     let press: BoxPress

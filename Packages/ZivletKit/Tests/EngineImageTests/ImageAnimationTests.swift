@@ -8,7 +8,7 @@ import ZivletEngineKit
 
 @testable import EngineImage
 
-@Suite("Animation carried: HEIC sequence → APNG, APNG → HEIC sequence (P1-08, G-5)")
+@Suite("Animation carried: HEIC sequence → APNG, APNG → HEIC sequence (G-5)")
 struct ImageAnimationTests {
     let run = ImageRun()
 

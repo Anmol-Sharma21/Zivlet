@@ -5,7 +5,7 @@ import ZivletShelfCore
 
 @testable import ZivletBox
 
-@Suite("AirDrop, Copy and Copy Paths from the box (P2-142)")
+@Suite("AirDrop, Copy and Copy Paths from the box")
 @MainActor
 struct BoxActionsTests {
     @Test func copyPutsTwoHundredItemsOnTheClipboard() async throws {

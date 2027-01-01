@@ -1,7 +1,7 @@
 import ZivletCore
 import ZivletEngineKit
 
-/// The `-c:v …` part of a video argv and the lane it runs on (03b §5.5).
+/// The `-c:v …` part of a video argv and the lane it runs on.
 struct VideoEncoding: Sendable, Equatable {
     let args: [String]
     let lane: Lane
@@ -9,7 +9,7 @@ struct VideoEncoding: Sendable, Equatable {
     let isHEVCMain10: Bool
 }
 
-/// Video copy rules and encoders per target (03b §5.3, §5.5).
+/// Video copy rules and encoders per target.
 enum VideoEncoders {
     static let hevcTag = ["-tag:v", "hvc1"]
     static let tenBit = 10
@@ -93,7 +93,7 @@ enum VideoEncoders {
         String(AudioEncoders.pick(tier, small, standard, best))
     }
 
-    /// Re-encode filters (03b §5.2 order): tone-map, then the height cap or even dimensions.
+    /// Re-encode filters: tone-map, then the height cap or even dimensions.
     static func filters(_ r: MediaPlanRequest, _ video: StreamInfo, _ encoding: VideoEncoding) -> [String] {
         let toneMap = video.isHDR && !encoding.isHEVCMain10 ? [FFmpegArgs.toneMapToSDR(HDRSignal(video))] : []
         let chain = toneMap + scale(r.options.heightLimit, video)

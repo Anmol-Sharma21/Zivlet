@@ -152,7 +152,7 @@ struct NotchHUDBoardListTests {
         #expect(board.updating(done, display: 1, now: t0 + .milliseconds(10)).redraw)
     }
 
-    // MARK: One line per row (plan 14 D16)
+    // MARK: One line per row
 
     private func mixed() throws -> NotchHUDBoard {
         NotchHUDBoard()

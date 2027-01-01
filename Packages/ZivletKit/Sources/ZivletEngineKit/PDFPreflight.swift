@@ -39,7 +39,7 @@ public enum PDFPasswordMatch: String, Sendable, Codable, Equatable {
     }
 }
 
-/// What a PDF holds (P2-105, FR-107, D-M7-18), so a tool can decide before it writes anything. The worker reads it
+/// What a PDF holds, so a tool can decide before it writes anything. The worker reads it
 /// with the qpdf library (`EnginePDF.PDFInspector`); the app only reads the answer, so this value sits here.
 ///
 /// A file that is locked and got no right password is "shut": only `encryption`, `permissions` (empty for a handler
@@ -94,7 +94,7 @@ public struct PDFPreflight: Sendable, Codable, Equatable {
     public var isShut: Bool { !opensWithoutPassword && matched == .none }
 }
 
-/// Reads a dropped PDF's pre-flight without a password (plan 20f E9). The worker hosts the qpdf-backed reader
+/// Reads a dropped PDF's pre-flight without a password. The worker hosts the qpdf-backed reader
 /// (`EnginePDF`); the worker's service sees only this protocol, so it never links qpdf itself.
 public protocol PDFInspecting: Sendable {
     func preflight(_ file: URL) async -> Result<PDFPreflight, JobError>

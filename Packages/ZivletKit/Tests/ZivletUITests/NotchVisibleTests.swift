@@ -6,7 +6,7 @@ import ZivletRuntime
 
 @testable import ZivletUI
 
-@Suite("Visible progress and the visible key (G-M5a-1, 19b §6.2)")
+@Suite("Visible progress and the visible key (G-M5a-1)")
 struct NotchVisibleTests {
     @Test func theKeyHoldsTheShortTimeLeftTheCardDraws() throws {
         let snapshot = try HUDFx.running(JobProgress(fraction: 0.4, eta: .seconds(40)))
@@ -74,7 +74,7 @@ struct NotchVisibleTests {
     }
 }
 
-/// The board's redraw rule (19b §6.2): the collapsed tab redraws at the ring's step; an open card or list at every
+/// The board's redraw rule: the collapsed tab redraws at the ring's step; an open card or list at every
 /// change of what it shows; both at most every 250 ms, and a change held back by that floor has a deadline.
 @Suite("Notch HUD board: what redraws and when")
 struct NotchHUDBoardRedrawTests {

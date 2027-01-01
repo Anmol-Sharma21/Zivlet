@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Corresponding-source bundle for a release (P1-51, GPL-3.0 §6): build/release/zivlet-<version>-source.tar.xz with
+# Corresponding-source bundle for a release (GPL-3.0 §6): build/release/zivlet-<version>-source.tar.xz with
 #   zivlet-<version>/   the repository at ZIVLET_SOURCE_REF (default HEAD; the release workflow passes the tag)
 #   upstream/           every tarball named in Vendor/versions.lock (laid out like Vendor/downloads), hashes checked
 #   vendor/             the Rust crates of zivlet-svg (cargo vendor --versioned-dirs)

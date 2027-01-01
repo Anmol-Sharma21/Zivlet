@@ -1,9 +1,9 @@
 import Foundation
 import Security
 
-/// Suggest through `SecCreateSharedWebCredentialPassword()` (17b §3.2): a new random password in the system's
+/// Suggest through `SecCreateSharedWebCredentialPassword()`: a new random password in the system's
 /// `xxx-xxx-xxx-xxx` shape. It only generates; it reads and writes no Keychain item. The one file allowed to call it
-/// (`Scripts/check-secrets.sh`); automation never does, the owner tries the button (OS-M7-4).
+/// (`Scripts/check-secrets.sh`); automation never does, the owner tries the button.
 public final class SystemPasswordSuggester: PasswordSuggesting {
     public init() {}
 

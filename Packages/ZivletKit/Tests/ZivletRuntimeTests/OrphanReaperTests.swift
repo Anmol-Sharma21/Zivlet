@@ -27,7 +27,7 @@ final class FakeProcesses: ProcessInspecting {
     var killed: [Int32] { kills.withLock { $0 } }
 }
 
-@Suite("Job records and the orphan reaper (P1-32, 03a §4.8)")
+@Suite("Job records and the orphan reaper")
 struct OrphanReaperTests {
     static func store() throws -> (JobRecordStore, Sandbox) {
         let box = try Sandbox()

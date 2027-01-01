@@ -2,7 +2,7 @@ import EngineTestSupport
 import Foundation
 import Testing
 
-/// The inputs of the LOCK · UNLOCK demo and the PDF smoke (plan 20g F3, exit rows V6 and V8), made here in our own
+/// The inputs of the LOCK · UNLOCK demo and the PDF smoke (exit rows V6 and V8), made here in our own
 /// words: with `ZIVLET_PDF_DEMO_DUMP=<folder>` it writes `Report.pdf` (two plain pages), `Form.pdf` (a text field and
 /// a signature field as PDFKit writes them), `Legacy RC4.pdf` (RC4 at 40 bits) and `Legacy AES.pdf` (AES-128), the
 /// last two locked by CoreGraphics with the first line of `<folder>/inputs-secret` as both passwords. That 0600 file

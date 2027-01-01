@@ -19,7 +19,7 @@ public struct ModifierChoice: Sendable, Equatable, Identifiable {
     public var id: UInt8 { mask.rawValue }
 }
 
-/// The wheel-key pickers' rule (03b §8.1): the three wheels always have three different keys, so choosing a key
+/// The wheel-key pickers' rule: the three wheels always have three different keys, so choosing a key
 /// another wheel uses swaps the two.
 public enum BindingEditing {
     public static let choices = [

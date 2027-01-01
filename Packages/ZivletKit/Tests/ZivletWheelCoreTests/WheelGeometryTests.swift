@@ -4,7 +4,7 @@ import ZivletCore
 
 @testable import ZivletWheelCore
 
-@Suite("Wheel geometry (P0-24, 03a §2.2–2.3)")
+@Suite("Wheel geometry")
 struct WheelGeometryTests {
     let g = WheelGeometry.standard
 

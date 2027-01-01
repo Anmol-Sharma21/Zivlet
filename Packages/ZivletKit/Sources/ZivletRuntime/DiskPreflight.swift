@@ -27,7 +27,7 @@ public struct VolumeFreeSpace: FreeSpaceReading {
     }
 }
 
-/// Refuses a job up front when its output could fill the disk (P1-13, 03a §4.2, 10 §8.6): free space must be at least
+/// Refuses a job up front when its output could fill the disk: free space must be at least
 /// 1.5 × the estimated output plus 512 MB. Pure.
 public enum DiskPreflight {
     public static let reserveBytes: Int64 = 512 * 1_024 * 1_024

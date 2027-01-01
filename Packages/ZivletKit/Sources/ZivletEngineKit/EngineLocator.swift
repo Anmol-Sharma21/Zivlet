@@ -20,9 +20,9 @@ public struct MediaTools: Sendable, Equatable {
     public var ffprobe: URL { directory.appending(path: "ffprobe", directoryHint: .notDirectory) }
 }
 
-/// Finds the media tools (P1-21, 10 §8.9): the app's `Contents/Helpers` first; then, in Debug builds only, the
+/// Finds the media tools: the app's `Contents/Helpers` first; then, in Debug builds only, the
 /// directory named by `ZIVLET_FFMPEG_DIR` and Homebrew's `/opt/homebrew/bin` and `/usr/local/bin`. Release builds
-/// trust only their own signed helpers (index D-M3-19): no Homebrew path is compiled in, and the environment is not
+/// trust only their own signed helpers: no Homebrew path is compiled in, and the environment is not
 /// read, so a launch environment cannot make the app run another binary with its file-access grants. A directory
 /// counts only when it holds both tools.
 public struct EngineLocator: Sendable {

@@ -4,7 +4,7 @@ import ZivletCore
 
 @testable import ZivletTrigger
 
-@Suite("Modifier masks and bindings (P0-21, 03a §1.7)")
+@Suite("Modifier masks and bindings")
 struct TriggerBindingsTests {
     @Test func defaultsAreShiftCommandControl() {
         let b = TriggerBindings.standard

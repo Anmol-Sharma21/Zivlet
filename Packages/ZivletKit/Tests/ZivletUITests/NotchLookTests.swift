@@ -4,7 +4,7 @@ import ZivletNotch
 
 @testable import ZivletUI
 
-@Suite("Island tokens in the notch HUD (19b §3)")
+@Suite("Island tokens in the notch HUD")
 struct NotchLookTests {
     @Test func theHUDReadsTheSharedTokens() {
         #expect(NotchLook.Spacing.l == IslandContentLook.Spacing.l && NotchInk.secondaryOpacity == 0.8)

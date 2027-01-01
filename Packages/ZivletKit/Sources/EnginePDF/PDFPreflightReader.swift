@@ -2,8 +2,8 @@ import Foundation
 import ZivletCore
 import ZivletEngineKit
 
-/// The worker's answer to a PDF inspection (plan 20f E9): pre-flight with no password, under the watchdog and the
-/// size and parser limits. A locked file is an answer ("shut", D-M7-36), not an error; a file qpdf cannot read is
+/// The worker's answer to a PDF inspection: pre-flight with no password, under the watchdog and the
+/// size and parser limits. A locked file is an answer ("shut"), not an error; a file qpdf cannot read is
 /// refused alone with the copy a job would get.
 public struct PDFPreflightReader: PDFInspecting {
     private let engine: PDFEngine

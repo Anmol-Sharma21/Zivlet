@@ -5,7 +5,7 @@ import ZivletTrigger
 
 @testable import ZivletUI
 
-@Suite("Key legend for the first three drags (P1-47 coach)")
+@Suite("Key legend for the first three drags")
 struct KeyLegendTests {
     static func onboarding(completed: Bool, left: Int) -> OnboardingGroup {
         var group = OnboardingGroup()
@@ -44,7 +44,7 @@ struct KeyLegendTests {
     }
 }
 
-@Suite("Key legend panel (P1-47 coach)")
+@Suite("Key legend panel")
 @MainActor
 struct KeyLegendPanelTests {
     @Test func showsBesideTheWheelAndHides() {

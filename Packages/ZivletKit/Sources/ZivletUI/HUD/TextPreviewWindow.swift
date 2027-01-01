@@ -1,7 +1,7 @@
 import AppKit
 import ZivletActions
 
-/// The Show All window's content: its title and the whole recognised text (P2-104).
+/// The Show All window's content: its title and the whole recognised text.
 public struct TextPreviewModel: Sendable, Equatable {
     public let title: String
     public let text: String
@@ -17,12 +17,12 @@ public struct TextPreviewModel: Sendable, Equatable {
     }
 }
 
-/// Show All (P2-104, plan 18d D11): a non-activating panel with a read-only, selectable text view on Liquid Glass, or
+/// Show All: a non-activating panel with a read-only, selectable text view on Liquid Glass, or
 /// on the solid window background with a 1 pt outline under Reduce Transparency or Increase Contrast (the rule of
-/// every Zivlet surface, D-NL3, D-BL2), and it follows a change of either at once (19b §7). Escape and ⌘W close it;
+/// every Zivlet surface, D-NL3, D-BL2), and it follows a change of either at once. Escape and ⌘W close it;
 /// ⌘A and ⌘C select and copy (for this Mac only), since Zivlet has no main menu. It keeps the text only while it is
 /// open: closing it empties the view. It is an AppKit window around an `NSTextView`, so its glass is
-/// `NSGlassEffectView`: the SwiftUI glass of the island and the HUDs (19b D-NL2) has no text view (D-M6-21).
+/// `NSGlassEffectView`: the SwiftUI glass of the island and the HUDs has no text view.
 public final class TextPreviewWindow: NSPanel {
     static let size = CGSize(width: 520, height: 420)
     static let inset = CGSize(width: 16, height: 14)

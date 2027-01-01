@@ -2,7 +2,7 @@ import SwiftUI
 import ZivletNotch
 import ZivletNotchCore
 
-/// The expanded list when a display has several items (19b §5): failed rows first, one line each (glyph, the row's
+/// The expanded list when a display has several items: failed rows first, one line each (glyph, the row's
 /// line, its short status, its icon buttons); at most five rows, then "+2 more" as a caption.
 struct NotchList: View {
     let model: NotchHUDModel

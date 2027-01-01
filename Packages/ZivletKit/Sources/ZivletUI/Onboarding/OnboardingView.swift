@@ -1,7 +1,7 @@
 import SwiftUI
 import ZivletCore
 
-/// The onboarding window's content (03b §8.2): one page at a time, page dots, and Back / Continue / Finish.
+/// The onboarding window's content: one page at a time, page dots, and Back / Continue / Finish.
 public struct OnboardingView: View {
     static let size = CGSize(width: 720, height: 480)
 

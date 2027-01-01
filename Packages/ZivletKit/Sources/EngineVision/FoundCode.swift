@@ -1,4 +1,4 @@
-/// One code Read QR found (P2-51): its payload as text, its symbology by Vision's name ("qr", "code128", …) and the
+/// One code Read QR found: its payload as text, its symbology by Vision's name ("qr", "code128", …) and the
 /// PDF page it was on (from 1; nil for an image).
 public struct FoundCode: Codable, Sendable, Equatable, Hashable {
     public let payload: String

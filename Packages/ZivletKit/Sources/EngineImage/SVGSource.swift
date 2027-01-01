@@ -3,7 +3,7 @@ import Foundation
 import ZivletCore
 import zlib
 
-/// The bytes of an SVG or SVGZ source, within the input caps (03b §6.4): at most 64 MiB on disk and, once
+/// The bytes of an SVG or SVGZ source, within the input caps: at most 64 MiB on disk and, once
 /// gunzipped, at most 64 MiB and at most 100 times the compressed size, so a gzip bomb is refused while it inflates.
 /// A file that starts with the gzip magic is gunzipped whatever its extension.
 enum SVGSource {

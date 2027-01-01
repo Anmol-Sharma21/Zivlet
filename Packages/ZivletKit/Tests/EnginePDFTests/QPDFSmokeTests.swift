@@ -8,8 +8,8 @@ import ZivletEngineKit
 
 @testable import EnginePDF
 
-/// P2-13's smoke test (plan 20d C4): qpdf, inside our own shim, rewrites, decrypts and encrypts PDFs made at test time.
-@Suite("qpdf smoke (P2-13)")
+/// P2-13's smoke test: qpdf, inside our own shim, rewrites, decrypts and encrypts PDFs made at test time.
+@Suite("qpdf smoke")
 struct QPDFSmokeTests {
     @Test func aPlainTwoPagePDFIsRewrittenAndPassesTheCheck() throws {
         let dir = try TempDir()
@@ -85,7 +85,7 @@ struct QPDFSmokeTests {
         #expect(document.pageCount == 2)
     }
 
-    /// Without restrictions the owner password is the user password (D-M7-20): one secret in both roles.
+    /// Without restrictions the owner password is the user password: one secret in both roles.
     @Test func oneSecretCanBeBothUserAndOwner() throws {
         let dir = try TempDir()
         let input = try PDFFixtures.plain(in: dir.url)

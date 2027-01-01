@@ -1,6 +1,6 @@
 import ZivletNotchCore
 
-/// How the Drop Box panel is filled (19c D-BL1, D-BL2): glass under the island's scrim; the solid grey of Reduce
+/// How the Drop Box panel is filled: glass under the island's scrim; the solid grey of Reduce
 /// Transparency; or solid with the outline under Increase Contrast. The rule is the island's floating finish.
 nonisolated public enum BoxFinish: Sendable, Equatable {
     case glass, solid, contrast

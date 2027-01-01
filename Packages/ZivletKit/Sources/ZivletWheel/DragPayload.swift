@@ -3,7 +3,7 @@ import ZivletCore
 import ZivletTrigger
 import ZivletWheelCore
 
-/// What is being dragged, read once per drag-pasteboard change count (03a §1.6).
+/// What is being dragged, read once per drag-pasteboard change count.
 public struct DragPayload: Sendable, Equatable {
     public let changeCount: Int
     public let urls: [URL]
@@ -32,7 +32,7 @@ nonisolated public struct ClassifiedItem: Sendable, Equatable {
 /// Reads file URLs from the drag pasteboard on the main actor, then stats them off it. Results are cached by change
 /// count and never replaced by an older count's result.
 public final class DragPayloadReader {
-    /// Items beyond this are classified by extension only (03a §1.5 probe budget).
+    /// Items beyond this are classified by extension only.
     public nonisolated static let statLimit = 512
 
     public private(set) var latest: DragPayload?

@@ -4,7 +4,7 @@ import ZivletCore
 
 @testable import ZivletUI
 
-/// Lock's restrictions (17a §3.1, D-M7-20): printing, copying and editing; choosing any makes a random owner password,
+/// Lock's restrictions: printing, copying and editing; choosing any makes a random owner password,
 /// shown once with Copy, which goes with the job as its owner password and is then forgotten.
 @Suite("Lock's restrictions and the owner password shown once")
 @MainActor

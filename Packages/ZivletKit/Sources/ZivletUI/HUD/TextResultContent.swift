@@ -2,7 +2,7 @@ import SwiftUI
 import ZivletActions
 import ZivletNotch
 
-/// The text card's three buttons (P2-104, plan 18d D11): SF Symbols with a tooltip and an accessibility label.
+/// The text card's three buttons: SF Symbols with a tooltip and an accessibility label.
 public enum TextResultButton: Sendable, Hashable, CaseIterable {
     case copyAgain, saveText, showAll
 
@@ -53,9 +53,9 @@ struct TextResultModel: Equatable {
     }
 }
 
-/// The text result on the HUD's glass (OWN-UI-1, few words): "Text copied", the preview lines in the secondary ink,
+/// The text result on the HUD's glass (few words): "Text copied", the preview lines in the secondary ink,
 /// the count line and notes, the three icon buttons and Close (Escape once the panel is key, as every HUD card has),
-/// each in the island's 28 pt round hit area (19b D-NL9).
+/// each in the island's 28 pt round hit area.
 struct TextResultContent: View {
     /// NFR-14: the secondary ink, 4.5:1 over the worst backdrop in both schemes.
     static let lineOpacity = HUDInk.secondaryOpacity

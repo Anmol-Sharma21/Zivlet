@@ -9,9 +9,9 @@ import ZivletEngineKit
 
 @testable import EnginePDF
 
-/// The per-job watchdog of blocking qpdf calls (10 §8.3, D-M7-18). Time is injected: a recording timer stands in for
+/// The per-job watchdog of blocking qpdf calls. Time is injected: a recording timer stands in for
 /// the real one, so nothing here waits for a budget.
-@Suite("A stuck PDF call stops the worker (D-M7-18)")
+@Suite("A stuck PDF call stops the worker")
 struct PDFWatchdogTests {
     /// What the injected timer saw, and the fire it was handed.
     final class Recorder: Sendable {
@@ -100,7 +100,7 @@ struct PDFWatchdogTests {
         #expect(recorder.stuck.withLock { $0 } == 1)
     }
 
-    /// qpdf runs one call at a time (D-M7-32); a small job waiting behind a large one must not spend its own budget
+    /// qpdf runs one call at a time; a small job waiting behind a large one must not spend its own budget
     /// on the wait, or it would stop the worker while the large one is working.
     @Test func aStepsBudgetStartsWhenItsTurnComes() {
         let recorder = Recorder()

@@ -5,7 +5,7 @@ import ZivletCore
 
 @testable import ZivletUI
 
-@Suite("Action HUD: toasts leave, Undo runs once (03b §7)")
+@Suite("Action HUD: toasts leave, Undo runs once")
 @MainActor
 struct ActionHUDTests {
     static let toast = ActionResult.done(toast: "Copied 1 file", undo: nil)

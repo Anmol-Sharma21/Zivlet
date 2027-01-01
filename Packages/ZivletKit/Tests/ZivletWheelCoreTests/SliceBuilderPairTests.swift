@@ -3,7 +3,7 @@ import ZivletCore
 
 @testable import ZivletWheelCore
 
-/// A conversion is offered only when an engine handles that pair here (plan 20f E11, G-M7-2): a PDF's JPG and PNG
+/// A conversion is offered only when an engine handles that pair here (G-M7-2): a PDF's JPG and PNG
 /// slices waited on no engine and failed after the drop, so they are hidden until P2-12.
 @Suite("Conversions offered per pair")
 struct SliceBuilderPairTests {

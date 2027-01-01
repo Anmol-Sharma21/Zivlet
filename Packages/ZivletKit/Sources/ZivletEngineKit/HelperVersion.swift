@@ -1,4 +1,4 @@
-/// One bundled helper or library and its version, for Settings › Advanced (03b §8.1). `version == nil` means the
+/// One bundled helper or library and its version, for Settings › Advanced. `version == nil` means the
 /// helper was not found, failed its signature check, or did not answer.
 public struct HelperVersion: Sendable, Equatable {
     public let name: String

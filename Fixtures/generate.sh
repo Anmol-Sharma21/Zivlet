@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deterministic test fixtures (05 P1-60, D-M4-15): media with ffmpeg's lavfi sources (Fixtures/media-recipes.txt),
+# Deterministic test fixtures: media with ffmpeg's lavfi sources (Fixtures/media-recipes.txt),
 # images with the zivlet-fixtures tool (ImageIO, libwebp), and SVG text written here. Nothing binary is committed:
 # Fixtures/manifest-<set>.sha256 holds the hashes the vendored ffmpeg must reproduce.
 #

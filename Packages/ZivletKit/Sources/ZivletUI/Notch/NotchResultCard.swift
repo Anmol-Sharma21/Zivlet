@@ -4,7 +4,7 @@ import ZivletActions
 import ZivletNotch
 import ZivletRuntime
 
-/// The island's result card (19b §5, F1, F3): a 40 pt thumbnail (a drag source for every output), "Saved photo.jpg"
+/// The island's result card (F1, F3): a 40 pt thumbnail (a drag source for every output), "Saved photo.jpg"
 /// over "2.1 MB → 640 KB", notes and the undo reply as captions, the details box, and the model's buttons as icons,
 /// on the second line when they fit beside it, else on a row of their own.
 struct NotchResultCard: View {
@@ -126,7 +126,7 @@ struct NotchDetailsBox: View {
     }
 }
 
-/// A caption under a card's lines: notes, the undo reply, a detail, "+2 more" (19b D-NL7).
+/// A caption under a card's lines: notes, the undo reply, a detail, "+2 more".
 struct NotchCaption: View {
     let text: String
 

@@ -24,7 +24,7 @@
         }
     }
 
-    /// The passwords of a DEBUG demo (plan 20g F3): the lines of `<folder>/secret`, a 0600 file the demo script wrote,
+    /// The passwords of a DEBUG demo: the lines of `<folder>/secret`, a 0600 file the demo script wrote,
     /// removed here whether or not it could be read, so no password is ever in argv or the environment.
     enum DemoSecrets {
         static let fileName = "secret"

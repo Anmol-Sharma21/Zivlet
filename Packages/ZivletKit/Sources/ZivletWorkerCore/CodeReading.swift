@@ -3,7 +3,7 @@ import Foundation
 import ZivletCore
 import ZivletIPC
 
-/// Read QR in the worker (P2-51, plan 20b A8): each input is read by `CodeReader`; a file that cannot be read comes
+/// Read QR in the worker: each input is read by `CodeReader`; a file that cannot be read comes
 /// back with its error and the others are still read; a cancel, or an error that is not about one file, stops the
 /// job. Progress is the share of files done. Cancellation is checked between files and inside the reader.
 public struct CodeReading: Sendable {
@@ -13,7 +13,7 @@ public struct CodeReading: Sendable {
         self.reader = reader
     }
 
-    /// `secrets` opens locked PDFs among the inputs (P2-107, plan 20f E10); the caller wipes them after the job.
+    /// `secrets` opens locked PDFs among the inputs; the caller wipes them after the job.
     public func read(
         _ job: CodeJob, secrets: JobSecrets? = nil, progress: @escaping @Sendable (Double) -> Void
     ) async throws(CodeError) -> [FileCodes] {

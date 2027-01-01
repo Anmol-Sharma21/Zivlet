@@ -1,7 +1,7 @@
 import Observation
 import ZivletWheelCore
 
-/// Observable holder of the immutable `WheelModel` (02 §7.7). It replaces the model only when a hit changes the
+/// Observable holder of the immutable `WheelModel`. It replaces the model only when a hit changes the
 /// highlight, so SwiftUI re-renders on slot changes, not on every `draggingUpdated`.
 @Observable
 public final class WheelStore {
@@ -11,7 +11,7 @@ public final class WheelStore {
     public private(set) var isExpanded = false
     /// Bumped on each reject; drives the shake animation.
     public private(set) var rejectCount = 0
-    /// Bumped by each `present`; the view keys its expand task on it (03a §2.7 intro).
+    /// Bumped by each `present`; the view keys its expand task on it.
     public private(set) var presentation = 0
     @ObservationIgnored private var expansionPending = false
     private var notice: String?
@@ -72,7 +72,7 @@ public final class WheelStore {
         feedback.modeSwitched()
     }
 
-    /// Another wheel refused the items: shake and show why for 1.2 s; the current wheel stays (03a §1.4 T12).
+    /// Another wheel refused the items: shake and show why for 1.2 s; the current wheel stays.
     public func reject(message: String) {
         notice = message
         rejectCount += 1

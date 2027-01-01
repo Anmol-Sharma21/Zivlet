@@ -2,7 +2,7 @@ import CoreGraphics
 import SwiftUI
 import ZivletNotch
 
-/// The Drop Box's own tokens (19c §3.1–§3.4): the panel, the grid and list, the docked tab and the tray. Spacing,
+/// The Drop Box's own tokens: the panel, the grid and list, the docked tab and the tray. Spacing,
 /// type, symbols and ink are the island's (`IslandContentLook`, `IslandInk`); surface values are `IslandLook`.
 public enum BoxLook {
     private typealias Spacing = IslandContentLook.Spacing
@@ -34,7 +34,7 @@ public enum BoxLook {
         public static let thumbRadius: CGFloat = 8
         public static let gap = IslandContentLook.Spacing.s
         public static let nameGap = IslandContentLook.Spacing.xs
-        /// 11 pt names are white, not 0.8: 6.2:1 on the worst glass instead of 4.6:1 (19c §3.2).
+        /// 11 pt names are white, not 0.8: 6.2:1 on the worst glass instead of 4.6:1.
         public static let nameFont = Font.system(size: 11, weight: .regular)
         public static let nameOpacity = 1.0
         /// Name line height under the thumbnail, for the row height.
@@ -61,7 +61,7 @@ public enum BoxLook {
 
     /// A missing cell or row; the badge stays fully visible.
     public static let missingOpacity = 0.4
-    /// The content behind the drop target (19c D-BL7).
+    /// The content behind the drop target.
     public static let dropDim = 0.4
 
     public enum Badge {
@@ -95,7 +95,7 @@ public enum BoxLook {
         public static let compactMaxHeight: CGFloat = 320
     }
 
-    /// 19c D-BL11, D-BL12: the entry scale, the Reduce Motion fade and the thumbnail fade.
+    /// the entry scale, the Reduce Motion fade and the thumbnail fade.
     public enum Motion {
         public static let enterScale = 0.96
         public static let fade = 0.18

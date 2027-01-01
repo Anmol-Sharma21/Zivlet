@@ -1,6 +1,6 @@
 import AppKit
 
-/// The Drop Box's window (P2-55 §9.1, 19c D-BL1): borderless and non-activating, floating above normal windows on
+/// The Drop Box's window: borderless and non-activating, floating above normal windows on
 /// every Space and in full screen, with the system shadow as its only depth cue. Always dark, like the island. It is
 /// shown with `orderFrontRegardless`, so the frontmost app keeps the keyboard (prototype: showing kept the frontmost
 /// app); a click into it makes it key without activating the app. It moves by its background; when the button comes
@@ -29,7 +29,7 @@ public final class BoxPanel: NSPanel {
         hidesOnDeactivate = false
         isMovableByWindowBackground = true
         // False: with true, AppKit makes the panel key only for views that ask (`needsPanelToBecomeKey`), and the
-        // hosting view and the cells' drag views do not, so a click never gave the box the keyboard (17e §2.3).
+        // hosting view and the cells' drag views do not, so a click never gave the box the keyboard.
         becomesKeyOnlyIfNeeded = false
         isReleasedWhenClosed = false
         animationBehavior = .none

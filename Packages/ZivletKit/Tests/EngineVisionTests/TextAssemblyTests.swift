@@ -1,7 +1,7 @@
 import EngineVision
 import Testing
 
-@Suite("Text assembly (P2-104): one text, name separators for several files, LF and one final newline")
+@Suite("Text assembly: one text, name separators for several files, LF and one final newline")
 struct TextAssemblyTests {
     func file(_ name: String, _ pages: String...) -> FileText {
         FileText(name: name, pages: pages.map(RecognizedPage.init(text:)))
@@ -56,7 +56,7 @@ struct TextAssemblyTests {
     }
 }
 
-@Suite("Script summary (plan 18d D6): Devanagari is called Hindi, Latin is called English")
+@Suite("Script summary: Devanagari is called Hindi, Latin is called English")
 struct ScriptSummaryTests {
     static let rows: [(scripts: Set<Script>, line: String)] = [
         ([.devanagari, .latin], "Hindi and English"),

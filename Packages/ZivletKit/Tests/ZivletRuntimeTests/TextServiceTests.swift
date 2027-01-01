@@ -35,7 +35,7 @@ struct TextRig {
     func png(_ name: String) throws -> URL { try TextFiles.png(name, in: dir) }
 }
 
-@Suite("Text service (P2-104, plan 18d D8): Copy Text runs in the worker, retried once after a crash")
+@Suite("Text service: Copy Text runs in the worker, retried once after a crash")
 struct TextServiceTests {
     @Test func twoImagesComeBackAsOneTextWithSeparators() async throws {
         let rig = try TextRig(texts: ["One", "Two"])

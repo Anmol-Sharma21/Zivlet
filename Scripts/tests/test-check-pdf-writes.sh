@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# check-pdf-writes.sh (plan 20e D4, D-PDF-3): a PDFKit or Quartz PDF write outside the allow-list is refused, the
+# check-pdf-writes.sh: a PDFKit or Quartz PDF write outside the allow-list is refused, the
 # allowed writer and ordinary file writes pass, and the repository itself passes.
 source "$(dirname "$0")/../../Vendor/tests/lib.sh"
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)

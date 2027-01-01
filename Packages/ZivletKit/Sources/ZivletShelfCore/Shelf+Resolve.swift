@@ -1,6 +1,6 @@
 import Foundation
 
-/// A box after resolving its bookmarks (D-M5b-3): every item's status, the box with stale items refreshed (new
+/// A box after resolving its bookmarks: every item's status, the box with stale items refreshed (new
 /// bookmark and path), and the items whose refresh failed (they keep their old bookmark and are tried again next
 /// time).
 public struct ResolvedShelf: Sendable, Equatable {
@@ -17,7 +17,7 @@ extension Shelf {
     /// made off the main thread lands on the box as it has become meanwhile.
     public func withItems(of resolved: Shelf) -> Shelf { with(items: resolved.items) }
 
-    /// Resolves every item, lazily called when the box or tray is shown, never at launch (P2-141). A stale owned copy
+    /// Resolves every item, lazily called when the box or tray is shown, never at launch. A stale owned copy
     /// found outside `storage` becomes a reference.
     public func resolving(
         with resolver: any BookmarkResolving, maker: any BookmarkMaking, isMounted: (String) -> Bool,

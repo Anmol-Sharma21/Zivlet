@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # P1-21 acceptance: a Release build must not contain a Homebrew tool path, so it can never pick up an unbundled
 # ffmpeg. Builds the Release app into build/ReleaseCheck, scans every Mach-O file in it, then checks the bundled
-# helpers and their libraries (P1-50, Scripts/check-bundle.sh), every signature (P1-52, report-only while
-# ad-hoc) and the installed size (P1-52).
+# helpers and their libraries (Scripts/check-bundle.sh), every signature (report-only while
+# ad-hoc) and the installed size.
 # Plan 14 D-ND3: the same scan refuses the island preview's launch flag, so a shipped build can never show made-up
 # jobs (only the CPU measurement build of notch-idle.sh CONFIG=release compiles it in). Plan 16 D-M5b-20: the Drop
 # Box's debug flags (-ZivletBoxPreview, -ZivletBoxDemo, -ZivletTrayPreview) and the drag-trace recorder's flag (-ZivletRecordDragTraces,
@@ -18,7 +18,7 @@ source "$(dirname "$0")/env.sh"
 PREVIEW_FLAG="-ZivletIslandPreview"
 BOX_FLAGS=("-ZivletBoxPreview" "-ZivletBoxDemo" "-ZivletTrayPreview" "-ZivletBoxBusyDemo")
 TRACE_FLAG="-ZivletRecordDragTraces"
-# Plan 18c (D-M6-18): the worker's DEBUG smoke requests; their Codable case names are the markers.
+# Plan 18c: the worker's DEBUG smoke requests; their Codable case names are the markers.
 WORKER_MARKERS=("selfKillForTesting" "setIdleForTesting" "-ZivletWorkerSmoke" "-ZivletWorkerIdleSeconds")
 # Plan 18d D15: the Copy Text demo and the text states screenshots.
 TEXT_FLAGS=("-ZivletCopyTextDemo" "-ZivletTextStates")

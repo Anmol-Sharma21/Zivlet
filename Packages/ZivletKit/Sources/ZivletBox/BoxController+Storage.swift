@@ -3,7 +3,7 @@ import ZivletActions
 import ZivletShelfCore
 import os
 
-/// Box storage and auto-clear (P2-141, OWN-APP-3, 17e §2.3): the overflow menu's storage line, Empty Box Storage,
+/// Box storage and auto-clear: the overflow menu's storage line, Empty Box Storage,
 /// and the auto-clear policy, run when items leave (a drag-out that landed, a finished Move), at launch and each time
 /// the box is shown. No timers, so an idle box never wakes Zivlet.
 extension BoxController {

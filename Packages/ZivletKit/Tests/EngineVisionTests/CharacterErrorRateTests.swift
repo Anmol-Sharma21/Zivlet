@@ -1,7 +1,7 @@
 import OCRTestSupport
 import Testing
 
-@Suite("Character error rate (D-M6-12): Levenshtein over scalars after NFC and whitespace collapse")
+@Suite("Character error rate: Levenshtein over scalars after NFC and whitespace collapse")
 struct CharacterErrorRateTests {
     @Test func identicalTextCostsNothing() {
         #expect(CharacterErrorRate.cer(reference: "आज मौसम अच्छा है", hypothesis: "आज मौसम अच्छा है") == 0)

@@ -1,7 +1,7 @@
 import ZivletCore
 import os
 
-/// `OSSignposter` intervals for one job's stages (P1-48, 10 §8.7): `probe` and `plan` inside the engines, `execute`,
+/// `OSSignposter` intervals for one job's stages: `probe` and `plan` inside the engines, `execute`,
 /// `verify` and `publish` in the pipeline, plus `drop→admit` in the conversion service. Visible in Instruments
 /// (Logging, Points of Interest) and `log stream --signpost`; names only, never paths.
 public enum JobSignposts {

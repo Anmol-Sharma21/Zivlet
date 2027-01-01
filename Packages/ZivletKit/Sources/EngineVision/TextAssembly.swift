@@ -24,7 +24,7 @@ public struct FileTextResult: Codable, Sendable, Equatable {
     public var isEmpty: Bool { text.isEmpty }
 }
 
-/// An input whose text could not be read, by its display name and why (P2-104): the rest of the drop is kept.
+/// An input whose text could not be read, by its display name and why: the rest of the drop is kept.
 public struct SkippedFile: Codable, Sendable, Equatable {
     public let name: String
     public let error: TextError
@@ -35,7 +35,7 @@ public struct SkippedFile: Codable, Sendable, Equatable {
     }
 }
 
-/// The result of one Copy Text job (P2-104). It lives in memory only and is never logged or stored (D14).
+/// The result of one Copy Text job. It lives in memory only and is never logged or stored (D14).
 public struct RecognizedText: Codable, Sendable, Equatable {
     public let text: String
     /// Characters of the files' own text, line breaks and name lines not counted.
@@ -51,7 +51,7 @@ public struct RecognizedText: Codable, Sendable, Equatable {
     public var isEmpty: Bool { text.isEmpty }
 }
 
-/// Builds the copied text (P2-104): one file's pages joined by a blank line; several files each headed `— name —`
+/// Builds the copied text: one file's pages joined by a blank line; several files each headed `— name —`
 /// and separated by a blank line, files without text left out; LF only, no trailing spaces, one final newline.
 public enum TextAssembly {
     public static let previewLines = 3
@@ -75,7 +75,7 @@ public enum TextAssembly {
     }
 
     /// `result` with each locked file's own one-file result in its place, keyed by the file's position in the drop
-    /// (plan 20f E10; never by name, as two dropped files may share one): the text is put together again in the drop's
+    /// (never by name, as two dropped files may share one): the text is put together again in the drop's
     /// order, and the replaced files' skips give way to theirs.
     public static func merge(_ result: RecognizedText, replacing: [Int: RecognizedText]) -> RecognizedText {
         guard !replacing.isEmpty else { return result }

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds static codec libraries, then FFmpeg 9.0.2 as shared libav* with them folded in (11a §6.3, D-M4-1...4).
+# Builds static codec libraries, then FFmpeg 9.0.2 as shared libav* with them folded in.
 # Usage: Vendor/build-media.sh [--print-config] [component...]   (default: all, in dependency order)
 # Sources come from Vendor/fetch.sh (verified tarballs); this script never downloads. ZIVLET_VENDOR_WORK moves the
 # whole work tree (src, build, prefix, out, logs) elsewhere, as the reproducibility check does.
@@ -26,12 +26,12 @@ export PKG_CONFIG_LIBDIR=$PREFIX/lib/pkgconfig PKG_CONFIG_PATH= # never see Home
 export LIBTOOLIZE=glibtoolize
 CMAKE_COMMON=(-G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DCMAKE_INSTALL_PREFIX="$PREFIX"
     -DCMAKE_OSX_ARCHITECTURES=$ARCH -DCMAKE_OSX_DEPLOYMENT_TARGET=$MACOS_MIN -DCMAKE_POSITION_INDEPENDENT_CODE=ON)
-# --build = --host: a native build, so autoconf runs its test programs (lame's STDC check, D-M4-4).
+# --build = --host: a native build, so autoconf runs its test programs (lame's STDC check).
 AUTO_COMMON=(--prefix="$PREFIX" --enable-static --disable-shared --build=aarch64-apple-darwin
     --host=aarch64-apple-darwin)
 ENCODERS=$(grep -v -e '^#' -e '^[[:space:]]*$' "$ROOT/Vendor/encoders.txt" | paste -sd, -)
 
-# Configure strings are compiled in (ffmpeg -buildconf, vpx_codec_build_config): replace build paths (D-M4-3).
+# Configure strings are compiled in (ffmpeg -buildconf, vpx_codec_build_config): replace build paths.
 scrub() { sed -i '' -e "s|$WORK|/zivlet-media|g" -e "s|$SDK|/SDK|g" -e "s|$(dirname "$CC")|/toolchain|g" "$1"; }
 src() {
     local dir; dir=$(ls -d "$SRC/$1"-* 2>/dev/null | head -1)

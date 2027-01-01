@@ -1,6 +1,6 @@
 import ZivletSettings
 
-/// Which presenter shows a batch or an action: the notch island or today's card near the drop (D-M5a-2).
+/// Which presenter shows a batch or an action: the notch island or today's card near the drop.
 public enum HUDRoute: Sendable, Equatable {
     case notch, nearDrop
 
@@ -12,7 +12,7 @@ public enum HUDRoute: Sendable, Equatable {
     public func usable(islandHasDisplay: Bool) -> HUDRoute { self == .notch && !islandHasDisplay ? .nearDrop : self }
 }
 
-/// The demo's `-ZivletHUDPlacement notch|nearDrop` (D-M5a-10): read by the app's settings wiring for one run, never
+/// The demo's `-ZivletHUDPlacement notch|nearDrop`: read by the app's settings wiring for one run, never
 /// stored, so the picker and the diagnostics show only what the person chose.
 public enum PlacementOverride {
     public static let key = "ZivletHUDPlacement"

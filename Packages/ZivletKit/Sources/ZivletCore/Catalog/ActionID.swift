@@ -1,5 +1,5 @@
-/// The six actions in fixed wheel order (03a §2.6). Symbol names are Zivlet's own choice. `pinFloating` keeps its
-/// raw value (stored in settings and undo files) though its slice is now the Drop Box's BOX (P2-55 §9.5).
+/// The six actions in fixed wheel order. Symbol names are Zivlet's own choice. `pinFloating` keeps its
+/// raw value (stored in settings and undo files) though its slice is now the Drop Box's BOX.
 public enum ActionID: String, CaseIterable, Codable, Sendable {
     case shareAirDrop, pinFloating, copyTo, moveTo, copyFilePath, openInTerminal
 

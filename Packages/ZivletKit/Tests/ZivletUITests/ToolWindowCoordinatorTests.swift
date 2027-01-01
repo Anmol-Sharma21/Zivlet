@@ -6,7 +6,7 @@ import ZivletCore
 
 @testable import ZivletUI
 
-@Suite("Window tools open the tool window (P2-30, plan 20b A5): one at a time, Apply admits one job")
+@Suite("Window tools open the tool window: one at a time, Apply admits one job")
 @MainActor
 struct ToolWindowCoordinatorTests {
     static let report = URL(fileURLWithPath: "/tmp/in/Report.pdf")

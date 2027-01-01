@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Sourced by every script and make target (04 §1.2). Never runs xcode-select.
+# Sourced by every script and make target. Never runs xcode-select.
 set -euo pipefail
 export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}"
 if [[ ! -d "$DEVELOPER_DIR" ]]; then

@@ -7,7 +7,7 @@ import ZivletEngineKit
 
 @testable import EngineImage
 
-@Suite("ImageEngine on real files: every raster pair, alpha, orientation, depth, CMYK, pages (P1-24)")
+@Suite("ImageEngine on real files: every raster pair, alpha, orientation, depth, CMYK, pages")
 struct ImageEngineTests {
     let run = ImageRun()
 
@@ -85,7 +85,7 @@ struct ImageEngineTests {
         #expect(try ImageFixture.properties(output.url)[kCGImagePropertyColorModel] as? String == model)
     }
 
-    /// 03b §6.2: TIFF output is LZW whatever the source carries (a JPEG's own TIFF/EXIF metadata included).
+    /// TIFF output is LZW whatever the source carries (a JPEG's own TIFF/EXIF metadata included).
     @Test(arguments: [FormatID.jpg, .png, .heic])
     func tiffOutputIsLZWCompressed(source: FormatID) async throws {
         let dir = try ImageFixture.directory()

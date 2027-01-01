@@ -3,7 +3,7 @@ import Testing
 
 @testable import ZivletNotch
 
-@Suite("Island shape (D-N10, 19b D-NL4)")
+@Suite("Island shape")
 struct IslandShapeTests {
     private let rect = CGRect(x: 0, y: 0, width: 232, height: 62)
 

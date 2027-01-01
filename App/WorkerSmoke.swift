@@ -9,10 +9,10 @@
     import ZivletRuntime
     import EngineImage
 
-    /// DEBUG: `-ZivletWorkerSmoke <folder> [-ZivletWorkerIdleSeconds <n>]` (plan 18c C12, exit row Z5). Without UI,
+    /// DEBUG: `-ZivletWorkerSmoke <folder> [-ZivletWorkerIdleSeconds <n>]`. Without UI,
     /// runs the real worker through convert, cancel, one crash, two crashes and the idle exit, writing one JSON line
     /// per step to `<folder>/worker-smoke.jsonl`; `Scripts/worker-smoke.sh` reads them. Files are written only into
-    /// `<folder>`. The crashes are the worker's own SIGKILL (no crash report, D-M6-18).
+    /// `<folder>`. The crashes are the worker's own SIGKILL (no crash report).
     struct WorkerSmoke {
         static let folderFlag = "-ZivletWorkerSmoke"
         static let idleFlag = "-ZivletWorkerIdleSeconds"

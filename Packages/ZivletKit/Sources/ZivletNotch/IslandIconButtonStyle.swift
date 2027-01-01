@@ -1,14 +1,14 @@
 import SwiftUI
 
-/// The island's icon button background (19b D-NL9): no border and no fill at rest, white 0.14 on hover and 0.22 while
+/// The island's icon button background: no border and no fill at rest, white 0.14 on hover and 0.22 while
 /// pressed; under Increase Contrast (the outlined finish) the round background shows at rest. Shared by the notch HUD
-/// and the Drop Box (plan 16 D-M5b-22).
+/// and the Drop Box.
 public enum IslandIconButtonFill {
     public static let hover = 0.14
     public static let pressed = 0.22
     public static let contrast = 0.18
 
-    /// The round background at rest: none, or white 0.18 under Increase Contrast (19b §7).
+    /// The round background at rest: none, or white 0.18 under Increase Contrast.
     public static func resting(increaseContrast: Bool) -> Double { increaseContrast ? contrast : 0 }
 
     /// The background's opacity for a state.
@@ -18,7 +18,7 @@ public enum IslandIconButtonFill {
         return resting(increaseContrast: increaseContrast)
     }
 
-    /// The hover fill eases in over 0.12 s; under Reduce Motion it changes at once (19b §3.4).
+    /// The hover fill eases in over 0.12 s; under Reduce Motion it changes at once.
     public static func hoverAnimation(reduceMotion: Bool) -> Animation? {
         reduceMotion ? nil : .easeOut(duration: 0.12)
     }

@@ -3,7 +3,7 @@ import Testing
 import ZivletCore
 import ZivletEngineKit
 
-@Suite("A qpdf rewrite inside a plan (P2-13, D-M7-16)")
+@Suite("A qpdf rewrite inside a plan")
 struct PDFStageTests {
     @Test func aPDFStageRoundTripsInsideAPlan() throws {
         let stage = PDFStage(source: URL(fileURLWithPath: "/in/a.pdf"), encryption: .remove, pageCount: 3)

@@ -6,7 +6,7 @@ import ZivletActions
 
 @testable import ZivletUI
 
-@Suite("Read QR's results (P2-51, plan 20b A9, D-M7-13): Copy, Copy All and an Open that waits for a click")
+@Suite("Read QR's results: Copy, Copy All and an Open that waits for a click")
 @MainActor
 struct CodeResultsTests {
     static let link = FoundCode(payload: "https://zivlet.app/test", symbology: "qr", page: nil)

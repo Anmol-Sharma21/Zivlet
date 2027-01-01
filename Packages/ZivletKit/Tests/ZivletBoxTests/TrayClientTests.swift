@@ -7,7 +7,7 @@ import ZivletTrigger
 
 @testable import ZivletBox
 
-@Suite("Tray client (P2-143, D-M5b-8, D-M5b-17)")
+@Suite("Tray client")
 @MainActor
 struct TrayClientTests {
     @Test func aDragRestingAtTheNotchOpensTheDropTarget() throws {

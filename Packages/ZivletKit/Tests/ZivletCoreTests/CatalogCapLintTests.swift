@@ -4,7 +4,7 @@ import Testing
 @testable import ZivletCore
 
 /// Every default wheel list fits the 12 slots. Set `ZIVLET_CAP_COUNTS` to a file path to keep the count lines.
-@Suite("Catalog cap lint (P2-100, FR-27, FR-90)")
+@Suite("Catalog cap lint")
 struct CatalogCapLintTests {
     @Test func noDefaultListIsLongerThanTwelve() throws {
         let over = CatalogLists.standard.all.filter(\.isOverCap)
@@ -42,7 +42,7 @@ struct CatalogCapLintTests {
         #expect(lines.count == CatalogLists.standard.all.count)
     }
 
-    /// 05b P2-100: TRANSCRIBE is reserved in the audio and video lists before it is built.
+    /// TRANSCRIBE is reserved in the audio and video lists before it is built.
     @Test func transcribeIsCountedInAudioAndVideoLists() {
         let lists = Dictionary(uniqueKeysWithValues: CatalogLists.standard.all.map { ($0.name, $0) })
         #expect(lists["mp4 single tools"]?.description == "mp4 single tools 10/12 (1 reserved)")

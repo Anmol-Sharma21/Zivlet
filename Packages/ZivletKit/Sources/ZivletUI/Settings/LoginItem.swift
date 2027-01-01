@@ -3,7 +3,7 @@ import Observation
 import ServiceManagement
 import os
 
-/// The login item calls Zivlet makes (14 §3.4), behind a protocol so the toggle's behaviour is testable.
+/// The login item calls Zivlet makes, behind a protocol so the toggle's behaviour is testable.
 public protocol LoginItemService: AnyObject {
     var status: SMAppService.Status { get }
     func register() throws
@@ -11,7 +11,7 @@ public protocol LoginItemService: AnyObject {
     func openSystemSettings()
 }
 
-/// The app itself as a login item (03b §8.4).
+/// The app itself as a login item.
 public final class MainAppLoginItem: LoginItemService {
     private let service = SMAppService.mainApp
 

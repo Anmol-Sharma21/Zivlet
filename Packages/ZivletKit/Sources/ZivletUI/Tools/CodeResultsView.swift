@@ -6,7 +6,7 @@ import ZivletNotch
 /// A row's buttons.
 public enum CodeButton: Sendable { case copy, open }
 
-/// Read QR's results in the tool window (P2-51, plan 20b A9, D-M7-13): Copy per row, Copy All as Apply, and Open for
+/// Read QR's results in the tool window: Copy per row, Copy All as Apply, and Open for
 /// a web link, which runs only when it is pressed. Copying writes the general pasteboard for this Mac only (the person
 /// asked to copy); opening goes through the injected `open`, `NSWorkspace` in the app.
 public final class CodeResultsContent: WindowToolContent {

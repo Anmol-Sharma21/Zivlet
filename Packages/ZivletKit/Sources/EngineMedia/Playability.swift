@@ -2,7 +2,7 @@ import AVFoundation
 import Foundation
 import ZivletCore
 
-/// Whether macOS can play a finished MP4 or MOV (03b §5.9). A protocol so engine tests can answer without
+/// Whether macOS can play a finished MP4 or MOV. A protocol so engine tests can answer without
 /// AVFoundation reading fake files.
 public protocol PlayabilityChecking: Sendable {
     func isPlayable(_ url: URL, as format: FormatID) async -> Bool

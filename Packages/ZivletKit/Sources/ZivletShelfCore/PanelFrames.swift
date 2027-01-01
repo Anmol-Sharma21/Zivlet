@@ -1,6 +1,6 @@
 import ZivletCore
 
-/// Where the Drop Box panel may sit (19c §3.1, §4.4). Pure; frames are in global points, AppKit orientation.
+/// Where the Drop Box panel may sit. Pure; frames are in global points, AppKit orientation.
 public enum PanelFrames {
     /// How far inside the visible frame a panel opened at a drop point stays, as the HUD does.
     public static let inset = 12.0

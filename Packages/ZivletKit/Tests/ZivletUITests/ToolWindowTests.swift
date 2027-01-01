@@ -6,7 +6,7 @@ import ZivletNotchCore
 
 @testable import ZivletUI
 
-@Suite("The tool window (P2-30, plan 20b A2, D-M7-10): key without activating, Esc and Return, glass and fallbacks")
+@Suite("The tool window: key without activating, Esc and Return, glass and fallbacks")
 @MainActor
 struct ToolWindowTests {
     static let reason = DisabledReason("Passwords don't match")

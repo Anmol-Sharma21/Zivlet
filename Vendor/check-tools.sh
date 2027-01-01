@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fails fast, one line per missing or outdated build tool, before any configure runs (11a §6.1).
+# Fails fast, one line per missing or outdated build tool, before any configure runs.
 # Reads versions only; it never installs anything. nasm/yasm are not needed on arm64: x264, libvpx, dav1d and
 # SVT-AV1 use clang's integrated AArch64 assembler.
 set -euo pipefail

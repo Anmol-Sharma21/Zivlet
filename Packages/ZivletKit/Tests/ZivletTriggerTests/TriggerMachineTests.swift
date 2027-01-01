@@ -3,7 +3,7 @@ import ZivletCore
 
 @testable import ZivletTrigger
 
-@Suite("TriggerMachine (P0-23, 03a §1.4)")
+@Suite("TriggerMachine")
 struct TriggerMachineTests {
     @Test func fileDragThenShiftTapShowsConvertWheelAtPointer() {
         let run = T.run(T.fileDrag() + T.tap(.shift, at: 100))

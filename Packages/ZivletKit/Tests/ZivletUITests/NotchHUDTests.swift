@@ -35,7 +35,7 @@ struct NotchRig {
     }
 }
 
-@Suite("Notch HUD presenter (P2-116)")
+@Suite("Notch HUD presenter")
 @MainActor
 struct NotchHUDTests {
     @Test func theIslandOpensOnTheDisplayOfTheDrop() throws {

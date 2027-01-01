@@ -1,4 +1,4 @@
-// zv_pdf_write (plan 20d C4): preserve, decrypt or encrypt as AES-256 R6. The output is created exclusively (never
+// zv_pdf_write: preserve, decrypt or encrypt as AES-256 R6. The output is created exclusively (never
 // over an existing file) and removed again when the write fails.
 #include "zivlet_pdf_private.hh"
 

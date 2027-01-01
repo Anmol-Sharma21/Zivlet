@@ -2,7 +2,7 @@ import Testing
 
 @testable import ZivletCore
 
-@Suite("Format registry (P0-10, 03a §3.1)")
+@Suite("Format registry")
 struct FormatRegistryTests {
     let registry = FormatRegistry.standard
 

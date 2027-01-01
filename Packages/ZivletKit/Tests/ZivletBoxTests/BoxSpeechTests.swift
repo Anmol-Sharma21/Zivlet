@@ -3,7 +3,7 @@ import ZivletShelfCore
 
 @testable import ZivletBox
 
-@Suite("Box speech (19c §5)")
+@Suite("Box speech")
 struct BoxSpeechTests {
     @Test func aPresentItemSaysNameSizeAndFolder() {
         #expect(
@@ -53,7 +53,7 @@ struct BoxSpeechTests {
     }
 }
 
-@Suite("Box copy (19c §5)")
+@Suite("Box copy")
 struct BoxCopyTests {
     @Test func theVisibleLines() {
         #expect(BoxCopy.items(12) == "12 items" && BoxCopy.items(1) == "1 item")

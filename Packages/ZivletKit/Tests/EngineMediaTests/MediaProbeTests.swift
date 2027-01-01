@@ -5,7 +5,7 @@ import ZivletCore
 
 @testable import EngineMedia
 
-/// ffprobe JSON shaped like real output (03b §5.1): numbers as numbers, rates and sizes as strings.
+/// ffprobe JSON shaped like real output: numbers as numbers, rates and sizes as strings.
 enum ProbeJSON {
     static func stream(_ index: Int, _ type: String, _ codec: String, _ extra: String = "", picture: Int = 0) -> String
     {
@@ -39,7 +39,7 @@ enum ProbeJSON {
         stream(3, "attachment", "ttf"))
 }
 
-@Suite("ffprobe JSON → MediaInfo (P1-02, P1-03; untrusted input)")
+@Suite("ffprobe JSON → MediaInfo (untrusted input)")
 struct MediaProbeTests {
     func parse(_ json: String) throws -> MediaInfo { try MediaProbe.parse(Data(json.utf8)) }
 

@@ -5,7 +5,7 @@ import ZivletEngineKit
 
 @testable import EngineImage
 
-/// macOS 27 ImageIO writable types (13 §2.1): no WebP.
+/// macOS 27 ImageIO writable types: no WebP.
 enum ImageTypes {
     static let writable: Set<String> = [
         "public.jpeg", "public.png", "public.heic", "public.tiff", "public.avif", "com.microsoft.bmp",
@@ -13,7 +13,7 @@ enum ImageTypes {
     ]
 }
 
-@Suite("ImagePlanner: pure plans for raster pairs (P1-08, P1-10, 03b §6.2)")
+@Suite("ImagePlanner: pure plans for raster pairs")
 struct ImagePlannerTests {
     static func probe(
         _ w: Int = 40, _ h: Int = 20, frames: Int = 1, orientation: Int = 1, alpha: Bool = false

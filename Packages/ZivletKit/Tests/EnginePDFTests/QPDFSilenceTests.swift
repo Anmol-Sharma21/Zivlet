@@ -5,7 +5,7 @@ import Testing
 
 /// Plan 20d C4 (5): the shim prints nothing. Other tests in this process print their own progress, so the calls run
 /// in `zivlet-pdf-probe`, a process of their own whose standard output and error are pipes this test reads.
-@Suite("qpdf prints nothing (P2-13)")
+@Suite("qpdf prints nothing")
 struct QPDFSilenceTests {
     @Test(arguments: [0, 40, 128])
     func everyCallOfTheSmokeTestIsSilent(keyLength: Int) throws {

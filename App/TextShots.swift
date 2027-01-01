@@ -5,7 +5,7 @@
     import ZivletUI
     import os
 
-    /// DEBUG `-ZivletTextStates <state>` (plan 18d D15, exit row Z9): one Copy Text state on screen for
+    /// DEBUG `-ZivletTextStates <state>`: one Copy Text state on screen for
     /// `Scripts/demo-text-states.sh`, with made-up text in Zivlet's own words: the island's toast or card, the card
     /// near the drop, Show All, or the working line with Cancel at the island or near the drop. The island logs its own frame; the others log `Text shot: <state>` and
     /// `Text shot: frame x y w h` in screen-capture points (top left of the menu-bar display, y down).

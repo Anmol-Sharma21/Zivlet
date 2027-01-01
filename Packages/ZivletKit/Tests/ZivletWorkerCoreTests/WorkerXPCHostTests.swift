@@ -50,7 +50,7 @@ final class RawClient: @unchecked Sendable {
     }
 }
 
-@Suite("The worker's XPC glue over an anonymous listener (P2-01, R7)")
+@Suite("The worker's XPC glue over an anonymous listener (R7)")
 struct WorkerXPCHostTests {
     @Test func aPingCrossesRealXPC() async throws {
         let client = try RawClient(service: WorkerRig.service([ScriptedEngine()]))

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # trim-sparkle.sh removes Sparkle's XPC services (Zivlet is not sandboxed) and thins every Mach-O to arm64; the
-# trimmed framework signs and verifies (D-M4-11). Uses the framework from the pinned, hash-checked tarball.
+# trimmed framework signs and verifies. Uses the framework from the pinned, hash-checked tarball.
 source "$(dirname "$0")/../../Vendor/tests/lib.sh"
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 read -r _ version url hash < <(awk '$1 == "sparkle"' "$ROOT/Vendor/versions.lock")

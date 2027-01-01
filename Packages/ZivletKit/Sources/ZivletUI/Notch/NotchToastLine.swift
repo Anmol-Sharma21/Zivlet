@@ -1,4 +1,4 @@
-/// A toast's text in two styles (19b D-NL7, D-NL8): a primary line in parts (`LinePart`) and an optional secondary
+/// A toast's text in two styles: a primary line in parts (`LinePart`) and an optional secondary
 /// one, side by side without a separator. Which of the two gives way first depends on the state: a saved toast keeps
 /// its sizes, a failure keeps its reason.
 public struct NotchToastLine: Sendable, Equatable {

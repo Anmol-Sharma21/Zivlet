@@ -5,7 +5,7 @@ import ImageIO
 import ZivletCore
 import ZivletEngineKit
 
-/// Raster conversions and images → PDF in-process with ImageIO and Quartz (P1-24, P1-26 subset).
+/// Raster conversions and images → PDF in-process with ImageIO and Quartz.
 public struct ImageEngine: Engine {
     public let id = EngineID.image
 
@@ -24,7 +24,7 @@ public struct ImageEngine: Engine {
         self.budget = budget
     }
 
-    /// `CGImageDestinationCopyTypeIdentifiers()`, the ImageIO capability gate (13 §2.1: never hard-coded).
+    /// `CGImageDestinationCopyTypeIdentifiers()`, the ImageIO capability gate (never hard-coded).
     public static func systemWritableTypes() -> Set<String> {
         Set(CGImageDestinationCopyTypeIdentifiers() as? [String] ?? [])
     }
@@ -105,7 +105,7 @@ public struct ImageEngine: Engine {
             format: plan.outputFormat, url: plan.stagedFile, byteCount: size, withdrawnNotes: withdrawn)
     }
 
-    /// Frames done of the stage's frames, as plan-wide progress (P1-40: images report frames done / total).
+    /// Frames done of the stage's frames, as plan-wide progress (images report frames done / total).
     static func progress(frames done: Int, of total: Int, stage: Int, plan: ExecutionPlan) -> JobProgress {
         JobProgress(
             fraction: plan.overallFraction(stage: stage, fraction: Double(done) / Double(total)), stage: stage,

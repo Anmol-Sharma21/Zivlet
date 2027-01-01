@@ -3,7 +3,7 @@ import ZivletActions
 import ZivletNotch
 import ZivletRuntime
 
-/// The island's failure card (19b §5): the triangle, the reason (up to two lines) over the file name, the details box
+/// The island's failure card: the triangle, the reason (up to two lines) over the file name, the details box
 /// when shown, and Show Details, Retry and Close as icon buttons. Close keeps Escape (`.cancelAction`). A batch whose
 /// jobs were all cancelled uses the same card with the neutral stop glyph, "Cancelled / Nothing was saved." and Close.
 struct NotchFailureCard: View {

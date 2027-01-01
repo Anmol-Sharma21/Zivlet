@@ -69,7 +69,7 @@ func settle() async {
     try? await Task.sleep(for: .milliseconds(20))
 }
 
-@Suite("Thumbnail cache (D-M5b-14, 19c D-BL11)")
+@Suite("Thumbnail cache")
 @MainActor
 struct ThumbnailCacheTests {
     private func url(_ n: Int) -> URL { URL(filePath: "/tmp/box-thumb-\(n).png") }
@@ -160,7 +160,7 @@ struct ThumbnailCacheTests {
     }
 }
 
-@Suite("Quick Look thumbnail maker (19c D-BL11)")
+@Suite("Quick Look thumbnail maker")
 @MainActor
 struct SystemThumbnailMakerTests {
     @Test func aTextFileGetsAThumbnailOrNilWithoutThrowing() async throws {

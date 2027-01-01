@@ -26,7 +26,7 @@ public enum WorkerChoice: Sendable {
     case inProcess(reason: String)
 }
 
-/// Chooses lazily at the first job (never at launch) whether conversions run in the worker (D-M6-9): the worker
+/// Chooses lazily at the first job (never at launch) whether conversions run in the worker: the worker
 /// bundle must exist, pass its signature check, and answer a ping within the timeout; otherwise the in-process engines
 /// run, and the reason is logged with its cause. A missing or damaged worker is final for the launch; an unreachable
 /// one (a slow cold start under load) is tried again at the first job after `retryUnreachableAfter`, on a new session.
@@ -69,8 +69,8 @@ public actor WorkerSelection {
         app.appending(path: "Contents/XPCServices/ZivletWorker.xpc", directoryHint: .isDirectory)
     }
 
-    /// The running app's worker: inside its bundle, signature-checked like a helper (P1-50), reached over XPC with
-    /// the peer requirement from the app's own signature (D-M6-7).
+    /// The running app's worker: inside its bundle, signature-checked like a helper, reached over XPC with
+    /// the peer requirement from the app's own signature.
     public static func standard(bundle: Bundle = .main) -> WorkerSelection {
         let requirement = WorkerPeerPolicy.requirement(own: .current(), peer: WorkerPeerPolicy.workerIdentifier)
         return WorkerSelection(

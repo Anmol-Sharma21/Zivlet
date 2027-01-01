@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds whatever vendor output is missing or stale (P0-37 local half): check tools, fetch, then per component
+# Builds whatever vendor output is missing or stale: check tools, fetch, then per component
 #   media       build-media.sh -> stage-media.sh -> verify-media.sh     stamp: out/media-stage/KEY
 #   CWebP       build-native.sh libwebp                                 stamp: out/CWebP.key
 #   CZivletSVG  build-rs.sh                                             stamp: out/CZivletSVG.key

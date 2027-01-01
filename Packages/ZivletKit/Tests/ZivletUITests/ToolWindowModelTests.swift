@@ -2,7 +2,7 @@ import Testing
 
 @testable import ZivletUI
 
-@Suite("The tool window's state (P2-30, plan 20b A1): header, file line and an Apply that says why it is off")
+@Suite("The tool window's state: header, file line and an Apply that says why it is off")
 struct ToolWindowModelTests {
     static let lock = ToolWindowModel(
         symbol: "lock.doc", title: "Lock", fileLine: "Report.pdf", apply: .enabled(label: "Lock"))

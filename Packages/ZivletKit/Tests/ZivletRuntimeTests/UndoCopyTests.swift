@@ -4,7 +4,7 @@ import ZivletCore
 
 @testable import ZivletRuntime
 
-@Suite("Undo for Copy to…: trash unchanged copies, keep changed ones (P2-142, D-M5b-13)")
+@Suite("Undo for Copy to…: trash unchanged copies, keep changed ones")
 struct UndoCopyTests {
     static let start = UndoLogTests.start
 

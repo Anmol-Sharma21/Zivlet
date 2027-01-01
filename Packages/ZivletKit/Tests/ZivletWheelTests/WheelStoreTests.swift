@@ -5,7 +5,7 @@ import ZivletWheelCore
 
 @testable import ZivletWheel
 
-@Suite("Wheel store: highlight, feedback, notices (03a §2.4, §2.7)")
+@Suite("Wheel store: highlight, feedback, notices")
 struct WheelStoreTests {
     let feedback = FakeFeedback()
 
@@ -124,7 +124,7 @@ struct WheelStoreTests {
         #expect(ticks.count == 2)
     }
 
-    /// P1-42: a mode switch never carries the old wheel's highlight into the new one.
+    /// a mode switch never carries the old wheel's highlight into the new one.
     @Test func switchingModeClearsTheHighlight() throws {
         let s = store()
         s.present(Fixtures.model(), emptyMessage: nil, appearance: Fixtures.appearance)
@@ -136,7 +136,7 @@ struct WheelStoreTests {
         #expect(feedback.events == ["highlight", "switch"])
     }
 
-    /// Reduce Motion replaces the morph with an 80 ms fade (03a §2.7).
+    /// Reduce Motion replaces the morph with an 80 ms fade.
     @Test func theModeSwitchIsAnEightyMillisecondFadeUnderReduceMotion() {
         #expect(WheelMotion.modeSwitch(reduceMotion: true) == WheelMotion.Step(duration: 0.08, isFade: true))
         #expect(WheelMotion.modeSwitch(reduceMotion: false) == WheelMotion.Step(duration: 0.28, isFade: false))

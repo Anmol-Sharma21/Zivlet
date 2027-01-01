@@ -30,15 +30,15 @@ public struct ProtectBatchOutcome: Sendable, Equatable {
         unavailable ? .failed(ActionCard(title: ToolWindowCoordinator.windowBusy)) : nil
     }
 
-    /// The card's line for files that stayed locked (17b §3.3).
+    /// The card's line for files that stayed locked.
     public static func notUnlockedLine(_ count: Int) -> String { BatchPresentation.notUnlockedLine(count) }
 }
 
-/// One sheet per drop (17b §3.3, plan 20f E7). With "the same password for all" on (the default), one set of secrets
+/// One sheet per drop. With "the same password for all" on (the default), one set of secrets
 /// serves every job; files it did not open are offered again in a second sheet that lists them, and the files that
 /// opened are not redone. With it off, each further file is asked for in drop order, in the second sheet and the
 /// owner-needed sheet too. Every answer keeps its own job: a sheet switched to Change changes that file's password, and
-/// Lock's restrictions go with the file they were chosen for (D-M7-60). An Unlock that needs the owner password asks
+/// Lock's restrictions go with the file they were chosen for. An Unlock that needs the owner password asks
 /// for it in the owner-needed sheet. The secrets go to the submitter, which wipes them as jobs end.
 @MainActor
 public struct ProtectBatch {
@@ -126,7 +126,7 @@ public struct ProtectBatch {
         return all
     }
 
-    /// Files whose password opened them but may not lift their restrictions ask for the owner password (D-M7-21).
+    /// Files whose password opened them but may not lift their restrictions ask for the owner password.
     private func askOwner(_ states: [URL: JobState], files: [URL], near: CGPoint?) async -> [URL: JobState] {
         let restricted = files.filter { states[$0] == .failed(.ownerPasswordNeeded) }
         guard !restricted.isEmpty else { return states }

@@ -1,7 +1,7 @@
 import ZivletCore
 import ZivletEngineKit
 
-/// Capability gate for media routes (03a §3.5, P1-11). Two levels: a static table per target (what every plan into
+/// Capability gate for media routes. Two levels: a static table per target (what every plan into
 /// that target needs, so the wheel can hide the route before any probe), and the exact encoders and filters a planned
 /// argv names (per file: an HDR source needs `zscale` only when it is tone-mapped).
 enum MediaRouteGate {

@@ -8,7 +8,7 @@ import ZivletSettings
 
 @testable import ZivletUI
 
-@Suite("Placement in Settings › General (design/19 §6)")
+@Suite("Placement in Settings › General")
 @MainActor
 struct PlacementSettingsTests {
     @Test func theNotchChoiceIsNamedForTheMac() {

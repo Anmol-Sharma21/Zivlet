@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Clean-VM smoke test of a release DMG (P1-53, owner step O-4): clones the Tart image ZIVLET_TART_IMAGE (macOS 26.0,
+# Clean-VM smoke test of a release DMG (owner step O-4): clones the Tart image ZIVLET_TART_IMAGE (macOS 26.0,
 # with ssh key login for ZIVLET_TART_USER, default admin), shares the DMG's folder read-only, and in the guest
 # mounts the DMG, asks Gatekeeper about the app (it must say "Notarized Developer ID" unless --adhoc), copies the app
 # out, encodes one second of video with the bundled ffmpeg, checks it with the bundled ffprobe, and launches the app.

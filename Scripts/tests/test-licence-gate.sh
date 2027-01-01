@@ -10,7 +10,7 @@ reset() { cp "$ROOT/Vendor/versions.lock" "$ROOT/Vendor/licenses.json" "$T/"; }
 reset
 out=$(gate) || fail "the real lock and manifest must pass: $out"
 assert_contains "$out" "Licences OK: 15 components"
-# qpdf's MD5 code is under RSA's MD5 notice, which the owner accepted on 2026-11-08 (D-M7-63, OS-M7-15): nothing
+# qpdf's MD5 code is under RSA's MD5 notice, which the owner accepted on 2026-11-08: nothing
 # waits for a decision, and a release passes.
 [[ "$out" != *"pending owner decision"* ]] || fail "no licence should wait for the owner: $out"
 release=$(gate --release) || fail "a release must pass the gate: $release"
@@ -46,7 +46,7 @@ assert_fails gate --ffmpeg "$T/ffmpeg"
 # Licence texts collected for Contents/Resources/Licenses.
 LICENSES_OUT=$T/licenses "$ROOT/Scripts/collect-licences.sh" >/dev/null
 for name in ffmpeg x264 svtav1 libwebp resvg qpdf libjpeg-turbo rust-crates; do assert_file "$T/licenses/$name.txt"; done
-# qpdf's Apache NOTICE is reproduced verbatim (10 §10); libjpeg-turbo carries the IJG README it requires.
+# qpdf's Apache NOTICE is reproduced verbatim; libjpeg-turbo carries the IJG README it requires.
 notice=$(tar -xOf "$ROOT/Vendor/downloads/qpdf-12.4.2/qpdf-12.4.2.tar.gz" qpdf-12.4.2/NOTICE.md)
 grep -qF -- "$(head -1 <<<"$notice")" "$T/licenses/qpdf.txt" || fail "qpdf.txt lacks NOTICE.md"
 [[ "$(awk '/^===== NOTICE.md =====$/ { on = 1; getline; next } on && /^===== / { exit } on' "$T/licenses/qpdf.txt")" == \

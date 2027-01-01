@@ -1,7 +1,7 @@
 import AppKit
 import ZivletShelfCore
 
-/// Thumbnails (D-M5b-14, 19c D-BL11): only the cells on screen ask for one, the cache is the one place images live
+/// Thumbnails: only the cells on screen ask for one, the cache is the one place images live
 /// (its 400-entry bound holds), and every thumbnail that arrives in one turn costs one redraw.
 extension BoxController {
     /// A cell came on screen or left it. Leaving cancels its request; coming back asks again.

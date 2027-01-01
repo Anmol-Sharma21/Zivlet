@@ -8,7 +8,7 @@ import ZivletRuntime
 
 @testable import ZivletUI
 
-@Suite("Result card model (P1-41)")
+@Suite("Result card model")
 struct ResultCardModelTests {
     @Test func successOffersUndoRevealOpenCopyAndShowsSizes() throws {
         let model = ResultCardModel(try HUDFx.finished(outputs: [("photo.png", before: 2_100_000, after: 640_000)]))
@@ -83,7 +83,7 @@ struct ResultCardModelTests {
     }
 }
 
-@Suite("Result card renders (P1-41)")
+@Suite("Result card renders")
 @MainActor
 struct ResultCardSnapshotTests {
     @Test func theSuccessCardRendersWithItsButtons() throws {
@@ -121,7 +121,7 @@ struct ResultCardSnapshotTests {
 }
 
 #if DEBUG
-    @Suite("UI test fixture (D-M4-14)")
+    @Suite("UI test fixture")
     struct UITestFixtureTests {
         @Test func theFlagNamesAnAbsoluteDirectory() {
             #expect(UITestFixture.directory(arguments: ["Z", "-UITestFixture", "/tmp/x"])?.path == "/tmp/x")
@@ -138,7 +138,7 @@ struct ResultCardSnapshotTests {
     }
 #endif
 
-@Suite("Result card undo (P1-41)")
+@Suite("Result card undo")
 @MainActor
 struct ResultCardUndoTests {
     static let screens = { [CGRect(x: -5000, y: -5000, width: 1440, height: 900)] }
@@ -197,7 +197,7 @@ struct ResultCardUndoTests {
         hud.close(snapshot.batch)
     }
 
-    /// The linger restarted after the reply is what closes the card; the test moves the clock past it (D-M7-7).
+    /// The linger restarted after the reply is what closes the card; the test moves the clock past it.
     @Test func theCardLeavesWhenTheLingerAfterAnUndoEnds() async throws {
         let clock = ManualClock()
         let hud = ResultHUD(screens: Self.screens, clock: clock)

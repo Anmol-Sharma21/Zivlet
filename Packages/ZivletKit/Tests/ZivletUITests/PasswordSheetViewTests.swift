@@ -24,7 +24,7 @@ final class FakeSecretPasteboard: SecretPasteboardTarget {
     }
 }
 
-/// The password sheet in the tool window (P2-101, plan 20c B4): typing drives the model, Apply hands over secrets and
+/// The password sheet in the tool window: typing drives the model, Apply hands over secrets and
 /// empties the fields, Copy marks the password concealed, transient and for this Mac, and the hosted sheet takes the
 /// keyboard in its first field.
 @Suite("The password sheet in the tool window")

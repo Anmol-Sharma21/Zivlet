@@ -12,13 +12,13 @@ final class SettingsWiring {
     let feedback = SystemWheelFeedback()
     private let conversions: ConversionService
     private weak var trigger: TriggerHost?
-    /// Set before `attach`; follows Settings › Updates (D-M4-11).
+    /// Set before `attach`; follows Settings › Updates.
     var updater: UpdaterWiring?
     private var applied: Settings?
     private var observer: Task<Void, Never>?
     /// `-ZivletRevealResults NO` on the command line (demo scripts) turns reveal off for that run only.
     private let revealOverride: Bool? = SettingsWiring.launchOverride(SettingsStore.legacyRevealKey)
-    /// `-ZivletHUDPlacement notch|nearDrop` (demo scripts) picks the presenter for that run only (D-M5a-10).
+    /// `-ZivletHUDPlacement notch|nearDrop` (demo scripts) picks the presenter for that run only.
     private let placementOverride = PlacementOverride.parse(
         UserDefaults.standard.volatileDomain(forName: UserDefaults.argumentDomain))
 

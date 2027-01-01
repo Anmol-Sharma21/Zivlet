@@ -3,7 +3,7 @@ import Foundation
 import ZivletCore
 import ZivletEngineKit
 
-/// Writes encoded bytes to the staged file without following a symlink planted there (03a §4.3): `StagedFile.check`
+/// Writes encoded bytes to the staged file without following a symlink planted there: `StagedFile.check`
 /// first, then `open` with `O_NOFOLLOW`. A full volume is `diskFull`; anything else a write failure.
 enum StagedBytes {
     static func write(_ data: Data, to url: URL) throws(JobError) {

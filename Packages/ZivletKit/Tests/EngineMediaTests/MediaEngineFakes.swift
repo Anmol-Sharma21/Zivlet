@@ -7,7 +7,7 @@ import ZivletEngineKit
 @testable import EngineMedia
 
 /// Encoder and filter lists shaped like `ffmpeg -encoders` / `-filters`: the Homebrew 8.1.2 build has no libvorbis
-/// and no zscale (index D-M3-6).
+/// and no zscale.
 enum HomebrewLists {
     static let encoders = [
         "libmp3lame", "aac_at", "pcm_s16le", "pcm_s24le", "pcm_f32le", "pcm_s16be", "pcm_s24be", "flac", "libopus",

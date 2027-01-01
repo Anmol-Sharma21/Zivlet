@@ -3,7 +3,7 @@ import Testing
 
 @testable import ZivletActions
 
-@Suite("Terminal choices and folders to open (P1-45, 03b §7 row 6)")
+@Suite("Terminal choices and folders to open")
 struct TerminalCatalogTests {
     @Test func theFiveTerminalsInOrderWithTerminalFirst() {
         #expect(TerminalCatalog.all.map(\.name) == ["Terminal", "iTerm2", "Ghostty", "WezTerm", "Warp"])

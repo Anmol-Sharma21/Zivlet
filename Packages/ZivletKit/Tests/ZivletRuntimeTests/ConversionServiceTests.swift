@@ -21,7 +21,7 @@ extension ConversionService {
     }
 }
 
-@Suite("ConversionService: drops in, batch snapshots out (P1-33)")
+@Suite("ConversionService: drops in, batch snapshots out")
 struct ConversionServiceTests {
     static func service(_ engine: FakeEngine = FakeEngine(), box: Sandbox) -> ConversionService {
         let scheduler = JobScheduler(engines: [engine], lanes: .standard(performanceCores: 2), records: nil)
@@ -191,7 +191,7 @@ enum RealMedia {
     }
 }
 
-/// The wheel's pairs come from the engines (plan 20f E11, G-M7-2).
+/// The wheel's pairs come from the engines (G-M7-2).
 @Suite("Available pairs")
 struct AvailablePairsTests {
     @Test func noPairFromAPDFIsAvailableAndImagePairsAre() async {

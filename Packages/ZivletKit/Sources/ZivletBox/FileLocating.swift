@@ -1,6 +1,6 @@
 import AppKit
 
-/// Locate… (19c §4.1 Attention): asks the person where a missing item is now; nil when they cancel.
+/// Locate…: asks the person where a missing item is now; nil when they cancel.
 public protocol FileLocating {
     func locate(_ name: String, lastSeenIn folder: URL?) async -> URL?
 }

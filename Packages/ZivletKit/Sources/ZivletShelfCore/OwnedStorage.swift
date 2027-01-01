@@ -1,6 +1,6 @@
 import Foundation
 
-/// Where the box keeps its own copies (P2-141): only content that has no file of its own (file promises, text and
+/// Where the box keeps its own copies: only content that has no file of its own (file promises, text and
 /// image clippings) is copied, into `<root>/<box id>/`. Names are made safe and never leave the box's folder.
 public struct OwnedStorage: Sendable {
     static let folderMode = 0o700
@@ -84,7 +84,7 @@ public struct OwnedStorage: Sendable {
     /// Bytes of the owned copies of one box; 0 when it has none.
     public func bytes(in box: UUID) -> Int64 { Self.bytes(under: folder(for: box)) }
 
-    /// Bytes of every owned copy, for the 2 GB warning (OWN-APP-3).
+    /// Bytes of every owned copy, for the 2 GB warning.
     public func allBytes() -> Int64 { Self.bytes(under: root) }
 
     private static func bytes(under folder: URL) -> Int64 {

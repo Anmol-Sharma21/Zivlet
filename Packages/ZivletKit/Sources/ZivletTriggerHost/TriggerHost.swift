@@ -1,7 +1,7 @@
 import ZivletCore
 import ZivletTrigger
 
-/// The AppKit-side driver of the pure `TriggerMachine` (03a §1.1): turns OS signals into `InputSample`s, steps the
+/// The AppKit-side driver of the pure `TriggerMachine`: turns OS signals into `InputSample`s, steps the
 /// machine and executes its effects. Monitor, sampler and timer effects become a `SamplingPlan`; wheel effects go
 /// to `onWheelEffect`; `probePayload` runs the injected probe and feeds the result back as `.payload`.
 public final class TriggerHost {
@@ -11,10 +11,10 @@ public final class TriggerHost {
     public private(set) var plan = SamplingPlan.off
     /// The running payload probe; tests await it.
     public private(set) var probeTask: Task<Void, Never>?
-    /// The last 50 state changes, for Copy Diagnostics (P1-48).
+    /// The last 50 state changes, for Copy Diagnostics.
     public private(set) var trace = TriggerTrace()
     public var onWheelEffect: (TriggerEffect) -> Void = { _ in }
-    /// Each sample after which the machine is `.live` (a file drag, no wheel), for the tray and shake (D-M5b-16).
+    /// Each sample after which the machine is `.live` (a file drag, no wheel), for the tray and shake.
     /// These are the samples the host already takes: no new monitor and no new permission. Pause stops them.
     public var onLiveSample: (InputSample) -> Void = { _ in }
     /// Once when a live or wheel drag goes back to idle.
@@ -43,7 +43,7 @@ public final class TriggerHost {
         scheduler.onSignal = { [weak self] in self?.receive($0) }
     }
 
-    /// Idle: only the mouse-down monitors, no timers (03a §1.5: zero idle wakeups).
+    /// Idle: only the mouse-down monitors, no timers (zero idle wakeups).
     public func start() { applyPlanIfChanged() }
 
     /// Pause or quit: back to idle with every monitor off. A file drag in flight ends here for the hooks, so the tray
@@ -126,7 +126,7 @@ public final class TriggerHost {
         }
     }
 
-    /// Types-only check, only while detecting and once per change count (03a §1.2).
+    /// Types-only check, only while detecting and once per change count.
     private func hasFileTypes(_ count: Int) -> Bool {
         guard case .detecting(let snapshot, _, _) = machine.state, count != snapshot else { return false }
         if let cached = fileTypes, cached.changeCount == count { return cached.present }

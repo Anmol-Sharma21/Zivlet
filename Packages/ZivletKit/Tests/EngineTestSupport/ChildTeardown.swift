@@ -5,7 +5,7 @@ import ZivletCore
 import ZivletEngineKit
 
 /// Records what the runner did to a child's group, with the time of each step, and still sends every signal
-/// (D-M7-6): SIGINT and SIGKILL in the order sent, and how each leader ended (capability probes included, so
+///: SIGINT and SIGKILL in the order sent, and how each leader ended (capability probes included, so
 /// filter by group).
 public final class RecordingSignals: ChildSignalling {
     public struct Step: Sendable, Equatable {
@@ -44,7 +44,7 @@ public final class RecordingSignals: ChildSignalling {
 public enum ProcessGroup {
     /// A SIGKILLed background member stays a zombie until launchd reaps it, and signalling a group of zombies fails
     /// with EPERM rather than ESRCH, so the group counts as gone once ESRCH arrives within `limit`. The limit only
-    /// bounds a poll that ends at the first ESRCH; it is not a budget (D-M7-5).
+    /// bounds a poll that ends at the first ESRCH; it is not a budget.
     public static func isGone(_ group: Int32, within limit: Duration = .seconds(5)) async -> Bool {
         let deadline = ContinuousClock.now + limit
         while ContinuousClock.now < deadline {
@@ -58,7 +58,7 @@ public enum ProcessGroup {
 }
 
 /// A 10-minute VP9 encode of a lavfi pattern through `engine`, started at once: `encoding` fires at ffmpeg's first
-/// progress past zero (mid-encode), `pid` is ffmpeg's group once it has spawned. For the cancel tests (D-M7-6).
+/// progress past zero (mid-encode), `pid` is ffmpeg's group once it has spawned. For the cancel tests.
 public final class MediaCancelRun: Sendable {
     public let task: Task<StagedOutput, any Error>
     public let encoding = Signal()

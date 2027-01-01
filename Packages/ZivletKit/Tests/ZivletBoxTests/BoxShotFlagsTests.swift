@@ -5,7 +5,7 @@
 
     @testable import ZivletBox
 
-    @Suite("Drop Box debug previews (D-M5b-20)")
+    @Suite("Drop Box debug previews")
     @MainActor
     struct BoxShotFlagsTests {
         @Test func noFlagsMeansNoPreview() throws {

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The release workflow's steps on this Mac (make release-dry-run, P0-38): vendor outputs, licence gate, Release
+# The release workflow's steps on this Mac (make release-dry-run): vendor outputs, licence gate, Release
 # archive, signing, signature gate, notarization, DMG, size gate, corresponding source, SBOM, dSYMs and appcast, all
 # written to build/release. Without --identity the app is signed ad-hoc and the owner steps are skipped with their
 # messages: notarization (O-1) and the signed appcast (O-2, also skipped without SPARKLE_ED_PRIVATE_KEY).

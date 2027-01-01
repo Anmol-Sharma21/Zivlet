@@ -28,7 +28,7 @@ public enum PasswordAnswer: Sendable, Equatable {
 /// Asks for passwords; `PasswordPrompter` in the app, a fake in tests of its callers.
 public protocol PasswordPrompting: AnyObject {
     func ask(_ request: PasswordRequest) async -> PasswordAnswer
-    /// The second sheet (17b §3.3): only `failed`, saying the password did not work. Files that opened are not redone.
+    /// The second sheet: only `failed`, saying the password did not work. Files that opened are not redone.
     func retry(_ request: PasswordRequest, failed: [String]) async -> PasswordAnswer
 }
 
@@ -42,7 +42,7 @@ public protocol ToolWindowPresenting: AnyObject {
 
 extension ToolWindowCoordinator: ToolWindowPresenting {}
 
-/// Asking for a password from the wheel, the HUD or the island (P2-101, plan 20c B6, D-M7-15): the sheet opens as the
+/// Asking for a password from the wheel, the HUD or the island: the sheet opens as the
 /// tool window's content near the request's point and answers when Apply or Cancel is pressed. One sheet at a time:
 /// a second ask waits until the first has its answer. Earlier Read QR results give way; another tool's open window
 /// does not (the answer is then `.unavailable`).

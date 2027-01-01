@@ -3,7 +3,7 @@ import Testing
 
 @testable import ZivletWheel
 
-@Suite("Wheel appearance: accent palette, theme, tick tone (03a §2.7)")
+@Suite("Wheel appearance: accent palette, theme, tick tone")
 struct AppearanceTests {
     func close(_ a: RGB, _ b: RGB) -> Bool { abs(a.r - b.r) < 1e-6 && abs(a.g - b.g) < 1e-6 && abs(a.b - b.b) < 1e-6 }
 

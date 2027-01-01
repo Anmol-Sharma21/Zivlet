@@ -1,9 +1,9 @@
 import Foundation
 import SwiftUI
 
-/// The island's ink (D-N10, 19b D-NL11, §3.5): white, secondary text white at 0.8, the ring's and bar's track white at
+/// The island's ink: white, secondary text white at 0.8, the ring's and bar's track white at
 /// 0.3, on black, glass and the solid finish alike; no accent colour. Contrast is computed by compositing white at its
-/// opacity over a surface in sRGB. Shared by the notch HUD and the Drop Box (plan 16 D-M5b-22).
+/// opacity over a surface in sRGB. Shared by the notch HUD and the Drop Box.
 public enum IslandInk {
     public static let secondaryOpacity = 0.8
     public static let trackOpacity = 0.3
@@ -32,7 +32,7 @@ public enum IslandInk {
     }
 
     /// WCAG contrast of white at `textOpacity` over black at `circleOpacity` over a surface of linear luminance
-    /// `surface`: a badge symbol on its dark circle over a thumbnail (19c §3.6).
+    /// `surface`: a badge symbol on its dark circle over a thumbnail.
     public static func contrast(textOpacity: Double, overBlack circleOpacity: Double, over surface: Double) -> Double {
         let circle = grey(ofLuminance: surface) * (1 - circleOpacity)
         let text = textOpacity + circle * (1 - textOpacity)

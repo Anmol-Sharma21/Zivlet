@@ -18,7 +18,7 @@ final class FakeLanguageSource: VisionLanguageSource {
     }
 }
 
-@Suite("Vision capabilities (P2-103, OWN-OCR-1): Hindi only where Vision lists it")
+@Suite("Vision capabilities: Hindi only where Vision lists it")
 struct VisionCapabilitiesTests {
     @Test func hindiIsPresentWhenALanguageHasItsCode() {
         let capabilities = VisionCapabilities.probe(

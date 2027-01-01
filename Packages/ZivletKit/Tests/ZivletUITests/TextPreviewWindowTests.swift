@@ -4,7 +4,7 @@ import ZivletActions
 
 @testable import ZivletUI
 
-@Suite("Show All (P2-104, plan 18d D11): a read-only, selectable text window")
+@Suite("Show All: a read-only, selectable text window")
 @MainActor
 struct TextPreviewWindowTests {
     @Test func theTitleNamesTheFileOrTheCount() {

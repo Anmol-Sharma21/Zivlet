@@ -7,12 +7,12 @@ import ZivletEngineKit
 
 @testable import EngineMedia
 
-/// Real conversions (P1-23, P1-60 subset): runs when a local ffmpeg is found (ZIVLET_FFMPEG_DIR, or Homebrew in
+/// Real conversions: runs when a local ffmpeg is found (ZIVLET_FFMPEG_DIR, or Homebrew in
 /// Debug test builds) and is skipped otherwise. Fixtures are synthesized with lavfi, one per source format, once.
 enum MediaIntegration {
     static let tools: MediaTools? = try? EngineLocator().locateMediaTools()
 
-    /// Ogg Vorbis with libvorbis (the bundled build has no native `vorbis` encoder, D-M4-2), else the native one
+    /// Ogg Vorbis with libvorbis (the bundled build has no native `vorbis` encoder), else the native one
     /// (Homebrew's build has no libvorbis).
     static func oggRecipes(_ tone: [String]) -> [(args: [String], needs: [String])] {
         [
@@ -120,14 +120,14 @@ struct MediaIntegrationTests {
         if [.mp4, .mov].contains(pair.target) { try await Self.expectPlayable(output.url, type: pair.target) }
     }
 
-    /// AVFoundation needs a recognisable extension, so the staged file is linked under one first (03b §5.9).
+    /// AVFoundation needs a recognisable extension, so the staged file is linked under one first.
     static func expectPlayable(_ url: URL, type: FormatID) async throws {
         let named = url.deletingLastPathComponent().appending(path: "playable.\(type.rawValue)")
         try FileManager.default.linkItem(at: url, to: named)
         #expect(try await AVURLAsset(url: named).load(.isPlayable), "\(type) output not playable")
     }
 
-    /// What a cancel does, not how long it takes (D-M7-6): the job throws `cancelled`, ffmpeg's group is gone, and
+    /// What a cancel does, not how long it takes: the job throws `cancelled`, ffmpeg's group is gone, and
     /// the runner sent SIGINT first and SIGKILL only after it. The staging folder is the scheduler's to remove
     /// (JobSchedulerTests). The wall time, split against NFR-9, is measured by ZivletTimingTests.MediaCancelTiming.
     @Test func cancellingARunningEncodeStopsFFmpeg() async throws {

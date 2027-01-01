@@ -5,7 +5,7 @@ import ZivletNotch
 
 @testable import ZivletUI
 
-@Suite("Island icon buttons (19b D-NL9)")
+@Suite("Island icon buttons")
 @MainActor
 struct NotchIconButtonTests {
     @Test(arguments: NotchHUD.Press.allCases)

@@ -5,7 +5,7 @@ import ZivletCore
 
 @testable import ZivletEngineKit
 
-@Suite("Execution plans and progress sinks (P1-01, 02 §7.3, 03a §4.5)")
+@Suite("Execution plans and progress sinks")
 struct ExecutionPlanTests {
     static let staged = URL(fileURLWithPath: "/out/.zivlet-1.mp4")
 

@@ -5,7 +5,7 @@ import ZivletShelfCore
 
 @testable import ZivletBox
 
-@Suite("Share from the Drop Box (P2-142)")
+@Suite("Share from the Drop Box")
 @MainActor
 struct BoxShareTests {
     @Test func shareShowsThePickerOnceWithTheTargetsAtTheShareButton() async throws {

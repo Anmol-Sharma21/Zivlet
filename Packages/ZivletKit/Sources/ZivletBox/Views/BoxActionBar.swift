@@ -2,7 +2,7 @@ import SwiftUI
 import ZivletNotch
 import ZivletShelfCore
 
-/// The bottom row (19c D-BL5, §4.1): five icon buttons; while busy, the progress bar, the percent and Cancel; while
+/// The bottom row: five icon buttons; while busy, the progress bar, the percent and Cancel; while
 /// confirming, one question line with two buttons.
 struct BoxActionBar: View {
     let model: BoxViewModel
@@ -61,7 +61,7 @@ struct ProgressBarShape: View {
     }
 }
 
-/// Confirm (19c D-BL9): "Move 3 to Trash?" with the action's own symbol and Cancel; no alert.
+/// Confirm: "Move 3 to Trash?" with the action's own symbol and Cancel; no alert.
 struct BoxConfirmLine: View {
     let kind: ConfirmKind
     let press: (BoxPress) -> Void

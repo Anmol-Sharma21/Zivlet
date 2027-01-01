@@ -18,7 +18,7 @@ enum TextFx {
     }
 }
 
-@Suite("The text result (P2-104, plan 18d D11): a toast, a short card and three buttons")
+@Suite("The text result: a toast, a short card and three buttons")
 @MainActor
 struct TextResultTests {
     @Test func theNearDropCardsButtonsHaveTheIslandsHitArea() {
@@ -116,7 +116,7 @@ struct TextResultTests {
     }
 }
 
-@Suite("Copy Text's working line (plan 18d D12): one line that the result replaces")
+@Suite("Copy Text's working line: one line that the result replaces")
 @MainActor
 struct TextWorkingTests {
     @Test func theHUDShowsTheLineThenTheResultInItsPlace() {

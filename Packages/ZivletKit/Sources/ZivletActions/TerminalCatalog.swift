@@ -7,7 +7,7 @@ public struct TerminalApp: Sendable, Equatable, Identifiable {
     public let name: String
 }
 
-/// The Phase 1 terminals (03b §7 row 6). Terminal is the default and the fallback for an unknown stored id.
+/// The Phase 1 terminals. Terminal is the default and the fallback for an unknown stored id.
 public enum TerminalCatalog {
     public static let standard = TerminalApp(id: "com.apple.Terminal", name: "Terminal")
     public static let all: [TerminalApp] = [

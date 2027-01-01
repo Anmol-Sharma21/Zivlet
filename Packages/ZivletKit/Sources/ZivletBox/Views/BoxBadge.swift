@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Why an item cannot be used, by shape (19c D-BL8): the symbol in a small dark circle that reads over any thumbnail.
+/// Why an item cannot be used, by shape: the symbol in a small dark circle that reads over any thumbnail.
 struct BoxBadge: View {
     let symbol: String
 
@@ -19,7 +19,7 @@ struct BoxBadge: View {
 
 /// An item's picture: its thumbnail or type icon, or a plain document symbol before the controller has one; dimmed
 /// when the item cannot be used, with its badge at the bottom right. A thumbnail that replaces the icon fades in over
-/// 0.12 s (D-BL11), at once under Reduce Motion.
+/// 0.12 s, at once under Reduce Motion.
 struct BoxThumb: View {
     let item: BoxItemModel
     let image: NSImage?

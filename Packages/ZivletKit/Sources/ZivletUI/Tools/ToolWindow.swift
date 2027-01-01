@@ -2,7 +2,7 @@ import AppKit
 import SwiftUI
 import ZivletNotchCore
 
-/// The tool window (P2-30, PRD FR-63, plan 20b A2, D-M7-10): a borderless, non-activating panel that becomes key
+/// The tool window (PRD FR-63): a borderless, non-activating panel that becomes key
 /// without activating Zivlet, so the person's own app stays frontmost while the window takes the keyboard. It floats
 /// above normal windows and joins the active Space and full screen. It opens centred on the wheel and clamped to the
 /// screen (`ToolWindowPlacement`), sized to its content at a fixed width. Escape runs Cancel and closes; Return runs

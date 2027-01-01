@@ -1,4 +1,4 @@
-// The shim's shared parts (plan 20d C4, D-M7-16): the password copy, limits, silence and exception mapping.
+// The shim's shared parts: the password copy, limits, silence and exception mapping.
 #define __STDC_WANT_LIB_EXT1__ 1
 #include <string.h>
 

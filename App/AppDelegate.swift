@@ -11,20 +11,20 @@ import ZivletWheel
 import ZivletWheelCore
 import os
 
-/// Composition root only (02 ADR-02, 14 §3.1): builds the trigger host, the wheel, the conversion service, the result
+/// Composition root only (02 ADR-02): builds the trigger host, the wheel, the conversion service, the result
 /// HUD, the notch island (one reader, one set of hosts, one Notch HUD), the actions, the Drop Box and the status menu,
-/// and wires them. A drop on a conversion slice starts a batch (05 P1-33); a
-/// drop on an action petal runs the action (P1-44, P1-45).
+/// and wires them. A drop on a conversion slice starts a batch; a
+/// drop on an action petal runs the action.
 final class AppDelegate: NSObject, NSApplicationDelegate {
     /// Debug builds only: `-ZivletFlagsMonitor YES` adds the global `flagsChanged` monitor for spike P-T2 (off by
-    /// default, 03a §1.8). Its permission behaviour is unknown, so Release never reads the default.
+    /// default). Its permission behaviour is unknown, so Release never reads the default.
     static let flagsMonitorKey = "ZivletFlagsMonitor"
     static let quitLimit = Duration.seconds(2)
     /// At launch the text warm-up waits, so it never competes with starting up.
     static let warmUpDelay = Duration.seconds(20)
 
     let logger = Logger(subsystem: "app.zivlet.Zivlet", category: "app")
-    /// One worker for conversions and Copy Text: one session, one process identity for Vision (P2-103).
+    /// One worker for conversions and Copy Text: one session, one process identity for Vision.
     let worker = WorkerSelection.standard()
     lazy var conversions = ConversionService.standard(worker: worker)
     private let undoHistory = UndoHistory()
@@ -136,8 +136,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         box.quit()
     }
 
-    /// The Drop Box: results go where the placement says; the panel comes back as it was (P2-55 §9.5); the notch
-    /// tray joins the island and the trigger's live samples (P2-143).
+    /// The Drop Box: results go where the placement says; the panel comes back as it was; the notch
+    /// tray joins the island and the trigger's live samples.
     private func startBox(_ trigger: TriggerHost) {
         box.present = { [weak self] result, point in
             self?.actions.present(result, near: point)
@@ -164,7 +164,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         #endif
     }
 
-    /// The standard stores; Debug demos and previews use their own (D-M5b-20). Move to Trash from the box is
+    /// The standard stores; Debug demos and previews use their own. Move to Trash from the box is
     /// recorded in the same undo history as every other action.
     private var boxPorts: BoxPorts {
         #if DEBUG
@@ -182,13 +182,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         return ActionService(undoHistory: undoHistory)
     }
 
-    /// Opening Zivlet again while it runs (Finder, Spotlight) opens Settings (03b §8.3).
+    /// Opening Zivlet again while it runs (Finder, Spotlight) opens Settings.
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
         settingsWindow.show()
         return false
     }
 
-    /// Quit (03a §4.2): cancel running jobs, wait up to 2 s for their cleanup, then let AppKit terminate.
+    /// Quit: cancel running jobs, wait up to 2 s for their cleanup, then let AppKit terminate.
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         Task {
             let stopped = await conversions.shutdown(within: Self.quitLimit)
@@ -249,7 +249,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         actions.onFinished = { [menu] in menu.refreshRecent() }
     }
 
-    /// The presenter a new batch or action goes to (D-M5a-2): the override or the setting, resolved for this Mac, and
+    /// The presenter a new batch or action goes to: the override or the setting, resolved for this Mac, and
     /// near the drop while the island has no display to draw on.
     private var defaultRoute: HUDRoute {
         settings.defaultRoute(hasBuiltInNotch: island.hasBuiltInNotch).usable(islandHasDisplay: island.canShow)

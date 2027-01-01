@@ -10,7 +10,7 @@ extension IslandRequest {
     }
 }
 
-@Suite("Tray surfaces: drop target and sensor (D-M5b-6, D-M5b-17)")
+@Suite("Tray surfaces: drop target and sensor")
 struct IslandTraySurfaceTests {
     let t0 = Duration.seconds(100)
 

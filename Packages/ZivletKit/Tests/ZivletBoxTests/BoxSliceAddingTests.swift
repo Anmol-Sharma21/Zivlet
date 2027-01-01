@@ -7,7 +7,7 @@ import ZivletShelfCore
 
 @testable import ZivletBox
 
-@Suite("The BOX slice through the controller (P2-55 §9.5, OWN-APP-1)")
+@Suite("The BOX slice through the controller")
 @MainActor
 struct BoxSliceAddingTests {
     @Test func addedItemsAreAToastAndTheBoxOpensAtTheDrop() async throws {

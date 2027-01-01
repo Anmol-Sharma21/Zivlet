@@ -25,7 +25,7 @@ final class RecordingPasteboard: PasteboardWriting {
     }
 }
 
-@Suite("Copy and Copy Path write the pasteboard (P1-44)")
+@Suite("Copy and Copy Path write the pasteboard")
 struct ClipboardActionTests {
     @Test func copyWritesFileURLs() throws {
         let board = NSPasteboard(name: .init("zivlet-test-\(UUID())"))
@@ -58,7 +58,7 @@ struct ClipboardActionTests {
         #expect(board.string(forType: .string) == "/x\n/y z")
     }
 
-    /// P2-104: recognised text stays on this Mac (no Universal Clipboard).
+    /// recognised text stays on this Mac (no Universal Clipboard).
     @Test func copyTextWritesTheStringForThisMacOnly() {
         let recorder = RecordingPasteboard()
         let outcome = ClipboardAction(pasteboard: recorder).copyText("आज मौसम\nGood")

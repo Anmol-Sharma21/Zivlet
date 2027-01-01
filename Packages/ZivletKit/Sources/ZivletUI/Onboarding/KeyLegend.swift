@@ -4,7 +4,7 @@ import ZivletCore
 import ZivletSettings
 import ZivletTrigger
 
-/// The coach after onboarding (P1-47): for the first three real drags a small legend of the wheel keys sits beside
+/// The coach after onboarding: for the first three real drags a small legend of the wheel keys sits beside
 /// the wheel, counted down in `onboarding.practiceDragsLeft`.
 public enum KeyLegend {
     static let gap: CGFloat = 12

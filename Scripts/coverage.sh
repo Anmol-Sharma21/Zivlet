@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Line coverage per module over every test bundle; fails below the gate (owner rule: 80 %). CZivletPDF is the C++ shim
-# around qpdf (D-M7-16), gated like a Swift module; qpdf's vendored headers are left out of the table.
+# around qpdf, gated like a Swift module; qpdf's vendored headers are left out of the table.
 source "$(dirname "$0")/env.sh"
 GATE="${COVERAGE_GATE:-80}"
 GATED_MODULES="${GATED_MODULES:-ZivletCore ZivletTrigger ZivletWheelCore ZivletEngineKit EngineMedia EngineImage ZivletRuntime ZivletTriggerHost ZivletWheel ZivletActions ZivletSettings ZivletUI ZivletNotchCore ZivletNotch ZivletShelfCore ZivletBox ZivletIPC ZivletWorkerCore EngineVision EnginePDF CZivletPDF}"
@@ -11,7 +11,7 @@ LOG_DIR="${ZIVLET_COVERAGE_DIR:-$REPO_ROOT/build/coverage}"
 LOG="$LOG_DIR/test.log"
 TAIL_LINES=40
 
-# A failed run names its failing tests and issues and reports no coverage (D-M7-8).
+# A failed run names its failing tests and issues and reports no coverage.
 report_failed_run() {
     echo "coverage: tests failed (log: $LOG)" >&2
     grep -E '✘|recorded an issue|Expectation failed| error: ' "$LOG" >&2 || true

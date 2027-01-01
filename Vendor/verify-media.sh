@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Gate for a staged media tree <stage>/{Helpers,Frameworks} (P0-36, 11a §6.4). Fails on: nonfree in -buildconf,
+# Gate for a staged media tree <stage>/{Helpers,Frameworks}. Fails on: nonfree in -buildconf,
 # a licence other than GPL v3, a dependency outside @rpath/ /usr/lib/ /System/Library/, a non-arm64 slice,
 # minos != 26.0, a build path in any binary, a missing runtime encoder or filter, a hostile demuxer, a device
 # other than lavfi, a network protocol, or more than 30 MiB installed.

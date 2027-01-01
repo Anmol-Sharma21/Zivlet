@@ -1,7 +1,7 @@
 import Foundation
 
-/// One local input file (02 §7.2). Invariant: a file URL with a safe absolute path that names a file, and a
-/// non-negative size. `quarantine` is the source's `com.apple.quarantine` value, copied onto outputs (10 §8.5).
+/// One local input file. Invariant: a file URL with a safe absolute path that names a file, and a
+/// non-negative size. `quarantine` is the source's `com.apple.quarantine` value, copied onto outputs.
 /// `format` is what the file is converted as; `namedFormat` is the extension's format when the content said
 /// otherwise (G-8: the sniffed type wins), nil when they agree.
 public struct InputItem: Sendable, Hashable, Codable {
@@ -27,13 +27,13 @@ public struct InputItem: Sendable, Hashable, Codable {
     public var fileName: String { url.lastPathComponent }
 }
 
-/// What a job does: a conversion, or a tool that writes one output per input (LOCK · UNLOCK, plan 20f E2).
+/// What a job does: a conversion, or a tool that writes one output per input (LOCK · UNLOCK).
 public enum JobOperation: Sendable, Hashable, Codable {
     case convert(FormatID)
     case protect(ProtectSpec)
 }
 
-/// An immutable job request (02 §7.2, adapted for M3: one input per job, a resolved destination folder).
+/// An immutable job request (adapted for M3: one input per job, a resolved destination folder).
 /// Invariant: a conversion's pair is in the conversion catalog, a tool's input is a format the tool accepts, and the
 /// destination is a safe absolute folder path.
 public struct JobRequest: Sendable, Hashable, Codable {

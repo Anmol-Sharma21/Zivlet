@@ -1,10 +1,10 @@
 import Foundation
 import ZivletShelfCore
 
-/// What one drop gave the box (P2-141): the new items, the refused ones as "name: reason" lines for the action card
+/// What one drop gave the box: the new items, the refused ones as "name: reason" lines for the action card
 /// (never logged), and the bytes of the copies the box now owns.
 nonisolated public struct IntakeResult: Equatable, Sendable {
-    /// The refusal when nothing in the drop could be added (19c §4.2).
+    /// The refusal when nothing in the drop could be added.
     public static let nothingUsable = "Only items stored on this Mac can be added"
 
     public let items: [ShelfItem]

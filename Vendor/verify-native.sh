@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Gate for the static PDF engine archive (P2-13, D-M7-16). Fails on: a slice other than arm64, an object whose
+# Gate for the static PDF engine archive. Fails on: a slice other than arm64, an object whose
 # LC_BUILD_VERSION minos is not 26.0 (or that has none), an undefined OpenSSL or GnuTLS symbol, no native crypto
 # provider defined, or a string with a build machine's path. Prints one line per problem.
 # Usage: Vendor/verify-native.sh CQPDF | --archive <lib.a>

@@ -13,7 +13,7 @@ import ZivletRuntime
 @testable import ZivletWorkerCore
 
 /// The app's scheduler with the real PDF engine in a loopback worker: every request and reply crosses JSON, and the
-/// job's passwords travel only in its own requests (plan 20f E4–E7).
+/// job's passwords travel only in its own requests.
 struct ProtectWorkerRig {
     let dir: TempDir
     let scheduler: JobScheduler
@@ -75,7 +75,7 @@ struct ProtectLoopbackTests {
         #expect(PDFDocument(url: source)?.isEncrypted == false, "the input is left as it was")
     }
 
-    /// Undo on a Lock card moves the output away and leaves the original as it was (plan 20f E8).
+    /// Undo on a Lock card moves the output away and leaves the original as it was.
     @Test func undoRemovesTheLockedCopyAndLeavesTheInput() async throws {
         let rig = try await ProtectWorkerRig()
         let source = try PDFFixtures.plain(in: rig.dir.url, name: "Report.pdf")
@@ -118,7 +118,7 @@ struct ProtectLoopbackTests {
         #expect(states.first?.publishedURL?.lastPathComponent == "Report Unlocked.pdf")
     }
 
-    /// The service a sheet's batch uses (plan 20f E7): one password for three locked files opens two; the third stays
+    /// The service a sheet's batch uses: one password for three locked files opens two; the third stays
     /// locked and is remembered for Retry, with the mode it was in.
     @Test func theServiceUnlocksWhatThePasswordOpensAndRemembersTheRest() async throws {
         let rig = try await ProtectWorkerRig()

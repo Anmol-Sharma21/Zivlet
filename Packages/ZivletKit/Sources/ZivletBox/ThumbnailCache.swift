@@ -2,7 +2,7 @@ import AppKit
 import Foundation
 import UniformTypeIdentifiers
 
-/// Thumbnails for the box (D-M5b-14, 19c D-BL11). A cell first shows the system icon for its item's type, which needs
+/// Thumbnails for the box. A cell first shows the system icon for its item's type, which needs
 /// only the name; Quick Look's thumbnail follows for visible items only, at most four requests at a time, cached by
 /// item and size (the one place images live, so the count limit bounds them). Each size has its own visible set (the
 /// panel's cells, the tray's strip); an item that leaves it loses its request, waiting or running. Two requests for

@@ -2,7 +2,7 @@ import EngineVision
 import Testing
 import ZivletCore
 
-@Suite("Recognition languages (P2-103): Hindi first for Hindi and Marathi users, never auto-detect")
+@Suite("Recognition languages: Hindi first for Hindi and Marathi users, never auto-detect")
 struct RecognitionLanguagesTests {
     struct Row: Sendable, CustomStringConvertible {
         let preferred: [String]

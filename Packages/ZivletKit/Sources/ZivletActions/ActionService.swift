@@ -2,9 +2,9 @@ import Foundation
 import ZivletCore
 import ZivletRuntime
 
-/// One entry point for the six actions (P1-44, P1-45; BOX from P2-55): validates the drop, runs the action and turns its
+/// One entry point for the six actions: validates the drop, runs the action and turns its
 /// outcome into a toast, a card or nothing. AirDrop, Move and Terminal wait one run-loop turn first, so the wheel
-/// and the drag session are gone before a sheet or panel takes focus (03b §7 "Ordering"). Moves are recorded in
+/// and the drag session are gone before a sheet or panel takes focus. Moves are recorded in
 /// the undo history.
 public final class ActionService {
     public typealias NextTurn = @MainActor () async -> Void
@@ -77,7 +77,7 @@ public final class ActionService {
         await transfer(urls, .move, progress)
     }
 
-    /// Copy to… (P2-142, D-M5b-13): as Move to…, but every item is copied and the originals stay; one undo entry puts
+    /// Copy to…: as Move to…, but every item is copied and the originals stay; one undo entry puts
     /// the copies that are still unchanged in the Trash.
     public func copyReporting(_ urls: [URL], progress: TransferProgress = .silent) async -> (ActionResult, MoveReport?)
     {

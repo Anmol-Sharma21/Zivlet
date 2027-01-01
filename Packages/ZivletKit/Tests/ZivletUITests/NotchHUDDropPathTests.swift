@@ -9,11 +9,11 @@ import ZivletNotchCore
 @testable import ZivletUI
 
 /// What makes P1-40's budget (a drop shows its HUD in ≤ 50 ms) reachable, checked without a quiet scheduler
-/// (D-M7-4): the drop path uses the pre-warmed host and builds no panel (D-N8, D-N9), the collapsed island is on
+///: the drop path uses the pre-warmed host and builds no panel, the collapsed island is on
 /// screen, the main thread spends under 50 ms of CPU on it (waiting for a busy CPU is not CPU time), and the
 /// `drop→island` signpost interval is begun and ended once. The 50 ms of wall time is judged by
 /// ZivletTimingTests.NotchHUDTiming below the load limit (`make timing`).
-@Suite("Notch HUD drop path (P1-40 budget's structure)")
+@Suite("Notch HUD drop path")
 @MainActor
 struct NotchHUDDropPathTests {
     @Test func aDropUsesThePrewarmedHostAndLittleMainThreadTime() throws {

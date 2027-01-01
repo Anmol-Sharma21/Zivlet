@@ -1,6 +1,6 @@
 import ImageIO
 
-/// Where the EXIF orientation lives in the output (03b §6.1, index D-M3-29). The tag is kept, with the pixels copied
+/// Where the EXIF orientation lives in the output. The tag is kept, with the pixels copied
 /// unturned, only for types whose readers widely honour it and whose ImageIO encoder writes it: JPEG, HEIC/HEIF and
 /// TIFF. Every other type gets the orientation baked into the pixels and written as 1: PNG (its `eXIf` chunk is a
 /// late addition many viewers, browsers and editors ignore), BMP and GIF (no orientation field), AVIF (ImageIO's

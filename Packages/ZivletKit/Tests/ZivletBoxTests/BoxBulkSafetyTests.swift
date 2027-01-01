@@ -34,7 +34,7 @@ final class HeldFolders: FolderChoosing {
 
 /// The review's bulk-action findings: targets come from the bookmarks at the time of the action, one action runs
 /// at a time, items whose move could not be followed are named, and Share names what it left out.
-@Suite("Bulk actions act on the right files, one at a time (P2-142)")
+@Suite("Bulk actions act on the right files, one at a time")
 @MainActor
 struct BoxBulkSafetyTests {
     static func box(_ rig: BoxRig, files: Int) async throws -> (BoxController, [URL]) {

@@ -2,7 +2,7 @@ import AppKit
 import ZivletTrigger
 
 extension ModifierMask {
-    /// Keeps ⌃⌥⇧⌘ only; Caps Lock, Fn and numeric-pad bits are dropped (03a §1.2).
+    /// Keeps ⌃⌥⇧⌘ only; Caps Lock, Fn and numeric-pad bits are dropped.
     public init(_ flags: NSEvent.ModifierFlags) {
         let pairs: [(NSEvent.ModifierFlags, ModifierMask)] = [
             (.control, .control), (.option, .option), (.shift, .shift), (.command, .command),

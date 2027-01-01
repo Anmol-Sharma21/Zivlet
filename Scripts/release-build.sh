@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Release build for the release workflow and make release-dry-run (P1-53): XcodeGen, `xcodebuild archive` (Release,
+# Release build for the release workflow and make release-dry-run: XcodeGen, `xcodebuild archive` (Release,
 # ad-hoc; the vendored helpers are embedded and signed by the embed phase), then
 #   build/release/work/Zivlet.app             the app, ready for Scripts/sign-app.sh
 #   build/release/Zivlet-<version>-dSYMs.zip  the app's and the media helpers' dSYMs

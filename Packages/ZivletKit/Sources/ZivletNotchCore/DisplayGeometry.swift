@@ -1,7 +1,7 @@
 import Foundation
 import ZivletCore
 
-/// One display as the island sees it (design/19 §3.2): all values in global points, AppKit orientation. The values
+/// One display as the island sees it: all values in global points, AppKit orientation. The values
 /// come from AppKit, so the initializer and the decoder refuse non-finite numbers and negative sizes.
 public struct DisplayGeometry: Sendable, Equatable, Codable {
     /// Why a set of display values was refused; `field` names the value, never a path or a name.
@@ -74,7 +74,7 @@ public struct DisplayGeometry: Sendable, Equatable, Codable {
     }
 }
 
-// Copy Diagnostics (design/19 §3.3, Q15): every value of a display on one line, so other Macs' notch sizes can be
+// Copy Diagnostics (Q15): every value of a display on one line, so other Macs' notch sizes can be
 // recorded as fixtures. Numbers and the housing only; no display names.
 extension DisplayGeometry {
     public var diagnosticsLine: String {

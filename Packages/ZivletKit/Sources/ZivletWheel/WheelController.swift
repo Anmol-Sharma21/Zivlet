@@ -10,13 +10,13 @@ public protocol WheelControllerDelegate: AnyObject {
 }
 
 /// Owns the panel, the store and the current payload. Executes the trigger's wheel effects and answers the drop
-/// view (03a §2). Nothing here converts files: a drop becomes a `WheelSelection` for the delegate.
+/// view. Nothing here converts files: a drop becomes a `WheelSelection` for the delegate.
 public final class WheelController {
     public weak var delegate: (any WheelControllerDelegate)?
     /// The drag session ended on the panel (dropped or refused); the trigger host maps it to `.dropHandled`.
     public var onDragEnded: () -> Void = {}
     public private(set) var isPointerInside = false
-    /// Targets this machine cannot produce (probed engines, 03a §3.5); their slices are left off (FR-08).
+    /// Targets this machine cannot produce (probed engines); their slices are left off.
     public var capabilities = CapabilitySnapshot.full
     /// Whether ⌥ is down at drop; the event state needs no permission. Replaced in tests.
     public var isOptionHeld: @MainActor () -> Bool = { NSEvent.modifierFlags.contains(.option) }
@@ -66,7 +66,7 @@ public final class WheelController {
     }
 
     /// Builds the view tree and glass once at launch, off-screen at alpha 0, so the first real show only moves the
-    /// panel and swaps the model (14 §2.1).
+    /// panel and swaps the model.
     public func prewarm() async {
         generation += 1
         let mine = generation
@@ -160,7 +160,7 @@ public final class WheelController {
         store.switchTo(current.switching(to: mode, content: content), emptyMessage: emptyMessage(content))
     }
 
-    /// The refused wheel's own reason, shown for 1.2 s while the current wheel stays (03a §1.4 T12).
+    /// The refused wheel's own reason, shown for 1.2 s while the current wheel stays.
     private func reject(_ mode: WheelMode) {
         let content = builder.content(for: mode, items: payload?.items ?? [], capabilities: capabilities)
         store.reject(message: emptyMessage(content) ?? builder.message(for: .noItems))

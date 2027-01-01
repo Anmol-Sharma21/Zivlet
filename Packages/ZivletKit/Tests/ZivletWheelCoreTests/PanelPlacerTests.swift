@@ -3,7 +3,7 @@ import ZivletCore
 
 @testable import ZivletWheelCore
 
-@Suite("Panel placement (P0-26, 03a §2.1)")
+@Suite("Panel placement")
 struct PanelPlacerTests {
     let placer = PanelPlacer()
     /// 1440 × 900 laptop: 25 pt menu bar on top, no Dock reserve.

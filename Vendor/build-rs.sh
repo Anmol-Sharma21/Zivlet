@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds Vendor/rs/zivlet-svg (resvg 0.47.0 behind a C ABI, D-M4-7) and packages it as
+# Builds Vendor/rs/zivlet-svg (resvg 0.47.0 behind a C ABI) and packages it as
 # Vendor/out/CZivletSVG.xcframework with a content hash in CZivletSVG.sha256.
 # Usage: Vendor/build-rs.sh [--test]     --test runs the crate's tests first.
 # Crates download into Vendor/downloads/cargo-home and are checked against the committed Cargo.lock (--locked).

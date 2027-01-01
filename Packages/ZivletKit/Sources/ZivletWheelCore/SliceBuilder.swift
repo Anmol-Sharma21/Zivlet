@@ -1,7 +1,7 @@
 import ZivletCore
 
-/// Derives the per-mode slice lists and empty states for a selection (03a §2.6). Every list shows at most
-/// `maxSlots` slices in catalog order (P2-100).
+/// Derives the per-mode slice lists and empty states for a selection. Every list shows at most
+/// `maxSlots` slices in catalog order.
 /// Slice ids are "<mode>.<rawValue>" (for example "tools.shrink"), stable for the glass morph.
 public struct SliceBuilder: Sendable {
     let conversions: ConversionCatalog
@@ -45,7 +45,7 @@ public struct SliceBuilder: Sendable {
             })
     }
 
-    /// Files only, every item counted (03a §2.6); folders or unknown formats have no tools.
+    /// Files only, every item counted; folders or unknown formats have no tools.
     private func toolContent(_ items: [SelectionItem]) -> WheelContent {
         guard items.allSatisfy(\.isLocal) else { return .empty(.inaccessible) }
         let formats = items.compactMap(\.format)
@@ -59,7 +59,7 @@ public struct SliceBuilder: Sendable {
         return .slices(ids.prefix(maxSlots).map(toolSlice))
     }
 
-    /// The actions in fixed order for any local selection, folders included (03a §2.6), minus unavailable ones.
+    /// The actions in fixed order for any local selection, folders included, minus unavailable ones.
     private func actionContent(_ items: [SelectionItem], _ caps: CapabilitySnapshot) -> WheelContent {
         guard items.allSatisfy(\.isLocal) else { return .empty(.onlyLocalItems) }
         let available = ActionID.allCases.filter { !caps.unavailableActions.contains($0) }

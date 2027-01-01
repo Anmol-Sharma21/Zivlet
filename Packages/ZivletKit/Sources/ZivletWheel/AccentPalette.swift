@@ -73,13 +73,13 @@ public struct RGB: Sendable, Equatable {
     public var color: Color { Color(.sRGB, red: r, green: g, blue: b) }
 }
 
-/// One accent token and its derived stops (03a §2.7): light = +24 % white; dark = saturation × 1.12 (capped),
-/// brightness × 0.74. The base hue is Zivlet's choice: the user's system accent colour (08 index D-M2-4).
+/// One accent token and its derived stops: light = +24 % white; dark = saturation × 1.12 (capped),
+/// brightness × 0.74. The base hue is Zivlet's choice: the user's system accent colour.
 ///
 /// The highlighted petal paints light → base → dark, and its label can sit over most of that (side slots, two-line
 /// action labels). The label is white or black, whichever has the higher worst case over every painted stop. When
 /// even that is below 4.5:1 (01-prd FR-26), light and dark are pulled toward base in steps of 0.1 until it is not
-/// (`strength`). A flat base always reaches 4.58:1 with one of the two, so the loop ends (D-M4-17).
+/// (`strength`). A flat base always reaches 4.58:1 with one of the two, so the loop ends.
 public struct AccentPalette: Sendable, Equatable {
     public static let minimumContrast = 4.5
     static let strengthStep = 0.1

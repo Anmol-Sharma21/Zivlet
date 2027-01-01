@@ -1,7 +1,7 @@
 import SwiftUI
 import ZivletNotch
 
-/// An island button drawn as an SF Symbol in a 28 pt round hit area (19b D-NL9): no border and no fill at rest, white
+/// An island button drawn as an SF Symbol in a 28 pt round hit area: no border and no fill at rest, white
 /// 0.14 on hover and 0.22 while pressed. Its tooltip and accessibility label are today's button title, so Voice
 /// Control's "click Undo" and the M5a words still work. Under Increase Contrast (the island's outlined finish) the round
 /// background shows at rest.
@@ -35,12 +35,12 @@ struct NotchIconButton: View {
         }
     }
 
-    /// The round background at rest: none, or white 0.18 under Increase Contrast (19b §7).
+    /// The round background at rest: none, or white 0.18 under Increase Contrast.
     static func restingFill(increaseContrast: Bool) -> Double {
         IslandIconButtonFill.resting(increaseContrast: increaseContrast)
     }
 
-    /// The hover fill eases in over 0.12 s; under Reduce Motion it changes at once (19b §3.4).
+    /// The hover fill eases in over 0.12 s; under Reduce Motion it changes at once.
     static func hoverAnimation(reduceMotion: Bool) -> Animation? {
         IslandIconButtonFill.hoverAnimation(reduceMotion: reduceMotion)
     }

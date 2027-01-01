@@ -24,7 +24,7 @@ public struct CodeRow: Sendable, Equatable, Identifiable {
     }
 }
 
-/// The results window's content (D-M7-13): the shell's model, every row in order, the notes for files not read, and
+/// The results window's content: the shell's model, every row in order, the notes for files not read, and
 /// the text Copy All writes (the payloads joined by line breaks).
 public struct CodeResultsModel: Sendable, Equatable {
     public let window: ToolWindowModel
@@ -78,7 +78,7 @@ public enum CodeResults: Sendable, Equatable {
     }
 }
 
-/// Read QR's own words (plan 20b, new strings).
+/// Read QR's own words (new strings).
 enum CodeCopy {
     static let noCodes = "No codes found"
     static let copyAll = "Copy All"

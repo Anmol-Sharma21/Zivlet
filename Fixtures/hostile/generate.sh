@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The hostile corpus (05 P1-62): files that try to make Zivlet read other files, run filter graphs, follow links,
+# The hostile corpus: files that try to make Zivlet read other files, run filter graphs, follow links,
 # block, or allocate without bound. Every one must be refused with Zivlet's copy or converted without leaking the
 # canary, a file holding a random 32-byte token that the playlist, the concat list and the SVG point at.
 #

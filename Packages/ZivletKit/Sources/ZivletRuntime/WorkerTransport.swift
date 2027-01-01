@@ -1,7 +1,7 @@
 import ZivletCore
 import ZivletIPC
 
-/// One session with the worker (D-M6-2). `send` returns the reply to one request; it throws `.workerCrashed` when the
+/// One session with the worker. `send` returns the reply to one request; it throws `.workerCrashed` when the
 /// session ends before the reply arrives (the worker crashed, was killed or exited), and every later `send` on a
 /// closed channel throws the same at once.
 public protocol WorkerChannel: Sendable {

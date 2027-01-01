@@ -19,7 +19,7 @@ struct FailingThumbnails: ThumbnailMaking {
     }
 }
 
-/// A promise receiver that fails the test when it receives: promises are taken only inside the drop (D-M5b-5).
+/// A promise receiver that fails the test when it receives: promises are taken only inside the drop.
 /// Asking whether there are promises reads the pasteboard's types only, so it is allowed.
 @MainActor
 struct FailingPromises: PromiseReceiving {
@@ -32,8 +32,8 @@ struct FailingPromises: PromiseReceiving {
 }
 
 /// D-M5b-4 as a test: while a drag is in flight the box reads the drag's types and item count, nothing else. No
-/// bookmark, identity, size, thumbnail or promise before `performDragOperation` (the C4 question of P2-197).
-@Suite("Pre-drop reads stay on the pasteboard (C4, D-M5b-4)")
+/// bookmark, identity, size, thumbnail or promise before `performDragOperation`.
+@Suite("Pre-drop reads stay on the pasteboard (C4)")
 @MainActor
 struct PreDropReadTests {
     /// A controller whose bookmark, thumbnail and promise ports fail the test if anything calls them.

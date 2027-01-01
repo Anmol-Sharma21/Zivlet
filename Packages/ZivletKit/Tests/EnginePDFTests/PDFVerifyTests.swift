@@ -8,9 +8,9 @@ import ZivletEngineKit
 
 @testable import EnginePDF
 
-/// P2-105's verify (plan 20e D3, D-M7-23, D-PDF-3): every output passes the shim's check and re-open with what was
+/// P2-105's verify: every output passes the shim's check and re-open with what was
 /// expected, and a PDFKit re-open. Each expectation passes on a right file and fails on a planted wrong one.
-@Suite("Every PDF output is checked twice (D-M7-23)")
+@Suite("Every PDF output is checked twice")
 struct PDFVerifyTests {
     static let r6Separate = PDFExpectation.locked(revision: 6, method: .aes256, ownerSeparate: true)
     static let r6Same = PDFExpectation.locked(revision: 6, method: .aes256, ownerSeparate: false)

@@ -1,7 +1,7 @@
 import Darwin
 import Foundation
 
-/// Where Zivlet is running from (03b §8.2 page 7). From a disk image or a translocated copy it cannot start at
+/// Where Zivlet is running from. From a disk image or a translocated copy it cannot start at
 /// login or update itself, so onboarding offers to move it.
 public nonisolated enum AppLocation {
     public static let applications = URL(filePath: "/Applications", directoryHint: .isDirectory)

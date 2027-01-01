@@ -2,7 +2,7 @@ import CoreGraphics
 import Foundation
 import ImageIO
 
-/// Image files of the hostile corpus (P1-62) that need exact bytes or many frames: headers that claim enormous
+/// Image files of the hostile corpus that need exact bytes or many frames: headers that claim enormous
 /// canvases and a TIFF with thousands of pages. Written by Zivlet; the bodies carry no real pixels.
 enum HostileImages {
     static let hugePNGSide: UInt32 = 60_000

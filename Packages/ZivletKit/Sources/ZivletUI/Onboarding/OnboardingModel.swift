@@ -27,7 +27,7 @@ public struct OnboardingCommands {
     }
 }
 
-/// The onboarding window's state (03b §8.2): the flow, the settings it reads and writes, and each page's choices.
+/// The onboarding window's state: the flow, the settings it reads and writes, and each page's choices.
 @Observable
 public final class OnboardingModel {
     public private(set) var flow: OnboardingFlow
@@ -64,7 +64,7 @@ public final class OnboardingModel {
         settings = commands.write { $0.with(\.onboarding.page, page.rawValue) }
     }
 
-    /// The only place that writes `completed` (03b §8.2).
+    /// The only place that writes `completed`.
     public func finish() {
         flow = flow.finish()
         settings = commands.write { $0.with(\.onboarding.completed, true).with(\.onboarding.page, 0) }

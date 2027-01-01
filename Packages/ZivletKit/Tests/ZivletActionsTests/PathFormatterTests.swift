@@ -3,7 +3,7 @@ import Testing
 
 @testable import ZivletActions
 
-@Suite("Copy Path formatting (P1-44, 03b §7 row 5)")
+@Suite("Copy Path formatting")
 struct PathFormatterTests {
     @Test func linesAreNewlineJoined() {
         let urls = ["/a/b.txt", "/c d/e.png"].map { URL(fileURLWithPath: $0) }

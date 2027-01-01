@@ -1,6 +1,6 @@
 import Foundation
 
-/// Character error rate (D-M6-12): the Levenshtein distance over Unicode scalars divided by the reference's scalar
+/// Character error rate: the Levenshtein distance over Unicode scalars divided by the reference's scalar
 /// count, after NFC and collapsing every whitespace run to one space (leading and trailing runs dropped).
 public enum CharacterErrorRate {
     public static func cer(reference: String, hypothesis: String) -> Double {

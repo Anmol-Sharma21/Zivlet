@@ -8,7 +8,7 @@ import ZivletEngineKit
 
 @testable import EngineImage
 
-/// Images drawn with Core Graphics at test time (P1-60 subset): 40 × 20, left half red, right half blue.
+/// Images drawn with Core Graphics at test time: 40 × 20, left half red, right half blue.
 enum ImageFixture {
     static let size = PixelSize(width: 40, height: 20)
     static let date = "2026:10:21 12:00:00"
@@ -156,7 +156,7 @@ enum CRC32 {
     }
 }
 
-/// Fixture writes run on GCD too: concurrent AVIF encodes on the cooperative pool deadlock (index D-M3-10).
+/// Fixture writes run on GCD too: concurrent AVIF encodes on the cooperative pool deadlock.
 func offPool<T: Sendable>(_ body: @escaping @Sendable () throws -> T) async throws -> T {
     try await withCheckedThrowingContinuation { continuation in
         DispatchQueue.global(qos: .userInitiated).async { continuation.resume(with: Result { try body() }) }

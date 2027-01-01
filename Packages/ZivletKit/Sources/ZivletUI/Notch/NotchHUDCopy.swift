@@ -3,7 +3,7 @@ import ZivletActions
 import ZivletCore
 import ZivletRuntime
 
-/// The Notch HUD's own words (design/19 §4.3, *new*); everything else comes from `HUDCopy`, `ResultCardModel`,
+/// The Notch HUD's own words; everything else comes from `HUDCopy`, `ResultCardModel`,
 /// `BatchPresentation` and `ActionResult`.
 enum NotchHUDCopy {
     static let islandLabel = "Zivlet progress and results"
@@ -13,7 +13,7 @@ enum NotchHUDCopy {
     /// A failed list row's short status (*new*).
     static let failedStatus = "Failed"
 
-    /// "holiday.mov → MP4"; the target alone before the first file starts (19b §5).
+    /// "holiday.mov → MP4"; the target alone before the first file starts.
     static func workingTitle(_ snapshot: BatchSnapshot, registry: FormatRegistry = .standard) -> String {
         let name = snapshot.current?.item.name ?? snapshot.items.first?.name
         if let mode = snapshot.protect { return name.map { "\(mode.workingTitle) \($0)" } ?? mode.workingTitle }

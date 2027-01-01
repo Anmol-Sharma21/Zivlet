@@ -3,7 +3,7 @@ import TestSupport
 import ZivletCore
 import ZivletTrigger
 
-/// Made-up drags for the proximity replay (P2-197, plan 16 §3.6), for any display. Aimed moves are minimum-jerk
+/// Made-up drags for the proximity replay, for any display. Aimed moves are minimum-jerk
 /// paths at 120 Hz with ± 1 pt of tremor, an overshoot and a correction in 3 of 10, and a pause before the drop.
 /// None of this is a recording: the numbers it gives are a starting point until the owner records real drags.
 extension SyntheticDrags {

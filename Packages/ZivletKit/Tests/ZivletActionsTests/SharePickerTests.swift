@@ -3,7 +3,7 @@ import Testing
 
 @testable import ZivletActions
 
-@Suite("Share picker (P2-142): the system picker, kept alive until it reports")
+@Suite("Share picker: the system picker, kept alive until it reports")
 @MainActor
 struct SharePickerTests {
     @Test func nothingToShareShowsNothing() {

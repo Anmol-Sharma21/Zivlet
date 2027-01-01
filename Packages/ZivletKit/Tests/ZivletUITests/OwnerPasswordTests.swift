@@ -2,7 +2,7 @@ import Testing
 
 @testable import ZivletUI
 
-/// The owner password of a restricted Lock (D-M7-20): 24 characters the app makes from the system's random source,
+/// The owner password of a restricted Lock: 24 characters the app makes from the system's random source,
 /// from an alphabet a person can read back without mistaking one character for another; shown once, never stored.
 @Suite("A random owner password for restrictions")
 struct OwnerPasswordTests {

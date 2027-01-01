@@ -1,6 +1,6 @@
 import Foundation
 
-// Debug builds only (plan 16 D-M5b-20); `check-release-paths.sh` refuses these flags in a Release binary.
+// Debug builds only; `check-release-paths.sh` refuses these flags in a Release binary.
 #if DEBUG
     /// Screenshot and demo flags for the Drop Box: `-ZivletBoxPreview <state>` shows one state of the panel with
     /// made-up items (no file is read), and `-ZivletBoxDemo <folder>` adds the folder's files to a demo box kept in
@@ -13,7 +13,7 @@ import Foundation
             case confirmClear, empty, confirmEmpty, storageWarning
         }
 
-        /// The tray's states for screenshots (19c §4.2, §4.3): the drop target, the "Added 3" toast, the compact
+        /// The tray's states for screenshots: the drop target, the "Added 3" toast, the compact
         /// view, and the sensor (nothing to see; the log line says it rests).
         public enum TrayState: String, Sendable, CaseIterable {
             case dropTarget, toast, compact, sensor

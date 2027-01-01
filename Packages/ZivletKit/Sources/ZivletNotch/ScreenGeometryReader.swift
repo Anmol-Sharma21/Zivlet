@@ -3,9 +3,9 @@ import ZivletCore
 import ZivletNotchCore
 import os
 
-/// The live `DisplayGeometryProvider` (design/19 §3.2): `NSScreen.screens` as plain values, read again on every
+/// The live `DisplayGeometryProvider`: `NSScreen.screens` as plain values, read again on every
 /// screen-parameter change and fanned out to every subscriber. `hasBuiltInNotch` is a latch kept in the injected
-/// defaults, so closing the lid does not change "Automatic" (D-M5a-11).
+/// defaults, so closing the lid does not change "Automatic".
 public final class ScreenGeometryReader: DisplayGeometryProvider {
     /// One screen's values as AppKit reports them; the mapping to `DisplayGeometry` is a pure function of these.
     public struct Raw: Sendable, Equatable {
@@ -31,7 +31,7 @@ public final class ScreenGeometryReader: DisplayGeometryProvider {
         }
 
         /// The same screen with its auxiliary areas dropped, so it maps to a pill display: the demo's screenshots of
-        /// the pill on a Mac with a notch (plan 14 D-ND4). Everything else stays.
+        /// the pill on a Mac with a notch. Everything else stays.
         public var withoutNotch: Raw {
             Raw(
                 number: number, frame: frame, visible: visible, safeTop: safeTop, left: nil, right: nil,

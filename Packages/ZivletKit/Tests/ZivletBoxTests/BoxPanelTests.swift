@@ -5,7 +5,7 @@ import Testing
 
 @testable import ZivletBox
 
-@Suite("Drop Box panel (P2-55: non-activating, every Space)")
+@Suite("Drop Box panel (non-activating, every Space)")
 @MainActor
 struct BoxPanelTests {
     @Test func itFloatsOnEverySpaceWithoutActivating() {

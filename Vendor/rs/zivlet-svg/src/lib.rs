@@ -1,4 +1,4 @@
-//! C ABI for SVG -> premultiplied RGBA8 rendering over resvg (D-M4-6, D-M4-7).
+//! C ABI for SVG -> premultiplied RGBA8 rendering over resvg.
 //!
 //! Only `data:` image hrefs resolve: there is no resources directory and string hrefs (files, URLs) are dropped,
 //! so a hostile SVG cannot read other files or reach a network. System fonts are loaded once per process.
@@ -48,7 +48,7 @@ pub const ZIVLET_SVG_LIMIT: i32 = 5;
 /// resvg or a decoder panicked; the call failed and nothing was returned.
 pub const ZIVLET_SVG_PANIC: i32 = 6;
 
-/// Inputs over 64 MiB are refused before parsing (03b §6.4).
+/// Inputs over 64 MiB are refused before parsing.
 pub const MAX_INPUT_BYTES: usize = 64 * 1024 * 1024;
 
 fn fonts() -> &'static Arc<fontdb::Database> {

@@ -14,7 +14,7 @@ public enum ChannelNaming: String, Sendable, Equatable {
     case stereo = "Stereo"
 }
 
-/// Pure output naming (P0-16, 03a §4.4): base names, conversions, folders and folder items.
+/// Pure output naming: base names, conversions, folders and folder items.
 public struct OutputNamer: Sendable {
     public static let maxCandidates = 9_999
     static let compoundExtensions = ["tar.gz", "tgz", "tar.xz", "tar.bz2", "tar.zst"]
@@ -28,7 +28,7 @@ public struct OutputNamer: Sendable {
         self.tools = tools
     }
 
-    /// The file name without its extension; a compound archive extension is stripped as one unit (03a §4.4).
+    /// The file name without its extension; a compound archive extension is stripped as one unit.
     public func baseName(of fileName: String) -> String {
         let lowered = fileName.lowercased()
         for compound in Self.compoundExtensions {
@@ -40,17 +40,17 @@ public struct OutputNamer: Sendable {
         return FileNameParts(fileName).stem
     }
 
-    /// `<base>.<canonical extension of target>` (03a §4.4).
+    /// `<base>.<canonical extension of target>`.
     public func conversion(source fileName: String, target: FormatID) -> OutputName {
         OutputName(stem: baseName(of: fileName), validExtension: registry.format(target).canonicalExtension)
     }
 
-    /// Folder for a multi-page conversion: `<base> <LABEL> Pages` (03a §4.4).
+    /// Folder for a multi-page conversion: `<base> <LABEL> Pages`.
     public func pagesFolder(source fileName: String, target: FormatID) -> OutputName {
         OutputName(stem: "\(baseName(of: fileName)) \(registry.format(target).wheelLabel) Pages", validExtension: nil)
     }
 
-    /// One item inside an output folder: `Page 001.png` (03a §4.4). The prefix is sanitised like a stem.
+    /// One item inside an output folder: `Page 001.png`. The prefix is sanitised like a stem.
     public func folderItem(prefix: String, index: Int, count: Int, ext: String) throws(NamingError) -> String {
         let stem = FileNameRules.safeStem(prefix) + " " + Self.padded(index, count: count)
         return try OutputName(stem: stem, ext: ext).rendered()

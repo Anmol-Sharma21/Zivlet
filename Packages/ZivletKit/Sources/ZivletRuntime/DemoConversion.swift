@@ -10,7 +10,7 @@ import ZivletCore
         case badDelay(String)
     }
 
-    /// DEBUG launch arguments that run the drop path without a drag (index D-M3-14):
+    /// DEBUG launch arguments that run the drop path without a drag:
     /// `-ZivletDemoConvert /abs/path/file.ext <format> [-ZivletDemoCancelAfter <milliseconds>]`.
     public struct DemoConversion: Sendable, Equatable {
         public static let convertFlag = "-ZivletDemoConvert"

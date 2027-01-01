@@ -2,7 +2,7 @@ import Testing
 
 @testable import ZivletShelfCore
 
-/// One row per (state, event) for the Drop Box presentation (P2-55 §9.1, 19c §4.1), written out by hand from the
+/// One row per (state, event) for the Drop Box presentation, written out by hand from the
 /// rules in `BoxPresentation`. A new event needs a name in `name(of:)` (the switch is exhaustive) and then a row in
 /// every state, or `assertComplete` fails.
 enum BoxPresentationTable {

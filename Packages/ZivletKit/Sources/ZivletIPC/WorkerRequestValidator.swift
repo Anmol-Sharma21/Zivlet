@@ -4,13 +4,13 @@ import Foundation
 import ZivletCore
 import ZivletEngineKit
 
-/// The worker's boundary check (03b "parser exploit", D-M6-4): every request is validated before any engine sees it.
+/// The worker's boundary check (03b "parser exploit"): every request is validated before any engine sees it.
 /// Paths must be absolute `file:` paths with no `..` component and no control character; an input must be a regular
 /// file at its last component (`lstat`, so a symlink is refused); a staged file must be `staged.<ext>` inside an
 /// existing `.zivlet-<job>` folder; a plan must name an engine this worker hosts; a byte limit must be positive; a PDF
-/// must be within `PDFLimits`' size, measured here whatever the app said (D-M7-18). Passwords come only with a protect
+/// must be within `PDFLimits`' size, measured here whatever the app said. Passwords come only with a protect
 /// job's steps and with text or code jobs whose inputs are all PDFs; each is 1…127 bytes, at most one per role
-/// (plan 20f E3).
+///.
 public struct WorkerRequestValidator: Sendable {
     public static let misplacedSecrets = JobError.internalInvariant("Passwords came with a request that takes none.")
     /// More PDFs than this in one inspection are refused, as Read QR refuses more files.

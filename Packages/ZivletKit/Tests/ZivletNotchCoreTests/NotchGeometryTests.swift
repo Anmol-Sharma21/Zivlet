@@ -4,7 +4,7 @@ import Testing
 import ZivletCore
 import ZivletNotchCore
 
-@Suite("Notch geometry (P2-115, design/19 §3.2)")
+@Suite("Notch geometry")
 struct NotchGeometryTests {
     @Test func housingIsTheGapBetweenTheAuxiliaryAreas() throws {
         let display = try DisplayFixtures.mbp14MoreSpace()

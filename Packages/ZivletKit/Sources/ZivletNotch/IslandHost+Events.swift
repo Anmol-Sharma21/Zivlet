@@ -3,8 +3,8 @@ import SwiftUI
 import ZivletCore
 import ZivletNotchCore
 
-/// The host's inputs: deadlines on the one clock (D-N11), the pointer and the tracking area (D-N6), key changes and
-/// Escape (§5.4), accessibility focus and the custom action (D-N12), and the content height (design/19 §3.4).
+/// The host's inputs: deadlines on the one clock, the pointer and the tracking area, key changes and
+/// Escape, accessibility focus and the custom action, and the content height.
 extension IslandHost {
     func wire() {
         panel.onEscape = { [weak self] in self?.panelEscape() }
@@ -116,8 +116,8 @@ extension IslandHost {
     }
 
     /// The island group's label, value and action: on every surface change, and whenever the client's spoken text
-    /// changes (progress), so the collapsed value matches what the expanded view shows (design/19 §5.5). Only the
-    /// accessibility model changes; the island is not redrawn (19b §6.2).
+    /// changes (progress), so the collapsed value matches what the expanded view shows. Only the
+    /// accessibility model changes; the island is not redrawn.
     func refreshAccessibility() {
         let id = display.id
         let label = client.accessibilityLabel(display: id)
@@ -155,7 +155,7 @@ extension IslandHost {
 
     private var contentHeightShown: Double { lastMeasuredHeight ?? 0 }
 
-    /// The flare on a notch display; the pill has none (19b D-NL4), and neither has the sensor, which stays inside
+    /// The flare on a notch display; the pill has none, and neither has the sensor, which stays inside
     /// the housing.
     var flare: Double { flare(for: shownSurface) }
 

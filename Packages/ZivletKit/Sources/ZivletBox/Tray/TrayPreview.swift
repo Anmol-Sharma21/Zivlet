@@ -5,7 +5,7 @@ import ZivletNotchCore
 import ZivletTrigger
 
 #if DEBUG
-    /// A made-up box for the tray's debug previews (D-M5b-20): the panel previews' names and sizes, type icons, no
+    /// A made-up box for the tray's debug previews: the panel previews' names and sizes, type icons, no
     /// file read and nothing saved. Presses and drops do nothing.
     public final class TrayPreviewBox: TrayBox {
         private let icon: (String) -> NSImage

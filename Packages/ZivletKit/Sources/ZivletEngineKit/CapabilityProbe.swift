@@ -3,7 +3,7 @@ import Darwin
 import Foundation
 import ZivletCore
 
-/// What the located ffmpeg can do (P1-11): encoder and filter names from `-encoders` / `-filters`.
+/// What the located ffmpeg can do: encoder and filter names from `-encoders` / `-filters`.
 public struct FFmpegCapabilities: Sendable, Codable, Equatable {
     public let encoders: Set<String>
     public let filters: Set<String>
@@ -38,7 +38,7 @@ public struct FFmpegCapabilities: Sendable, Codable, Equatable {
     }
 }
 
-/// Runs the capability lists once per ffmpeg binary and OS build (P1-22, 03a §3.5). Results are kept in memory and,
+/// Runs the capability lists once per ffmpeg binary and OS build. Results are kept in memory and,
 /// when `cacheDirectory` is set, in `<sha256 of the binary>-<os build>.json`, so a later launch spawns nothing.
 public actor CapabilityProbe {
     private let tools: MediaTools

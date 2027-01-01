@@ -4,7 +4,7 @@ import ZivletTrigger
 import ZivletUI
 import ZivletWheel
 
-/// The key legend beside the wheel for the first three real drags after onboarding (P1-47): shown with the wheel,
+/// The key legend beside the wheel for the first three real drags after onboarding: shown with the wheel,
 /// hidden with it, and each drag that showed it counts down `onboarding.practiceDragsLeft`.
 final class CoachWiring {
     private let store: SettingsStore

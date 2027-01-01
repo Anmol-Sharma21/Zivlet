@@ -34,7 +34,7 @@ public protocol WindowToolContent: AnyObject {
     func cancel()
 }
 
-/// Window tools from the wheel (P2-30, plan 20b A5): a tool that needs input before its job opens the one tool window
+/// Window tools from the wheel: a tool that needs input before its job opens the one tool window
 /// at the wheel's centre with that tool's content. Apply admits the job (the content does, like any drop) and closes
 /// the window; Cancel closes it with no job. One tool window at a time: another window tool while it is open brings
 /// the open one forward, with no stack. A single-file tool reached with several files (a stale selection) says so in
@@ -83,7 +83,7 @@ public final class ToolWindowCoordinator {
         return true
     }
 
-    /// Shows content that is ready, such as Read QR's results (D-M7-13). An open window is taken over only when
+    /// Shows content that is ready, such as Read QR's results. An open window is taken over only when
     /// `replacing` says its content may be (earlier results); another tool's window is brought forward and left as it
     /// is, and false is returned. With `whenFree`, the content then opens as soon as that window closes (a later one
     /// takes the place of one still waiting).

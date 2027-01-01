@@ -1,7 +1,7 @@
 import AppKit
 import Quartz
 
-/// Shows Quick Look for box items (17e §2.3 Space). The system presenter is `QLPreviewPanel`; tests use a fake.
+/// Shows Quick Look for box items. The system presenter is `QLPreviewPanel`; tests use a fake.
 public protocol QuickLookPresenting {
     func preview(_ urls: [URL])
 }

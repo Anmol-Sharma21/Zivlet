@@ -14,7 +14,7 @@ import ZivletWheelCore
     /// DEBUG launch arguments that show the wheel at screen centre without a drag, so screenshots can be automated:
     /// `-ZivletDemoWheel convert|tools|actions [-ZivletDemoFiles a.png,Photos/] [-ZivletDemoHighlight 2]
     /// [-ZivletDemoRepeat 50]`. File names need not exist; a trailing "/" makes a folder. The repeat count (1…1000)
-    /// shows and hides the wheel that many times, for the bench's trigger→frame timing (P1-63).
+    /// shows and hides the wheel that many times, for the bench's trigger→frame timing.
     public struct DemoScenario: Sendable, Equatable {
         public static let wheelFlag = "-ZivletDemoWheel"
         public static let filesFlag = "-ZivletDemoFiles"

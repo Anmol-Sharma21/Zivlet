@@ -1,5 +1,5 @@
-/// Hover intent and grace (design/19 §4.2, §4.4). A sensor opens like a resting tab; hover never changes a drop
-/// target (D-M5b-6).
+/// Hover intent and grace. A sensor opens like a resting tab; hover never changes a drop
+/// target.
 extension IslandMachine {
     mutating func pointerEntered(now: Duration, into effects: inout EffectList) {
         guard surface != .hidden, !isSuppressed else { return }

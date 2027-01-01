@@ -32,7 +32,7 @@ nonisolated struct RingShape: Shape {
     }
 }
 
-/// One petal (03a §2.2): annular sector from r 48.64 to 119.52 with a constant 4 pt gap to its neighbours and
+/// One petal: annular sector from r 48.64 to 119.52 with a constant 4 pt gap to its neighbours and
 /// rounded corners. Outer corners start 20.16 pt inside the rim with angular inset min(0.24·span, 0.15); inner
 /// corners rise 8 pt [new] with inset min(0.18·span, 0.18). The curve itself is Zivlet's own construction.
 /// `grow` (1.05 when highlighted) scales the outline about the wheel centre, so the petal grows outward and the

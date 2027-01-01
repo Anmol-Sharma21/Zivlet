@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Trims an embedded Sparkle.framework (D-M4-11, A14): Zivlet is not sandboxed, so Sparkle's XPC services
+# Trims an embedded Sparkle.framework (A14): Zivlet is not sandboxed, so Sparkle's XPC services
 # (Downloader, Installer) are never used and are removed; every Mach-O is thinned to arm64. Leaves the framework
 # unsigned-modified: the caller re-signs it (Scripts/sign-app.sh --nested-only). Safe to run twice.
 # Usage: Scripts/trim-sparkle.sh <Sparkle.framework>

@@ -25,7 +25,7 @@ struct HangingFFmpeg: ProcessRunning {
     }
 }
 
-@Suite("ffmpeg stall watchdog: out_time flat for 60 s stops the encode (P1-07, 03a §4.6)")
+@Suite("ffmpeg stall watchdog: out_time flat for 60 s stops the encode")
 struct StallWatchTests {
     @Test func flatOutputTimeForTheWholeLimitIsAStall() {
         let watch = StallWatch(limit: .seconds(60), start: .seconds(10))

@@ -2,7 +2,7 @@ import Darwin
 import Foundation
 import ZivletCore
 
-/// What a running job leaves on disk so a later launch can clean up after a crash (03a §4.8): the owning app's PID,
+/// What a running job leaves on disk so a later launch can clean up after a crash: the owning app's PID,
 /// the hidden staged file, and the helper child while one runs: its PID, executable path and start time
 /// (microseconds since 1970), so a recycled PID is never mistaken for it (G-11).
 public struct JobRecord: Sendable, Codable, Equatable {

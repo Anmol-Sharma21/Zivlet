@@ -14,7 +14,7 @@ public enum WheelTheme: String, Sendable, CaseIterable {
         defaults.string(forKey: WheelAppearance.themeKey).flatMap(WheelTheme.init(rawValue:)) ?? settings
     }
 
-    /// Solid is forced under Reduce Transparency or Increase Contrast (03a §2.7).
+    /// Solid is forced under Reduce Transparency or Increase Contrast.
     public static func resolve(preference: WheelTheme, reduceTransparency: Bool, increaseContrast: Bool) -> WheelTheme {
         reduceTransparency || increaseContrast ? .solid : preference
     }
@@ -47,7 +47,7 @@ public struct WheelAppearance: Sendable, Equatable {
     }
 }
 
-/// Animation numbers (03a §2.7, 05 P0-42), in one place.
+/// Animation numbers, in one place.
 enum WheelTiming {
     static let fadeIn = 0.07
     static let introScale = 0.45
@@ -62,7 +62,7 @@ enum WheelTiming {
     static let reducedMotionFade = 0.08
 }
 
-/// Which animation a wheel change gets (03a §2.7): the full motion, or under Reduce Motion an 80 ms fade.
+/// Which animation a wheel change gets: the full motion, or under Reduce Motion an 80 ms fade.
 enum WheelMotion {
     struct Step: Equatable {
         let duration: Double

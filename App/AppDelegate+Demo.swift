@@ -104,7 +104,7 @@ extension AppDelegate {
 
     #if DEBUG
         /// The tool demos and screenshots: LOCK · UNLOCK, a locked PDF in Copy Text, Read QR, and the states of the
-        /// password sheet, the tool window, the protect cards and Copy Text (plans 18d, 20c, 20f, 20g).
+        /// password sheet, the tool window, the protect cards and Copy Text (plans 18d).
         private func launchToolDemos(_ arguments: [String]) throws {
             if let demo = ProtectDemo.parse(arguments: arguments) {
                 Task { await demo.run(protect: protect) }
@@ -133,7 +133,7 @@ extension AppDelegate {
             }
         }
 
-        /// Shows the demo wheel `repeats` times, 200 ms shown and 200 ms hidden each, for the bench (P1-63).
+        /// Shows the demo wheel `repeats` times, 200 ms shown and 200 ms hidden each, for the bench.
         private func showDemo(_ scenario: DemoScenario) {
             guard scenario.repeats > 1 else {
                 wheel?.showDemo(scenario)
@@ -153,7 +153,7 @@ extension AppDelegate {
         }
 
         /// The owner-run UI test's fixture: the result card, or with `-UITestMode tools` the named tool run on the
-        /// folder's files through the drop path (D-M7-12).
+        /// folder's files through the drop path.
         private func runUITestFixture(_ dir: URL, arguments: [String]) throws {
             guard try UITestFixture.mode(arguments: arguments) == .tools else {
                 return conversion.hud.show(try UITestFixture.snapshot(in: dir))

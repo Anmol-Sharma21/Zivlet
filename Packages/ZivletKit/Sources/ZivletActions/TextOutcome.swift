@@ -12,7 +12,7 @@ nonisolated public struct TextFile: Sendable, Equatable {
 }
 
 /// The recognised text of one Copy Text drop, held by reference so the card is its only owner: when the card goes,
-/// the text goes (P2-104, plan 18d D14). Immutable.
+/// the text goes. Immutable.
 public final class TextHolder: Sendable {
     public let text: String
     /// Every input with text, in drop order.
@@ -24,12 +24,12 @@ public final class TextHolder: Sendable {
     }
 }
 
-/// What the text card shows (P2-104): the first lines, the character count and scripts, any `.txt` files written
+/// What the text card shows: the first lines, the character count and scripts, any `.txt` files written
 /// with ⌥, the Show All window's title, and the full text in memory only. `notes` are caption lines about what went
 /// wrong beside the text (files not read, the clipboard refused, `.txt` files not saved), so the text is kept and
 /// Copy Again and Show All stay reachable. `copied` is false when the clipboard refused the text.
 public struct TextOutcome: Sendable, Equatable {
-    /// How long the card stays, held while hovered (plan 18d D11).
+    /// How long the card stays, held while hovered.
     public static let linger = Duration.seconds(8)
     public static let copiedHeadline = "Text copied"
     public static let notCopiedHeadline = "Text found"

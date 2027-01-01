@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# check-secrets.sh (P2-102, plan 20c B7): every pattern refuses its positive sample and lets its negative sample pass,
+# check-secrets.sh: every pattern refuses its positive sample and lets its negative sample pass,
 # and the repository itself passes.
 source "$(dirname "$0")/../../Vendor/tests/lib.sh"
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)

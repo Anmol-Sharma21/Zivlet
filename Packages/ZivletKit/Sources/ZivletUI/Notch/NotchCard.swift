@@ -4,7 +4,7 @@ import ZivletNotch
 import ZivletNotchCore
 import ZivletRuntime
 
-/// The expanded island (design/19 §4.3): one item's card, or the list when the display has several. The chrome adds
+/// The expanded island: one item's card, or the list when the display has several. The chrome adds
 /// the housing height above it on a notch display and scrolls it past the 320 pt cap.
 struct NotchExpanded: View {
     let model: NotchHUDModel
@@ -26,7 +26,7 @@ struct NotchExpanded: View {
     }
 }
 
-/// One item's card inside the island's body (19b §3.1, §5): 8 pt below the housing (12 pt from the top of a pill),
+/// One item's card inside the island's body: 8 pt below the housing (12 pt from the top of a pill),
 /// 16 pt from the body's sides (after the 6 pt flare on a notch display), 12 pt above the bottom edge, so content is
 /// concentric with the 24 pt corners.
 struct NotchCard: View {

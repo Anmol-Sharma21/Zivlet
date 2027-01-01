@@ -6,7 +6,7 @@ import ZivletCore
 import ZivletIPC
 import os
 
-/// The app's XPC transport to `ZivletWorker.xpc` (P2-01, D-M6-2, R4). Each session gets its own serial queue, so the
+/// The app's XPC transport to `ZivletWorker.xpc` (R4). Each session gets its own serial queue, so the
 /// worker's events arrive in the order it sent them. A reply travels on the request's own reply port, so XPC does not
 /// order it against the events: an event may come after the reply of its step. Any end of the session fails the
 /// calls in flight with `.workerCrashed`; a reply of another protocol version is a damaged worker.
@@ -19,7 +19,7 @@ public struct XPCSessionFactory: WorkerTransport {
     static let logger = Logger(subsystem: "app.zivlet.Zivlet", category: "scheduler")
     let target: Target
 
-    /// The embedded worker, with the peer requirement from this app's own signature (D-M6-7).
+    /// The embedded worker, with the peer requirement from this app's own signature.
     public init(requirement: PeerRequirementSpec) {
         target = .service(WorkerPeerPolicy.workerServiceName, requirement)
     }

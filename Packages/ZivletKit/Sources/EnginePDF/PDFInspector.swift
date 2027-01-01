@@ -3,8 +3,8 @@ import Foundation
 import ZivletCore
 import ZivletEngineKit
 
-/// P2-105's pre-flight (plan 20e D1, D-M7-18): the facts of `qpdf --json`, read through the library, so no recovered
-/// password is ever printed. Only the worker links it (D-M7-16). Never prints, never logs.
+/// P2-105's pre-flight: the facts of `qpdf --json`, read through the library, so no recovered
+/// password is ever printed. Only the worker links it. Never prints, never logs.
 public enum PDFInspector {
     /// What `url` holds, opened with `password`. A locked file with no password (or an empty one) and a file whose
     /// handler cannot be read are answers, not errors: their `PDFPreflight` is shut and tells the encryption, which

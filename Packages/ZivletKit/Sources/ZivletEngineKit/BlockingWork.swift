@@ -14,7 +14,7 @@ public final class CancellationFlag: Sendable {
 }
 
 /// Runs blocking framework calls (ImageIO encoders, Quartz) on a GCD thread, never on the Swift cooperative pool:
-/// concurrent AVIF encodes on the pool deadlock on macOS 27 (index D-M3-10). Cancelling the calling task sets the
+/// concurrent AVIF encodes on the pool deadlock on macOS 27. Cancelling the calling task sets the
 /// flag passed to `work`.
 public enum BlockingWork {
     public static func run<T: Sendable>(

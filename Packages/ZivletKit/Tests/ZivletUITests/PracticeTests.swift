@@ -13,7 +13,7 @@ enum PracticeFx {
     }
 }
 
-@Suite("Practice: the real wheel, nothing converted (P1-47)")
+@Suite("Practice: the real wheel, nothing converted")
 @MainActor
 struct PracticeTests {
     @Test func practiceSucceedsOnTheFirstSelectionOfTheTaughtMode() {
@@ -53,7 +53,7 @@ struct PracticeTests {
     }
 }
 
-@Suite("Practice sample is Zivlet's own drawing (P1-47)")
+@Suite("Practice sample is Zivlet's own drawing")
 struct OnboardingSampleTests {
     @Test func makesAReadablePNGOnce() throws {
         let dir = try TempDir()

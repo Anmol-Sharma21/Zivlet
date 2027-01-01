@@ -2,7 +2,7 @@ import Foundation
 import ZivletCore
 import ZivletEngineKit
 
-/// LOCK · UNLOCK's three modes in the engine (plan 20f E4–E6): what prepare reads, what execute writes and what verify
+/// LOCK · UNLOCK's three modes in the engine: what prepare reads, what execute writes and what verify
 /// holds the output to. Each mode's own rules live in `PDFEngine+Lock`, `+Unlock` and `+Change`.
 extension PDFEngine {
     /// What a write opens the input with and how it encrypts the output.
@@ -93,12 +93,12 @@ extension PDFEngine {
         return [.passwordNotForPreview]
     }
 
-    /// A password with any byte past ASCII, which PDFKit cannot use on this SDK (OWN-PDF-1).
+    /// A password with any byte past ASCII, which PDFKit cannot use on this SDK.
     static func isNotASCII(_ secret: JobSecret) -> Bool {
         secret.withBytes { bytes in bytes.contains { $0 >= 0x80 } }
     }
 
-    /// The secret, or a bug: the app sends every password a mode needs (D-M7-14).
+    /// The secret, or a bug: the app sends every password a mode needs.
     static func required(_ secret: JobSecret?) throws(JobError) -> JobSecret {
         guard let secret, !secret.isEmpty else { throw .internalInvariant(passwordMessage) }
         return secret

@@ -1,4 +1,4 @@
-/// Where a box item is now (D-M5b-3, P2-55 §9.5): present, in the Trash (which counts as missing), on a volume
+/// Where a box item is now: present, in the Trash (which counts as missing), on a volume
 /// that is not connected, or missing.
 public enum ItemStatus: Sendable, Equatable {
     case present(path: String)

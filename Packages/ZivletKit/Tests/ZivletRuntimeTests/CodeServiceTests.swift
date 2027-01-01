@@ -29,7 +29,7 @@ struct CodeRig {
     func png(_ name: String) throws -> URL { try TextFiles.png(name, in: dir) }
 }
 
-@Suite("Code service (P2-51, plan 20b A8): Read QR runs in the worker, never in the app")
+@Suite("Code service: Read QR runs in the worker, never in the app")
 struct CodeServiceTests {
     @Test func theWorkerReadsTheCodesOfEachFile() async throws {
         let rig = try CodeRig(payloads: ["one", "two"])

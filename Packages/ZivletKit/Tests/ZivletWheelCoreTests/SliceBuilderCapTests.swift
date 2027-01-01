@@ -3,8 +3,8 @@ import Testing
 @testable import ZivletCore
 @testable import ZivletWheelCore
 
-/// One cap for every wheel list, in catalog order (P2-100, FR-27).
-@Suite("Slice cap of 12 for every list (P2-100)")
+/// One cap for every wheel list, in catalog order.
+@Suite("Slice cap of 12 for every list")
 struct SliceBuilderCapTests {
     func files(_ formats: FormatID...) -> [SelectionItem] { formats.map { SelectionItem($0) } }
 

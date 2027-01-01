@@ -2,14 +2,14 @@ import SwiftUI
 import ZivletWheelCore
 
 /// The wheel: backdrop disk, petals (Liquid Glass or Solid), hub label and status pill. Highlight is model-driven
-/// because hover never reaches us during an external drag (14 §2.3).
+/// because hover never reaches us during an external drag.
 public struct WheelView: View {
     let store: WheelStore
     @Namespace private var glassSpace
     @Environment(\.colorScheme) private var colorScheme
     /// Solid-theme hairline so the disk edge shows over dark windows.
     private static let solidRim = Color(white: 1, opacity: 0.16)
-    /// The Glass highlight is opaque, so the desktop behind the panel cannot lower its label's contrast (D-M4-17).
+    /// The Glass highlight is opaque, so the desktop behind the panel cannot lower its label's contrast.
     static let hotFillOpacity = 1.0
 
     public init(store: WheelStore) { self.store = store }
@@ -118,7 +118,7 @@ public struct WheelView: View {
             : .timingCurve(0.18, 0.82, 0.24, 1.0, duration: WheelTiming.intro)
     }
 
-    /// Reduce Motion turns springs into short fades (03a §2.7).
+    /// Reduce Motion turns springs into short fades.
     /// The glassEffectID morph, or the Reduce Motion fade (`WheelMotion`).
     private var modeSwitch: Animation {
         let step = WheelMotion.modeSwitch(reduceMotion: store.appearance.reduceMotion)
