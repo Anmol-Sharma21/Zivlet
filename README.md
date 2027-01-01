@@ -177,8 +177,9 @@ Prefer a menu? Right-click in Finder.
 
 - **On files:** convert them, run a tool, or use AirDrop, the Drop Box, Copy to, Move to, Copy Path and Open in
   Terminal.
-- **In a folder:** create a **New Folder** or a **New File**: text, Markdown, rich text, Word, Excel, PowerPoint, Pages,
-  Numbers, CSV, JSON, HTML, or any name you type.
+- **On an empty spot:** create a **New File**: text, Markdown, rich text, Word, Excel, PowerPoint, Pages, Numbers, CSV,
+  JSON or HTML. Or choose **Other…** and type any name, such as `todo.yaml`.
+- **On a folder:** create a **New Folder** or a **New File** inside it.
 
 ### Made for the Mac
 
