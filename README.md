@@ -44,7 +44,6 @@ Everything runs on your Mac. There is no account, no telemetry and no cloud serv
 - [Supported formats](#supported-formats)
 - [Privacy and safety](#privacy-and-safety)
 - [Build from source](#build-from-source)
-- [Clean room](#clean-room)
 - [Contributing and security](#contributing-and-security)
 - [Licence](#licence)
 
@@ -244,15 +243,6 @@ build copies the bundled `ffmpeg` and `ffprobe` into `Contents/Helpers` and thei
 3. a Homebrew install (`brew install ffmpeg`).
 
 Release builds trust only the bundled helpers. Image conversions don't need any external tool.
-
-## Clean room
-
-Independent, clean-room project inspired by the public behaviour of Tangerine for Mac; not affiliated with or endorsed by its developer.
-
-Zivlet contains no code, assets, sounds, icons, UI strings or screenshots from that app (called "the reference app"
-elsewhere in this repository). The behaviour is written up in `docs/`, in the project's own words.
-[CONTRIBUTING.md](CONTRIBUTING.md) sets out the rule contributors follow. Every screenshot in this README is of
-Zivlet itself, with sample files.
 
 ## Contributing and security
 
