@@ -43,6 +43,7 @@ Everything runs on your Mac. There is no account, no telemetry and no cloud serv
 - [Features](#features)
 - [Supported formats](#supported-formats)
 - [Privacy and safety](#privacy-and-safety)
+- [What's next](#whats-next)
 - [Build from source](#build-from-source)
 - [Contributing and security](#contributing-and-security)
 - [Licence](#licence)
@@ -206,6 +207,33 @@ Prefer a menu? Right-click in Finder.
 - **Checked dependencies.** Every bundled library is built from source pinned by SHA-256. A licence gate checks each
   one, and its licence ships with the app (see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
 - **Tested.** More than 3,000 automated tests cover the app's engines, naming, safety rules and interface.
+
+## What's next
+
+Zivlet keeps growing. These features are planned, and every one of them will run on your Mac too.
+
+### Coming next
+
+| Area | Features |
+|---|---|
+| **Images** | Resize, crop, remove the background, stitch into one long image, contact sheets, and images to animated GIF |
+| **Video** | Trim, crop, change speed, split, join, mute, save frames, and turn photos and clips into a Reel |
+| **Audio** | Trim, join, even out the volume, and remove silences |
+| **PDF** | Combine images and PDFs into one file, reorder and rotate pages, and make scans searchable |
+| **Sharing** | **Fit for…** presets that bring a file under a size limit or into an Instagram shape |
+| **Files** | Batch rename with a preview, and view, edit or remove metadata |
+| **Your way** | Custom wheels and a history of what you converted |
+
+### Further ahead
+
+- **Documents:** convert Word, Pages, Markdown, EPUB, PowerPoint and spreadsheet files.
+- **Photo editing:** adjust, annotate, add backgrounds and make collages.
+- **Redaction:** hide faces and private details in photos and videos, and bleep audio.
+- **Transcription:** turn speech into text and subtitles, and meetings into notes with speaker labels.
+- **Automation:** Shortcuts actions and a `zivlet` command-line tool.
+- **More languages** for the app.
+
+Have an idea? [Open an issue](https://github.com/Anmol-Sharma21/Zivlet/issues).
 
 ## Build from source
 
