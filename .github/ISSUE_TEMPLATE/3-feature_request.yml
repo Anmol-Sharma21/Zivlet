@@ -1,0 +1,48 @@
+name: Feature request
+description: Suggest a new feature, format or improvement
+title: "feat: "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please check [What's next](https://github.com/Anmol-Sharma21/Zivlet#whats-next) first: your idea may already be planned.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe the task, and how you do it today.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like Zivlet to do?
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of request is it?
+      options:
+        - New file format or conversion
+        - New tool
+        - Improvement to something Zivlet already does
+        - Accessibility
+        - Language or translation
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else? (optional)
+      description: Examples, sketches or sample files you're happy to make public.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send
+      options:
+        - label: I searched the open and closed issues and didn't find this idea.
+          required: true
+        - label: The idea can work entirely on the Mac, without uploading anyone's files.
