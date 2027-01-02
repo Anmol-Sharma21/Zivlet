@@ -1,6 +1,6 @@
 import Foundation
 
-/// Which code payloads Read QR may open (P2-51 "Open only for http(s), full URL shown, never auto-opened"):
+/// Which code payloads Read QR may open:
 /// an `http` or `https` URL with a host, exactly as written (no white space around or inside it). Everything else,
 /// `javascript:`, `file:`, `mailto:`, `ftp:` and plain text included, is only shown and copied.
 nonisolated public enum CodeLink {

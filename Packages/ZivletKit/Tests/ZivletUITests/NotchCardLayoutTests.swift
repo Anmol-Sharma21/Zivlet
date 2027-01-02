@@ -32,7 +32,7 @@ struct NotchCardLayoutTests {
         #expect(NotchWorkingCard.details(unknown) == ["12.4 MB written"] && NotchWorkingCard.percent(unknown) == nil)
     }
 
-    /// the tab's ends sit 8 pt in under a housing, 12 pt in from the pill's round ends.
+    /// The tab's ends sit 8 pt in under a housing, 12 pt in from the pill's round ends.
     @Test func thePillsTabKeepsItsGlyphsClearOfTheRoundEnds() {
         #expect(NotchTab.sideInset(underHousing: true) == NotchLook.Spacing.s)
         #expect(NotchTab.sideInset(underHousing: false) == NotchLook.Spacing.m)
@@ -49,7 +49,7 @@ struct NotchCardLayoutTests {
         #expect(NotchCard.contentWidth(underHousing: false) == CGFloat(380 - 2 * 16))  // the pill has no flare
     }
 
-    // MARK: Result card (D14)
+    // MARK: Result card
 
     private func saved() throws -> ResultCardModel {
         ResultCardModel(try HUDFx.finished(outputs: [("photo.jpg", before: 2_100_000, after: 640_000)], target: .jpg))
@@ -99,7 +99,7 @@ struct NotchCardLayoutTests {
         NotchResultCard(model: model, state: state, width: NotchCard.contentWidth(underHousing: true)) { _ in }
     }
 
-    // MARK: Failure and action cards (D15)
+    // MARK: Failure and action cards
 
     @Test func theFailureCardLeadsWithTheReason() throws {
         let failed = try HUDFx.failed(error: .diskFull)
@@ -145,7 +145,7 @@ struct NotchCardLayoutTests {
         #expect(lines.count == 6 && lines.last == "and 2 more" && lines.first == "file1.txt")
     }
 
-    @Test func theActionCardOffersCloseAndDetailsLikeM5a() {
+    @Test func theActionCardOffersCloseAndDetails() {
         let model = ActionHUDModel()
         model.present(.failed(ActionCard(title: "Could not copy", detail: "Permission denied")))
         #expect(NotchActionCard.presses(model) == [.showDetails, .close])

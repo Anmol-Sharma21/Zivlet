@@ -4,7 +4,7 @@ You need a Mac with Apple silicon and macOS 26 or later.
 
 ## Install
 
-1. Download the DMG from [Releases](https://github.com/Anmol-Sharma21/Zivlet/releases).
+1. Download the DMG or the ZIP from [Releases](https://github.com/Anmol-Sharma21/Zivlet/releases). Both hold the same app.
 2. Open it and drag Zivlet to Applications.
 3. Open Zivlet. If macOS blocks it, go to **System Settings › Privacy & Security** and click **Open Anyway**. You only
    do this once.

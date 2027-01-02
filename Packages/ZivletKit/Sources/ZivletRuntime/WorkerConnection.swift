@@ -36,8 +36,14 @@ public final class WorkerConnection: Sendable {
     private let state = Mutex(State())
     private let opening = Mutex(())
 
-    public init(transport: any WorkerTransport) {
+    /// How long a cancelled request may go unanswered: an engine looks for a cancel between its steps, and one step (a
+    /// large page) may take seconds. A first text recognition may be lost to it while macOS prepares the model.
+    public static let cancelGrace: Duration = .seconds(10)
+    private let cancelGrace: Duration
+
+    public init(transport: any WorkerTransport, cancelGrace: Duration = WorkerConnection.cancelGrace) {
         self.transport = transport
+        self.cancelGrace = cancelGrace
     }
 
     public func ping() async throws(JobError) -> (pid: Int32, osBuild: String) {
@@ -61,6 +67,9 @@ public final class WorkerConnection: Sendable {
         guard case .planned(let plan) = try await cancellable(message, job: request.id) else {
             throw Self.unexpected("prepare")
         }
+        guard PlanNote.arePlanned(plan.notes) else {
+            throw .internalInvariant("The worker answered prepare with notes no plan has.")
+        }
         return plan
     }
 
@@ -73,6 +82,9 @@ public final class WorkerConnection: Sendable {
             job, plan, outputByteLimit: context.outputByteLimit, secrets: WireSecrets(secrets))
         guard case .staged(let output) = try await cancellable(request, job: job) else {
             throw Self.unexpected("execute")
+        }
+        guard PlanNote.areFindings(output.foundNotes, itemCount: output.itemCount) else {
+            throw .internalInvariant("The worker answered execute with notes it cannot have found.")
         }
         return output
     }
@@ -89,6 +101,36 @@ public final class WorkerConnection: Sendable {
             throw Self.unexpected("inspectPDFs")
         }
         return answers
+    }
+
+    /// The same for Word, Excel and PowerPoint files.
+    public func inspectOffice(_ files: [URL]) async throws(JobError) -> [OfficeInspection] {
+        guard case .inspectedOffice(let answers) = try await work(.inspectOffice(files)),
+            answers.count == files.count
+        else { throw Self.unexpected("inspectOffice") }
+        return answers
+    }
+
+    /// What dropped ZIPs are, read in the worker with no password.
+    public func inspectArchives(_ files: [URL]) async throws(JobError) -> [ArchiveInspection] {
+        guard case .inspectedArchives(let answers) = try await work(.inspectArchives(files)),
+            answers.count == files.count
+        else { throw Self.unexpected("inspectArchives") }
+        return answers
+    }
+
+    /// One new locked ZIP of files and folders, staged and checked.
+    public func createArchive(
+        _ job: ArchiveCreateJob, in workspace: JobWorkspace, context: ExecutionContext, secrets: JobSecrets
+    ) async throws(JobError) -> StagedOutput {
+        state.withLock { $0.routes[job.id] = context }
+        defer { _ = state.withLock { $0.routes.removeValue(forKey: job.id) } }
+        let request = WorkerRequest.createArchive(
+            job, workspace, outputByteLimit: context.outputByteLimit, secrets: WireSecrets(secrets))
+        guard case .staged(let output) = try await cancellable(request, job: job.id) else {
+            throw Self.unexpected("createArchive")
+        }
+        return output
     }
 
     /// A Copy Text job. Transport failures throw (`.workerCrashed` among them, for the caller's retry);
@@ -131,7 +173,8 @@ public final class WorkerConnection: Sendable {
     /// The warm-up stops in the worker when the calling task is cancelled.
     public func warmUpText(_ languages: [LanguageTag]) async throws(JobError) -> Result<Void, TextError> {
         let job = JobID()
-        switch try await cancellable(.warmUpText(job, languages), job: job) {
+        // Not ended for it: one step prepares the model, and nobody waits for a cancelled warm-up.
+        switch try await cancellable(.warmUpText(job, languages), job: job, grace: nil) {
         case .accepted: return .success(())
         case .textFailed(let error): return .failure(error)
         default: throw Self.unexpected("warmUpText")
@@ -145,7 +188,9 @@ public final class WorkerConnection: Sendable {
 
     /// One request that does work in the worker, beside other work (or alone, inside a retry).
     private func work(_ request: WorkerRequest) async throws(JobError) -> WorkerReply {
-        try await isolation.shared { () async throws(JobError) in try await send(request) }
+        try await isolation.shared { () async throws(JobError) in
+            try await watched(request, job: nil, grace: cancelGrace)
+        }
     }
 
     /// Drops the current session without latching (the worker did not answer in time): the next call opens a new one.
@@ -177,7 +222,8 @@ public final class WorkerConnection: Sendable {
         }
         switch event {
         case .progress(_, let progress): context.progress.report(progress)
-        case .spawned(_, let pid): context.spawned(pid)
+        // The worker may start nothing, and the app ends the helpers it knows of, so it takes no PID from it.
+        case .spawned: Self.logger.error("The worker named a process; ignored")
         }
     }
 
@@ -189,29 +235,61 @@ public final class WorkerConnection: Sendable {
             if error == .workerCrashed { drop(session.id, closing: session.channel) }
             throw error
         }
-        if case .failed(let error) = reply { throw error }
-        return reply
+        guard case .failed(let error) = reply else { return reply }
+        let accepted = WorkerErrors.accepted(error)
+        if accepted != error {
+            Self.logger.error("The worker failed: \(String(describing: error), privacy: .private)")
+        }
+        throw accepted
     }
 
-    /// A request whose job stops in the worker when the calling task is cancelled. The session is open before the
-    /// cancellation handler is, so a cancel always has the request's session to go to; one that comes before the
-    /// request is sent is caught by the check inside.
+    /// A request whose job stops in the worker when the calling task is cancelled.
     private func cancellable(_ request: WorkerRequest, job: JobID) async throws(JobError) -> WorkerReply {
-        try await isolation.shared { () async throws(JobError) in try await sendCancellable(request, job: job) }
+        try await cancellable(request, job: job, grace: cancelGrace)
     }
 
-    private func sendCancellable(_ request: WorkerRequest, job: JobID) async throws(JobError) -> WorkerReply {
+    private func cancellable(_ request: WorkerRequest, job: JobID, grace: Duration?) async throws(JobError)
+        -> WorkerReply
+    {
+        try await isolation.shared { () async throws(JobError) in
+            try await watched(request, job: job, grace: grace)
+        }
+    }
+
+    /// The session is open before the cancellation handler is, so a cancel always has the request's session to go to;
+    /// one that comes before the request is sent is caught by the check inside. A worker that has not answered `grace`
+    /// after the cancel is ended; its other jobs are tried again, as after a crash.
+    private func watched(_ request: WorkerRequest, job: JobID?, grace: Duration?) async throws(JobError) -> WorkerReply
+    {
         if Task.isCancelled { throw .cancelled }
         let session = try currentSession()
+        let answer = Answer()
         let result = await withTaskCancellationHandler {
             await Result { () async throws(JobError) -> WorkerReply in
+                defer { answer.came() }
                 if Task.isCancelled { throw .cancelled }
                 return try await send(request, on: session)
             }
         } onCancel: {
-            Task { await Self.sendCancel(job, on: session.channel) }
+            if let job { Task { await Self.sendCancel(job, on: session.channel) } }
+            if let grace { Task { await Self.end(session, unless: answer, after: grace) } }
         }
+        if Task.isCancelled, result == .failure(.workerCrashed) { throw .cancelled }
         return try result.get()
+    }
+
+    /// Whether a request was answered.
+    private final class Answer: Sendable {
+        private let hasCome = Mutex(false)
+        var isThere: Bool { hasCome.withLock { $0 } }
+        func came() { hasCome.withLock { $0 = true } }
+    }
+
+    private static func end(_ session: Session, unless answer: Answer, after grace: Duration) async {
+        try? await Task.sleep(for: grace)
+        guard !answer.isThere else { return }
+        logger.error("The worker did not stop a cancelled job; ending it")
+        session.channel.close()
     }
 
     /// A dead session already cancelled its jobs, so a failed cancel is only logged.

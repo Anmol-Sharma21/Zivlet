@@ -75,6 +75,37 @@ struct SliceBuilderTests {
                 == .empty(.noInstalledConverter(.zip)))
     }
 
+    /// A format with tools but no conversions says so; it is not an unknown file, and no engine is missing.
+    @Test func aToolOnlyArchiveHasNoConversionsYet() {
+        #expect(builder.content(for: .convert, items: files(.sevenZ)) == .empty(.noConversions(.sevenZ)))
+        #expect(builder.content(for: .convert, items: files(.iso, .iso)) == .empty(.noConversions(.iso)))
+        #expect(builder.content(for: .convert, items: files(.sevenZ, .iso)) == .empty(.noCommonFormat))
+        #expect(builder.content(for: .convert, items: files(.zip, .sevenZ)) == .empty(.noCommonFormat))
+        #expect(builder.message(for: .noConversions(.sevenZ)) == "No conversions for 7Z files yet")
+        #expect(builder.content(for: .convert, items: files(.html)) == .empty(.unsupportedFile))
+    }
+
+    /// Once both are built (`ArchiveToolGateTests` has today's state).
+    @Test func archivesShowExtractAndOnlyZIPShowsTheLock() {
+        let builder = SliceBuilder(archiveTools: [.archiveUnpack, .protect])
+        #expect(builder.content(for: .tools, items: files(.sevenZ)).slices.map(\.id) == ["tools.archiveUnpack"])
+        #expect(
+            builder.content(for: .tools, items: files(.zip)).slices.map(\.id)
+                == ["tools.archiveUnpack", "tools.protect"])
+        #expect(builder.acceptedModes(items: files(.sevenZ)) == [.tools, .actions])
+    }
+
+    /// No engine here handles archives yet: the ZIP pairs stay off the wheel, whatever the tools list says.
+    @Test func anArchiveWithoutAnEngineOffersNoConversion() {
+        let none = CapabilitySnapshot(unavailableTargets: [], availablePairs: [])
+        #expect(
+            builder.content(for: .convert, items: files(.zip), capabilities: none)
+                == .empty(.noInstalledConverter(.zip)))
+        #expect(
+            builder.content(for: .convert, items: files(.sevenZ), capabilities: none)
+                == .empty(.noConversions(.sevenZ)))
+    }
+
     @Test func toolsUseTheTotalItemCount() {
         let one = builder.content(for: .tools, items: files(.mp4))
         let two = builder.content(for: .tools, items: files(.mp4, .mov))
@@ -83,7 +114,7 @@ struct SliceBuilderTests {
         #expect(two.slices.first?.symbolName != nil)
     }
 
-    @Test func actionsAreAlwaysTheSixIncludingFolders() {
+    @Test func actionsAreAlwaysTheSameIncludingFolders() {
         let items = [SelectionItem(nil, kind: .folder), SelectionItem(.xlsx), SelectionItem(nil)]
         let content = builder.content(for: .actions, items: items)
         #expect(targets(content) == ActionID.allCases.map(SliceTarget.action))
@@ -92,12 +123,12 @@ struct SliceBuilderTests {
     @Test func anUnavailableActionIsHiddenAndOrderIsKept() {
         let snapshot = CapabilitySnapshot(unavailableTargets: [], unavailableActions: [.openInTerminal])
         let content = builder.content(for: .actions, items: files(.txt), capabilities: snapshot)
-        #expect(content.slices.map(\.label) == ["AIRDROP", "BOX", "COPY", "MOVE", "COPY PATH"])
+        #expect(content.slices.map(\.label) == ["AIRDROP", "BOX", "COPY", "MOVE", "COPY PATH", "LOCK"])
         #expect(builder.content(for: .actions, items: files(.txt)).slices.map(\.label).contains("BOX"))
         #expect(CapabilitySnapshot.full.unavailableActions.isEmpty)
     }
 
-    /// a combining tool never brings a folder into Tools; READ QR and COPY TEXT would accept the files.
+    /// A combining tool never brings a folder into Tools; READ QR and COPY TEXT would accept the files.
     @Test func aFolderInAMixKeepsToolsEmpty() {
         let items = [SelectionItem(.png), SelectionItem(.pdf), SelectionItem(nil, kind: .folder)]
         #expect(builder.content(for: .tools, items: items) == .empty(.noTools(nil)))

@@ -5,8 +5,8 @@ import ZivletIPC
 import os
 
 /// Read QR in the app: checks the dropped files, then runs one job at a time in the worker, as
-/// `TextService` does for Copy Text. Barcode detection never runs in the app: with no worker, codes cannot be read
-///. A worker crash during a job is retried once; a second one names the drop. Cancelling the
+/// `TextService` does for Copy Text. Barcode detection never runs in the app: with no worker, codes cannot be read.
+/// A worker crash during a job is retried once; a second one names the drop. Cancelling the
 /// calling task cancels the worker's job.
 public actor CodeService {
     static let logger = Logger(subsystem: "app.zivlet.Zivlet", category: "scheduler")

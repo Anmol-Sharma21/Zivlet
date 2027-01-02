@@ -82,6 +82,9 @@ public actor JobScheduler {
         return true
     }
 
+    /// Hidden folders that the jobs so far could not remove.
+    private(set) var leftBehind: [URL] = []
+
     static let shutdownPoll = Duration.milliseconds(10)
 
     private func start(_ request: JobRequest, in batch: BatchID, secrets: BatchSecrets?) {
@@ -92,7 +95,8 @@ public actor JobScheduler {
             services: services, request: request, secrets: secrets?.secrets(for: job),
             report: { state in await self.record(state, job: job, batch: batch) },
             beginPublishing: { await self.beginPublishing(job: job, batch: batch) },
-            noted: { notes in await self.note(notes, job: job, batch: batch) })
+            noted: { notes in await self.note(notes, job: job, batch: batch) },
+            leftBehind: { folder in await self.tell(folder, job: job, batch: batch) })
         tasks[job] = Task {
             let final = await pipeline.run()
             secrets?.release(job)
@@ -129,6 +133,11 @@ public actor JobScheduler {
     private func note(_ notes: [PlanNote], job: JobID, batch: BatchID) {
         guard states[job]?.isTerminal != true else { return }
         continuation.yield(.noted(batch, job, notes))
+    }
+
+    private func tell(_ folder: URL, job: JobID, batch: BatchID) {
+        leftBehind.append(folder)
+        continuation.yield(.leftBehind(batch, job, folder))
     }
 
     private func finishIfDone(_ batch: BatchID) {

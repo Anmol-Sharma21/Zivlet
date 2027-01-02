@@ -78,18 +78,20 @@ public struct ProtectBatch {
     private func spread(_ reply: PasswordAnswer, over files: [URL], sheet: ProtectSheet, again: Bool) async
         -> [URL: ProtectAnswer]
     {
-        guard case .secrets(let secrets, let sameForAll, let restrictions) = reply, let head = files.first else {
+        guard case .secrets(let secrets, let sameForAll, let restrictions, let cipher, _) = reply,
+            let head = files.first
+        else {
             return [:]
         }
-        let first = sheet.answer(secrets, restrictions)
+        let first = sheet.answer(secrets, restrictions, cipher)
         guard !sameForAll, files.count > 1 else { return Dictionary(files.map { ($0, first) }) { a, _ in a } }
         var answers = [head: first]
         for file in files.dropFirst() {
             let request = sheet.request([file])
             let own = again ? await prompter.retry(request, failed: Self.names([file])) : await prompter.ask(request)
             if own == .unavailable { break }
-            if case .secrets(let secrets, _, let restrictions) = own {
-                answers[file] = sheet.answer(secrets, restrictions)
+            if case .secrets(let secrets, _, let restrictions, let cipher, _) = own {
+                answers[file] = sheet.answer(secrets, restrictions, cipher)
             }
         }
         return answers
@@ -189,19 +191,22 @@ struct ProtectSheet {
     let near: CGPoint?
 
     func request(_ files: [URL]) -> PasswordRequest {
-        PasswordRequest(mode: mode, files: ProtectBatch.names(files), near: near)
+        PasswordRequest(
+            mode: mode, files: ProtectBatch.names(files), near: near,
+            families: Set(files.compactMap(ProtectFamily.init(file:))))
     }
 
-    /// The job one answer asks for: Lock with the restrictions chosen in that sheet; Unlock as Change when that sheet
+    /// The job one answer asks for: Lock with the restrictions and the encryption chosen in that sheet; Unlock as Change when that sheet
     /// switched to Change (it answered with a new password), whose retry is then a Change sheet.
-    func answer(_ secrets: JobSecrets, _ restrictions: PDFRestrictions?) -> ProtectAnswer {
+    func answer(_ secrets: JobSecrets, _ restrictions: PDFRestrictions?, _ cipher: ZipCipher) -> ProtectAnswer {
         let base: ProtectSpec =
             if case .lock = spec.mode {
                 ProtectSpec(mode: .lock(restrictions), keepRestrictions: spec.keepRestrictions)
             } else {
                 spec
             }
-        let chosen = ProtectPlanner.spec(base, answered: secrets)
+        let asked = ProtectPlanner.spec(base, answered: secrets)
+        let chosen = ProtectSpec(mode: asked.mode, keepRestrictions: asked.keepRestrictions, cipher: cipher)
         let changed = mode == .unlock && chosen.mode == .changePassword
         return ProtectAnswer(secrets: secrets, spec: chosen, mode: changed ? .change : mode)
     }

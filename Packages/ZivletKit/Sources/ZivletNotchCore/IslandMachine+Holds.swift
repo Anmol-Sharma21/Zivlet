@@ -1,5 +1,4 @@
-/// Accessibility focus, drags from the island, the menu command, the keyboard and the wheel (design/19 §4.2,
-/// §5.4, D-N12, D-N13).
+/// Accessibility focus, drags from the island, the menu command, the keyboard and the wheel.
 extension IslandMachine {
     /// Focus opens the card at once (no intent delay) and holds it; while the wheel shows, or on a drop target, it
     /// only holds.
@@ -61,7 +60,7 @@ extension IslandMachine {
         if request.closable { effects.close = .closeRequested(request.client) }
     }
 
-    /// The wheel wins (W-8): a card opened by hover or focus goes back to rest; a pinned or dragged one stays.
+    /// The wheel wins: a card opened by hover or focus goes back to rest; a pinned or dragged one stays.
     mutating func wheelShown(into effects: inout EffectList) {
         guard !isSuppressed else { return }
         isSuppressed = true

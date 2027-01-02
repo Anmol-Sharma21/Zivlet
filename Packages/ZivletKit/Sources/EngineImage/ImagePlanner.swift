@@ -48,7 +48,7 @@ public struct ImageProbe: Sendable, Equatable {
     }
 }
 
-/// The colour setting (Settings, D3): keep the source profile, or Web (sRGB).
+/// The colour setting: keep the source profile, or Web (sRGB).
 public enum ImageColourOption: String, Sendable, Codable, CaseIterable {
     case keep, webSRGB
 }
@@ -65,7 +65,7 @@ public struct ImageOptions: Sendable, Equatable {
 
 /// Pure plan builder for raster → raster and raster → PDF.
 public enum ImagePlanner {
-    /// decode cap.
+    /// Decode cap.
     public static let maxPixels = 200_000_000
     /// All frames of one job (TIFF pages into one PDF): five full-size frames.
     public static let maxPixelsPerJob = 1_000_000_000

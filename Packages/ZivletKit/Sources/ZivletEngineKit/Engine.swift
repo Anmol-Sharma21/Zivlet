@@ -1,10 +1,10 @@
 import Foundation
 import ZivletCore
 
-/// Where a job may write (R4): one hidden staged file in the destination folder, claimed exclusively by the
+/// Where a job may write: one hidden staged file in the destination folder, claimed exclusively by the
 /// runtime before planning. Engines never write anywhere else.
 public struct JobWorkspace: Sendable, Equatable, Codable {
-    /// `<destination>/.zivlet-<job>/staged.<ext>` (G-16): the staging folder's prefix and the staged file's stem,
+    /// `<destination>/.zivlet-<job>/staged.<ext>`: the staging folder's prefix and the staged file's stem,
     /// shared by the runtime that claims them and the worker that checks them.
     public static let stagingFolderPrefix = ".zivlet-"
     public static let stagedFileStem = "staged"
@@ -16,9 +16,17 @@ public struct JobWorkspace: Sendable, Equatable, Codable {
         self.job = job
         self.stagedFile = stagedFile
     }
+
+    /// Where a job that writes several files puts them: the staged file's path without its extension. It
+    /// does not exist until `StagedFolder.make`.
+    public var stagedFolder: URL { Self.stagedFolder(of: stagedFile) }
+
+    static func stagedFolder(of stagedFile: URL) -> URL {
+        stagedFile.deletingLastPathComponent().appending(path: stagedFileStem, directoryHint: .isDirectory)
+    }
 }
 
-/// The finished staged file, before verification and publication.
+/// The finished staged file, or folder of files, before verification and publication.
 public struct StagedOutput: Sendable, Equatable, Codable {
     public let format: FormatID
     public let url: URL
@@ -26,22 +34,47 @@ public struct StagedOutput: Sendable, Equatable, Codable {
     /// Plan notes the run took back: what it found differs from what the plan expected (an alpha channel with no
     /// transparent pixel had nothing to flatten).
     public let withdrawnNotes: [PlanNote]
+    /// Notes only the run could make.
+    public let foundNotes: [PlanNote]
+    /// How many files `url` holds when it is the workspace's staged folder; nil when it is a file.
+    public let itemCount: Int?
+    /// The staged folder holds folders too (an extraction); `itemCount` then counts files and folders.
+    public let isTree: Bool
+    /// The one item at the top of a tree that is published instead of the whole folder; nil publishes the folder.
+    public let publishedItem: String?
+    /// What an extraction left out, for the result card; nil for every other job.
+    public let skipped: SkippedItems?
 
-    public init(format: FormatID, url: URL, byteCount: Int64, withdrawnNotes: [PlanNote] = []) {
+    public init(
+        format: FormatID, url: URL, byteCount: Int64, withdrawnNotes: [PlanNote] = [], foundNotes: [PlanNote] = [],
+        itemCount: Int? = nil, isTree: Bool = false, publishedItem: String? = nil, skipped: SkippedItems? = nil
+    ) {
         self.format = format
         self.url = url
         self.byteCount = byteCount
         self.withdrawnNotes = withdrawnNotes
+        self.foundNotes = foundNotes
+        self.itemCount = itemCount
+        self.isTree = isTree
+        self.publishedItem = publishedItem
+        self.skipped = skipped
     }
 
-    private enum CodingKeys: String, CodingKey { case format, url, byteCount, withdrawnNotes }
+    private enum CodingKeys: String, CodingKey {
+        case format, url, byteCount, withdrawnNotes, foundNotes, itemCount, isTree, publishedItem, skipped
+    }
 
     public init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         self.init(
             format: try c.decode(FormatID.self, forKey: .format), url: try c.decode(URL.self, forKey: .url),
             byteCount: try c.decode(Int64.self, forKey: .byteCount),
-            withdrawnNotes: try c.decodeIfPresent([PlanNote].self, forKey: .withdrawnNotes) ?? [])
+            withdrawnNotes: try c.decodeIfPresent([PlanNote].self, forKey: .withdrawnNotes) ?? [],
+            foundNotes: try c.decodeIfPresent([PlanNote].self, forKey: .foundNotes) ?? [],
+            itemCount: try c.decodeIfPresent(Int.self, forKey: .itemCount),
+            isTree: try c.decodeIfPresent(Bool.self, forKey: .isTree) ?? false,
+            publishedItem: try c.decodeIfPresent(String.self, forKey: .publishedItem),
+            skipped: try c.decodeIfPresent(SkippedItems.self, forKey: .skipped))
     }
 }
 
@@ -73,7 +106,7 @@ public enum RouteAvailability: Sendable, Equatable, Codable {
     public var isAvailable: Bool { self == .available }
 }
 
-/// One conversion engine (adapted for M3): probe and plan in `prepare` (the plan step itself is pure and
+/// One conversion engine: probe and plan in `prepare` (the plan step itself is pure and
 /// golden-tested inside each engine), run in `execute`, check the staged file in `verify`.
 /// Every failure is a `JobError`.
 public protocol Engine: Sendable {
@@ -124,4 +157,23 @@ extension ConversionPair {
     /// The engine key of LOCK · UNLOCK's jobs: a PDF in, a PDF out. It is not a conversion, so the
     /// conversion catalog does not list it; the worker reports it among the PDF engine's routes.
     public static let protectPDF = ConversionPair(source: .pdf, target: .pdf)
+    /// The same for Word, Excel and PowerPoint files, each of which stays what it is.
+    public static let protectOffice: Set<ConversionPair> = Set(
+        [FormatID.docx, .xlsx, .pptx].map { ConversionPair(source: $0, target: $0) })
+
+    /// What the PDF engine converts a PDF to, for the worker that hosts it and the app, which
+    /// offers it without starting the worker.
+    public static let convertedFromPDF: Set<ConversionPair> = Set(
+        [FormatID.jpg, .png, .txt, .md].map { ConversionPair(source: .pdf, target: $0) })
+
+    /// The same for a ZIP, which the archive engine locks.
+    public static let protectZIP = ConversionPair(source: .zip, target: .zip)
+
+    /// EXTRACT's jobs: each kind of archive on both sides, as its output is no format.
+    public static let extractions = Set(ExtractSpec.formats.map { ConversionPair(source: $0, target: $0) })
+
+    /// What the archive engine converts between: the app names its routes without starting the worker.
+    public static let archives: Set<ConversionPair> = Set(
+        [(FormatID.zip, [FormatID.tar, .gz]), (.tar, [.zip, .gz]), (.gz, [.zip, .tar]), (.rar, [.zip, .tar, .gz])]
+            .flatMap { source, targets in targets.map { ConversionPair(source: source, target: $0) } })
 }

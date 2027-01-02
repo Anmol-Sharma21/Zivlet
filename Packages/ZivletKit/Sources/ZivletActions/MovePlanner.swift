@@ -38,6 +38,8 @@ nonisolated public struct MoveStep: Sendable, Equatable {
 nonisolated public enum MoveSkip: Sendable, Equatable {
     /// The item is already directly inside the destination.
     case alreadyThere(URL)
+    /// A selected folder takes it along.
+    case insideAnother(URL)
 }
 
 /// Why nothing is moved.

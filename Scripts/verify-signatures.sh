@@ -2,7 +2,7 @@
 # Signature gate. Every Mach-O in the app must pass `codesign --verify --strict` and carry the
 # hardened runtime flag. With --require-developer-id, every file must also have the same Team ID and a secure
 # timestamp, the app must keep library validation on, and Gatekeeper (`spctl`) must accept the app (that needs
-# notarization, owner step O-1). Without the flag an ad-hoc signed app is reported, not failed.
+# notarization). Without the flag an ad-hoc signed app is reported, not failed.
 # Usage: Scripts/verify-signatures.sh <Zivlet.app> [--require-developer-id]
 set -euo pipefail
 APP=${1:?usage: verify-signatures.sh <app> [--require-developer-id]}
@@ -38,7 +38,7 @@ if [[ "$REQUIRE_ID" == "--require-developer-id" ]]; then
     fi
     distinct=$(tr ' ' '\n' <<<"$teams" | { grep -v '^$' || true; } | sort -u)
     if ((adhoc)) || [[ -z "$distinct" || "$distinct" == "not set" ]]; then
-        echo "verify-signatures: Developer ID signature required (owner step O-1)" >&2
+        echo "verify-signatures: Developer ID signature required" >&2
         exit 1
     fi
     [[ $(wc -l <<<"$distinct") -eq 1 ]] || problem "files are signed by different teams: $(echo $distinct)"

@@ -2,7 +2,7 @@ import Foundation
 import ZivletActions
 import ZivletShelfCore
 
-/// Every string the Drop Box shows, in Zivlet's own words. Counts use the actions' plural rule; sizes are
+/// Every string the Drop Box shows. Counts use the actions' plural rule; sizes are
 /// decimal, as Finder shows them.
 nonisolated enum BoxCopy {
     static let empty = "Drop files here"
@@ -44,7 +44,7 @@ nonisolated enum BoxCopy {
     static let nothingTrashed = "Nothing was moved to the Trash."
     static let someStayed = "Some items stayed in the box."
 
-    /// The busy overlay's verb while a bulk action runs (G-M5b-9).
+    /// The busy overlay's verb while a bulk action runs.
     static func moving(_ count: Int) -> String { "Moving \(items(count))" }
     static func copying(_ count: Int) -> String { "Copying \(items(count))" }
     static func trashing(_ count: Int) -> String { "Moving \(items(count)) to the Trash" }

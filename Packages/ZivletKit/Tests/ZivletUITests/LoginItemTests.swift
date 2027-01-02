@@ -33,7 +33,7 @@ final class FakeLoginService: LoginItemService {
     func openSystemSettings() { settingsOpened += 1 }
 }
 
-@Suite("Launch at login through SMAppService (D5)")
+@Suite("Launch at login through SMAppService")
 @MainActor
 struct LoginItemTests {
     @Test func turningItOnRegistersOnce() {

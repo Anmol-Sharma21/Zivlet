@@ -12,7 +12,7 @@ public struct ActionCard: Sendable, Equatable {
         self.detail = detail
     }
 
-    init(_ error: ActionError) { self.init(title: error.userMessage, detail: error.detail) }
+    public init(_ error: ActionError) { self.init(title: error.userMessage, detail: error.detail) }
 
     func adding(_ more: [String]) -> ActionCard { ActionCard(title: title, lines: lines + more, detail: detail) }
 }

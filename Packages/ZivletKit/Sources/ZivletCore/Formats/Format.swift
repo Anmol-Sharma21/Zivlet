@@ -29,12 +29,21 @@ public struct Format: Sendable, Hashable, Codable {
 
     public var canonicalExtension: String { extensions[0] }
 
-    /// Upper-case extension shown on a wheel slice; gz reads "GZIP".
-    public var wheelLabel: String { id == .gz ? "GZIP" : id.rawValue.uppercased() }
+    /// Upper-case extension shown on a wheel slice; gz reads "GZIP", and 7Z cannot be a case name.
+    public var wheelLabel: String {
+        switch id {
+        case .gz: "GZIP"
+        case .sevenZ: "7Z"
+        default: id.rawValue.uppercased()
+        }
+    }
 
     public var isInput: Bool { role != .outputOnly }
 
-    public var isOutput: Bool { role != .inputOnly }
+    public var isOutput: Bool { role == .outputOnly || role == .inputAndOutput }
+
+    /// The conversion catalog has a row for it; the other inputs are for tools only.
+    public var isConversionSource: Bool { role == .inputOnly || role == .inputAndOutput }
 }
 
 extension Format {

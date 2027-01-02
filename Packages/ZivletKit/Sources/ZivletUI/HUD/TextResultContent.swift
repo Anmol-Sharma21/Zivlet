@@ -57,7 +57,7 @@ struct TextResultModel: Equatable {
 /// the count line and notes, the three icon buttons and Close (Escape once the panel is key, as every HUD card has),
 /// each in the island's 28 pt round hit area.
 struct TextResultContent: View {
-    /// NFR-14: the secondary ink, 4.5:1 over the worst backdrop in both schemes.
+    /// The secondary ink, 4.5:1 over the worst backdrop in both schemes.
     static let lineOpacity = HUDInk.secondaryOpacity
     static let buttonSide = NotchLook.Symbol.buttonSide
     static let closeSymbol = "xmark.circle"

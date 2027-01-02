@@ -4,7 +4,7 @@ import ZivletEngineKit
 
 @testable import EngineImage
 
-@Suite("Helper versions for Settings › Advanced (D3)")
+@Suite("Helper versions for Settings › Advanced")
 struct ImageHelperVersionTests {
     @Test func libwebpAndResvgAreReported() async {
         let versions = await ImageEngine().helperVersions()

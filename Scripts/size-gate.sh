@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Size gate: prints the installed size of the app with its parts (the worker, which carries qpdf and
-# libjpeg-turbo statically since P2-13, on its own line), and the DMG size when given. Fails above
+# libjpeg-turbo statically, on its own line), and the DMG size when given. Fails above
 # SIZE_HARD_MB (85) installed or DMG_HARD_MB (40); warns above SIZE_WARN_MB (70) or DMG_WARN_MB (32). MB = 10^6
 # bytes of apparent size (what a copy out of the DMG occupies).
 # Usage: Scripts/size-gate.sh <Zivlet.app> [Zivlet.dmg]
@@ -32,6 +32,7 @@ libav=0
 for lib in "$APP"/Contents/Frameworks/lib*.dylib; do [[ -f "$lib" ]] && libav=$((libav + $(bytes "$lib"))); done
 printf '%-28s %8s MB\n' "Zivlet.app (installed)" "$(mb "$total")" \
     "  Contents/MacOS" "$(mb "$(bytes "$APP/Contents/MacOS")")" \
+    "  MacOS/zivlet-cli" "$(mb "$(bytes "$APP/Contents/MacOS/zivlet-cli")")" \
     "  Contents/Helpers" "$(mb "$(bytes "$APP/Contents/Helpers")")" \
     "  Frameworks/libav*" "$(mb "$libav")" \
     "  Frameworks/Sparkle" "$(mb "$(bytes "$APP/Contents/Frameworks/Sparkle.framework")")" \

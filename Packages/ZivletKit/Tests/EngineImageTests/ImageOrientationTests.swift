@@ -9,7 +9,7 @@ import ZivletEngineKit
 
 /// The EXIF orientation tag is baked into the pixels for targets whose viewers often ignore it (PNG, BMP, GIF) or
 /// whose ImageIO encoder drops it (AVIF), and kept, with the stored pixels copied, where it is well supported (JPEG,
-/// HEIC, TIFF). 03b §6.1, D-M3-29.
+/// HEIC, TIFF).
 @Suite("Orientation: baked into pixels for PNG/BMP/GIF/AVIF, tag kept for JPEG/HEIC/TIFF")
 struct ImageOrientationTests {
     let run = ImageRun()

@@ -2,7 +2,7 @@ import Testing
 import ZivletNotchCore
 
 extension IslandRequest {
-    /// Test helpers only: no tray or picker code exists in M5a.
+    /// Test helpers only: a request as the tray or the picker makes it.
     static func tray(_ resting: IslandSurface, display: UInt32 = 1) -> IslandRequest {
         IslandRequest(client: .tray, display: display, resting: resting, hoverSurface: .expanded)
     }

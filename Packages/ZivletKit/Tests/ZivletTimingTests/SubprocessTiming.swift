@@ -10,7 +10,7 @@ import ZivletEngineKit
 struct SubprocessTiming {
     static let sh = URL(fileURLWithPath: "/bin/sh")
     static let grace = Duration.seconds(1)
-    /// The grace plus the reap and the pipes' end: the bound the unit tests used before D-M7-5.
+    /// The grace plus the reap and the pipes' end.
     static let bound = grace + .milliseconds(500)
     let runner = SubprocessRunner(teardownGrace: grace)
 

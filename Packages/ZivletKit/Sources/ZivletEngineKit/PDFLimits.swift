@@ -11,6 +11,13 @@ public enum PDFLimits {
     public static let maxStructuralPages: UInt32 = 10_000
     /// For tools that draw every page: Copy Text, Read QR.
     public static let maxRenderingPages = 500
+    /// Files one job may write into its output folder.
+    public static let maxFolderItems = 10_000
+    /// Ranges typed in Split PDF, and the files one split makes; ZivletCore's parser owns both values.
+    public static let maxRangeItems = PageRanges.maxItems
+    public static let maxSplitParts = SplitParts.maxParts
+    /// How many PDFs one merge takes.
+    public static let maxMergeInputs = PDFToolSpec.mergeInputs.upperBound
     public static let maxParserNesting: UInt32 = 500
     /// Entries in one array or dictionary. qpdf 12.4.2 counts names, strings, reals and booleans here, not numbers,
     /// nulls or references; `maxWorkerFootprint` holds those.
@@ -35,8 +42,13 @@ public enum PDFLimits {
 
     /// The size where the file lies now; a file that cannot be measured is left for the open to report.
     public static func allows(fileAt url: URL) -> Bool {
+        allows(inputBytes: size(of: url))
+    }
+
+    /// 0 for a file that cannot be measured.
+    public static func size(of url: URL) -> Int64 {
         var info = stat()
-        return lstat(url.path, &info) != 0 || allows(inputBytes: Int64(info.st_size))
+        return lstat(url.path, &info) == 0 ? Int64(info.st_size) : 0
     }
 
     public static func check(inputBytes: Int64) throws(JobError) {

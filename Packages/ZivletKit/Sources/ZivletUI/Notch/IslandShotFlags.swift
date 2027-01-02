@@ -3,7 +3,7 @@ import ZivletNotchCore
 // Debug builds and the CPU measurement build, whose pill row needs `-ZivletIslandPill`; never shipped.
 #if DEBUG || ZIVLET_ISLAND_PREVIEW
     /// Screenshot-only flags, so every finish and the pill can be captured without touching the
-    /// owner's accessibility settings or display: `-ZivletIslandFinish glass|solid|contrast` forces the finish's
+    /// user's accessibility settings or display: `-ZivletIslandFinish glass|solid|contrast` forces the finish's
     /// settings, `-ZivletIslandPill YES` treats every display as having no notch, and `-ZivletIslandBackdrop
     /// white|black` puts a plain panel under the island for contrast readings, and `-ZivletIslandReduceMotion YES`
     /// makes the island move as under Reduce Motion.

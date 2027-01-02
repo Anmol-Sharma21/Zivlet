@@ -5,7 +5,7 @@ import ZivletIPC
 
 /// An engine that exists only in the worker (the PDF engine): the app answers `handles` from the pairs it is
 /// given, without starting the worker, and runs every step there. With no worker, or one that does not host the engine,
-/// a job fails with `.engineMissing` and never runs in the app (G-M7-19): an untrusted PDF never reaches qpdf here.
+/// a job fails with `.engineMissing` and never runs in the app: an untrusted PDF never reaches qpdf here.
 public struct WorkerOnlyEngine: Engine {
     public let id: EngineID
     let pairs: Set<ConversionPair>

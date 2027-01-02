@@ -1,6 +1,18 @@
 import CoreGraphics
 import ZivletCore
 
+/// Where a batch comes from: the place its card opens at, and the presenter when it is not the placement's own (a
+/// Retry stays where its first batch was).
+public struct BatchOrigin: Sendable, Equatable {
+    public let point: CGPoint?
+    public let route: HUDRoute?
+
+    public init(point: CGPoint?, route: HUDRoute? = nil) {
+        self.point = point
+        self.route = route
+    }
+}
+
 /// Which presenter shows each batch. The placement is chosen at the drop, but snapshots
 /// arrive by `BatchID` and the ID comes back asynchronously, so each drop enqueues a pending route (point, time,
 /// route) and the first snapshot of an unknown batch claims the oldest one; later snapshots look the route up. A
@@ -38,6 +50,11 @@ public struct BatchRoutes: Sendable, Equatable {
         return next
     }
 
+    /// A batch is coming from `origin`.
+    public func enqueuing(_ origin: BatchOrigin, at time: Duration) -> BatchRoutes {
+        enqueuing(point: origin.point, at: time, route: origin.route ?? defaultRoute)
+    }
+
     /// A known batch keeps its route and consumes nothing; a new one takes the oldest pending route or the default.
     public func claiming(_ batch: BatchID) -> (BatchRoutes, Claim) {
         if let known = routes[batch] { return (self, Claim(route: known, point: nil, isNew: false)) }
@@ -57,9 +74,10 @@ public struct BatchRoutes: Sendable, Equatable {
         return next
     }
 
-    /// Retry pressed on `source`: its new batch goes where the source went, opening at `anchor`.
-    public func retrying(_ source: BatchID, anchor: CGPoint?, at time: Duration) -> BatchRoutes {
-        enqueuing(point: anchor, at: time, route: routes[source] ?? defaultRoute)
+    /// Retry pressed on `source`: its new batches go where the source went, opening at `anchor`. They are enqueued as
+    /// each one starts, since a password may be asked for first and no batch may follow.
+    public func origin(retrying source: BatchID, anchor: CGPoint?) -> BatchOrigin {
+        BatchOrigin(point: anchor, route: routes[source])
     }
 
     /// The batch closed; a later snapshot with its ID would be treated as new.

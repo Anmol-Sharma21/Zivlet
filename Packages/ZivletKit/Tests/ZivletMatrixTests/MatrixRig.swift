@@ -1,5 +1,6 @@
 import EngineImage
 import EngineMedia
+import EnginePDF
 import Foundation
 import ZivletCore
 import ZivletEngineKit
@@ -43,19 +44,21 @@ actor MatrixRig {
         fixtures =
             environment["ZIVLET_FIXTURES_DIR"].map { URL(fileURLWithPath: $0, isDirectory: true) }
             ?? Self.repository.appending(path: "build/fixtures/small", directoryHint: .isDirectory)
-        guard FileManager.default.fileExists(atPath: fixtures.appending(path: "manifest.sha256").path) else {
+        let needsFixtures = MatrixEnvironment.hasFixtures
+        guard !needsFixtures || FileManager.default.fileExists(atPath: fixtures.appending(path: "manifest.sha256").path)
+        else {
             throw MatrixFailure("no fixtures in \(fixtures.path): run make fixtures first")
         }
         let directory = environment[EngineLocator.overrideVariable].map { URL(fileURLWithPath: $0) } ?? Self.stage
         tools = MediaTools(directory: directory, origin: .override)
-        guard FileManager.default.isExecutableFile(atPath: tools.ffmpeg.path) else {
+        guard !needsFixtures || FileManager.default.isExecutableFile(atPath: tools.ffmpeg.path) else {
             throw MatrixFailure("no ffmpeg in \(directory.path): run make vendor or set ZIVLET_FFMPEG_DIR")
         }
         isVendored = directory.standardizedFileURL.path == Self.stage.standardizedFileURL.path
         let locator = EngineLocator(
             bundledHelpers: nil, environment: [EngineLocator.overrideVariable: directory.path],
             developmentDirectories: [])
-        engines = [ImageEngine(), MediaEngine(locator: locator)]
+        engines = [ImageEngine(), MediaEngine(locator: locator), PDFEngine()]
     }
 
     func availability(_ pair: ConversionPair) async -> RouteAvailability {

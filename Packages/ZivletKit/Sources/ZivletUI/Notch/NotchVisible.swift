@@ -38,6 +38,7 @@ struct VisibleKey: Sendable, Equatable {
     let outputs: Int
     let failures: Int
     let cancelled: Int
+    let hasLeftovers: Bool
     let current: String?
     let index: Int?
     let count: Int
@@ -64,6 +65,7 @@ struct VisibleKey: Sendable, Equatable {
         outputs = counts.outputs
         failures = counts.failures
         cancelled = counts.cancelled
+        hasLeftovers = snapshot.hasLeftovers
         self.current = current?.item.name
         index = current?.index
         count = snapshot.items.count

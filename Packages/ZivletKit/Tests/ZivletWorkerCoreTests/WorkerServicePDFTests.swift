@@ -37,6 +37,18 @@ struct WorkerServicePDFTests {
         #expect(await service.handle(.verify(output, plan), events: { _ in }) == .verified)
     }
 
+    /// The worker tells the app which conversions its PDF engine has.
+    @Test func thePDFEnginesConversionsAreReported() async throws {
+        let service = WorkerRig.service([PDFEngine()])
+        guard case .capabilities(let capabilities) = await service.handle(.capabilities, events: { _ in }) else {
+            Issue.record("no capabilities")
+            return
+        }
+        let routes = try #require(capabilities.engine(.pdf)).routes
+        #expect(Set(routes.map(\.pair)) == ConversionPair.convertedFromPDF.union([.protectPDF]))
+        #expect(routes.allSatisfy { $0.availability == .available })
+    }
+
     @Test func aServiceWithoutThePDFEngineRefusesThePlan() async throws {
         let rig = try WorkerRig()
         let service = WorkerRig.service([ScriptedEngine()])

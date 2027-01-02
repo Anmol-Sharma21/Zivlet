@@ -21,8 +21,9 @@ final class ConversionWiring {
     private let origin = ContinuousClock.now
     private var routes = BatchRoutes(defaultRoute: .nearDrop)
     private var observer: Task<Void, Never>?
-    /// A failed protect card's Retry (it reopens the sheet).
-    var onProtectRetry: ((ProtectRetry, CGPoint?) -> Void)?
+    /// A failed card's Retry: what to run again and where its cards open. Whoever runs it asks for the passwords
+    /// again and announces each batch with `expectBatch`.
+    var onRetry: ((BatchRetry, BatchOrigin) -> Void)?
 
     init(
         conversions: ConversionService, undoHistory: UndoHistory, menu: MenuWiring, notch: NotchHUD,
@@ -38,7 +39,7 @@ final class ConversionWiring {
         for presenter in [hud, notch] as [any HUDPresenter] { wire(presenter, undo: undo) }
     }
 
-    /// Both presenters get the same closures; Retry goes through the routes so the new batch stays where it was.
+    /// Both presenters get the same closures; a Retry's new batch stays where the first one was.
     private func wire(_ presenter: any HUDPresenter, undo: @escaping (BatchID) async -> UndoReply) {
         presenter.onCancel = { [conversions] batch in Task { await conversions.cancel(batch) } }
         presenter.onReveal = { urls in NSWorkspace.shared.activateFileViewerSelecting(urls) }
@@ -51,18 +52,18 @@ final class ConversionWiring {
     }
 
     private func retry(_ batch: BatchID, anchor: CGPoint?) {
-        routes = routes.withDefaultRoute(defaultRoute()).retrying(batch, anchor: anchor, at: now).forgetting(batch)
+        let origin = routes.origin(retrying: batch, anchor: anchor)
+        routes = routes.forgetting(batch)
         Task { [conversions, weak self] in
-            guard await conversions.retry(batch) == nil, let retry = await conversions.protectRetry(batch) else {
-                return
-            }
-            await MainActor.run { self?.onProtectRetry?(retry, anchor) }
+            guard let retry = await conversions.takeRetry(of: batch) else { return }
+            await MainActor.run { self?.onRetry?(retry, origin) }
         }
     }
 
-    /// A batch that does not start from `convert` (LOCK · UNLOCK's) is coming from `point`: its card opens there.
-    func expectBatch(near point: CGPoint?) {
-        routes = routes.enqueuing(point: point, at: now, route: defaultRoute())
+    /// A batch that does not start from `convert` (LOCK · UNLOCK's, a PDF tool's, a Retry's) is coming from `origin`:
+    /// its card opens there.
+    func expectBatch(from origin: BatchOrigin) {
+        routes = routes.withDefaultRoute(defaultRoute()).enqueuing(origin, at: now)
     }
 
     private var now: Duration { origin.duration(to: clock.now) }

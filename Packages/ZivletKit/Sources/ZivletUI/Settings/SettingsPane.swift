@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The Phase 1 panes. Formats, Tools and Keyboard & Automation arrive with P3-32.
+/// The Settings window's tabs.
 public enum SettingsPane: String, CaseIterable, Sendable {
     case general, updates, advanced
 
@@ -25,8 +25,8 @@ public enum SettingsPane: String, CaseIterable, Sendable {
     var height: CGFloat {
         switch self {
         case .general: 720
-        case .updates: 260
-        case .advanced: 300
+        case .updates: 300
+        case .advanced: 390
         }
     }
 

@@ -27,7 +27,7 @@ struct CombiningRuleTests {
         Row(formats: [.mp4, .png], expected: []),
         Row(formats: [.mov, .jpg, .jpg], expected: []),
         Row(formats: [.png, .docx], expected: []),
-        Row(formats: [.pdf, .docx], expected: []),
+        Row(formats: [.pdf, .docx], expected: [.protect]),
         Row(formats: [.zip, .png], expected: []),
         Row(formats: [.rar, .pdf], expected: []),
         Row(formats: [.heic, .webp, .avif], expected: [.copyText]),
@@ -64,8 +64,8 @@ struct CombiningRuleTests {
         let images = FormatID.allCases.filter { FormatRegistry.standard.format($0).family == .image }
         #expect(ToolCatalog.standard.spec(.qrScan).accepts == Set(images + [.gif, .pdf]))
         #expect(ToolCatalog.standard.spec(.copyText).accepts == Set(images + [.gif, .pdf]).subtracting([.svg]))
-        // LOCK · UNLOCK names PDF alone, so it never shows for a mix of families.
-        #expect(ToolCatalog.standard.spec(.protect).accepts == [.pdf])
+        // LOCK · UNLOCK takes what it can lock in place, in any mix, and shows for no other.
+        #expect(ToolCatalog.standard.spec(.protect).accepts == [.pdf, .docx, .xlsx, .pptx, .zip])
         let others = ToolCatalog.standard.specs.filter { ![.qrScan, .copyText, .protect].contains($0.id) }
         #expect(others.allSatisfy { $0.accepts == nil })
     }

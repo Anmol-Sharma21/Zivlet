@@ -4,7 +4,7 @@ import ZivletCore
 
 @testable import ZivletNotchCore
 
-@Suite("Display geometry in diagnostics (Q15)")
+@Suite("Display geometry in diagnostics")
 struct DisplayDiagnosticsTests {
     @Test func oneLinePerDisplayWithEveryValueAndTheHousing() throws {
         #expect(

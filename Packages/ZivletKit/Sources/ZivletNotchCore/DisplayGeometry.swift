@@ -74,7 +74,7 @@ public struct DisplayGeometry: Sendable, Equatable, Codable {
     }
 }
 
-// Copy Diagnostics (Q15): every value of a display on one line, so other Macs' notch sizes can be
+// Copy Diagnostics: every value of a display on one line, so other Macs' notch sizes can be
 // recorded as fixtures. Numbers and the housing only; no display names.
 extension DisplayGeometry {
     public var diagnosticsLine: String {

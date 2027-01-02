@@ -1,29 +1,27 @@
 import CoreGraphics
 import PDFKit
+import ZivletEngineKit
 
 /// Draws one PDF page for recognition: the crop box at 300 DPI on white, the page's rotation honoured, the longest
 /// side capped at 8192 px and the area at 16 MP like the image decode limits.
 public enum PageRenderer {
     public static let dpi: CGFloat = 300
-    public static let maximumSide: CGFloat = 8192
-    public static let maximumPixels: CGFloat = 16_000_000
 
     /// The bitmap size for a page of `points`, scaled down to the caps.
     public static func pixelSize(points: CGSize, dpi: CGFloat = dpi) -> CGSize {
-        guard points.width > 0, points.height > 0 else { return .zero }
-        let wanted = dpi / 72
-        let bySide = maximumSide / max(points.width, points.height)
-        let byArea = (maximumPixels / (points.width * points.height)).squareRoot()
-        let scale = min(wanted, bySide, byArea)
-        return CGSize(width: (points.width * scale).rounded(.down), height: (points.height * scale).rounded(.down))
+        PageRasterScale.pixelSize(points: points, dpi: dpi)
+    }
+
+    /// The crop box, turned as the page is.
+    public static func points(of page: PDFPage) -> CGSize {
+        let box = page.bounds(for: .cropBox)
+        return page.rotation % 180 != 0 ? CGSize(width: box.height, height: box.width) : box.size
     }
 
     /// `dpi` is 300 for text; Read QR draws at 200. The caps hold at any DPI.
     public static func render(_ page: PDFPage, dpi: CGFloat = dpi) throws(TextError) -> CGImage {
         guard let pdfPage = page.pageRef else { throw .unreadable }
-        let box = page.bounds(for: .cropBox)
-        let turned = page.rotation % 180 != 0
-        let points = turned ? CGSize(width: box.height, height: box.width) : box.size
+        let points = points(of: page)
         let pixels = pixelSize(points: points, dpi: dpi)
         guard pixels.width >= 1, pixels.height >= 1, let space = CGColorSpace(name: CGColorSpace.sRGB),
             let context = CGContext(

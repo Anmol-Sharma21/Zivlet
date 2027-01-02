@@ -58,7 +58,7 @@ struct ClipboardActionTests {
         #expect(board.string(forType: .string) == "/x\n/y z")
     }
 
-    /// recognised text stays on this Mac (no Universal Clipboard).
+    /// Recognised text stays on this Mac (no Universal Clipboard).
     @Test func copyTextWritesTheStringForThisMacOnly() {
         let recorder = RecordingPasteboard()
         let outcome = ClipboardAction(pasteboard: recorder).copyText("आज मौसम\nGood")

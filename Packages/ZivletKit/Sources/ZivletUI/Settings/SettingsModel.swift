@@ -46,9 +46,13 @@ public final class SettingsModel {
     public private(set) var settings: ZivletSettings.Settings
     public let terminalChoices: [TerminalApp]
     public var helperVersions: [HelperVersion] = []
-    /// Launch at login (D5); nil hides the row.
+    /// Launch at login; nil hides the row.
     public var loginItem: LoginItemModel?
-    /// The latch of design/19 §3.2: this Mac has shown a built-in display with a notch.
+    /// Finder's right-click menu; nil hides the row.
+    public var finderExtension: FinderExtensionModel?
+    /// The link that makes `zivlet` work in a terminal; nil hides the row.
+    public var commandLineTool: CommandLineToolModel?
+    /// Stays true once seen: this Mac has shown a built-in display with a notch.
     public var hasBuiltInNotch = false
     /// This Mac's Vision reads Hindi; the app sets it once the worker has said, and until then every
     /// choice is offered (the languages drop Hindi anyway where it is missing).

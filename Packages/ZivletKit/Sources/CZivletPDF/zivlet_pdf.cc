@@ -70,17 +70,11 @@ void silence(QPDFLogger &logger) {
     logger.setError(logger.discard());
 }
 
-std::shared_ptr<QPDFLogger> silent_logger() {
-    static std::shared_ptr<QPDFLogger> const logger = [] {
-        auto made = QPDFLogger::create();
-        silence(*made);
-        return made;
-    }();
-    return logger;
-}
-
 /// The limit-error count prepare_call saw; read and written only under call_mutex.
 uint32_t limit_errors_before = 0;
+
+/// The same of max_output_bytes.
+uint64_t output_limit = 0;
 
 zv_pdf_status status_of(QPDFExc const &error) {
     switch (error.getErrorCode()) {
@@ -127,7 +121,10 @@ void prepare_call(zv_pdf_limits const *limits) {
         write_param(limit_params[i], wanted[i] != 0 ? wanted[i] : defaults[i]);
     }
     limit_errors_before = read_param(qpdf_p_limit_errors);
+    output_limit = limits == nullptr ? 0 : limits->max_output_bytes;
 }
+
+uint64_t max_output_bytes() { return output_limit; }
 
 void throw_if_limits_hit() {
     if (read_param(qpdf_p_limit_errors) != limit_errors_before) {
@@ -151,6 +148,8 @@ zv_pdf_status status_of_current_exception() noexcept {
         throw;
     } catch (LimitExceeded const &) {
         return ZV_PDF_LIMIT;
+    } catch (OutputTooLarge const &) {
+        return ZV_PDF_TOO_LARGE;
     } catch (QPDFExc const &error) {
         return status_of(error);
     } catch (QPDFSystemError const &) {
@@ -167,9 +166,35 @@ zv_pdf_status status_of_current_exception() noexcept {
     }
 }
 
-void open_document(QPDF &pdf, char const *path, Secret const &password, zv_pdf_limits const *limits) {
+bool is_absolute(char const *path) { return path != nullptr && path[0] == '/'; }
+
+bool complete(zv_pdf_input const *input) {
+    return input != nullptr && is_absolute(input->path) && (input->password != nullptr || input->password_length == 0);
+}
+
+std::shared_ptr<QPDFLogger> silent_logger() {
+    static std::shared_ptr<QPDFLogger> const logger = [] {
+        auto made = QPDFLogger::create();
+        silence(*made);
+        return made;
+    }();
+    return logger;
+}
+
+void quiet(QPDF &pdf) {
     pdf.setLogger(silent_logger());
     pdf.setSuppressWarnings(true);
+}
+
+void open_to_write(QPDF &pdf, char const *path, Secret const &password, zv_pdf_limits const *limits) {
+    if (limits != nullptr) {
+        pdf.setMaxWarnings(limits->max_warnings);
+    }
+    open_document(pdf, path, password, limits);
+}
+
+void open_document(QPDF &pdf, char const *path, Secret const &password, zv_pdf_limits const *limits) {
+    quiet(pdf);
     pdf.processFile(path, password.c_str());
     throw_if_limits_hit();
     uint32_t const max_pages = limits == nullptr ? 0 : limits->max_pages;

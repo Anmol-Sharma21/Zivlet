@@ -36,14 +36,17 @@ public final class WheelController {
     private var generation = 0
     private let frameSignpost: TriggerFrameSignpost
     private var firstFrame: FirstFrameWatch?
+    private let labelProbe: ProtectLabelProbe
+    private var labelTask: Task<Void, Never>?
 
     public init(
         reader: DragPayloadReader, builder: SliceBuilder = SliceBuilder(),
         feedback: any WheelFeedback = SystemWheelFeedback(),
         screens: @escaping @MainActor () -> [ScreenFrame] = WheelController.systemScreens,
         appearance: @escaping @MainActor () -> WheelAppearance = { WheelAppearance.current() },
-        frameSignpost: TriggerFrameSignpost = .shared
+        frameSignpost: TriggerFrameSignpost = .shared, labelProbe: ProtectLabelProbe = .system()
     ) {
+        self.labelProbe = labelProbe
         self.reader = reader
         self.frameSignpost = frameSignpost
         self.builder = builder
@@ -120,6 +123,21 @@ public final class WheelController {
         }
         let detail = "\(mode.rawValue), \(model.slices.count) slices, \(store.theme.rawValue)"
         logger.notice("Wheel shown: \(detail, privacy: .public)")
+        refineProtectLabel(payload)
+    }
+
+    /// Asks whether the files are locked while LOCK · UNLOCK is showing. The answer changes its words only, and only
+    /// if this wheel is still the one that asked.
+    private func refineProtectLabel(_ payload: DragPayload) {
+        labelTask?.cancel()
+        guard store.model?.content.hasProtect == true else { return }
+        let items = zip(payload.urls, payload.items).map { ProbeItem(url: $0, format: $1.format) }
+        labelTask = Task { [weak self, labelProbe] in
+            guard let hints = await labelProbe.hints(for: items), !Task.isCancelled,
+                let label = ProtectLabel.make(hints)
+            else { return }
+            self?.store.relabel(label)
+        }
     }
 
     #if DEBUG
@@ -137,6 +155,7 @@ public final class WheelController {
         generation += 1
         let mine = generation
         isPointerInsideWheel(false)
+        labelTask?.cancel()
         store.cancelExpansion()
         panel.ignoresMouseEvents = true
         NSAnimationContext.runAnimationGroup { context in
@@ -158,6 +177,7 @@ public final class WheelController {
         guard let current = store.model, let payload else { return }
         let content = builder.content(for: mode, items: payload.items, capabilities: capabilities)
         store.switchTo(current.switching(to: mode, content: content), emptyMessage: emptyMessage(content))
+        refineProtectLabel(payload)
     }
 
     /// The refused wheel's own reason, shown for 1.2 s while the current wheel stays.

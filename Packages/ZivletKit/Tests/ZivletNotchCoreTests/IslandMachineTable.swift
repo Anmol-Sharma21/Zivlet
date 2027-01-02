@@ -1,7 +1,7 @@
 import ZivletNotchCore
 
 /// The expected surface and effects of each event (sent at t1, after every pending deadline) in each state, written
-/// out from design/19 §4.2. Shown surfaces carry the 108 pt the host measured, except where a row says otherwise.
+/// out by hand. Shown surfaces carry the 108 pt the host measured, except where a row says otherwise.
 extension IslandMachineTableTests {
     typealias T = IslandMachineTableTests
 

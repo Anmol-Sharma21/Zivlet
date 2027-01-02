@@ -10,7 +10,7 @@
         private static let logger = Logger(subsystem: "app.zivlet.Zivlet", category: "hud")
 
         /// The flags from the launch arguments. A refusal is logged in public (it names the flag only), so
-        /// `demo-notch-states.sh` can fail the capture instead of saving the wrong state, and every flag is ignored.
+        /// a screenshot script can fail the capture instead of saving the wrong state, and every flag is ignored.
         static func flags(_ arguments: [String] = ProcessInfo.processInfo.arguments) -> IslandShotFlags {
             do {
                 return try IslandShotFlags.parse(arguments: arguments)

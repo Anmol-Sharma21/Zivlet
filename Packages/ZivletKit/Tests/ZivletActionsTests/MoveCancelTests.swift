@@ -47,7 +47,7 @@ nonisolated final class StepGate: @unchecked Sendable {
     }
 }
 
-@Suite("Move and Copy to stop between items when cancelled (G-M5b-9)")
+@Suite("Move and Copy to stop between items when cancelled")
 struct MoveCancelTests {
     let dir: TempDir
 

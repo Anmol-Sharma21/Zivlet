@@ -9,7 +9,7 @@ struct ImageRecipe: Sendable {
     let make: @Sendable (FixtureSet, URL) throws(FixtureError) -> Void
 }
 
-/// The image fixtures of 05 P1-60: sRGB stills in every readable raster format, deep P3, alpha,
+/// The image fixtures: sRGB stills in every readable raster format, deep P3, alpha,
 /// animation, pages, CMYK and the eight EXIF orientations. Drawn by Zivlet; no third-party pictures.
 enum ImageRecipes {
     static let srgb = CGColorSpace(name: CGColorSpace.sRGB) ?? CGColorSpaceCreateDeviceRGB()

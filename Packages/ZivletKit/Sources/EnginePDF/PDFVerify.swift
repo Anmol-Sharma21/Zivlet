@@ -2,15 +2,16 @@ import Foundation
 import ZivletCore
 import ZivletEngineKit
 
-/// P2-105's verify: never trust a write. Every PDF output passes the shim's check (qpdf's
+/// The verify: never trust a write. Every PDF output passes the shim's check (qpdf's
 /// `--check` without its password echo) with the page count of the input, then a re-open that holds it to each
 /// expectation, then a re-open by PDFKit, the reader the person will use. It runs in the worker only.
 public enum PDFVerify {
     /// `secrets` holds what the job set: a `.locked` output opens with `newUser` and `owner`, a `.preserved` one with
-    /// `input`. A password PDFKit cannot use is a note on the result, not a failure.
+    /// `input`. A password PDFKit cannot use is a note on the result, not a failure. `reopening`: whether
+    /// PDFKit opens the output too.
     public static func verify(
         _ output: URL, pageCount: Int, expect expectations: [PDFExpectation], secrets: JobSecrets? = nil,
-        limits: QPDFLimits = .standard
+        limits: QPDFLimits = .standard, reopening: Bool = true
     ) throws(PDFEngineError) -> PDFVerifyResult {
         let password = try openingPassword(expectations, secrets)
         let facts = try read(output, password: password, limits: limits)
@@ -18,6 +19,7 @@ public enum PDFVerify {
         for expectation in expectations {
             try hold(expectation, facts, output: output, owner: secrets?.owner, limits: limits)
         }
+        guard reopening else { return .passed }
         return try PDFKitReopen.check(
             output, pageCount: pageCount, expect: expectations, user: password, owner: secrets?.owner)
     }
@@ -34,7 +36,7 @@ public enum PDFVerify {
                 guard let user = secrets?.newUser else { throw .internalFailure }
                 return user
             case .preserved: return secrets?.input
-            case .unlocked, .formsKept, .permits: continue
+            case .unlocked, .formsKept, .fieldsOnPages, .outline, .permits: continue
             }
         }
         return nil
@@ -79,6 +81,11 @@ public enum PDFVerify {
             guard facts.fieldCount == fields, facts.signatureFieldCount == signatures else {
                 throw .verifyFailed(.forms)
             }
+        case .fieldsOnPages(let fields, let signatures, let inForm):
+            guard facts.fieldsOnPages == fields, facts.signaturesOnPages == signatures, facts.hasAcroForm || !inForm
+            else { throw .verifyFailed(.forms) }
+        case .outline(let bookmarks):
+            guard facts.outlineCount == bookmarks else { throw .verifyFailed(.outline) }
         case .permits(let permissions):
             guard facts.permissions == permissions else { throw .verifyFailed(.permissions) }
         }

@@ -22,7 +22,7 @@ nonisolated final class ProgressLog: @unchecked Sendable {
     }
 }
 
-@Suite("Move to… and Copy to… report their progress and a stop (G-M5b-9)")
+@Suite("Move to… and Copy to… report their progress and a stop")
 @MainActor
 struct TransferProgressTests {
     static let source = URL(fileURLWithPath: "/s/a.txt")

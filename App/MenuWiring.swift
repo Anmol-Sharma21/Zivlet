@@ -16,7 +16,7 @@ struct MenuHandlers {
     var checkForUpdates: (() -> Void)?
 }
 
-/// Feeds the status menu (D4): running batches from conversion snapshots, recent results from the undo history,
+/// Feeds the status menu: running batches from conversion snapshots, recent results from the undo history,
 /// bindings and Pause from settings. Recent results are cached and refreshed after each change, because the menu is
 /// built synchronously when it opens.
 final class MenuWiring {

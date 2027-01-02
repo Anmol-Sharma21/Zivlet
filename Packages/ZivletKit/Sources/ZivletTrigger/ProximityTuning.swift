@@ -1,4 +1,4 @@
-/// Every combination of proximity constants over a set of traces, best first (NB5, OS-M5b-1): fewest accidental opens,
+/// Every combination of proximity constants over a set of traces, best first: fewest accidental opens,
 /// then highest detection. The owner runs it on recorded drags with `zivlet-traces tune <folder>` when the replay
 /// fails, and the best row becomes `NotchProximity.Config.provisional` in one commit.
 public enum ProximityTuning {

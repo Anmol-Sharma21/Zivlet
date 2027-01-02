@@ -4,7 +4,8 @@ import ZivletCore
 
 /// What a running job leaves on disk so a later launch can clean up after a crash: the owning app's PID,
 /// the hidden staged file, and the helper child while one runs: its PID, executable path and start time
-/// (microseconds since 1970), so a recycled PID is never mistaken for it (G-11).
+/// (microseconds since 1970), so a recycled PID is never mistaken for it. `volume` is the UUID of the
+/// volume the staged file is on; nil when it has none, and in records written before there was this field.
 public struct JobRecord: Sendable, Codable, Equatable {
     public let job: JobID
     public let ownerPID: Int32
@@ -12,10 +13,11 @@ public struct JobRecord: Sendable, Codable, Equatable {
     public let childPID: Int32?
     public let childPath: String?
     public let childStart: UInt64?
+    public let volume: UUID?
 
     public init(
         job: JobID, ownerPID: Int32, stagedFile: URL, childPID: Int32? = nil, childPath: String? = nil,
-        childStart: UInt64? = nil
+        childStart: UInt64? = nil, volume: UUID? = nil
     ) {
         self.job = job
         self.ownerPID = ownerPID
@@ -23,12 +25,13 @@ public struct JobRecord: Sendable, Codable, Equatable {
         self.childPID = childPID
         self.childPath = childPath
         self.childStart = childStart
+        self.volume = volume
     }
 
     public func with(childPID: Int32, childPath: String?, childStart: UInt64?) -> JobRecord {
         JobRecord(
             job: job, ownerPID: ownerPID, stagedFile: stagedFile, childPID: childPID, childPath: childPath,
-            childStart: childStart)
+            childStart: childStart, volume: volume)
     }
 }
 
@@ -54,6 +57,11 @@ public struct JobRecordStore: Sendable {
     /// Removing a record that is already gone is fine.
     public func remove(_ job: JobID) {
         unlink(file(job).path)
+    }
+
+    /// When the record was last written; nil when it is gone.
+    func written(_ job: JobID) -> Date? {
+        (try? FileManager.default.attributesOfItem(atPath: file(job).path))?[.modificationDate] as? Date
     }
 
     /// Every readable record; unreadable files are deleted (they can never be acted on).

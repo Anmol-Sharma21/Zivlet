@@ -26,7 +26,7 @@ struct ScreenGeometryReaderTests {
         #expect(try ScreenGeometryReader.geometry(Self.external, log: { _ in }) == DisplayFixtures.noNotch1080())
     }
 
-    @Test func aScreenWithoutItsNotchIsAPillDisplay() throws {  // plan 14 D-ND4, screenshots of the pill
+    @Test func aScreenWithoutItsNotchIsAPillDisplay() throws {  // for screenshots of the pill
         let plain = try #require(ScreenGeometryReader.geometry(Self.recorded.withoutNotch, log: { _ in }))
         #expect(!NotchGeometry.hasNotch(plain) && plain.frame == Rect2D(Self.recorded.frame))
         #expect(Self.external.withoutNotch == Self.external)

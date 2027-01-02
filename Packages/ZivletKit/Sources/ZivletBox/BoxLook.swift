@@ -95,7 +95,7 @@ public enum BoxLook {
         public static let compactMaxHeight: CGFloat = 320
     }
 
-    /// the entry scale, the Reduce Motion fade and the thumbnail fade.
+    /// The entry scale, the Reduce Motion fade and the thumbnail fade.
     public enum Motion {
         public static let enterScale = 0.96
         public static let fade = 0.18

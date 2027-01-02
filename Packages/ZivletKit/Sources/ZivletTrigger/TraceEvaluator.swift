@@ -16,7 +16,7 @@ public struct ProximityScore: Sendable, Equatable {
     /// Detected over notch-bound traces; 0 when there are none, so an empty set never passes.
     public var detection: Double { notchBound == 0 ? 0 : Double(detected) / Double(notchBound) }
 
-    /// The P2-197 bar on this set alone: at least 95 % detected and no accidental opens.
+    /// The bar on this set alone: at least 95 % detected and no accidental opens.
     public var meetsTheBar: Bool { detection >= 0.95 && accidental == 0 }
 }
 

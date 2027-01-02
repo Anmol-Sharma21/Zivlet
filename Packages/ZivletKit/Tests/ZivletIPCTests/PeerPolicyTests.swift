@@ -23,6 +23,19 @@ struct PeerPolicyTests {
         #expect(WorkerPeerPolicy.requirement(own: own, peer: "x") == .signingIdentifier("x"))
     }
 
+    @Test func theWorkerAnswersTheAppAndTheToolAndNobodyElse() {
+        let both = ["app.zivlet.Zivlet", "app.zivlet.Zivlet.cli"]
+        #expect(
+            WorkerPeerPolicy.callers(own: SigningIdentity(teamID: "ABCDE12345", identifier: nil))
+                == .caller(team: "ABCDE12345", identifiers: both))
+        #expect(
+            WorkerPeerPolicy.callers(own: SigningIdentity(teamID: nil, identifier: nil))
+                == .caller(team: nil, identifiers: both))
+        #expect(
+            WorkerPeerPolicy.callers(own: SigningIdentity(teamID: "\"; true", identifier: nil))
+                == .caller(team: nil, identifiers: both))
+    }
+
     @Test func theRunningCodeHasAnIdentity() {
         let own = SigningIdentity.current()
         #expect(own.teamID.map { !$0.isEmpty } ?? true)

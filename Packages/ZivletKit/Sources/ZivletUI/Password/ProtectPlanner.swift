@@ -1,14 +1,12 @@
 import CoreGraphics
 import Foundation
 import ZivletCore
-import ZivletEngineKit
-import ZivletIPC
 import ZivletRuntime
 
 /// LOCK · UNLOCK's decision after a drop, pure: from each file's pre-flight, which sheet to show. None
 /// encrypted → Lock; every readable one encrypted → Unlock (Change is a mode inside it), or the owner-needed sheet when
-/// all of them only have restrictions; mixed → Lock, whose job leaves the locked files as they are and lists them
-///. Files the worker could not read go along, and their job reports why; with none readable, no sheet opens.
+/// all of them only have restrictions; mixed → Lock, whose job leaves the locked files as they are and lists them.
+/// Files the worker could not read go along, and their job reports why; with none readable, no sheet opens.
 public enum ProtectPlanner {
     public enum Decision: Sendable, Equatable {
         case ask(PasswordMode, ProtectSpec, [URL])
@@ -16,19 +14,15 @@ public enum ProtectPlanner {
         case report(ProtectSpec, [URL])
     }
 
-    public static func decide(_ inspected: [(URL, PDFInspection)]) -> Decision {
+    public static func decide(_ inspected: [(URL, ProtectInspection)]) -> Decision {
         let files = inspected.map(\.0)
-        let read = inspected.compactMap { _, answer -> PDFPreflight? in
-            guard case .read(let preflight) = answer else { return nil }
-            return preflight
-        }
+        let read = inspected.map(\.1).filter { if case .refused = $0 { false } else { true } }
         let unlock = ProtectSpec(mode: .unlock)
         guard !read.isEmpty else { return .report(unlock, files) }
-        let encrypted = read.filter { $0.encryption != .none }
-        guard !encrypted.isEmpty, encrypted.count == read.count else {
+        guard !read.contains(.plain) else {
             return .ask(.lock, ProtectSpec(mode: .lock(nil)), files)
         }
-        let restrictionsOnly = encrypted.allSatisfy(\.opensWithoutPassword)
+        let restrictionsOnly = read.allSatisfy { $0 == .locked(restrictionsOnly: true) }
         return .ask(restrictionsOnly ? .ownerNeeded : .unlock, unlock, files)
     }
 
@@ -43,7 +37,7 @@ public enum ProtectPlanner {
 /// sheet, then the batch. The app gives it the real service and prompter; tests give fakes.
 @MainActor
 public struct ProtectFlow {
-    public typealias Inspect = @Sendable ([URL]) async -> [PDFInspection]
+    public typealias Inspect = @Sendable ([URL]) async -> [ProtectInspection]
 
     private let inspect: Inspect
     private let prompter: any PasswordPrompting

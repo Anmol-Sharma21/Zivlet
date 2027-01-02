@@ -9,8 +9,8 @@ import ZivletTrigger
 @testable import ZivletBox
 
 /// The structure is asserted on every attempt; the 50 ms budget on the best of three, since wall-clock time around
-/// real AppKit windows depends on the machine's load (the same lesson as the notch HUD timing test, G-M5b-5). The
-/// budget on the app's real drag path is the owner's QA row, not this test.
+/// real AppKit windows depends on the machine's load (the same lesson as the notch HUD timing test). The
+/// budget on the app's real drag path is checked by hand, not by this test.
 @Suite("Tray drop target appears quickly")
 @MainActor
 struct TrayTimingTests {
@@ -29,7 +29,7 @@ struct TrayTimingTests {
     /// long the last sample took to put it there.
     static func showDropTarget() throws -> Duration {
         let displays = try FakeDisplayProvider.notchOnly()
-        let hosts = IslandHosts(provider: displays)  // as the app builds it: pre-warmed per display (D-N8, D-N9)
+        let hosts = IslandHosts(provider: displays)  // as the app builds it: pre-warmed per display
         defer { hosts.close() }
         let box = FakeTrayBox(count: 12)
         let tray = TrayClient(hosts: hosts, box: box, opensWhileDragging: { true })

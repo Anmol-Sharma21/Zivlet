@@ -47,7 +47,7 @@ nonisolated public enum BoxCommand: Sendable, Equatable {
     case type(String)
 }
 
-/// 17e §2.3's keyboard table, only while the panel is key. Keys it does not know go back to AppKit. Pure.
+/// The panel's keyboard table, only while the panel is key. Keys it does not know go back to AppKit. Pure.
 nonisolated public enum BoxKeyMap {
     public static func command(for stroke: BoxKeyStroke) -> BoxCommand? {
         if let special = stroke.special { return command(special, stroke) }

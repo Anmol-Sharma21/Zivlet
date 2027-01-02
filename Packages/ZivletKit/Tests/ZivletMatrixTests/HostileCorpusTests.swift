@@ -56,7 +56,7 @@ enum HostileCorpus {
 
 /// Every corpus file is refused with its error or converted without leaking the canary, and nothing crashes: a
 /// helper killed by a signal would surface as `.crashed`, which no case expects (opt-in with the matrix).
-@Suite("Hostile corpus (opt-in: ZIVLET_MATRIX)", .enabled(if: MatrixEnvironment.isEnabled), .timeLimit(.minutes(5)))
+@Suite("Hostile corpus (opt-in: ZIVLET_MATRIX)", .enabled(if: MatrixEnvironment.hasFixtures), .timeLimit(.minutes(5)))
 struct HostileCorpusTests {
     @Test(arguments: HostileCorpus.cases)
     func isRefusedOrConvertedSafely(hostile: HostileCase) async throws {

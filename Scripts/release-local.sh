@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # The release workflow's steps on this Mac (make release-dry-run): vendor outputs, licence gate, Release
-# archive, signing, signature gate, notarization, DMG, size gate, corresponding source, SBOM, dSYMs and appcast, all
-# written to build/release. Without --identity the app is signed ad-hoc and the owner steps are skipped with their
-# messages: notarization (O-1) and the signed appcast (O-2, also skipped without SPARKLE_ED_PRIVATE_KEY).
+# archive, signing, signature gate, notarization, DMG, ZIP, size gate, corresponding source, SBOM, dSYMs, appcast and
+# checksums, all written to build/release. Without --identity the app is signed ad-hoc, and notarization
+# and the signed appcast are skipped with a message (the appcast also without SPARKLE_ED_PRIVATE_KEY).
 # Usage: Scripts/release-local.sh <version> [--identity <Developer ID Application identity>]
 set -euo pipefail
 source "$(dirname "$0")/env.sh"
@@ -34,22 +34,27 @@ if signed; then
     ditto -c -k --keepParent "$APP" "$RELEASE/work/Zivlet.zip"
     "$S/notarize.sh" "$RELEASE/work/Zivlet.zip" "$APP"
 else
-    echo "skipped: Notarization needs the owner's Developer ID and notary key (owner step O-1)."
+    echo "skipped: Notarization needs a Developer ID and a notary key."
 fi
 step "DMG"
 if signed; then "$S/make-dmg.sh" "$APP" "$VERSION" --identity "$IDENTITY"; else "$S/make-dmg.sh" "$APP" "$VERSION"; fi
 step "Notarize the DMG"
-if signed; then "$S/notarize.sh" "$DMG"; else echo "skipped: owner step O-1 (as above)."; fi
+if signed; then "$S/notarize.sh" "$DMG"; else echo "skipped: no notary key (as above)."; fi
+step "ZIP"
+if signed; then "$S/make-zip.sh" "$APP" "$VERSION" --require-developer-id; else "$S/make-zip.sh" "$APP" "$VERSION"; fi
 step "Size gate"; "$S/size-gate.sh" "$APP" "$DMG"
 step "Corresponding source"; "$S/source-bundle.sh" "$VERSION"
 step "SBOM"; "$S/sbom.sh" "$VERSION"
 step "Appcast"
 if [[ -n "${SPARKLE_ED_PRIVATE_KEY:-}${ZIVLET_SPARKLE_ACCOUNT:-}" ]]; then
-    mkdir -p "$RELEASE/appcast"
-    cp "$DMG" "$RELEASE/appcast/"
-    "$S/make-appcast.sh" "$RELEASE/appcast"
+    if "$S/release-channel.sh" "$VERSION" >/dev/null 2>&1; then
+        "$S/add-to-feed.sh" "$DMG" "$RELEASE/appcast"
+    else
+        echo "skipped: $VERSION is neither a stable version nor a beta, so it has no place in the appcast."
+    fi
 else
-    echo "skipped: Signing the appcast needs the owner's Sparkle key (owner step O-2)."
+    echo "skipped: Signing the appcast needs the Sparkle key."
 fi
+step "Checksums"; "$S/checksums.sh" "$VERSION"
 step "Release files in $RELEASE"
-find "$RELEASE" -maxdepth 2 -type f \( -name "*$VERSION*" -o -name appcast.xml \) -exec du -h {} + | sort -k2
+find "$RELEASE" -maxdepth 2 -type f \( -name "*$VERSION*" -o -name appcast.xml -o -name SHA256SUMS \) -exec du -h {} + | sort -k2

@@ -9,7 +9,9 @@ import ZivletEngineKit
 /// Free space reported by a test.
 struct FixedFreeSpace: FreeSpaceReading {
     let bytes: Int64?
+    var clones = true
     func freeBytes(at folder: URL) -> Int64? { bytes }
+    func makesClones(at folder: URL) -> Bool { clones }
 }
 
 @Suite("Disk preflight before a job starts")

@@ -3,7 +3,7 @@ import Testing
 
 @testable import ZivletShelfCore
 
-/// The review's ownership findings: an owned copy that leaves the box's storage is the person's file from then on, a
+/// Ownership: an owned copy that leaves the box's storage is the person's file from then on, a
 /// relocated item carries the new file's identity, owned paths name one file in one box's folder, and one item id
 /// never appears twice in a box.
 @Suite("Owned copies, identities and item ids stay true")

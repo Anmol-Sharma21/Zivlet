@@ -45,7 +45,7 @@ struct ShelfShownTests {
     }
 }
 
-@Suite("A resolution made off the main thread lands on the box as it is now (G-M5b-8)")
+@Suite("A resolution made off the main thread lands on the box as it is now")
 struct ShelfRefreshedItemsTests {
     @Test func theRefreshedItemsArriveAndTheBoxKeepsItsPlaceAndState() throws {
         let asked = try ShelfFixtures.shelf(names: ["a.txt", "b.txt"])

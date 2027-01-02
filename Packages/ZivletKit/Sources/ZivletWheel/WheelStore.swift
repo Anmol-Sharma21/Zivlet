@@ -72,6 +72,12 @@ public final class WheelStore {
         feedback.modeSwitched()
     }
 
+    /// New words for a slice of the wheel that is showing: no click, no intro, and a notice stays.
+    public func relabel(_ label: ProtectLabel) {
+        guard let model else { return }
+        self.model = model.labelling(label)
+    }
+
     /// Another wheel refused the items: shake and show why for 1.2 s; the current wheel stays.
     public func reject(message: String) {
         notice = message

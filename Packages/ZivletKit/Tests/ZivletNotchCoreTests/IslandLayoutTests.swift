@@ -15,14 +15,14 @@ struct IslandLayoutTests {
         #expect(IslandLayout.tab(on: display) == Rect2D(x: 790, y: 1107, width: 220, height: 24))
     }
 
-    @Test func collapsedCoversAtMostSixPointsOfMenuBarEachSide() throws {  // design/19 §5.3 acceptance rule
+    @Test func collapsedCoversAtMostSixPointsOfMenuBarEachSide() throws {
         let display = try DisplayFixtures.mbp14MoreSpace()
         let housing = try #require(NotchGeometry.housing(of: display))
         let frame = IslandLayout.frame(.collapsed, on: display)
         #expect(frame.minX >= housing.minX - 6 && frame.maxX <= housing.maxX + 6)
     }
 
-    @Test func cornersGrowWithTheSurface() {  // 19b D-NL5
+    @Test func cornersGrowWithTheSurface() {
         #expect(IslandLayout.Metrics.collapsedRadius < IslandLayout.Metrics.toastRadius)
         #expect(IslandLayout.Metrics.toastRadius < IslandLayout.Metrics.expandedRadius)
     }

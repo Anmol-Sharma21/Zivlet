@@ -22,7 +22,7 @@ struct NotchLineTests {
         #expect(NotchHUDCopy.failure(failed) == parts.map(\.text).joined())
     }
 
-    @Test func theSavedToastSplitsTheNameFromTheSizes() throws {  // 19b D-NL7, D-NL8
+    @Test func theSavedToastSplitsTheNameFromTheSizes() throws {
         let done = try HUDFx.finished(outputs: [("photo.jpg", before: 2_100_000, after: 640_000)], target: .jpg)
         let line = NotchHUDCopy.savedLine(done)
         #expect(line.primary == [LinePart(text: "Saved photo.jpg", givesWay: true)])

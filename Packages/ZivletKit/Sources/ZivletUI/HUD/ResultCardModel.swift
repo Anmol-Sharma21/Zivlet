@@ -14,8 +14,11 @@ public struct ResultCardModel: Sendable, Equatable {
     public let phase: BatchPresentation.Phase
     public let title: String
     public let subtitle: String
-    /// "photo.png · 2.1 MB → 640 KB", or "3 files · 5 MB → 1 MB"; nil when nothing was saved.
+    /// "photo.png · 2.1 MB → 640 KB", "3 files · 5 MB → 1 MB", or "16 files · 1.2 MB" for a folder, which the title
+    /// names; nil when nothing was saved.
     public let sizeLine: String?
+    /// The line without the name: "2.1 MB → 640 KB", "16 files · 1.2 MB".
+    public let sizes: String?
     public let notes: [String]
     public let details: String?
     public let buttons: [Button]
@@ -32,13 +35,14 @@ public struct ResultCardModel: Sendable, Equatable {
         title = shown.title
         subtitle = shown.subtitle
         sizeLine = Self.sizeLine(snapshot)
+        sizes = Self.sizes(snapshot)
         notes = shown.notes
         details = shown.detail
         outputs = snapshot.outputs.map(\.url)
         buttons = Self.buttons(shown, hasDetails: shown.detail != nil)
         lingers = snapshot.failures.isEmpty ? Self.successLinger : nil
         holdsWhileHovered = true
-        titleSaysWhatHappened = snapshot.protect != nil
+        titleSaysWhatHappened = snapshot.protect != nil || snapshot.isExtraction
     }
 
     /// Success: Undo, Reveal, Open, Copy. Failure: Show Details (when there are any), Retry, Close. Part of each:
@@ -49,18 +53,27 @@ public struct ResultCardModel: Sendable, Equatable {
         case .succeeded: return [.undo, .reveal, .open, .copy]
         case .partial: return [.undo, .reveal] + failure
         case .failed: return failure
-        case .working, .cancelled: return [.close]
+        case .working, .cancelled, .unchanged: return [.close]
         }
     }
 
-    /// Before → after for the saved items only, in Finder's file-size style.
     static func sizeLine(_ snapshot: BatchSnapshot) -> String? {
-        let saved = snapshot.items.compactMap { item in item.state.published.map { (item, $0) } }
-        guard let first = saved.first else { return nil }
-        let before = saved.reduce(Int64(0)) { $0 + ($1.0.source?.byteCount ?? 0) }
-        let after = saved.reduce(Int64(0)) { $0 + $1.1.byteCount }
-        let label = saved.count == 1 ? first.1.url.lastPathComponent : "\(saved.count) files"
-        return "\(label) · \(size(before)) → \(size(after))"
+        guard let saved = SavedOutputs(snapshot.outputs), let sizes = sizes(snapshot) else { return nil }
+        return saved.contents == nil ? "\(saved.label) · \(sizes)" : sizes
+    }
+
+    /// Before → after for the saved items only, in Finder's file-size style. After alone where "before" says nothing:
+    /// a folder's files are another thing than the one file they came from, and a merge knows its first file's size only.
+    static func sizes(_ snapshot: BatchSnapshot) -> String? {
+        guard let saved = SavedOutputs(snapshot.outputs) else { return nil }
+        let after = size(saved.byteCount)
+        if let contents = saved.contents { return "\(contents) · \(after)" }
+        if saved.hasFolders || snapshot.tool?.isMerge == true { return after }
+        // A dropped folder's size is not known: no number is better than a wrong one.
+        let sources = snapshot.items.filter { $0.state.published != nil }.compactMap(\.source)
+        guard sources.allSatisfy({ $0.byteCount != nil }) else { return after }
+        let before = sources.reduce(Int64(0)) { $0 + ($1.byteCount ?? 0) }
+        return "\(size(before)) → \(after)"
     }
 
     static func size(_ bytes: Int64) -> String { ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file) }

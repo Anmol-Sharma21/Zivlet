@@ -11,9 +11,10 @@ import ZivletRuntime
 @MainActor
 struct ProtectCardTests {
     /// One Report.pdf job of `mode`, moved to `state` through the scheduler's own events.
-    static func snapshot(_ mode: ProtectSpec.Mode, _ state: JobState, notes: [PlanNote] = [], finished: Bool = true)
-        -> BatchSnapshot
-    {
+    static func snapshot(
+        _ mode: ProtectSpec.Mode, _ state: JobState, notes: [PlanNote] = [], finished: Bool = true,
+        cipher: ZipCipher = .aes256
+    ) -> BatchSnapshot {
         let batch = BatchID()
         let request: JobRequest
         do {
@@ -25,7 +26,7 @@ struct ProtectCardTests {
             preconditionFailure("fixture request: \(error)")
         }
         let plan = RequestPlan(requests: [request], rejections: [])
-        var snapshot = BatchSnapshot(batch: batch, target: .pdf, plan: plan, protect: mode)
+        var snapshot = BatchSnapshot(batch: batch, target: .pdf, plan: plan, protect: mode, cipher: cipher)
         snapshot = snapshot.applying(.changed(batch, request.id, state))
         if !notes.isEmpty { snapshot = snapshot.applying(.noted(batch, request.id, notes)) }
         return finished ? snapshot.applying(.finished(batch)) : snapshot
@@ -43,6 +44,16 @@ struct ProtectCardTests {
         #expect(card.title == "Locked with AES-256" && card.subtitle == "Report Locked.pdf")
         #expect(card.buttons == [.undo, .reveal, .open, .copy])
         #expect(card.outputs.map(\.lastPathComponent) == ["Report Locked.pdf"])
+    }
+
+    /// Never "AES-256" when it is not.
+    @Test func aWeaklyLockedZipsCardSaysSo() {
+        let card = ResultCardModel(Self.snapshot(.lock(nil), Self.saved("a Locked.zip"), cipher: .zipCryptoWeak))
+        #expect(card.title == "Locked with ZipCrypto (weak)")
+        let changed = Self.snapshot(.changePassword, Self.saved("a Locked.zip"), cipher: .zipCryptoWeak)
+        #expect(ResultCardModel(changed).title == "Password changed, with ZipCrypto (weak)")
+        #expect(
+            ResultCardModel(Self.snapshot(.unlock, Self.saved("a.zip"), cipher: .zipCryptoWeak)).title == "Unlocked")
     }
 
     @Test func theUnlockAndChangeCardsSayTheirLine() {
@@ -68,8 +79,7 @@ struct ProtectCardTests {
         #expect(line == "Unlocked · Report Unlocked.pdf")
     }
 
-    /// The island's opened card says what happened, as its line and the card near the drop do, not "Saved" (seen on
-    /// screen in plan 20g F3).
+    /// The island's opened card says what happened, as its line and the card near the drop do, not "Saved".
     @Test func theIslandsCardSaysTheLineNotSaved() {
         let lock = Self.snapshot(.lock(nil), Self.saved("Report Locked.pdf"))
         let locked = NotchResultCard.lines(ResultCardModel(lock))

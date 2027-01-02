@@ -124,7 +124,7 @@ struct WheelStoreTests {
         #expect(ticks.count == 2)
     }
 
-    /// a mode switch never carries the old wheel's highlight into the new one.
+    /// A mode switch never carries the old wheel's highlight into the new one.
     @Test func switchingModeClearsTheHighlight() throws {
         let s = store()
         s.present(Fixtures.model(), emptyMessage: nil, appearance: Fixtures.appearance)

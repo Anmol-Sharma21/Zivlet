@@ -9,7 +9,7 @@ public protocol SecretPasteboardTarget {
 
 extension NSPasteboard: SecretPasteboardTarget {}
 
-/// Copy beside Suggest (FR-96's [challenge] in 17b): the password goes on the general pasteboard for this Mac
+/// Copy beside Suggest: the password goes on the general pasteboard for this Mac
 /// only (not Universal Clipboard), marked concealed and transient (the nspasteboard.org markers) so clipboard managers
 /// that honour them neither show nor keep it.
 public struct SecretPasteboard {

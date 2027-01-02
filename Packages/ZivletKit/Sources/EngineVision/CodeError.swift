@@ -8,6 +8,8 @@ public enum CodeError: Error, Sendable, Equatable, Codable {
     case unreadable
     /// The PDF needs a password.
     case pdfLocked
+    /// The PDF is locked for the holders of a certificate, or by something Zivlet does not know; no password opens it.
+    case unsupportedEncryption
     /// More pages than the limit, which it carries.
     case tooManyPages(Int)
     /// An image header above the decode limit (`ImageTextSource.maximumHeaderPixels`).
@@ -28,6 +30,7 @@ extension CodeError {
         case .detectionFailed: "detectionFailed"
         case .unreadable: "unreadable"
         case .pdfLocked: "pdfLocked"
+        case .unsupportedEncryption: "unsupportedEncryption"
         case .tooManyPages(let count): "tooManyPages(\(count))"
         case .tooLarge: "tooLarge"
         case .unavailable: "unavailable"
@@ -40,7 +43,7 @@ extension CodeError {
     public var isPerFile: Bool {
         switch self {
         case .cancelled, .unavailable, .engineCrashedOnInput, .tooManyFiles: false
-        case .detectionFailed, .unreadable, .pdfLocked, .tooManyPages, .tooLarge: true
+        case .detectionFailed, .unreadable, .pdfLocked, .unsupportedEncryption, .tooManyPages, .tooLarge: true
         }
     }
 
@@ -49,6 +52,7 @@ extension CodeError {
         switch error {
         case .cancelled: self = .cancelled
         case .pdfLocked: self = .pdfLocked
+        case .unsupportedEncryption: self = .unsupportedEncryption
         case .tooManyPages(let count): self = .tooManyPages(count)
         case .tooLarge: self = .tooLarge
         case .unavailable: self = .unavailable

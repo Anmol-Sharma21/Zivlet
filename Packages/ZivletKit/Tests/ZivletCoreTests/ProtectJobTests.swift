@@ -14,6 +14,7 @@ struct ProtectJobTests {
     static let everyMode: [ProtectSpec] = [
         ProtectSpec(mode: .lock(nil)), ProtectSpec(mode: .lock(restrictions)), ProtectSpec(mode: .unlock),
         ProtectSpec(mode: .changePassword, keepRestrictions: true),
+        ProtectSpec(mode: .lock(nil), cipher: .zipCryptoWeak),
     ]
 
     static func request(_ format: FormatID = .pdf, _ spec: ProtectSpec = ProtectSpec(mode: .lock(nil))) throws
@@ -33,7 +34,7 @@ struct ProtectJobTests {
     }
 
     @Test func aProtectJobOnAPNGIsRefused() {
-        #expect(throws: JobError.pairNotSupported(.png, .pdf)) { try Self.request(.png) }
+        #expect(throws: JobError.pairNotSupported(.png, .png)) { try Self.request(.png) }
     }
 
     @Test func restrictionsDefaultToNoneAndKeepNothingByDefault() {
@@ -52,6 +53,17 @@ struct ProtectJobTests {
         }
     }
 
+    @Test(
+        arguments: [
+            ([("report.csv", false)], "report Locked.zip"), ([("Photos", true)], "Photos Locked.zip"),
+            ([("Trip 2.5", true)], "Trip 2.5 Locked.zip"), ([("site.tar.gz", false)], "site Locked.zip"),
+            ([("a", false), ("b", true), ("c", false)], "3 Files Locked.zip"),
+        ] as [([(String, Bool)], String)])
+    func anArchiveOfAnyFilesIsNamedAfterThem(members: [(String, Bool)], expected: String) {
+        let name = OutputNamer().lockedArchive(members: members.map { (name: $0.0, isFolder: $0.1) })
+        #expect(name.rendered() == expected)
+    }
+
     @Test(arguments: [
         ("Report.pdf", ProtectSpec.Mode.lock(nil), "Report Locked.pdf"),
         ("Report.pdf", .lock(restrictions), "Report Locked.pdf"),
@@ -63,11 +75,35 @@ struct ProtectJobTests {
         ("Locked.pdf", .unlock, "Locked Unlocked.pdf"),
     ])
     func namesSayWhatHappenedAndReplaceTheOtherSuffix(source: String, mode: ProtectSpec.Mode, expected: String) {
-        #expect(OutputNamer().protect(source: source, mode: mode).rendered() == expected)
+        #expect(OutputNamer().protect(source: source, mode: mode, format: .pdf).rendered() == expected)
+    }
+
+    @Test(arguments: [
+        ("Report.docx", FormatID.docx, ProtectSpec.Mode.lock(nil), "Report Locked.docx"),
+        ("Budget Locked.XLSX", .xlsx, .unlock, "Budget Unlocked.xlsx"),
+        ("Photos.zip", .zip, .changePassword, "Photos Locked.zip"),
+        ("Plan.DOCM", .docx, .lock(nil), "Plan Locked.docm"),
+        ("Sheet Locked.xlsb", .xlsx, .unlock, "Sheet Unlocked.xlsb"),
+        ("Talk.pptm", .pptx, .changePassword, "Talk Locked.pptm"),
+    ])
+    func otherFamiliesKeepTheirExtensionInLowerCase(
+        source: String, format: FormatID, mode: ProtectSpec.Mode, expected: String
+    ) {
+        #expect(OutputNamer().protect(source: source, mode: mode, format: format).rendered() == expected)
+    }
+
+    @Test func aRefusedProtectJobNamesItsOwnFormat() {
+        #expect(throws: JobError.pairNotSupported(.tar, .tar)) { try Self.request(.tar) }
+    }
+
+    @Test(arguments: [FormatID.docx, .xlsx, .pptx])
+    func aProtectJobOnAnOfficeFileStaysItsFormat(format: FormatID) throws {
+        let request = try Self.request(format, ProtectSpec(mode: .unlock))
+        #expect(request.target == format && request.pair == ConversionPair(source: format, target: format))
     }
 
     @Test func aTakenNameGetsTheCounter() throws {
-        let name = OutputNamer().protect(source: "Report.pdf", mode: .unlock)
+        let name = OutputNamer().protect(source: "Report.pdf", mode: .unlock, format: .pdf)
         let existing: Set<String> = ["Report Unlocked.pdf", "Report Unlocked 2.pdf"]
         #expect(try OutputNamer.nextFree(name, existing: existing, caseInsensitive: true) == "Report Unlocked 3.pdf")
     }
@@ -80,5 +116,7 @@ struct ProtectJobTests {
             input: try InputItem(url: URL(fileURLWithPath: "/a/photo.heic"), format: .heic, byteCount: 3),
             operation: .convert(.jpg), destination: URL(fileURLWithPath: "/a"))
         #expect(namer.output(for: convert).rendered() == "photo.jpg")
+        #expect(namer.outputFolder(for: convert)?.rendered() == "photo JPG Pages")
+        #expect(namer.outputFolder(for: unlock) == nil)
     }
 }

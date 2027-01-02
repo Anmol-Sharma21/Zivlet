@@ -2,6 +2,8 @@
 // over an existing file) and removed again when the write fails.
 #include "zivlet_pdf_private.hh"
 
+#include <qpdf/Pipeline.hh>
+#include <qpdf/QPDFSystemError.hh>
 #include <qpdf/QPDFWriter.hh>
 
 #include <cerrno>
@@ -11,7 +13,7 @@
 #include <unistd.h>
 
 using zivlet_pdf::guarded;
-using zivlet_pdf::open_document;
+using zivlet_pdf::OutputTooLarge;
 using zivlet_pdf::Secret;
 
 namespace {
@@ -68,11 +70,70 @@ zv_pdf_status create_output(char const *path, FILE **file) {
     return ZV_PDF_OK;
 }
 
+/// A file that takes no more bytes than it may. It is closed when the writer is done with it.
+class BoundedFile : public Pipeline {
+  public:
+    explicit BoundedFile(FILE *file) : Pipeline("output", nullptr), file_(file), limit_(zivlet_pdf::max_output_bytes()) {}
+    ~BoundedFile() override {
+        if (file_ != nullptr) {
+            fclose(file_);
+        }
+    }
+    BoundedFile(BoundedFile const &) = delete;
+    BoundedFile &operator=(BoundedFile const &) = delete;
+
+    void write(unsigned char const *data, size_t length) override {
+        written_ += length;
+        if (limit_ != 0 && written_ > limit_) {
+            throw OutputTooLarge{};
+        }
+        if (length != 0 && fwrite(data, 1, length, file_) != length) {
+            throw QPDFSystemError("write", errno);
+        }
+    }
+    void finish() override {}
+
+    /// The last bytes reach the disk here, or the file is not whole.
+    void close() {
+        FILE *const file = file_;
+        file_ = nullptr;
+        if (fclose(file) != 0) {
+            throw QPDFSystemError("close", errno);
+        }
+    }
+
+  private:
+    FILE *file_;
+    uint64_t const limit_;
+    uint64_t written_ = 0;
+};
+
 bool known_mode(zv_pdf_mode mode) {
     return mode == ZV_PDF_MODE_PRESERVE || mode == ZV_PDF_MODE_DECRYPT || mode == ZV_PDF_MODE_ENCRYPT_R6;
 }
 
 } // namespace
+
+zv_pdf_status zivlet_pdf::write_new(QPDF &pdf, char const *path,
+                                    std::function<void(QPDFWriter &)> const &configure) {
+    FILE *file = nullptr;
+    if (zv_pdf_status const created = create_output(path, &file); created != ZV_PDF_OK) {
+        return created;
+    }
+    try {
+        BoundedFile output(file);
+        QPDFWriter writer(pdf);
+        writer.setOutputPipeline(&output);
+        configure(writer);
+        writer.write();
+        output.close();
+        throw_if_limits_hit();
+    } catch (...) {
+        unlink(path);
+        throw;
+    }
+    return ZV_PDF_OK;
+}
 
 extern "C" zv_pdf_status zv_pdf_write(const char *in_path, const uint8_t *password, size_t password_length,
                                       const zv_pdf_limits *limits, zv_pdf_mode mode, const zv_pdf_r6_params *params,
@@ -91,24 +152,8 @@ extern "C" zv_pdf_status zv_pdf_write(const char *in_path, const uint8_t *passwo
             return ZV_PDF_UNUSABLE_PASSWORD;
         }
         QPDF pdf;
-        if (limits != nullptr) {
-            // qpdf stops with a damage error at the warning after this many, in the open or during the write.
-            pdf.setMaxWarnings(limits->max_warnings);
-        }
-        open_document(pdf, in_path, secret, limits);
-        FILE *file = nullptr;
-        if (zv_pdf_status const created = create_output(out_path, &file); created != ZV_PDF_OK) {
-            return created;
-        }
-        try {
-            QPDFWriter writer(pdf, out_path, file, true);
-            configure(writer, mode, params, secrets.get());
-            writer.write();
-            zivlet_pdf::throw_if_limits_hit();
-        } catch (...) {
-            unlink(out_path);
-            throw;
-        }
-        return ZV_PDF_OK;
+        zivlet_pdf::open_to_write(pdf, in_path, secret, limits);
+        return zivlet_pdf::write_new(
+            pdf, out_path, [&](QPDFWriter &writer) { configure(writer, mode, params, secrets.get()); });
     });
 }

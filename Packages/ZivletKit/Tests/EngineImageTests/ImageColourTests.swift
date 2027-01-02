@@ -7,7 +7,7 @@ import ZivletEngineKit
 
 @testable import EngineImage
 
-@Suite("Colour: source profile kept by default, Web (sRGB) converts (G-6)")
+@Suite("Colour: source profile kept by default, Web (sRGB) converts")
 struct ImageColourTests {
     let web = ImageRun(engine: ImageEngine(options: ImageOptions(colour: .webSRGB)))
 

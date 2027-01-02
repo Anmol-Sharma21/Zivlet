@@ -6,7 +6,7 @@ import ZivletTrigger
 
 @testable import ZivletUI
 
-@Suite("Binding editing keeps three distinct modifiers (D3)")
+@Suite("Binding editing keeps three distinct modifiers")
 struct BindingEditingTests {
     @Test func choosingAUsedModifierSwapsTheTwo() {
         let edited = BindingEditing.set(.command, for: .convert, in: .standard)  // ⇧/⌘/⌃ → ⌘/⇧/⌃
@@ -29,7 +29,7 @@ struct BindingEditingTests {
     }
 }
 
-@Suite("Settings model writes through the store's transform (D3)")
+@Suite("Settings model writes through the store's transform")
 @MainActor
 struct SettingsModelTests {
     @Test func setWritesACopyAndKeepsTheResult() {

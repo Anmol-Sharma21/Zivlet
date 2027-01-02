@@ -81,7 +81,7 @@ nonisolated struct ShakeEffect: GeometryEffect {
     }
 }
 
-/// Scrim under idle glass petal labels for contrast over any backdrop (01-prd FR-26, ≥ 4.5:1): darker under the
+/// Scrim under idle glass petal labels for contrast over any backdrop (≥ 4.5:1): darker under the
 /// white labels of dark mode, lighter under the black labels of light mode. A glass `.tint` this faint barely moves
 /// the petal over white windows (measured 2.7:1), so the scrim is drawn as content on the glass.
 enum GlassInk {

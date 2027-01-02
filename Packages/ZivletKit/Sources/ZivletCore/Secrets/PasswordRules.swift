@@ -30,7 +30,7 @@ public enum PasswordRules {
         text.utf8.count <= pdfByteLimit
     }
 
-    /// Only ASCII: Preview can open the PDF (OWN-PDF-1's note is shown otherwise).
+    /// Only ASCII: Preview can open the PDF (a note is shown otherwise).
     public static func isASCII(_ text: String) -> Bool {
         text.utf8.allSatisfy { $0 < 0x80 }
     }

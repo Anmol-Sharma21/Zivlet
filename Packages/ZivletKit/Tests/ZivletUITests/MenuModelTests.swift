@@ -19,7 +19,7 @@ enum MenuFx {
     }
 }
 
-@Suite("Menu model (D4)")
+@Suite("Menu model")
 struct MenuModelTests {
     @Test func idleMenuHasTheFixedItemsInOrder() {
         let titles = MenuModel.make(state: .idle(bindings: .standard)).map(\.title)
@@ -115,7 +115,7 @@ struct MenuModelTests {
     }
 }
 
-@Suite("Menu inputs from batches and undo entries (D4)")
+@Suite("Menu inputs from batches and undo entries")
 struct MenuInputTests {
     @Test func activeBatchesKeepUnfinishedOnesInOrder() {
         let a = BatchSnapshot(batch: BatchID(), target: .png, plan: RequestPlan(requests: [], rejections: []))

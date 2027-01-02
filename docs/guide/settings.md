@@ -12,4 +12,5 @@ Open Settings from Zivlet's menu-bar icon.
 | Text recognition | Match my languages, Hindi and English, or English |
 | Drop Box | Open at the notch while dragging, shake to open, when to clear items, and storage |
 | Actions | The app that **Terminal** opens folders in |
-| Advanced (its own tab) | **Copy Diagnostics**, helpers and acknowledgements |
+| Updates (its own tab) | Nothing yet: Zivlet doesn't update itself, and the tab links to the releases page, where new versions appear |
+| Advanced (its own tab) | The `zivlet` command for Terminal, **Copy Diagnostics**, helpers and acknowledgements |

@@ -17,7 +17,12 @@ Drag files, tap **⌘**, and drop on **LOCK · UNLOCK**.
 ## Good to know
 
 - People who open a locked Office file need an app that supports Office's AES-256 protection, such as Microsoft Office.
-- The names of files inside a locked ZIP can still be seen. Only their contents are locked.
+- A locked ZIP hides what is in the files, and nothing else. Without the password people can still see their names, where
+  links lead, sizes, dates and permissions. For files of 20 bytes or more they also see a checksum of the original
+  contents, which is enough to check whether a file is one they already have.
+- A locked ZIP holds the files' contents. Tags, Finder comments, custom icons and other extended attributes and resource
+  forks aren't put in. Files called `._name`, and a `__MACOSX` folder you lock by itself, are left out and counted in the
+  result; `.DS_Store` files are left out without a note.
 - PDFs locked with a certificate, and Office files under rights management (IRM), can't be unlocked.
 
 **Limits:** Office files up to 128 MB.

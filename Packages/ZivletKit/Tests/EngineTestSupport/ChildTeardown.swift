@@ -4,8 +4,8 @@ import Synchronization
 import ZivletCore
 import ZivletEngineKit
 
-/// Records what the runner did to a child's group, with the time of each step, and still sends every signal
-///: SIGINT and SIGKILL in the order sent, and how each leader ended (capability probes included, so
+/// Records what the runner did to a child's group, with the time of each step, and still sends every signal:
+/// SIGINT and SIGKILL in the order sent, and how each leader ended (capability probes included, so
 /// filter by group).
 public final class RecordingSignals: ChildSignalling {
     public struct Step: Sendable, Equatable {

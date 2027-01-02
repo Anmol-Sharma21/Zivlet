@@ -8,7 +8,7 @@ import ZivletEngineKit
 
 @testable import EnginePDF
 
-/// An R6 file the shim writes, in our own words: `user` opens it; `owner` (nil: the same) lifts its restrictions.
+/// An R6 file the shim writes: `user` opens it; `owner` (nil: the same) lifts its restrictions.
 func r6File(
     in dir: URL, name: String = "r6.pdf", user: String, owner: String? = nil,
     permissions: R6Permissions = .all

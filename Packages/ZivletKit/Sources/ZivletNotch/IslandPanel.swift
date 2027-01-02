@@ -23,7 +23,7 @@ public final class IslandPanel: NSPanel {
         becomesKeyOnlyIfNeeded = true
         isReleasedWhenClosed = false
         animationBehavior = .none
-        // Glass follows the window's appearance; the island is dark in Light mode too (P8).
+        // Glass follows the window's appearance; the island is dark in Light mode too.
         appearance = NSAppearance(named: .darkAqua)
     }
 

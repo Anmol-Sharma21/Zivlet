@@ -28,16 +28,15 @@ struct ConversionServiceTests {
         return ConversionService(scheduler: scheduler, factory: JobRequestFactory(fallbackFolder: box.dir))
     }
 
-    @Test func retryResubmitsOnlyTheFailedItemsToTheSameTarget() async throws {
+    @Test func retryHasOnlyTheFailedFilesAndTheSameTarget() async throws {
         let box = try Sandbox()
         let urls = [try box.media("a.heic"), try box.media("c.mp3")]
         let service = Self.service(box: box)
         let batch = await service.convert(urls, to: .jpg)
         _ = await service.snapshots(until: batch)
-        let retried = try #require(await service.retry(batch))
-        let last = try #require(await service.snapshots(until: retried).last)
-        #expect(retried != batch && last.target == .jpg && last.items.map(\.name) == ["c.mp3"])
-        #expect(await service.retry(BatchID()) == nil)
+        #expect(
+            await service.takeRetry(of: batch) == .conversion(ConversionRetry(files: [urls[1]], target: .jpg)))
+        #expect(await service.takeRetry(of: BatchID()) == nil)
     }
 
     @Test func aBatchWithNothingFailedCannotBeRetried() async throws {
@@ -45,7 +44,7 @@ struct ConversionServiceTests {
         let service = Self.service(box: box)
         let batch = await service.convert([try box.media("a.heic")], to: .jpg)
         _ = await service.snapshots(until: batch)
-        #expect(await service.retry(batch) == nil)
+        #expect(await service.takeRetry(of: batch) == nil)
     }
 
     @Test func aDropEndsInAFinishedSnapshotWithOutputsAndRefusals() async throws {
@@ -104,8 +103,8 @@ struct ConversionServiceTests {
     }
 }
 
-/// End to end with the real engines on a real folder (the M3 exit pairs). Media cases need a local ffmpeg.
-@Suite("Real engines through the runtime (M3 exit pairs)")
+/// End to end with the real engines on a real folder. Media cases need a local ffmpeg.
+@Suite("Real engines through the runtime")
 struct RealConversionTests {
     static let hasFFmpeg = (try? EngineLocator().locateMediaTools()) != nil
 
@@ -191,7 +190,7 @@ enum RealMedia {
     }
 }
 
-/// The wheel's pairs come from the engines (G-M7-2).
+/// The wheel's pairs come from the engines.
 @Suite("Available pairs")
 struct AvailablePairsTests {
     @Test func noPairFromAPDFIsAvailableAndImagePairsAre() async {

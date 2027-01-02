@@ -5,7 +5,7 @@ import Testing
 
 @Suite("Box keys (only while the panel is key)")
 struct BoxKeyMapTests {
-    /// One row per line of 17e §2.3's keyboard table.
+    /// One row per line of the panel's keyboard table.
     @Test(arguments: [
         (BoxKeyStroke(chars: "a", command: true), BoxCommand.selectAll),
         (BoxKeyStroke(special: .space), .quickLook),

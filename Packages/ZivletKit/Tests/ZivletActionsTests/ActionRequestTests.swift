@@ -5,7 +5,7 @@ import ZivletCore
 
 @testable import ZivletActions
 
-@Suite("Action requests: local items only, de-duplicated (C1)")
+@Suite("Action requests: local items only, de-duplicated")
 struct ActionRequestTests {
     let dir: TempDir
 

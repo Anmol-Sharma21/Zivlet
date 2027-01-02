@@ -1,4 +1,4 @@
-# FFmpeg encoder allow-list by configure name (D-M4-2); build-media.sh passes it to --enable-encoder.
+# FFmpeg encoder allow-list by configure name; build-media.sh passes it to --enable-encoder.
 # Runtime names can differ (configure movtext = runtime mov_text, libvpx_vp9 = libvpx-vp9); verify-media.sh checks
 # the runtime names. The native opus and vorbis encoders stay off: the planners always pick libopus and libvorbis.
 libx264

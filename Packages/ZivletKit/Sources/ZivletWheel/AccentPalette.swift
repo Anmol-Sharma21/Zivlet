@@ -78,7 +78,7 @@ public struct RGB: Sendable, Equatable {
 ///
 /// The highlighted petal paints light → base → dark, and its label can sit over most of that (side slots, two-line
 /// action labels). The label is white or black, whichever has the higher worst case over every painted stop. When
-/// even that is below 4.5:1 (01-prd FR-26), light and dark are pulled toward base in steps of 0.1 until it is not
+/// even that is below 4.5:1, light and dark are pulled toward base in steps of 0.1 until it is not
 /// (`strength`). A flat base always reaches 4.58:1 with one of the two, so the loop ends.
 public struct AccentPalette: Sendable, Equatable {
     public static let minimumContrast = 4.5
@@ -87,7 +87,7 @@ public struct AccentPalette: Sendable, Equatable {
     public let base: RGB
     public let light: RGB
     public let dark: RGB
-    /// How much of `light` and `dark` the highlight paints: 1 = the 03a stops, 0 = flat base.
+    /// How much of `light` and `dark` the highlight paints: 1 = the palette's own stops, 0 = flat base.
     public let strength: Double
     /// White or black for the highlighted petal's label.
     public let labelOnAccent: RGB

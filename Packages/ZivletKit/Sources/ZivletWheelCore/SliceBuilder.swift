@@ -8,15 +8,21 @@ public struct SliceBuilder: Sendable {
     let tools: ToolCatalog
     let registry: FormatRegistry
     let maxSlots: Int
+    let archiveTools: Set<ToolID>
+
+    /// The tools that run on archives in this build; the wheel and Finder's menu offer no other.
+    public static let builtArchiveTools: Set<ToolID> = [.archiveUnpack, .protect]
 
     public init(
         conversions: ConversionCatalog = .standard, tools: ToolCatalog = .standard,
-        registry: FormatRegistry = .standard, maxSlots: Int = WheelLimits.maxSlots
+        registry: FormatRegistry = .standard, maxSlots: Int = WheelLimits.maxSlots,
+        archiveTools: Set<ToolID> = Self.builtArchiveTools
     ) {
         self.conversions = conversions
         self.tools = tools
         self.registry = registry
         self.maxSlots = maxSlots
+        self.archiveTools = archiveTools
     }
 
     /// Empty selection → `.noItems`; otherwise the rules of the selected mode.
@@ -51,7 +57,8 @@ public struct SliceBuilder: Sendable {
         let formats = items.compactMap(\.format)
         let filesOnly = items.allSatisfy { $0.kind != .folder }
         guard filesOnly, formats.count == items.count else { return .empty(.noTools(nil)) }
-        let ids = tools.tools(for: formats)
+        let hasArchive = formats.contains { registry.format($0).family == .archive }
+        let ids = tools.tools(for: formats).filter { !hasArchive || archiveTools.contains($0) }
         guard !ids.isEmpty else {
             let distinct = formats.uniqued()
             return .empty(.noTools(distinct.count == 1 ? distinct.first : nil))

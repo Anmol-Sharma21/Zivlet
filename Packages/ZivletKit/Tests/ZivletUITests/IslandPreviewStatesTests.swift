@@ -7,9 +7,8 @@ import ZivletRuntime
 @testable import ZivletUI
 
 #if DEBUG
-    /// The states the owner reviews before merge that the first preview set left out, and the
-    /// fast progress input of the idle-CPU rows.
-    @Suite("Island preview: every state of 19b §5 (DEBUG)")
+    /// The preview's further states, and the fast progress input for measuring idle CPU.
+    @Suite("Island preview: every state (DEBUG)")
     struct IslandPreviewStatesTests {
         private static func board(_ preview: IslandPreview) throws -> NotchHUDBoard {
             let start = try preview.snapshots().reduce(NotchHUDBoard()) { $0.updating($1, display: 1, now: .zero) }

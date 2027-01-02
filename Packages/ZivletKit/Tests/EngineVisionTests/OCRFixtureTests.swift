@@ -4,9 +4,9 @@ import OCRTestSupport
 import TestSupport
 import Testing
 
-/// Exit row Z6 (`make ocr-check`): the 12 fixtures through real Vision with the production configuration. Opt-in,
+/// `make ocr-check`: the 12 fixtures through real Vision with the production configuration. Opt-in,
 /// because the first call compiles a model for minutes. Runs serialised so each time is its own.
-@Suite("OCR fixtures through Vision (Z6)", .serialized, .enabled(if: OCRFixtures.realVisionEnabled))
+@Suite("OCR fixtures through Vision", .serialized, .enabled(if: OCRFixtures.realVisionEnabled))
 struct OCRFixtureTests {
     static let production: [LanguageTag] = [.hindi, .english]
 
@@ -78,9 +78,9 @@ struct OCRFixtureTests {
         try await Self.check(url, truth: try PDFFixtures.text(of: .hindi), name: "webkit")
     }
 
-    /// OS-M6-3: the owner's private PDFs in `ZIVLET_OCR_PDFS`, printed with their CER against `<name>.txt` when it
-    /// exists; no threshold, the owner judges.
-    @Test func theOwnersPDFsArePrinted() async throws {
+    /// Your own PDFs in `ZIVLET_OCR_PDFS`, printed with their CER against `<name>.txt` when it
+    /// exists; no threshold, a person judges.
+    @Test func yourOwnPDFsArePrinted() async throws {
         guard let folder = ProcessInfo.processInfo.environment["ZIVLET_OCR_PDFS"], !folder.isEmpty else { return }
         let files = try FileManager.default.contentsOfDirectory(atPath: folder).filter { $0.hasSuffix(".pdf") }.sorted()
         for file in files {

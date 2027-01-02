@@ -3,8 +3,8 @@
 public enum HUDPlacement: String, Sendable, Codable, CaseIterable {
     case automatic, notch, nearDrop
 
-    /// The placement this Mac uses. `hasBuiltInNotch` is the latch of design/19 §3.2, not "a notch display is
-    /// connected now", so closing the lid does not change it.
+    /// The placement this Mac uses. `hasBuiltInNotch` stays true once a built-in notch was seen, so closing
+    /// the lid does not change it.
     public func resolved(hasBuiltInNotch: Bool) -> HUDPlacement {
         switch self {
         case .automatic: hasBuiltInNotch ? .notch : .nearDrop
@@ -13,7 +13,7 @@ public enum HUDPlacement: String, Sendable, Codable, CaseIterable {
     }
 }
 
-/// HUD group: stored as `settings.hud.v1`; an M4 store has none and loads as `.automatic`.
+/// HUD group: stored as `settings.hud.v1`; an older store has none and loads as `.automatic`.
 public struct HUDGroup: Sendable, Equatable, Codable {
     public var placement = HUDPlacement.automatic
 

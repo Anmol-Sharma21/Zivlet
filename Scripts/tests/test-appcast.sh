@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
-# make-appcast.sh stops with the owner steps when the Sparkle key (O-2) or the download location (O-3) is missing;
+# make-appcast.sh stops with a message when the Sparkle key or the download location is missing;
 # with a throwaway key (never in a keychain) and two small DMGs it writes a valid appcast whose items and delta are
-# EdDSA-signed and whose newest item embeds its release notes; an app without SUPublicEDKey is refused.
+# EdDSA-signed and whose newest item embeds its release notes; an app without SUPublicEDKey is refused. Betas are in the
+# beta channel and nowhere else, whatever order the versions come in, so only a person who opted in is offered one; a
+# stable x.y.0 is phased, patches and betas are not.
 source "$(dirname "$0")/../../Vendor/tests/lib.sh"
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 export DEVELOPER_DIR=${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}
@@ -34,16 +36,16 @@ fake_dmg() { # <dir> <short version> <build> [public key]
     ZIVLET_RELEASE_DIR=$1 "$ROOT/Scripts/make-dmg.sh" "$app" "$2" >/dev/null
 }
 mkdir -p "$T/notes"
-printf '# Zivlet 0.1.1\n\n- A test note in our own words.\n' >"$T/notes/0.1.1.md"
+printf '# Zivlet 0.1.1\n\n- A test note.\n' >"$T/notes/0.1.1.md"
 fake_dmg "$T/rel" 0.1.0 1 "$PUBLIC"
 fake_dmg "$T/rel" 0.1.1 2 "$PUBLIC"
 
 set +e; out=$(clean_env ZIVLET_DOWNLOAD_URL_PREFIX=$PREFIX "$APPCAST" "$T/rel" 2>&1); code=$?; set -e
 assert_eq "$code" "3" "exit code without a key"
-assert_contains "$out" "Signing the appcast needs the owner's Sparkle key (owner step O-2)."
+assert_contains "$out" "Signing the appcast needs the Sparkle key."
 set +e; out=$(clean_env SPARKLE_ED_PRIVATE_KEY="$(cat "$T/key")" "$APPCAST" "$T/rel" 2>&1); code=$?; set -e
 assert_eq "$code" "3" "exit code without a download location"
-assert_contains "$out" "owner step O-3"
+assert_contains "$out" "The appcast needs the download location"
 assert_fails clean_env SPARKLE_ED_PRIVATE_KEY="$(cat "$T/key")" ZIVLET_DOWNLOAD_URL_PREFIX=http://x.example/ \
     "$APPCAST" "$T/rel"
 
@@ -56,7 +58,7 @@ assert_eq "$(xmllint --xpath 'count(/rss/channel/item/enclosure[@*[local-name()=
     "signed enclosures"
 assert_eq "$(xmllint --xpath 'count(//*[local-name()="deltas"]/enclosure[@*[local-name()="edSignature"]])' "$XML")" \
     "1" "signed deltas"
-assert_contains "$(cat "$XML")" "A test note in our own words."
+assert_contains "$(cat "$XML")" "A test note."
 assert_contains "$(cat "$XML")" "${PREFIX}Zivlet-0.1.1.dmg"
 if grep -q "<sparkle:channel>" "$XML"; then fail "stable is Sparkle's default channel; no channel element expected"; fi
 signature=$(xmllint --xpath 'string(/rss/channel/item[1]/enclosure/@*[local-name()="edSignature"])' "$XML")
@@ -70,6 +72,62 @@ out=$(clean_env SPARKLE_ED_PRIVATE_KEY="$(cat "$T/key")" ZIVLET_DOWNLOAD_URL_PRE
 assert_contains "$out" "SUPublicEDKey"
 assert_fails clean_env SPARKLE_ED_PRIVATE_KEY="$(cat "$T/key")" ZIVLET_DOWNLOAD_URL_PREFIX=$PREFIX \
     "$APPCAST" "$T/nokey"
+
+appcast() {  # <dir or options...>: the script with the throwaway key; its output in $out, its status in $code
+    code=0
+    out=$(clean_env SPARKLE_ED_PRIVATE_KEY="$(cat "$T/key")" ZIVLET_DOWNLOAD_URL_PREFIX=$PREFIX \
+        ZIVLET_RELEASE_NOTES_DIR="$T/notes" "$APPCAST" "$@" 2>&1) || code=$?
+}
+item() {  # <dir> <version> <element>: what the version's item says, empty without the element
+    xmllint --xpath "string(//item[*[local-name()='shortVersionString']='$2']/*[local-name()='$3'])" "$1/appcast.xml"
+}
+expect_item() {  # <dir> <version> <channel> <phasing>
+    assert_eq "$(xmllint --xpath "count(//item[*[local-name()='shortVersionString']='$2'])" "$1/appcast.xml")" 1 "$2 items"
+    assert_eq "$(item "$1" "$2" channel)" "$3" "channel of $2"
+    assert_eq "$(item "$1" "$2" phasedRolloutInterval)" "$4" "phasing of $2"
+}
+
+# A minor release after 0.1.0 and 0.1.1 is phased, and only its own item; the patch after it is not.
+fake_dmg "$T/rel" 0.2.0 3 "$PUBLIC"
+appcast "$T/rel"; assert_eq "$code" 0 "0.2.0: $out"
+expect_item "$T/rel" 0.2.0 "" 86400
+expect_item "$T/rel" 0.1.0 "" ""
+expect_item "$T/rel" 0.1.1 "" ""
+fake_dmg "$T/rel" 0.2.1 4 "$PUBLIC"
+appcast "$T/rel"; assert_eq "$code" 0 "0.2.1: $out"
+expect_item "$T/rel" 0.2.1 "" ""
+expect_item "$T/rel" 0.2.0 "" 86400
+
+# A beta is in its channel without phasing, and the stable items stay outside it.
+fake_dmg "$T/rel" 0.3.0-beta.1 5 "$PUBLIC"
+cp "$T/rel/appcast.xml" "$T/before.xml"
+appcast "$T/rel"; assert_eq "$code" 1 "a beta without --channel beta"
+assert_contains "$out" "0.3.0-beta.1"
+cmp -s "$T/before.xml" "$T/rel/appcast.xml" || fail "a refused run must leave the feed as it was"
+appcast --channel beta "$T/rel"; assert_eq "$code" 0 "0.3.0-beta.1: $out"
+assert_contains "$(cat "$T/rel/appcast.xml")" "<sparkle:channel>beta</sparkle:channel>"
+expect_item "$T/rel" 0.3.0-beta.1 beta ""
+expect_item "$T/rel" 0.2.1 "" ""
+
+# The stable version after it, phased although a beta is the newest file but one; the beta keeps its channel.
+fake_dmg "$T/rel" 0.3.0 6 "$PUBLIC"
+cp "$T/rel/appcast.xml" "$T/before.xml"
+appcast --channel beta "$T/rel"; assert_eq "$code" 1 "a stable version with --channel beta"
+cmp -s "$T/before.xml" "$T/rel/appcast.xml" || fail "a refused run must leave the feed as it was"
+appcast "$T/rel"; assert_eq "$code" 0 "0.3.0: $out"
+expect_item "$T/rel" 0.3.0 "" 86400
+expect_item "$T/rel" 0.3.0-beta.1 beta ""
+
+# A feed that was lost is not made again with its betas as stable versions, and a first refused run leaves none.
+fake_dmg "$T/lost" 0.2.1 4 "$PUBLIC"; fake_dmg "$T/lost" 0.3.0-beta.1 5 "$PUBLIC"
+appcast "$T/lost"; assert_eq "$code" 1 "a beta whose item is gone"
+assert_no_file "$T/lost/appcast.xml"
+
+for bad in "--channel nightly" "--channel" "--chanel beta"; do
+    # shellcheck disable=SC2086
+    appcast $bad "$T/rel"; assert_eq "$code" 2 "$bad"
+done
+
 mkdir -p "$T/empty"
 assert_fails clean_env SPARKLE_ED_PRIVATE_KEY="$(cat "$T/key")" ZIVLET_DOWNLOAD_URL_PREFIX=$PREFIX "$APPCAST" "$T/empty"
 echo "PASS test-appcast"

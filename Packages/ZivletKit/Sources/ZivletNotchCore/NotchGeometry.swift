@@ -1,6 +1,6 @@
 import ZivletCore
 
-/// The camera housing from public screen values (spike S1). No size is hard-coded: the housing is
+/// The camera housing from public screen values. No size is hard-coded: the housing is
 /// the gap between the two auxiliary top areas, as tall as the safe-area inset, flush with the display's top edge.
 public enum NotchGeometry {
     /// Nil unless the display reports a safe area, both auxiliary areas, and a right area that starts after the left

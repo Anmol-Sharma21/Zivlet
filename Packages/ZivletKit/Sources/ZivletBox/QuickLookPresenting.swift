@@ -6,8 +6,8 @@ public protocol QuickLookPresenting {
     func preview(_ urls: [URL])
 }
 
-/// `QLPreviewPanel` with the box as its data source. Opening it from the non-activating panel is a QA row (B9):
-/// the prototypes did not try it.
+/// `QLPreviewPanel` with the box as its data source. No automated test opens it from
+/// the non-activating panel.
 public final class SystemQuickLook: NSObject, QuickLookPresenting, QLPreviewPanelDataSource {
     private var urls: [URL] = []
 

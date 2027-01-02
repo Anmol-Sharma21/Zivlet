@@ -1,6 +1,6 @@
 import Foundation
 
-/// Why a tool's Apply button is off, in Zivlet's own words (P2-30 "disabled-state reasons"). It is never empty: the
+/// Why a tool's Apply button is off. It is never empty: the
 /// initializer fails on text that is only white space, so an Apply cannot be off without a reason.
 public struct DisabledReason: Sendable, Equatable {
     public let text: String

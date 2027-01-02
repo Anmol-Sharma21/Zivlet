@@ -13,7 +13,7 @@ public struct DragOperations: OptionSet, Sendable, Hashable {
     public static let delete = DragOperations(rawValue: 32)
 }
 
-/// 03a §2.5 / 15 C-8: on a slice with a target, return the first of copy, generic, link, move that the source offers,
+/// On a slice with a target, return the first of copy, generic, link, move that the source offers,
 /// so a modifier still held at release never blocks the drop. Zivlet always applies copy semantics; the returned
 /// operation is only what the drag source shows. Hub, outside and empty wheels refuse.
 public enum DropNegotiation {

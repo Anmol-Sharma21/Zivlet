@@ -1,6 +1,6 @@
 import ZivletCore
 
-/// 03a §1.3. Associated values are immutable; every step builds new values.
+/// The trigger's states. Associated values are immutable; every step builds new values.
 public enum TriggerState: Sendable, Equatable {
     case idle
     case pressed(snapshot: Int, held: ModifierMask)

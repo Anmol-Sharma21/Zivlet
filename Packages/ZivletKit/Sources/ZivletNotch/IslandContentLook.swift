@@ -15,9 +15,9 @@ public enum IslandContentLook {
         public static let m: CGFloat = 12
         /// Card side inset: the island's own token, so the inner radius follows it.
         public static let l = CGFloat(IslandLook.cardInset)
-        /// The toast's row (as M5a).
+        /// The toast's row.
         public static let rowHeight: CGFloat = 36
-        /// The band under the housing that holds the tab (as M5a).
+        /// The band under the housing that holds the tab.
         public static let tabBand: CGFloat = 24
 
         public static let all: [CGFloat] = [xs, s, m, l, rowHeight, tabBand]

@@ -6,7 +6,7 @@ import ZivletCore
 
 /// A locked PDF in Copy Text or Read QR: one Open sheet per locked file; a password that does
 /// not open it shakes the sheet (the second sheet), the right one gives the file's result; Cancel skips the file. An
-/// error that is not "still locked" ends the asking and is reported, never shown as a wrong password (review of M7).
+/// error that is not "still locked" ends the asking and is reported, never shown as a wrong password.
 @Suite("Locked inputs ask once per file")
 @MainActor
 struct LockedInputPromptingTests {
@@ -101,6 +101,12 @@ struct LockedInputPromptingTests {
             _, _ -> LockedAttempt<String, Failure> in .opened("never")
         }
         #expect(results == [.unavailable, .skipped])
+
+        let busy = ProtectBatchTests.FakePrompter([.unavailable, secrets("c")])
+        let three: [LockedOutcome<String, Failure>] = await LockedInputPrompting.unlockEach(
+            [file, file, file], prompter: busy, near: nil
+        ) { _, _ in .opened("never") }
+        #expect(three == [.unavailable, .skipped, .skipped] && busy.asked.count == 1)
         #expect(prompter.asked.count == 1)
     }
 

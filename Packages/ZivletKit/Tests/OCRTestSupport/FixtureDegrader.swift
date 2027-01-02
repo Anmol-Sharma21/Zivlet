@@ -3,8 +3,8 @@ import Foundation
 
 /// The fixed degradation of fixture 07: rotate about the centre on white, a 5-tap separable
 /// Gaussian blur, seeded uniform noise added equally to R, G and B, then a JPEG. The parameters were set before the
-/// recognizer existed; the first implementation of these steps scored CER 0.167 and was replaced by this one (plan 18
-/// §3.2), with the parameters unchanged. Every step is a pixel operation with a fixed seed, so two renders are
+/// recognizer existed; the first implementation of these steps scored CER 0.167 and was replaced by this one,
+/// with the parameters unchanged. Every step is a pixel operation with a fixed seed, so two renders are
 /// byte-identical. One mild fixture says little about phone photos or scans: the unscored stress set is printed
 /// beside the 12 results.
 public struct Degradation: Sendable, Equatable {

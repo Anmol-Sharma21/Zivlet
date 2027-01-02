@@ -6,35 +6,40 @@ import ZivletCore
 import ZivletIPC
 import os
 
-/// The worker's XPC glue (R4): accepts sessions, decodes each `Envelope<WorkerRequest>`, answers through
+/// The worker's XPC glue: accepts sessions, decodes each `Envelope<WorkerRequest>`, answers through
 /// `WorkerService` on a concurrent queue (`handoffReply`, so a long step never blocks the session's queue and a
 /// cancel can arrive meanwhile) and sends `WorkerEvent`s over the same session while the step runs. The reply goes on
 /// the request's reply port, so the app may see an event after it (events are best-effort). A message of another
-/// protocol version is answered `.failed(.engineDamaged(.worker))`.
+/// protocol version is answered `.failed(.engineDamaged(.worker))`, and so is every one when the worker is not
+/// confined:
+/// it then reads no file at all. The access a request brings is open while its step runs.
 public enum WorkerXPCHost {
     static let logger = Logger(subsystem: "app.zivlet.Zivlet", category: "scheduler")
     static let replies = DispatchQueue(label: "app.zivlet.Zivlet.Worker.replies", attributes: .concurrent)
 
     /// The named service in the worker bundle, with the app's peer requirement.
-    public static func listen(service: WorkerService, requirement: PeerRequirementSpec) throws -> XPCListener {
+    public static func listen(service: WorkerService, isConfined: Bool, requirement: PeerRequirementSpec) throws
+        -> XPCListener
+    {
         try XPCListener(service: WorkerPeerPolicy.workerServiceName, requirement: requirement.xpcRequirement) {
-            request in accept(request, service: service)
+            request in accept(request, service: service, isConfined: isConfined)
         }
     }
 
     /// An anonymous listener in this process, for tests: connect with `XPCSession(endpoint:)`.
-    public static func anonymous(service: WorkerService) -> XPCListener {
-        XPCListener { request in accept(request, service: service) }
+    public static func anonymous(service: WorkerService, isConfined: Bool = true) -> XPCListener {
+        XPCListener { request in accept(request, service: service, isConfined: isConfined) }
     }
 
-    static func accept(_ request: XPCListener.IncomingSessionRequest, service: WorkerService)
+    static func accept(_ request: XPCListener.IncomingSessionRequest, service: WorkerService, isConfined: Bool)
         -> XPCListener.IncomingSessionRequest.Decision
     {
         let session = SessionBox()
         let id = WorkerSessionID()
         let (decision, accepted) = request.accept(
             incomingMessageHandler: { (message: XPCReceivedMessage) -> (any Encodable)? in
-                answer(message, service: service, session: session, id: id)
+                guard isConfined else { return Envelope(WorkerReply.failed(.engineDamaged(.worker))) }
+                return answer(message, service: service, session: session, id: id)
             },
             cancellationHandler: { _ in
                 logger.notice("The app ended its worker session")
@@ -47,9 +52,9 @@ public enum WorkerXPCHost {
     private static func answer(
         _ message: XPCReceivedMessage, service: WorkerService, session: SessionBox, id: WorkerSessionID
     ) -> (any Encodable)? {
-        let request: WorkerRequest
+        let call: WorkerCall
         do {
-            request = try message.decode(as: Envelope<WorkerRequest>.self).body
+            call = try message.decode(as: Envelope<WorkerCall>.self).body
         } catch let error as WorkerProtocolError {
             return Envelope(WorkerReply.failed(error.jobError))
         } catch {
@@ -58,7 +63,7 @@ public enum WorkerXPCHost {
         }
         let pending = PendingReply(message)
         return message.handoffReply(to: replies) {
-            let reply = blockingHandle(request, service: service, session: id) { event in
+            let reply = blockingHandle(call, service: service, session: id) { event in
                 session.send(Envelope(event))
             }
             pending.message.reply(Envelope(reply))
@@ -67,13 +72,16 @@ public enum WorkerXPCHost {
 
     /// Runs the async handler and waits for it on this (GCD) thread, never on the cooperative pool.
     private static func blockingHandle(
-        _ request: WorkerRequest, service: WorkerService, session: WorkerSessionID,
+        _ call: WorkerCall, service: WorkerService, session: WorkerSessionID,
         events: @escaping WorkerService.EventSink
     ) -> WorkerReply {
+        let scope: AccessScope
+        do { scope = try AccessScope.open(call.access) } catch { return .failed(error) }
+        defer { scope.close() }
         let done = DispatchSemaphore(value: 0)
         let result = Mutex(WorkerReply.failed(.internalInvariant("The worker gave no reply.")))
         Task {
-            let reply = await service.handle(request, session: session, events: events)
+            let reply = await service.handle(call.request, session: session, events: events)
             result.withLock { $0 = reply }
             done.signal()
         }

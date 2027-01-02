@@ -26,9 +26,21 @@ targets:
         product: ZivletKit
       - package: Sparkle
         product: Sparkle
-      # copied into Contents/XPCServices; Scripts/sign-app.sh re-signs it in the embed phase.
+      # Copied into Contents/XPCServices; Scripts/sign-app.sh re-signs it in the embed phase.
       - target: ZivletWorker
         embed: true
+      - target: ZivletGrants
+        embed: true
+      # Copied into Contents/PlugIns; Scripts/sign-app.sh re-signs it with its own entitlements.
+      - target: ZivletFinder
+        embed: true
+      # The command-line tool, copied beside the app's own executable: only there do its worker and helpers resolve.
+      # Scripts/sign-app.sh signs it with its own identifier, which the worker answers besides the app's.
+      - target: ZivletCommand
+        embed: true
+        codeSign: false
+        copy:
+          destination: executables
     info:
       path: App/Info.plist
       properties:
@@ -55,18 +67,19 @@ targets:
         SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
         # The embed phase reads Vendor/out/media-stage, which the script sandbox would hide.
         ENABLE_USER_SCRIPT_SANDBOXING: NO
-    # copy and sign the vendored helpers before Xcode signs the app. Runs on every build (about
+    # Copy and sign the vendored helpers before Xcode signs the app. Runs on every build (about
     # a second) so a rebuilt stage is never missed; without a stage, Debug warns and Release fails.
     postBuildScripts:
       - name: Embed media helpers
         script: '"$SRCROOT/Scripts/embed-helpers.sh"'
         basedOnDependencyAnalysis: false
-        # It trims and signs the embedded Sparkle, so it must run after Xcode copies it (G-M7-11): naming the copy as
+        # It trims and signs the embedded Sparkle, so it must run after Xcode copies it: naming the copy as
         # an input orders the two.
         inputFiles:
           - $(BUILT_PRODUCTS_DIR)/$(FRAMEWORKS_FOLDER_PATH)/Sparkle.framework
-  # the out-of-process engine worker. Hardened runtime from Base.xcconfig, no entitlements: the
-  # library-validation exception the app needs for Sparkle is turned off here (the worker loads only system libraries).
+          - $(BUILT_PRODUCTS_DIR)/$(EXECUTABLE_FOLDER_PATH)/zivlet-cli
+  # The out-of-process engine worker, in the App Sandbox and with no other entitlement:
+  # the library-validation exception the app needs for Sparkle is turned off here (it loads only system libraries).
   ZivletWorker:
     type: xpc-service
     platform: macOS
@@ -79,11 +92,68 @@ targets:
         PRODUCT_NAME: ZivletWorker
         PRODUCT_BUNDLE_IDENTIFIER: app.zivlet.Zivlet.Worker
         INFOPLIST_FILE: Worker/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Config/ZivletWorker.entitlements
         SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated
         RUNTIME_EXCEPTION_DISABLE_LIBRARY_VALIDATION: NO
         CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
         SKIP_INSTALL: YES
-  # Owner-run: needs an Accessibility/automation grant; not part of make test.
+  # Makes the read-only grants with which the sandboxed worker opens a job's inputs.
+  ZivletGrants:
+    type: xpc-service
+    platform: macOS
+    sources: [Grants]
+    dependencies:
+      - package: ZivletKit
+        product: ZivletGrantsKit
+    settings:
+      base:
+        PRODUCT_NAME: ZivletGrants
+        PRODUCT_BUNDLE_IDENTIFIER: app.zivlet.Zivlet.Grants
+        INFOPLIST_FILE: Grants/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Config/ZivletGrants.entitlements
+        SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated
+        RUNTIME_EXCEPTION_DISABLE_LIBRARY_VALIDATION: NO
+        CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
+        SKIP_INSTALL: YES
+  # Finder's right-click menu. Sandboxed, as every Finder Sync extension must be; links no engine and no vendored code.
+  ZivletFinder:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: Extensions/FinderMenu
+        excludes: [Info.plist]
+    dependencies:
+      - package: ZivletKit
+        product: ZivletFinderKit
+      - sdk: FinderSync.framework
+    settings:
+      base:
+        PRODUCT_NAME: ZivletFinder
+        PRODUCT_BUNDLE_IDENTIFIER: app.zivlet.Zivlet.Finder
+        INFOPLIST_FILE: Extensions/FinderMenu/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Config/ZivletFinder.entitlements
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        RUNTIME_EXCEPTION_DISABLE_LIBRARY_VALIDATION: NO
+        CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
+        SKIP_INSTALL: YES
+  # `zivlet` in a terminal. The file is zivlet-cli, as zivlet would be the app's own executable on a disk that ignores
+  # case; the link in ~/.local/bin that Settings makes is called zivlet.
+  ZivletCommand:
+    type: tool
+    platform: macOS
+    sources: [CLI]
+    dependencies:
+      - package: ZivletKit
+        product: ZivletCLIKit
+    settings:
+      base:
+        PRODUCT_NAME: zivlet-cli
+        PRODUCT_BUNDLE_IDENTIFIER: app.zivlet.Zivlet.cli
+        SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated
+        RUNTIME_EXCEPTION_DISABLE_LIBRARY_VALIDATION: NO
+        CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
+        SKIP_INSTALL: YES
+  # Run by hand: needs an Accessibility/automation grant; not part of make test.
   ZivletUITestsApp:
     type: bundle.ui-testing
     platform: macOS

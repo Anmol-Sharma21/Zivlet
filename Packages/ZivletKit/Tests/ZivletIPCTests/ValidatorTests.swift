@@ -85,6 +85,72 @@ struct ValidatorTests {
         }
     }
 
+    /// A job that writes several files names the folder `staged`, which may not exist yet.
+    @Test func aStagedFolderPassesAbsentOrAsAFolderButNotAsAFileOrASymlink() throws {
+        let rig = try ValidatorRig()
+        let folder = rig.staged.deletingLastPathComponent().appending(path: "staged")
+        let verify = WorkerRequest.verify(
+            StagedOutput(format: .jpg, url: folder, byteCount: 0, itemCount: 2), try rig.plan(staged: folder))
+        #expect(rig.refusal(verify) == nil)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: false)
+        #expect(rig.refusal(verify) == nil)
+
+        try FileManager.default.removeItem(at: folder)
+        try FileManager.default.createSymbolicLink(at: folder, withDestinationURL: rig.dir.url)
+        #expect(rig.refusal(verify) == .invalidDestination)
+        try FileManager.default.removeItem(at: folder)
+        try Data().write(to: folder)
+        #expect(rig.refusal(verify) == .invalidDestination)
+    }
+
+    /// The shape a staged output claims must fit its place, before an engine opens anything by it.
+    @Test func aTreeIsAFolderOfThisPlanWithACountAndOneSafeItem() throws {
+        let rig = try ValidatorRig()
+        let staging = rig.staged.deletingLastPathComponent()
+        let folder = staging.appending(path: "staged")
+        let plan = try rig.plan()
+        func refusal(
+            _ url: URL, count: Int? = 2, isTree: Bool = true, item: String? = nil, bytes: Int64 = 0
+        ) -> JobError? {
+            rig.refusal(
+                .verify(
+                    StagedOutput(
+                        format: .zip, url: url, byteCount: bytes, itemCount: count, isTree: isTree,
+                        publishedItem: item), plan))
+        }
+        for item in [nil, "Photos", "log.txt", "R\u{E9}sum\u{E9}", "a b"] {
+            #expect(refusal(folder, item: item) == nil)
+        }
+        #expect(refusal(folder, isTree: false) == nil, "a flat folder")
+        for item in ["", ".", "..", "../x", "a/b", "/etc", "a/\u{301}b", "a\0b", "a\nb"] {
+            #expect(refusal(folder, item: item) == Self.badShape, "\(item.debugDescription)")
+        }
+        #expect(refusal(folder, isTree: false, item: "Photos") == Self.badShape, "only a tree has such an item")
+        #expect(refusal(folder, count: nil) == Self.badShape && refusal(folder, count: 0) == Self.badShape)
+        #expect(refusal(folder, count: nil, isTree: false) == Self.badShape)
+        #expect(refusal(rig.staged) == Self.badShape && refusal(rig.staged, isTree: false) == Self.badShape)
+        #expect(refusal(rig.staged, count: nil) == Self.badShape)
+        #expect(refusal(folder, bytes: -1) == Self.badShape)
+    }
+
+    @Test func anOutputOfAnotherJobIsNotVerifiedWithThisPlan() throws {
+        let rig = try ValidatorRig()
+        let other = try rig.dir.folder(".zivlet-\(JobID())/staged")
+        let output = StagedOutput(format: .zip, url: other, byteCount: 0, itemCount: 1, isTree: true)
+        #expect(rig.refusal(.verify(output, try rig.plan())) == .invalidDestination)
+    }
+
+    private static let badShape = JobError.internalInvariant("The staged output does not have the shape it claims.")
+
+    @Test func aStagedFileIsNotAFolderNorTheFolderLoose() throws {
+        let rig = try ValidatorRig()
+        try FileManager.default.removeItem(at: rig.staged)
+        try FileManager.default.createDirectory(at: rig.staged, withIntermediateDirectories: false)
+        #expect(rig.refusal(try rig.prepare()) == .invalidDestination)
+        let loose = try rig.dir.folder("staged")
+        #expect(rig.refusal(try rig.prepare(staged: loose)) == .invalidDestination)
+    }
+
     @Test func relativeDottedOrControlPathsAreRefused() throws {
         let rig = try ValidatorRig()
         let dotted = URL(fileURLWithPath: rig.staged.deletingLastPathComponent().path + "/../x/staged.jpg")
@@ -131,6 +197,44 @@ struct ValidatorTests {
                 try validator.validate(.execute(rig.job, try plan(source), outputByteLimit: nil))
             }
         }
+    }
+
+    @Test func everySourceOfAMergeMustBeARegularFile() throws {
+        let rig = try ValidatorRig()
+        let validator = WorkerRequestValidator(hostedEngines: [.pdf])
+        let request = { (last: URL) in
+            let stage = PDFMergeStage(
+                sources: [rig.input, last], pageCount: 2, anyEncrypted: false)
+            let plan = try ExecutionPlan(
+                engine: .pdf, stages: [.pdfMerge(stage)], stageWeights: [1], lanes: [.cpu], outputFormat: .pdf,
+                stagedFile: rig.staged)
+            return WorkerRequest.execute(rig.job, plan, outputByteLimit: nil)
+        }
+        #expect(throws: Never.self) { try validator.validate(try request(rig.input)) }
+        for name in ["hosts.png", "folder.png", "missing.pdf"] {
+            #expect(throws: JobError.unsupportedInput(.notAFile)) {
+                try validator.validate(try request(rig.dir.url.appending(path: name)))
+            }
+        }
+    }
+
+    @Test func anArchivePlanNeedsARegularFileAsItsSource() throws {
+        let rig = try ValidatorRig()
+        let validator = WorkerRequestValidator(hostedEngines: [.archive])
+        let plan = { (source: URL) in
+            try ExecutionPlan(
+                engine: .archive,
+                stages: [.archive(ArchiveStage(source: source, sourceFormat: .zip, work: .convert))],
+                stageWeights: [1], lanes: [.cpu], outputFormat: .tar, stagedFile: rig.staged)
+        }
+        try validator.validate(.execute(rig.job, try plan(rig.input), outputByteLimit: nil))
+        for source in ["hosts.png", "folder.png", "missing.zip"].map({ rig.dir.url.appending(path: $0) }) {
+            #expect(throws: JobError.unsupportedInput(.notAFile)) {
+                try validator.validate(.execute(rig.job, try plan(source), outputByteLimit: nil))
+            }
+        }
+        #expect(
+            rig.refusal(.execute(rig.job, try plan(rig.input), outputByteLimit: nil)) == .engineMissing(.archive))
     }
 
     @Test func aTextJobNeedsSafeRegularFilesAndLanguages() throws {
@@ -271,5 +375,17 @@ struct ValidatorPDFSizeTests {
         try handle.close()
 
         try rig.validator.validate(try rig.prepare())
+    }
+
+    /// Recognition languages are data from outside the worker too.
+    @Test(arguments: [(["hi-Deva", "en-Latn"], true), ([], true), (["../x"], false), (["en-Latn", ""], false)])
+    func recognitionLanguagesMustBeTags(languages: [String], isValid: Bool) throws {
+        let rig = try ValidatorRig()
+        let item = try InputItem(url: rig.dir.file("a.pdf"), format: .pdf, byteCount: 4)
+        let request = try JobRequest(
+            id: rig.job, input: item, operation: .convert(.txt), destination: rig.dir.url,
+            recognitionLanguages: languages)
+        let refused = rig.refusal(.prepare(request, JobWorkspace(job: rig.job, stagedFile: rig.staged)))
+        #expect((refused == nil) == isValid)
     }
 }

@@ -5,7 +5,7 @@ import ZivletCore
 /// A password in memory: its own buffer, wiped, never shown, never encodable.
 @Suite("A job's password stays in its own buffer and never shows")
 struct JobSecretTests {
-    /// Random per run, so a match in any text cannot be a coincidence (index §6).
+    /// Random per run, so a match in any text cannot be a coincidence.
     private let password = "zv-test-" + UUID().uuidString
 
     private struct Holder {
@@ -96,7 +96,7 @@ struct JobSecretTests {
         #expect(first != second)
     }
 
-    /// The 127-byte rule belongs to the sheet and the PDF validator (B2, E3), not to the type.
+    /// The 127-byte rule belongs to the sheet and the PDF validator, not to the type.
     @Test func aSecretLongerThanAPDFAllowsIsStillHeld() {
         let text = String(repeating: "x", count: 128)
         #expect(JobSecret(utf8: text).withBytes { $0.count } == 128)

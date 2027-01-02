@@ -5,7 +5,7 @@ import ZivletRuntime
 
 @testable import ZivletUI
 
-@Suite("Island glyphs: the target's family in white symbols (F5, F6)")
+@Suite("Island glyphs: the target's family in white symbols")
 struct NotchIconTests {
     @Test func aWorkingJobShowsItsTargetsFamily() throws {
         let board = NotchHUDBoard().updating(

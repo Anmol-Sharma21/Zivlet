@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
-# Clean-VM smoke test of a release DMG (owner step O-4): clones the Tart image ZIVLET_TART_IMAGE (macOS 26.0,
+# Clean-VM smoke test of a release DMG: clones the Tart image ZIVLET_TART_IMAGE (macOS 26.0,
 # with ssh key login for ZIVLET_TART_USER, default admin), shares the DMG's folder read-only, and in the guest
 # mounts the DMG, asks Gatekeeper about the app (it must say "Notarized Developer ID" unless --adhoc), copies the app
 # out, encodes one second of video with the bundled ffmpeg, checks it with the bundled ffprobe, and launches the app.
 # The clone is always deleted. Release builds ignore the DEBUG demo arguments, so conversions through the app itself
-# stay a Debug-build check (Scripts/demo-convert.sh). Without Tart or an image: exit 3.
+# stay a Debug-build check. Without Tart or an image: exit 3.
 # Usage: Scripts/vm-smoke.sh <Zivlet-<version>.dmg> [--adhoc]
 set -euo pipefail
-OWNER_STEP="The VM smoke test needs the owner's Tart host and a macOS 26.0 image in ZIVLET_TART_IMAGE (owner step O-4)."
+MISSING_IMAGE="The VM smoke test needs Tart and a macOS 26.0 image in ZIVLET_TART_IMAGE."
 DMG=${1:?usage: vm-smoke.sh <dmg> [--adhoc]}
 EXPECT=notarized
 [[ "${2:-}" == "--adhoc" ]] && EXPECT=adhoc
 [[ -f "$DMG" && "$DMG" == *.dmg ]] || { echo "error: $DMG is not a DMG" >&2; exit 1; }
-if [[ -z "${ZIVLET_TART_IMAGE:-}" ]] || ! command -v tart >/dev/null 2>&1; then echo "$OWNER_STEP" >&2; exit 3; fi
+if [[ -z "${ZIVLET_TART_IMAGE:-}" ]] || ! command -v tart >/dev/null 2>&1; then echo "$MISSING_IMAGE" >&2; exit 3; fi
 GUEST_USER=${ZIVLET_TART_USER:-admin}
 BOOT_SECONDS=${ZIVLET_TART_BOOT_SECONDS:-180}
 SSH_TRIES=30

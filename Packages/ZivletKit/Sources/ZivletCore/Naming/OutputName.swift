@@ -2,7 +2,8 @@ import Foundation
 
 /// A proposed output name before collision handling. `ext == nil` means a folder.
 /// Invariant: the rendered name is one safe path component. The stem is sanitised (`FileNameRules.safeStem`) and NFC;
-/// the extension matches `[a-z0-9]+(\.[a-z0-9]+)*` and is at most 16 bytes.
+/// the extension matches `[a-z0-9]+(\.[a-z0-9]+)*` and is at most 16 bytes; only a name taken from an existing file
+/// (`init(existingFile:)`) keeps capitals in it.
 public struct OutputName: Sendable, Hashable, Codable {
     public static let maxBytes = 255
 
@@ -13,6 +14,17 @@ public struct OutputName: Sendable, Hashable, Codable {
     public init(stem: String, ext: String?) throws(NamingError) {
         if let ext, !FileNameRules.isValidExtension(ext) { throw .invalidExtension(ext) }
         self.init(stem: stem, validExtension: ext)
+    }
+
+    /// The name a file already has, split so that a counter goes before its extension. What follows the last dot but is no
+    /// extension stays in the stem.
+    public init(existingFile name: String) {
+        let ext = (name as NSString).pathExtension
+        guard FileNameRules.isValidExtensionInAnyCase(ext) else {
+            self.init(stem: name, validExtension: nil)
+            return
+        }
+        self.init(stem: (name as NSString).deletingPathExtension, validExtension: ext)
     }
 
     /// For extensions already known to be valid (a `Format`'s, or a literal).
@@ -36,16 +48,15 @@ public struct OutputName: Sendable, Hashable, Codable {
 extension OutputName {
     private enum CodingKeys: String, CodingKey { case stem, ext }
 
-    /// Decoding goes through `init(stem:ext:)`, so decoded names get the same sanitising and checks.
+    /// Decoded names get the same sanitising and checks; capitals in an extension are those of an existing file.
     public init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         let stem = try container.decode(String.self, forKey: .stem)
         let ext = try container.decodeIfPresent(String.self, forKey: .ext)
-        do {
-            try self.init(stem: stem, ext: ext)
-        } catch {
+        guard ext.map(FileNameRules.isValidExtensionInAnyCase) ?? true else {
             throw DecodingError.dataCorruptedError(
                 forKey: .ext, in: container, debugDescription: "Invalid output extension")
         }
+        self.init(stem: stem, validExtension: ext)
     }
 }

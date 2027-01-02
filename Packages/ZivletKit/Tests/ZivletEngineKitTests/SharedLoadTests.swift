@@ -1,3 +1,4 @@
+import EngineTestSupport
 import Foundation
 import Synchronization
 import Testing
@@ -24,19 +25,29 @@ struct SharedLoadTests {
         #expect(loads.withLock { $0 } == 1)
     }
 
+    /// The load ends only when the test says so, or after a time no busy machine needs: a waiter that waited for it
+    /// would see that it has ended.
     @Test func aCancelledWaiterStopsWaitingAndTheLoadStillCompletesForOthers() async throws {
+        let (begun, end) = (Signal(), Signal())
         let shared = SharedLoad<Int>()
         let load: @Sendable () async throws(JobError) -> Int = {
-            try? await Task.sleep(for: .seconds(1))
+            begun.fire()
+            await end.wait()
             return 7
         }
         let other = Task { try await shared.value(load) }
+        await begun.wait()
         let waiter = Task { try await shared.value(load) }
+        let latest = Task {
+            try await Task.sleep(for: .seconds(20))
+            end.fire()
+        }
+        defer { latest.cancel() }
         try await Task.sleep(for: .milliseconds(50))
-        let start = ContinuousClock.now
         waiter.cancel()
         await #expect(throws: JobError.cancelled) { try await waiter.value }
-        #expect(ContinuousClock.now - start < .milliseconds(300))
+        #expect(!end.hasFired)
+        end.fire()
         #expect(try await other.value == 7)
     }
 

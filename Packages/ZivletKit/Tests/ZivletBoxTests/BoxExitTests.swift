@@ -30,7 +30,7 @@ final class RecordingFader: PanelFading {
     }
 }
 
-@Suite("The Drop Box leaves with opacity (G-M5b-10)")
+@Suite("The Drop Box leaves with opacity")
 @MainActor
 struct BoxExitTests {
     static func shownBox(_ rig: BoxRig) async throws -> BoxController {

@@ -11,7 +11,7 @@ import ZivletRuntime
 
 @testable import ZivletWorkerCore
 
-/// P2-102 through real LOCK · UNLOCK jobs in the loopback worker (deferred to stream E, G-M7-17): after
+/// No password leaks from real LOCK · UNLOCK jobs in the loopback worker: after
 /// a lock, an unlock, a change, a wrong attempt and a cancelled job, the password is in no log line, no file name or
 /// file content in the folder (staging and job records included), no undo log, and the secrets read zero.
 @Suite("No password left behind by real protect jobs")

@@ -5,7 +5,7 @@ import ZivletTriggerHost
 import ZivletUI
 import ZivletWheel
 
-/// Applies `Settings` to the running parts (D2): trigger bindings and rules, Pause, Sound and Haptics, the wheel
+/// Applies `Settings` to the running parts: trigger bindings and rules, Pause, Sound and Haptics, the wheel
 /// theme, reveal in Finder, the fallback folder and the terminal. Applied once at launch and again on every change.
 final class SettingsWiring {
     let store: SettingsStore
@@ -60,7 +60,7 @@ final class SettingsWiring {
         }
     }
 
-    /// New bindings apply from the next edge (T19); Pause removes every monitor, Resume reinstalls them.
+    /// New bindings apply from the next edge; Pause removes every monitor, Resume reinstalls them.
     private func applyTrigger(_ group: TriggerGroup, wasPaused: Bool?) {
         guard let trigger else { return }
         trigger.update(config: group.config)

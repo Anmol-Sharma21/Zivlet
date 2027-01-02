@@ -10,6 +10,7 @@ struct GeneralPane: View {
     var body: some View {
         Form {
             if let login = model.loginItem { LoginItemSection(model: login) }
+            if let finder = model.finderExtension { FinderExtensionSection(model: finder) }
             Section {
                 ForEach(WheelMode.allCases, id: \.self) { BindingPicker(mode: $0, model: model) }
             } header: {

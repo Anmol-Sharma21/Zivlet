@@ -7,7 +7,7 @@ import ZivletCore
 /// itself, and an empty rectangle (ordered out) on a pill display.
 public enum IslandLayout {
     public enum Metrics {
-        /// How far the collapsed shape reaches past the housing on each side (the acceptance rule of §5.3).
+        /// How far the collapsed shape reaches past the housing on each side.
         public static let shoulder = 6.0
         public static let tabHeight = 24.0
         public static let toastWidth = 360.0

@@ -117,7 +117,7 @@ struct SubprocessRunnerTests {
         #expect(await ProcessGroup.isGone(spawned.withLock { $0 }))
     }
 
-    /// The child prints `ready` only after its trap is set, so the cancel never lands before the trap (G-M6-9: a
+    /// The child prints `ready` only after its trap is set, so the cancel never lands before the trap (a
     /// fixed 300 ms wait let SIGINT end a child still starting under load, and the test saw 0.41 s). The SIGKILL
     /// timer cannot fire before the grace, so the lower bound holds on any scheduler; the upper bound is judged by
     /// ZivletTimingTests.SubprocessTiming.

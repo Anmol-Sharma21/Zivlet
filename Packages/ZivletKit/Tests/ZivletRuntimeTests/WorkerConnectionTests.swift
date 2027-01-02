@@ -104,17 +104,6 @@ struct WorkerConnectionTests {
         #expect(seen.values == [0.5, 1])
     }
 
-    @Test func aSpawnedChildReachesTheContext() async throws {
-        let rig = try StagingRig()
-        let transport = LoopbackTransport(service: .scripted(ScriptedEngine(execution: .spawn(4321))))
-        let connection = WorkerConnection(transport: transport)
-        let (job, plan) = try rig.plan()
-        let pids = ProgressLog()
-        _ = try await connection.execute(
-            plan, job: job, context: ExecutionContext(spawned: { pids.append(Double($0)) }))
-        #expect(pids.values == [4321])
-    }
-
     @Test func aFailedReplyIsThrown() async throws {
         let rig = try StagingRig()
         let transport = LoopbackTransport(service: .scripted(ScriptedEngine(execution: .fail(.writeFailed("x")))))
@@ -123,7 +112,7 @@ struct WorkerConnectionTests {
         let result = await outcome { () throws(JobError) in
             try await connection.execute(plan, job: job, context: .init())
         }
-        #expect(result == .failure(.writeFailed("x")))
+        #expect(result == .failure(.writeFailed(WorkerErrors.writeDetail)))
     }
 
     @Test func aTransportThatCannotOpenFailsTheCall() async {

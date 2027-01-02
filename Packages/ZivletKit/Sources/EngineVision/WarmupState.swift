@@ -1,7 +1,7 @@
 import ZivletCore
 
 /// Whether text recognition still needs its one-time warm-up: after onboarding, and again when
-/// the OS build or the language set changes. An interrupted warm-up (a worker crash) stays needed but is not tried
+/// the OS build, the language set or the cache with the prepared model changes. An interrupted warm-up (a worker crash) stays needed but is not tried
 /// again in the same launch, so a crashing model never loops; the next launch, or a language change, tries once more.
 public struct WarmupState: Sendable, Equatable {
     public enum Phase: Sendable, Equatable {
@@ -9,7 +9,7 @@ public struct WarmupState: Sendable, Equatable {
     }
 
     public let phase: Phase
-    /// The OS build and languages this state is about.
+    /// The OS build, languages and cache this state is about.
     public let record: TextWarmupRecord
     let attemptedThisLaunch: Bool
 
@@ -42,5 +42,12 @@ public struct WarmupState: Sendable, Equatable {
 extension TextWarmupRecord {
     public init(osBuild: String, languages: [LanguageTag]) {
         self.init(osBuild: osBuild, languages: languages.map(\.identifier))
+    }
+
+    /// What a warm-up for `languages` is done for, in the worker that said `capabilities`.
+    public init(_ capabilities: VisionCapabilities, languages: [LanguageTag]) {
+        self.init(
+            osBuild: capabilities.osBuild, languages: languages.map(\.identifier),
+            modelStore: capabilities.modelStore)
     }
 }

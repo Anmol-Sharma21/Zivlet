@@ -16,7 +16,7 @@ public enum ItemStatus: Sendable, Equatable {
         return false
     }
 
-    /// The rule of D-M5b-3. `isMounted` answers whether a volume path is mounted now.
+    /// An item's status from its bookmark's resolution. `isMounted` answers whether a volume path is mounted now.
     public static func from(_ resolution: Resolution, isMounted: (String) -> Bool) -> ItemStatus {
         switch resolution {
         case .resolved(let path, _):

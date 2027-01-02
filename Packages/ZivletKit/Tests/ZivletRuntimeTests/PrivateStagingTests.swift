@@ -6,9 +6,9 @@ import ZivletEngineKit
 
 @testable import ZivletRuntime
 
-/// G-16: the staged file lives inside a private 0700 directory that Zivlet creates exclusively in the destination, so
+/// The staged file lives inside a private 0700 directory that Zivlet creates exclusively in the destination, so
 /// nobody else can add, swap or link entries between the checks and the writes.
-@Suite("Private staging directory (G-16)")
+@Suite("Private staging directory")
 struct PrivateStagingTests {
     let publisher = Publisher()
 
@@ -49,14 +49,15 @@ struct PrivateStagingTests {
         #expect(throws: Never.self) { try publisher.discard(try publisher.claimStaging(for: request)) }
     }
 
-    @Test func discardingLeavesAnythingElseInTheFolderAlone() throws {
+    /// The folder is the app's own and only the job's writer had it, so a worker's leftovers go too.
+    @Test func discardingRemovesWhateverIsInTheFolder() throws {
         let box = try Sandbox()
         let request = try box.request("photo.heic", .heic, to: .png)
         let workspace = try publisher.claimStaging(for: request)
-        let other = workspace.stagedFile.deletingLastPathComponent().appending(path: "not-ours.txt")
+        let other = workspace.stagedFile.deletingLastPathComponent().appending(path: "left.txt")
         try Data("x".utf8).write(to: other)
-        #expect(throws: JobError.self) { try publisher.discard(workspace) }
-        #expect(FileManager.default.fileExists(atPath: other.path))
+        try publisher.discard(workspace)
+        #expect(box.listing.isEmpty)
     }
 
     @Test func publishingLeavesNoStagingEntry() throws {

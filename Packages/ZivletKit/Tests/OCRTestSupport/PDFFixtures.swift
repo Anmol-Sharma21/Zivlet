@@ -2,7 +2,7 @@ import CoreGraphics
 import CoreText
 import Foundation
 
-/// The PDF fixtures of plan 18d, drawn at test time from the image fixtures' sentences: CoreText text pages (whose
+/// The PDF fixtures, drawn at test time from the image fixtures' sentences: CoreText text pages (whose
 /// Hindi text layer extracts in visual order), an image-only "scan", and a file that disallows copying.
 public enum PDFFixtures {
     public enum Kind: String, CaseIterable, Sendable {

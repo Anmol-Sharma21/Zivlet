@@ -2,7 +2,7 @@ import Foundation
 import ZivletCore
 import ZivletRuntime
 
-/// One entry point for the six actions: validates the drop, runs the action and turns its
+/// One entry point for the actions: validates the drop, runs the action and turns its
 /// outcome into a toast, a card or nothing. AirDrop, Move and Terminal wait one run-loop turn first, so the wheel
 /// and the drag session are gone before a sheet or panel takes focus. Moves are recorded in
 /// the undo history.
@@ -66,6 +66,7 @@ public final class ActionService {
         case .pinFloating:
             guard let box else { return ActionResult(.failed(.boxUnavailable)) }
             return await box.add(request.items, newBox: request.optionHeld)
+        case .lock: return ActionResult(.failed(.lockUnavailable))
         }
     }
 
@@ -100,29 +101,30 @@ public final class ActionService {
             return (.failed(ActionCard(title: error.userMessage)), nil)
         }
         progress.started(plan.steps.count)
-        let report = await executor.run(plan, progress: progress.advanced)
-        let undo = mode == .move ? await recordUndo(report.moved) : await recordUndo(copies: report.moved)
+        let batch = BatchID()
+        let report = await executor.run(
+            plan, progress: progress.advanced,
+            record: { [undoHistory] in await Self.recordUndo(batch, $0, mode, in: undoHistory) })
+        let undo = report.moved.contains { $0.stamp != nil } ? batch : nil
         return (Self.result(report, undo: undo, mode: mode), report)
     }
 
-    /// Records the copies that could be stamped; nil when there is nothing to undo.
-    private func recordUndo(copies: [MovedItem]) async -> BatchID? {
-        let entries = copies.compactMap { item in item.stamp.map { UndoCopy(copy: item.target, stamp: $0) } }
-        guard !entries.isEmpty else { return nil }
-        let batch = BatchID()
-        await undoHistory.record(batch, copies: entries)
-        return batch
-    }
-
-    /// Records the moved items that could be stamped; nil when there is nothing to undo.
-    private func recordUndo(_ moved: [MovedItem]) async -> BatchID? {
-        let entries = moved.compactMap { item in
-            item.stamp.map { UndoMove(original: item.source, moved: item.target, stamp: $0) }
+    /// Records the items that could be stamped, in place of what the same batch had before.
+    private nonisolated static func recordUndo(
+        _ batch: BatchID, _ items: [MovedItem], _ mode: MovePlan.Mode, in history: UndoHistory
+    ) async {
+        switch mode {
+        case .move:
+            let moves = items.compactMap { item in
+                item.stamp.map {
+                    UndoMove(original: item.source, moved: item.target, stamp: $0, modes: item.modes)
+                }
+            }
+            if !moves.isEmpty { await history.record(batch, moves: moves) }
+        case .copy:
+            let copies = items.compactMap { item in item.stamp.map { UndoCopy(copy: item.target, stamp: $0) } }
+            if !copies.isEmpty { await history.record(batch, copies: copies) }
         }
-        guard !entries.isEmpty else { return nil }
-        let batch = BatchID()
-        await undoHistory.record(batch, moves: entries)
-        return batch
     }
 
     static func result(_ report: MoveReport, undo: BatchID?, mode: MovePlan.Mode = .move) -> ActionResult {

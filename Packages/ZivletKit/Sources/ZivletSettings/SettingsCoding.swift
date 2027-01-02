@@ -68,3 +68,25 @@ extension TriggerGroup {
             retapClosesWheel: retapClosesWheel)
     }
 }
+
+extension UpdatesGroup: Codable {
+    private enum CodingKeys: String, CodingKey {
+        case automaticChecks, automaticDownloads, channel
+    }
+
+    /// A channel that is missing, as in groups saved before there was one, or that is not known is the stable one, and
+    /// the two switches are kept.
+    public init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        automaticChecks = try container.decode(Bool.self, forKey: .automaticChecks)
+        automaticDownloads = try container.decode(Bool.self, forKey: .automaticDownloads)
+        channel = (try? container.decode(UpdateChannel.self, forKey: .channel)) ?? .stable
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(automaticChecks, forKey: .automaticChecks)
+        try container.encode(automaticDownloads, forKey: .automaticDownloads)
+        try container.encode(channel, forKey: .channel)
+    }
+}

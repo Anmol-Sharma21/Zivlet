@@ -5,8 +5,7 @@ import ZivletCore
 
 /// The sheet's live state: the model and the text in the fields. Typing re-judges the model and
 /// tells the window (`modelChanged`); Apply takes the text as `JobSecret`s and empties the fields at once, so the
-/// typed text lives only while the window is open (the `String`s themselves are freed, not zeroed: best effort,
-/// D-M7-14).
+/// typed text lives only while the window is open (the `String`s themselves are freed, not zeroed: best effort).
 @Observable
 public final class PasswordSheetState {
     public private(set) var model: PasswordSheetModel
@@ -43,6 +42,9 @@ public final class PasswordSheetState {
     public var chosenRestrictions: PDFRestrictions? {
         model.offersRestrictions && restrictions != .none ? restrictions : nil
     }
+
+    /// How Lock and Change encrypt a ZIP.
+    public var chosenCipher: ZipCipher { model.offersWeakZip && model.isWeak ? .zipCryptoWeak : .aes256 }
 
     /// Printing, copying and editing; the first restriction makes the owner password, which then stays the
     /// same for this sheet. A generator that fails leaves the restrictions off.
@@ -91,6 +93,8 @@ public final class PasswordSheetState {
 
     /// The eye of one field: shows or hides that field only.
     public func toggleReveal(_ field: PasswordField) { show(model.revealing([field], !model.isRevealed(field))) }
+    public func setLockAny(_ choice: LockAnyChoice) { show(model.with(lockAny: choice)) }
+    public func setWeak(_ on: Bool) { show(model.with(isWeak: on)) }
     public func setSameForAll(_ on: Bool) { show(model.with(sameForAll: on)) }
 
     /// Shows `model` in place of the current one (the second sheet, a new state from the job).

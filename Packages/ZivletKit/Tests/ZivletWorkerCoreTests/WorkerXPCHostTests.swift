@@ -16,8 +16,8 @@ final class RawClient: @unchecked Sendable {
     let session: XPCSession
     let events = EventLog()
 
-    init(service: WorkerService) throws {
-        listener = WorkerXPCHost.anonymous(service: service)
+    init(service: WorkerService, isConfined: Bool = true) throws {
+        listener = WorkerXPCHost.anonymous(service: service, isConfined: isConfined)
         let log = events
         session = try XPCSession(
             endpoint: listener.endpoint,
@@ -50,12 +50,12 @@ final class RawClient: @unchecked Sendable {
     }
 }
 
-@Suite("The worker's XPC glue over an anonymous listener (R7)")
+@Suite("The worker's XPC glue over an anonymous listener")
 struct WorkerXPCHostTests {
     @Test func aPingCrossesRealXPC() async throws {
         let client = try RawClient(service: WorkerRig.service([ScriptedEngine()]))
         #expect(
-            try await client.send(Envelope(WorkerRequest.ping)) == .pong(pid: getpid(), osBuild: WorkerService.osBuild))
+            try await client.send(Envelope(WorkerCall(.ping))) == .pong(pid: getpid(), osBuild: WorkerService.osBuild))
     }
 
     /// Events are best-effort against the reply (XPC sends the reply on its own port), so they are awaited, but they
@@ -64,7 +64,7 @@ struct WorkerXPCHostTests {
         let rig = try WorkerRig()
         let client = try RawClient(service: WorkerRig.service([ScriptedEngine(execution: .reportProgress)]))
         let (job, request) = try rig.executeRequest()
-        let reply = try await client.send(Envelope(request))
+        let reply = try await client.send(Envelope(WorkerCall(request)))
         guard case .staged = reply else {
             Issue.record("not staged: \(reply)")
             return
@@ -76,7 +76,7 @@ struct WorkerXPCHostTests {
 
     @Test func anotherProtocolVersionIsAnsweredAsADamagedWorker() async throws {
         let client = try RawClient(service: WorkerRig.service([ScriptedEngine()]))
-        let wrong = Envelope(protocolVersion: WorkerProtocol.version + 1, body: WorkerRequest.ping)
+        let wrong = Envelope(protocolVersion: WorkerProtocol.version + 1, body: WorkerCall(.ping))
         #expect(try await client.send(wrong) == .failed(.engineDamaged(.worker)))
     }
 
@@ -85,9 +85,9 @@ struct WorkerXPCHostTests {
         let engine = ScriptedEngine(execution: .waitUntilCancelled)
         let client = try RawClient(service: WorkerRig.service([engine]))
         let (job, request) = try rig.executeRequest()
-        async let reply = client.send(Envelope(request))
+        async let reply = client.send(Envelope(WorkerCall(request)))
         await engine.reachedExecute.wait()
-        #expect(try await client.send(Envelope(WorkerRequest.cancel(job))) == .accepted)
+        #expect(try await client.send(Envelope(WorkerCall(.cancel(job)))) == .accepted)
         #expect(try await reply == .failed(.cancelled))
     }
 

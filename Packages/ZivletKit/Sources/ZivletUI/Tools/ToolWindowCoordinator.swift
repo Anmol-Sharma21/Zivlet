@@ -22,7 +22,7 @@ extension ToolWindow: ToolWindowing {
     public func bringForward() { makeKeyAndOrderFront(nil) }
 }
 
-/// One window tool's part of the window (Lock · Unlock in stream E; later every editor tool): its state, its
+/// One window tool's part of the window (Lock · Unlock and every editor tool): its state, its
 /// content, and what Apply does. It tells the window about a new state through `modelChanged`.
 public protocol WindowToolContent: AnyObject {
     var model: ToolWindowModel { get }
@@ -38,7 +38,7 @@ public protocol WindowToolContent: AnyObject {
 /// at the wheel's centre with that tool's content. Apply admits the job (the content does, like any drop) and closes
 /// the window; Cancel closes it with no job. One tool window at a time: another window tool while it is open brings
 /// the open one forward, with no stack. A single-file tool reached with several files (a stale selection) says so in
-/// the HUD rather than doing nothing (PRD §5.7). A tool with no content is left to the caller.
+/// the HUD rather than doing nothing. A tool with no content is left to the caller.
 public final class ToolWindowCoordinator {
     static let oneFileOnly = "This tool works on one file at a time"
     /// Another tool's window is open, so a new one cannot open yet.

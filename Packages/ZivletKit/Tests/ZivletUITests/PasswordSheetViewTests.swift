@@ -238,6 +238,9 @@ struct PasswordSheetViewTests {
         #expect(
             PasswordSheetView.controlLabels(state(.unlock).model, canSuggest: true)
                 .contains("Change password…"))
+        let zip = PasswordSheetModel(mode: .lock, files: ["a.zip"], families: [.zip])
+        #expect(
+            PasswordSheetView.controlLabels(zip, canSuggest: false).last == "Compatible with very old tools (weak)")
         #expect(PasswordSheetView.strengthLabel(.strong) == "Password strength: Strong")
     }
 }

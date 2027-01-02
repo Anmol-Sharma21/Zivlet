@@ -82,40 +82,48 @@ private final class NewerFlag: @unchecked Sendable {
 /// back.
 public actor UndoHistory {
     public typealias Trash = @Sendable (URL) throws -> Void
-    /// Moves an item from its current place (first) back to its old one (second); never replaces anything.
-    public typealias MoveBack = @Sendable (URL, URL) throws -> Void
 
     private let store: UndoStore
     private let now: @Sendable () -> Date
     private let trash: Trash
     private let moveBack: MoveBack
+    private let gate: TransferGate
     private var log: UndoLog
 
     public init(
         store: UndoStore = .standard(), now: @escaping @Sendable () -> Date = { Date() },
         trash: @escaping Trash = { try FileManager.default.trashItem(at: $0, resultingItemURL: nil) },
-        moveBack: @escaping MoveBack = { try FileManager.default.moveItem(at: $0, to: $1) }
+        flush: @escaping HiddenCopy.Flush = HiddenCopy.flush, records: HiddenCopyRecords = HiddenCopyRecords(),
+        gate: TransferGate = .shared
     ) {
         self.store = store
         self.now = now
         self.trash = trash
-        self.moveBack = moveBack
+        self.gate = gate
+        moveBack = MoveBack(trash: trash, flush: flush, records: records, gate: gate)
         log = store.load().pruned(now: now())
     }
 
     public func record(_ batch: BatchID, outputs: [PublishedOutput]) {
         let date = now()
-        update(log.recording(UndoEntry(batch: batch, date: date, outputs: outputs.map(UndoOutput.init)), now: date))
+        update(
+            log.recording(
+                UndoEntry(
+                    batch: batch, date: date,
+                    outputs: outputs.map {
+                        UndoOutput($0, volume: VolumeIdentity.holding($0.url))
+                    }), now: date))
     }
 
+    /// Also in the midst of a batch, with those moved so far.
     public func record(_ batch: BatchID, moves: [UndoMove]) {
         let date = now()
-        update(log.recording(UndoEntry(batch: batch, date: date, moves: moves), now: date))
+        update(log.recording(UndoEntry(batch: batch, date: date, moves: moves.map { $0.located() }), now: date))
     }
 
     public func record(_ batch: BatchID, copies: [UndoCopy]) {
         let date = now()
-        update(log.recording(UndoEntry(batch: batch, date: date, copies: copies), now: date))
+        update(log.recording(UndoEntry(batch: batch, date: date, copies: copies.map { $0.located() }), now: date))
     }
 
     /// The entries that can still be undone, newest first (the status menu's Recent Results).
@@ -124,11 +132,18 @@ public actor UndoHistory {
     /// Nil when the batch is not (or no longer) undoable. Outputs the Trash refused (or items that could not be moved
     /// back) stay in the entry so Undo can be retried; the rest leave it, and an entry with nothing left is removed.
     public func undo(_ batch: BatchID) -> UndoResult? {
-        guard let entry = log.pruned(now: now()).entry(for: batch) else { return nil }
+        guard let entry = log.pruned(now: now()).entry(for: batch), gate.enter() else { return nil }
+        defer { gate.leave() }
         switch entry.kind {
         case .move: return undoMoves(entry)
-        case .copy: return undoTrashing(entry, plan: UndoPlanner.plan(copies: entry.copies, stamp: FileStamp.read))
-        case .conversion: return undoTrashing(entry, plan: UndoPlanner.plan(entry, stamp: FileStamp.read))
+        case .copy:
+            return undoTrashing(
+                entry,
+                plan: UndoPlanner.plan(
+                    copies: entry.copies, stamp: FileStamp.readForUndo, isAway: VolumeIdentity.isAway))
+        case .conversion:
+            return undoTrashing(
+                entry, plan: UndoPlanner.plan(entry, stamp: FileStamp.readForUndo, isAway: VolumeIdentity.isAway))
         }
     }
 
@@ -146,26 +161,17 @@ public actor UndoHistory {
                 skipped.append(UndoSkip(url: url, reason: .trashFailed))
             }
         }
-        let retry = Set(skipped.filter { $0.reason == .trashFailed }.map(\.url))
+        let retry = Set(skipped.filter { UndoResult.retried.contains($0.reason) }.map(\.url))
         update(log.keeping(batch, outputs: retry))
         return UndoResult(kind: entry.kind, trashed: trashed, skipped: skipped)
     }
 
     private func undoMoves(_ entry: UndoEntry) -> UndoResult {
-        let plan = MoveUndoPlanner.plan(entry.moves, stamp: FileStamp.read, occupied: MoveUndoPlanner.isOccupied)
-        var restored: [URL] = []
-        var skipped = plan.skipped
-        for move in plan.restore {
-            do {
-                try moveBack(move.moved, move.original)
-                restored.append(move.original)
-            } catch {
-                UndoStore.logger.error(
-                    "Undo: an item couldn't be moved back: \(String(describing: error), privacy: .private)")
-                skipped.append(UndoSkip(url: move.moved, reason: .moveFailed))
-            }
-        }
-        let retry = Set(skipped.filter { $0.reason == .moveFailed }.map(\.url))
+        let plan = MoveUndoPlanner.plan(
+            entry.moves, stamp: FileStamp.read, occupied: MoveUndoPlanner.isOccupied, isAway: VolumeIdentity.isAway)
+        let (restored, left) = moveBack.move(plan.restore)
+        let skipped = plan.skipped + left
+        let retry = Set(skipped.filter { UndoResult.retried.contains($0.reason) }.map(\.url))
         update(log.keeping(entry.batch, outputs: retry))
         return UndoResult(kind: .move, restored: restored, skipped: skipped)
     }

@@ -4,8 +4,8 @@ import ZivletNotch
 
 /// The tray's expanded content: the header with Share and Open Drop Box, then a strip of up
 /// to six 40 pt thumbnails, the last one "+6" when there are more. Thumbnails drag their item, the strip's empty
-/// space drags every item, "+6" opens the panel; `drag` hears a drag begin and end, so the island is held meanwhile
-///. No surface of its own: the island draws the finish around it.
+/// space drags every item, "+6" opens the panel; `drag` hears a drag begin and end, so the island is held meanwhile.
+/// No surface of its own: the island draws the finish around it.
 public struct BoxCompactView: View {
     public static var height: CGFloat {
         2 * IslandContentLook.Spacing.l + BoxLook.Panel.headerHeight + IslandContentLook.Spacing.s + BoxLook.Tray.thumb

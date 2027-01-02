@@ -15,7 +15,7 @@ import ZivletCore
 struct LockedPDFInputTests {
     static let words = ["Zivlet keeps this page private", "The second page has its own line"]
 
-    /// Two pages of our own words, AES-128 by CoreGraphics, with `user` and `owner` and the copy permission as given.
+    /// Two pages of made-up text, AES-128 by CoreGraphics, with `user` and `owner` and the copy permission as given.
     static func lockedText(in dir: URL, user: String, owner: String, allowsCopying: Bool = true) throws -> URL {
         let url = dir.appending(path: "locked-\(UUID().uuidString.prefix(6)).pdf")
         var box = CGRect(x: 0, y: 0, width: 612, height: 792)

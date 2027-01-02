@@ -37,7 +37,7 @@ enum HDRFixture {
     }
 }
 
-@Suite("HDR gain maps tone-mapped for SDR targets (G-6)")
+@Suite("HDR gain maps tone-mapped for SDR targets")
 struct ImageHDRTests {
     let run = ImageRun()
 

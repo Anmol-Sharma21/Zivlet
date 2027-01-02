@@ -2,7 +2,7 @@ import Darwin
 import Foundation
 import OSLog
 
-/// Looks for a test password's bytes where P2-102 says it must never be: this process's log, a defaults
+/// Looks for a test password's bytes where it must never be: this process's log, a defaults
 /// suite, a folder's names and files, a child's command line and environment, and texts. Every probe is a plain byte
 /// search; each is shown to catch a planted leak before a policy test trusts it.
 ///

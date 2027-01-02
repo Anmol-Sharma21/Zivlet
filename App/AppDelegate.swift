@@ -1,4 +1,5 @@
 import AppKit
+import EngineVision
 import ZivletActions
 import ZivletBox
 import ZivletCore
@@ -11,22 +12,30 @@ import ZivletWheel
 import ZivletWheelCore
 import os
 
-/// Composition root only (02 ADR-02): builds the trigger host, the wheel, the conversion service, the result
+/// Composition root only: builds the trigger host, the wheel, the conversion service, the result
 /// HUD, the notch island (one reader, one set of hosts, one Notch HUD), the actions, the Drop Box and the status menu,
 /// and wires them. A drop on a conversion slice starts a batch; a
 /// drop on an action petal runs the action.
 final class AppDelegate: NSObject, NSApplicationDelegate {
-    /// Debug builds only: `-ZivletFlagsMonitor YES` adds the global `flagsChanged` monitor for spike P-T2 (off by
+    /// Debug builds only: `-ZivletFlagsMonitor YES` adds the global `flagsChanged` monitor (off by
     /// default). Its permission behaviour is unknown, so Release never reads the default.
     static let flagsMonitorKey = "ZivletFlagsMonitor"
     static let quitLimit = Duration.seconds(2)
+    /// A Move, Copy to… or their Undo stops at once, but a slow drive still has to save and clean up. One that no
+    /// longer answers must not keep the Mac from shutting down.
+    static let transferQuitLimit = Duration.seconds(60)
     /// At launch the text warm-up waits, so it never competes with starting up.
     static let warmUpDelay = Duration.seconds(20)
 
     let logger = Logger(subsystem: "app.zivlet.Zivlet", category: "app")
     /// One worker for conversions and Copy Text: one session, one process identity for Vision.
     let worker = WorkerSelection.standard()
-    lazy var conversions = ConversionService.standard(worker: worker)
+    /// Scanned pages of a PDF converted to text are read with Copy Text's languages, and the card says so while Copy
+    /// Text's one-time preparation has not run.
+    lazy var conversions: ConversionService = .standard(
+        worker: worker,
+        recognitionLanguages: { [weak self] in await self?.tools.recognitionLanguages() ?? [.english] },
+        recognitionIsPrepared: { [weak self] in await self?.tools.recognitionIsPrepared() ?? true })
     private let undoHistory = UndoHistory()
     let island = IslandWiring()
     lazy var conversion = ConversionWiring(
@@ -38,6 +47,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
     private lazy var settings = SettingsWiring(conversions: conversions)
     private let updater = UpdaterWiring()
+    private lazy var finder = FinderWiring { [weak self] selection in
+        self?.handle(selection, near: NSEvent.mouseLocation)
+    }
     lazy var settingsWindow = SettingsWindowWiring(
         store: settings.store, conversions: conversions, displays: island.reader,
         checkForUpdates: updater.checkForUpdates, boxStorage: { [weak self] in self?.box.controller.storageBytes ?? 0 },
@@ -61,8 +73,26 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     lazy var protect = ProtectWiring(
         conversions: conversions, prompter: passwords.prompter,
         present: { [weak self] result, point in self?.actions.present(result, near: point) }
-    ) { [weak self] point in
-        self?.conversion.expectBatch(near: point)
+    ) { [weak self] origin in
+        self?.conversion.expectBatch(from: origin)
+    }
+    lazy var pdfTools = PDFToolWiring(
+        conversions: conversions, prompter: passwords.prompter,
+        present: { [weak self] result, point in self?.actions.present(result, near: point) }
+    ) { [weak self] origin in
+        self?.conversion.expectBatch(from: origin)
+    }
+    lazy var lockAny = LockAnyWiring(
+        conversions: conversions, prompter: passwords.prompter,
+        present: { [weak self] result, point in self?.actions.present(result, near: point) }
+    ) { [weak self] origin in
+        self?.conversion.expectBatch(from: origin)
+    }
+    lazy var extract = ExtractWiring(
+        conversions: conversions, prompter: passwords.prompter,
+        present: { [weak self] result, point in self?.actions.present(result, near: point) }
+    ) { [weak self] origin in
+        self?.conversion.expectBatch(from: origin)
     }
     lazy var codes = CodeWiring(
         codes: CodeService(selection: worker), actions: actions, toolWindows: toolWindows,
@@ -113,7 +143,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             dragTraces = DragTraceRecording.start(trigger: trigger, displays: island.reader)
         #endif
         conversion.start()
-        conversion.onProtectRetry = { [weak self] retry, point in self?.protect.retry(retry, near: point) }
+        conversion.onRetry = { [weak self] retry, origin in self?.retry(retry, from: origin) }
+        toolWindows.pdfContent = { [weak self] tool, urls, point in
+            self?.pdfTools.content(for: tool, urls: urls, near: point)
+        }
         tools.prompter = passwords.prompter
         codes.prompter = passwords.prompter
         startBox(trigger)
@@ -124,6 +157,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             wheel.capabilities = CapabilitySnapshot(
                 unavailableTargets: await conversions.unavailableTargets(),
                 unavailableActions: ActionWiring.unavailableActions, availablePairs: await conversions.availablePairs())
+            finder.start(capabilities: wheel.capabilities)
             await wheel.prewarm()
             launchDemoIfRequested()
             onboarding.showIfNeeded()
@@ -188,11 +222,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         return false
     }
 
-    /// Quit: cancel running jobs, wait up to 2 s for their cleanup, then let AppKit terminate.
+    /// Quit: cancel running jobs, wait up to 2 s for their cleanup and until no item is half moved, then let
+    /// AppKit terminate.
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         Task {
+            async let transfersEnded = TransferGate.shared.close(within: Self.transferQuitLimit)
             let stopped = await conversions.shutdown(within: Self.quitLimit)
             if !stopped { logger.error("Quit: jobs still stopping after 2 s; the orphan reaper cleans up next launch") }
+            if await !transfersEnded { logger.error("Quit: a drive doesn't answer; its copy goes next launch") }
             sender.reply(toApplicationShouldTerminate: true)
         }
         return .terminateLater
@@ -225,9 +262,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         #endif
     }
 
+    /// First at launch, before anything can start a job: the reaper acts only on the records there are now.
     private func reapOrphans() {
-        let report = OrphanReaper().reap()
-        if report.killed + report.removedFiles > 0 {
+        HiddenCopyRecords().removeLeftovers()
+        OrphanReaper().reapInBackground { [logger] report in
+            guard report.killed + report.removedFiles > 0 else { return }
             logger.notice("Cleaned up after a previous crash: \(report.killed) helpers, \(report.removedFiles) files")
         }
     }
@@ -270,11 +309,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         return UndoReply(message: result.message, canRetry: result.canRetry, removed: result.trashed)
     }
 
-    /// The drop path, shared by real drops and the DEBUG demo.
+    /// The drop path, shared by real drops and the DEBUG demo. The batch is returned only for a conversion that starts
+    /// at once; files that may be locked are looked at first and can become several batches.
     @discardableResult
     func handle(_ selection: WheelSelection, near point: CGPoint?) -> Task<BatchID, Never>? {
         logger.notice("Wheel selection: \(selection.summary(), privacy: .public)")
         if onboarding.receive(selection) { return nil }
+        if case .action(.lock) = selection.target {
+            lockAny.run(selection.urls, from: BatchOrigin(point: point))
+            return nil
+        }
         if case .action(let action) = selection.target {
             actions.run(action, urls: selection.urls, optionHeld: selection.optionHeld, near: point)
             return nil
@@ -283,7 +327,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             protect.run(selection.urls, near: point)
             return nil
         }
+        if case .tool(.archiveUnpack) = selection.target {
+            extract.run(selection.urls, from: BatchOrigin(point: point))
+            return nil
+        }
         if case .tool(let tool) = selection.target {
+            if pdfTools.run(tool, urls: selection.urls, optionHeld: selection.optionHeld, near: point) { return nil }
             if tools.run(tool, urls: selection.urls, optionHeld: selection.optionHeld, near: point) != nil {
                 return nil
             }
@@ -296,7 +345,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             #endif
             return nil
         }
+        if pdfTools.convert(selection.urls, to: format, near: point) { return nil }
         return conversion.convert(selection.urls, to: format, near: point)
+    }
+
+    /// A failed card's Retry, each kind through the flow that asks for its passwords again.
+    private func retry(_ retry: BatchRetry, from origin: BatchOrigin) {
+        switch retry {
+        // A failed lock of any files asks again for its archives, not for the files in place.
+        case .protect(let retry) where !retry.archives.isEmpty: lockAny.retry(retry, from: origin)
+        case .protect(let retry): protect.retry(retry, from: origin)
+        case .extract(let archives): extract.run(archives, from: origin)
+        case .conversion, .tool: pdfTools.retry(retry, from: origin)
+        }
     }
 }
 

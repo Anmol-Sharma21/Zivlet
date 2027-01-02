@@ -1,7 +1,7 @@
 // swift-tools-version: 6.2
 import PackageDescription
 
-// Swift 6 language mode + the upcoming features of 04 §4.2; warnings are errors.
+// Swift 6 language mode + these upcoming features; warnings are errors.
 let strict: [SwiftSetting] = [
     .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
     .enableUpcomingFeature("InferIsolatedConformances"),
@@ -24,16 +24,22 @@ let package = Package(
                 "ZivletCore", "ZivletTrigger", "ZivletWheelCore", "ZivletEngineKit", "EngineMedia", "EngineImage",
                 "ZivletRuntime", "ZivletTriggerHost", "ZivletWheel", "ZivletActions", "ZivletSettings", "ZivletUI",
                 "ZivletNotchCore", "ZivletNotch", "ZivletShelfCore", "ZivletBox", "ZivletIPC",
-                "ZivletWorkerCore", "EngineVision",
+                "ZivletWorkerCore", "EngineVision", "ZivletFinderMenu",
             ]),
+        // What ZivletFinder.appex links: the menu, the new-item maker and the requests it leaves for the app.
+        .library(name: "ZivletFinderKit", targets: ["ZivletFinderMenu"]),
         // What ZivletWorker.xpc links: the image and PDF engines and the worker's service, nothing of the app
-        // shell. EnginePDF (qpdf) is linked only here, never into the app.
+        // shell. EnginePDF (qpdf) and EngineArchive (libarchive) are linked only here, never into the app.
         .library(
             name: "ZivletWorkerKit",
             targets: [
-                "ZivletCore", "ZivletEngineKit", "EngineImage", "EngineVision", "EnginePDF", "ZivletIPC",
-                "ZivletWorkerCore",
+                "ZivletCore", "ZivletEngineKit", "EngineImage", "EngineVision", "EnginePDF",
+                "EngineOfficeCrypto", "EngineArchive", "ZivletIPC", "ZivletWorkerCore",
             ]),
+        // What ZivletGrants.xpc links: the read-only grants and the peer rule.
+        .library(name: "ZivletGrantsKit", targets: ["ZivletGrantsCore", "ZivletIPC"]),
+        // What the `zivlet` command-line tool links: the app's runtime and its own commands, nothing of the app shell.
+        .library(name: "ZivletCLIKit", targets: ["ZivletCLIKit"]),
     ],
     targets: [
         .target(name: "ZivletCore", swiftSettings: strict),
@@ -46,8 +52,13 @@ let package = Package(
         .target(name: "ZivletNotch", dependencies: ["ZivletNotchCore"], swiftSettings: shell),
         // The Drop Box's data: boxes, items, bookmarks, the store and plans; Foundation only.
         .target(name: "ZivletShelfCore", dependencies: ["ZivletCore"], swiftSettings: strict),
+        // Finder's right-click menu: what it offers, new files and folders, and the requests the extension leaves for
+        // the app. Foundation only; the extension and the app both link it.
+        .target(name: "ZivletFinderMenu", dependencies: ["ZivletCore", "ZivletWheelCore"], swiftSettings: strict),
         .target(name: "ZivletEngineKit", dependencies: ["ZivletCore"], swiftSettings: strict),
         .target(name: "EngineMedia", dependencies: ["ZivletEngineKit"], swiftSettings: strict),
+        // Office encryption: our own compound file and Agile code on CommonCrypto, worker only.
+        .target(name: "EngineOfficeCrypto", dependencies: ["ZivletCore", "ZivletEngineKit"], swiftSettings: strict),
         // The worker's messages, their protocol version, request validation and the peer rule.
         .target(
             name: "ZivletIPC", dependencies: ["ZivletCore", "ZivletEngineKit", "EngineVision"], swiftSettings: strict),
@@ -55,6 +66,8 @@ let package = Package(
         .target(
             name: "ZivletWorkerCore", dependencies: ["ZivletIPC", "ZivletCore", "ZivletEngineKit", "EngineVision"],
             swiftSettings: strict),
+        // The helper that makes read-only grants for the sandboxed worker.
+        .target(name: "ZivletGrantsCore", dependencies: ["ZivletIPC"], swiftSettings: strict),
         // Built by Vendor/ensure-native.sh before every make target that reads this manifest.
         .binaryTarget(name: "CWebP", path: "../../Vendor/out/CWebP.xcframework"),
         .binaryTarget(name: "CZivletSVG", path: "../../Vendor/out/CZivletSVG.xcframework"),
@@ -68,7 +81,13 @@ let package = Package(
             linkerSettings: [.linkedLibrary("c++"), .linkedLibrary("z")]),
         // PDF structure, passwords and encryption through the shim; hosted only by the worker.
         .target(
-            name: "EnginePDF", dependencies: ["CZivletPDF", "ZivletCore", "ZivletEngineKit"], swiftSettings: strict),
+            name: "EnginePDF", dependencies: ["CZivletPDF", "EngineVision", "ZivletCore", "ZivletEngineKit"],
+            swiftSettings: strict),
+        // libarchive 3.8 with Zivlet's NFC patch, xz, zstd and lz4, static; built by Vendor/build-archive.sh.
+        .binaryTarget(name: "CArchive", path: "../../Vendor/out/CArchive.xcframework"),
+        // Archives: conversions and ZIP passwords; hosted only by the worker.
+        .target(
+            name: "EngineArchive", dependencies: ["CArchive", "ZivletCore", "ZivletEngineKit"], swiftSettings: strict),
         // Vision text recognition and PDF text for Copy Text; its calls run only in the worker.
         .target(name: "EngineVision", dependencies: ["ZivletCore", "ZivletEngineKit"], swiftSettings: strict),
         .target(
@@ -77,7 +96,7 @@ let package = Package(
             swiftSettings: strict),
         // Copy, Copy Path, AirDrop, Move, Terminal: AppKit side effects behind small ports.
         .target(name: "ZivletActions", dependencies: ["ZivletCore", "ZivletRuntime"], swiftSettings: shell),
-        // The Drop Box's panel, views, intake and controller, and the notch tray that drives it (stream D).
+        // The Drop Box's panel, views, intake and controller, and the notch tray that drives it.
         .target(
             name: "ZivletBox",
             dependencies: [
@@ -93,13 +112,20 @@ let package = Package(
                 "ZivletCore", "ZivletTrigger", "ZivletWheelCore", "ZivletEngineKit", "ZivletRuntime", "ZivletActions",
                 "ZivletSettings", "ZivletNotchCore", "ZivletNotch", "EngineVision",
             ], swiftSettings: shell),
+        // The `zivlet` command-line tool: its arguments, its output and its commands on the app's runtime.
+        .target(
+            name: "ZivletCLIKit",
+            dependencies: [
+                "ZivletCore", "ZivletEngineKit", "ZivletRuntime", "ZivletSettings", "EngineMedia", "EngineVision",
+                "ZivletIPC",
+            ], swiftSettings: strict),
         // Writes the image fixtures for Fixtures/generate.sh; a dev tool, not shipped or gated.
         .executableTarget(name: "zivlet-fixtures", dependencies: ["CWebP", "DNGFixture"], swiftSettings: strict),
-        // Times one engine conversion for Scripts/bench.sh; a dev tool, not shipped or gated.
+        // Times one engine conversion; a dev tool, not shipped or gated.
         .executableTarget(
             name: "zivlet-bench", dependencies: ["ZivletCore", "ZivletEngineKit", "EngineImage", "EngineMedia"],
             swiftSettings: strict),
-        // Scores and tunes the notch-proximity rule on drag traces (NB5, OS-M5b-1); a dev tool, not shipped or gated.
+        // Scores and tunes the notch-proximity rule on drag traces; a dev tool, not shipped or gated.
         .executableTarget(
             name: "zivlet-traces", dependencies: ["ZivletTrigger", "ZivletCore", "ZivletNotchCore"],
             swiftSettings: strict),
@@ -108,7 +134,19 @@ let package = Package(
         .executableTarget(
             name: "zivlet-pdf-probe", dependencies: ["EnginePDF", "ZivletCore", "ZivletEngineKit"],
             swiftSettings: strict),
+        // Replays files through the Office reader's fuzz target; a dev tool, not shipped or gated.
+        .executableTarget(name: "zivlet-cfb-fuzz", dependencies: ["EngineOfficeCrypto"], swiftSettings: strict),
+        // Makes, locks, unlocks and checks Office files for the smoke, the oracle and a person with Word; a dev tool,
+        // not shipped or gated.
+        .executableTarget(
+            name: "zivlet-office-probe",
+            dependencies: ["EngineOfficeCrypto", "OfficeTestSupport", "ZivletCore", "ZivletEngineKit"],
+            swiftSettings: strict),
         .target(name: "TestSupport", path: "Tests/TestSupport", swiftSettings: strict),
+        // Archives of every kind written at test time, good and hostile; never shipped.
+        .target(
+            name: "ArchiveTestSupport", dependencies: ["CArchive", "ZivletCore", "TestSupport"],
+            path: "Tests/ArchiveTestSupport", swiftSettings: strict),
         // A loopback worker transport (JSON both ways, crashes on demand) for the connection and retry tests.
         .target(
             name: "WorkerTestSupport",
@@ -132,6 +170,11 @@ let package = Package(
             dependencies: ["ZivletTrigger", "ZivletCore", "ZivletNotchCore", "TestSupport", "NotchTestSupport"],
             path: "Tests/DragTraceSupport", swiftSettings: strict),
 
+        // Office packages and broken containers made at test time from our own text and bytes.
+        .target(
+            name: "OfficeTestSupport", dependencies: ["TestSupport"], path: "Tests/OfficeTestSupport",
+            swiftSettings: strict),
+
         // Display fixtures, a fake display provider and a manual clock for the notch and HUD test bundles.
         .target(
             name: "NotchTestSupport", dependencies: ["ZivletNotch", "ZivletNotchCore", "ZivletCore"],
@@ -143,10 +186,15 @@ let package = Package(
             dependencies: ["ZivletIPC", "ZivletCore", "ZivletEngineKit", "EngineVision", "TestSupport"],
             swiftSettings: strict),
         .testTarget(
+            name: "ZivletGrantsCoreTests", dependencies: ["ZivletGrantsCore", "ZivletIPC", "TestSupport"],
+            swiftSettings: strict),
+        .testTarget(
             name: "ZivletWorkerCoreTests",
             dependencies: [
                 "ZivletWorkerCore", "ZivletIPC", "ZivletCore", "ZivletEngineKit", "EngineVision", "EngineTestSupport",
                 "TestSupport", "OCRTestSupport", "WorkerTestSupport", "EnginePDF", "EngineImage", "ZivletRuntime",
+                "EngineOfficeCrypto", "OfficeTestSupport",
+                "EngineArchive", "ArchiveTestSupport",
             ],
             swiftSettings: strict),
         .testTarget(
@@ -162,9 +210,12 @@ let package = Package(
             name: "ZivletTriggerHostTests",
             dependencies: ["ZivletTriggerHost", "ZivletTrigger", "ZivletCore", "TestSupport"],
             swiftSettings: shell),
+        .testTarget(
+            name: "ZivletFinderMenuTests",
+            dependencies: ["ZivletFinderMenu", "ZivletWheelCore", "ZivletCore", "TestSupport"], swiftSettings: strict),
         .testTarget(name: "ZivletWheelTests", dependencies: ["ZivletWheel"], swiftSettings: shell),
         .testTarget(
-            name: "ZivletEngineKitTests", dependencies: ["ZivletEngineKit", "EngineTestSupport"],
+            name: "ZivletEngineKitTests", dependencies: ["ZivletEngineKit", "TestSupport", "EngineTestSupport"],
             swiftSettings: strict),
         .testTarget(
             name: "EngineMediaTests", dependencies: ["EngineMedia", "TestSupport", "EngineTestSupport"],
@@ -184,8 +235,8 @@ let package = Package(
             name: "ZivletRuntimeTests",
             dependencies: [
                 "ZivletRuntime", "EngineTestSupport", "TestSupport", "WorkerTestSupport", "ZivletIPC",
-                "ZivletWorkerCore",
-                "EngineVision",
+                "ZivletWorkerCore", "ZivletGrantsCore",
+                "EngineVision", "EngineOfficeCrypto", "OfficeTestSupport",
             ], swiftSettings: strict),
         .testTarget(
             name: "ZivletActionsTests", dependencies: ["ZivletActions", "TestSupport"], swiftSettings: shell),
@@ -212,24 +263,49 @@ let package = Package(
                 "ZivletNotch", "ZivletNotchCore", "ZivletTrigger", "TestSupport", "NotchTestSupport",
             ],
             swiftSettings: shell),
+        .testTarget(
+            name: "ZivletCLIKitTests",
+            dependencies: [
+                "ZivletCLIKit", "ZivletCore", "ZivletEngineKit", "ZivletRuntime", "ZivletIPC", "ZivletWorkerCore",
+                "EngineImage", "EngineMedia", "EnginePDF", "EngineVision", "EngineOfficeCrypto", "ZivletSettings",
+                "EngineArchive", "ArchiveTestSupport", "EngineTestSupport", "TestSupport", "WorkerTestSupport",
+            ], swiftSettings: strict),
         // Real-time budgets: judged only by Scripts/timing.sh below the load limit, with ZIVLET_TIMING=1.
         .testTarget(
             name: "ZivletTimingTests",
             dependencies: [
                 "ZivletUI", "ZivletNotch", "ZivletNotchCore", "ZivletCore", "ZivletRuntime", "ZivletEngineKit",
-                "EngineMedia", "EnginePDF", "NotchTestSupport", "EngineTestSupport", "TestSupport",
+                "EngineMedia", "EnginePDF", "EngineArchive", "ArchiveTestSupport", "NotchTestSupport",
+                "EngineTestSupport", "TestSupport", "EngineOfficeCrypto", "OfficeTestSupport", "ZivletTrigger",
             ],
             swiftSettings: strict),
         .testTarget(
             name: "EnginePDFTests",
             dependencies: [
-                "EnginePDF", "EngineTestSupport", "TestSupport", "ZivletCore", "ZivletEngineKit", "zivlet-pdf-probe",
+                "EnginePDF", "EngineVision", "EngineTestSupport", "OCRTestSupport", "TestSupport", "ZivletCore",
+                "ZivletEngineKit", "zivlet-pdf-probe",
+            ],
+            swiftSettings: strict),
+        .testTarget(
+            name: "EngineOfficeCryptoTests",
+            dependencies: [
+                "EngineOfficeCrypto", "OfficeTestSupport", "TestSupport", "ZivletCore", "ZivletEngineKit",
+                "zivlet-office-probe",
+            ],
+            swiftSettings: strict),
+        .testTarget(
+            name: "EngineArchiveTests",
+            dependencies: [
+                "EngineArchive", "ArchiveTestSupport", "CArchive", "ZivletEngineKit", "ZivletCore", "TestSupport",
             ],
             swiftSettings: strict),
         // The 161-pair matrix through the real pipeline; conversions run only with ZIVLET_MATRIX=subset|full.
         .testTarget(
             name: "ZivletMatrixTests",
-            dependencies: ["ZivletRuntime", "ZivletCore", "ZivletEngineKit", "EngineMedia", "EngineImage"],
+            dependencies: [
+                "ZivletRuntime", "ZivletCore", "ZivletEngineKit", "EngineMedia", "EngineImage", "EnginePDF",
+                "EngineTestSupport", "TestSupport",
+            ],
             swiftSettings: strict),
     ],
     swiftLanguageModes: [.v6],

@@ -59,7 +59,7 @@ public final class SystemWheelFeedback: WheelFeedback {
 }
 
 /// Plays the tick through System Sound Services: low latency, overlapping, off the main thread. At most one tick per
-/// 35 ms (`FeedbackGate`); silent when the system's user-interface sounds are off (spike P-W4 confirms the key).
+/// 35 ms (`FeedbackGate`); silent when the system's user-interface sounds are off.
 public final class TickSound {
     public static let uiSoundsKey = "com.apple.sound.uiaudio.enabled"
 

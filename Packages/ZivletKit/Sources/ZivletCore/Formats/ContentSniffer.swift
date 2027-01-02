@@ -1,6 +1,6 @@
 import Foundation
 
-/// Names a file's real type from its first bytes (G-8), so a playlist, an archive or a picture with the
+/// Names a file's real type from its first bytes, so a playlist, an archive or a picture with the
 /// wrong extension is caught before any engine opens it. Pure: reads only the bytes it is given.
 public enum ContentSniffer {
     /// Bytes admission reads from the start of a file.

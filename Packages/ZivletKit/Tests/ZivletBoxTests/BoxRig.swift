@@ -21,7 +21,7 @@ final class FakeQuickLook: QuickLookPresenting {
     func preview(_ urls: [URL]) { previews.append(urls) }
 }
 
-/// An exit with no fade: the panel goes at once, as before G-M5b-10.
+/// An exit with no fade: the panel goes at once.
 @MainActor
 struct InstantFader: PanelFading {
     func fadeOut(_ panel: NSWindow, seconds: Double, completion: @escaping @MainActor @Sendable () -> Void) {

@@ -123,6 +123,33 @@ struct WireSecretsTests {
         }
     }
 
+    /// A conversion may ask for a locked input's password: the input's only, and only where it can lock.
+    @Test(arguments: [
+        (FormatID.pdf, FormatID.png, WireSecrets.Role.input, true), (.zip, .tar, .input, true),
+        (.png, .jpg, .input, false), (.pdf, .png, .newUser, false), (.pdf, .png, .owner, false),
+    ])
+    func onlyALockableConversionTakesAnInputPassword(
+        source: FormatID, target: FormatID, role: WireSecrets.Role, accepted: Bool
+    ) throws {
+        let rig = try ValidatorRig()
+        guard case .prepare(let base, let workspace, _) = try rig.prepare() else {
+            Issue.record("not a prepare")
+            return
+        }
+        let file = try rig.dir.file("input.\(source.rawValue)", "some bytes")
+        let job = try JobRequest(
+            id: base.id, input: try InputItem(url: file, format: source, byteCount: 10), operation: .convert(target),
+            destination: base.destination)
+        let wire = try #require(WireSecrets(entries: [.init(role, JobSecret(utf8: "abc"))]))
+        let request = WorkerRequest.prepare(job, workspace, secrets: wire)
+        let validator = WorkerRequestValidator(hostedEngines: [.image, .pdf, .archive])
+        if accepted {
+            try validator.validate(request)
+        } else {
+            #expect(throws: WorkerRequestValidator.misplacedSecrets) { try validator.validate(request) }
+        }
+    }
+
     @Test func secretsOnAConversionOrAnImagePlanOrAPictureForTextAreRefused() throws {
         let rig = try ValidatorRig()
         let wire = try #require(WireSecrets(secrets()))
@@ -139,6 +166,80 @@ struct WireSecretsTests {
         ]
         for request in misplaced {
             #expect(rig.refusal(request) == WorkerRequestValidator.misplacedSecrets, "\(request)")
+        }
+    }
+
+    /// Converting a ZIP only opens it.
+    @Test(arguments: [([WireSecrets.Role.input], true), ([.newUser], false), ([.input, .newUser], false)])
+    func anArchiveConversionTakesTheInputsPasswordOnly(roles: [WireSecrets.Role], accepted: Bool) throws {
+        let rig = try ValidatorRig()
+        let wire = try #require(WireSecrets(entries: roles.map { .init($0, JobSecret(utf8: "abc")) }))
+        let plan = try ExecutionPlan(
+            engine: .archive,
+            stages: [.archive(ArchiveStage(source: rig.input, sourceFormat: .zip, work: .convert))],
+            stageWeights: [1], lanes: [.cpu], outputFormat: .jpg, stagedFile: rig.staged)
+        let output = StagedOutput(format: .jpg, url: rig.staged, byteCount: 3)
+        let validator = WorkerRequestValidator(hostedEngines: [.archive])
+        for request in [
+            WorkerRequest.execute(rig.job, plan, outputByteLimit: nil, secrets: wire),
+            .verify(output, plan, secrets: wire),
+        ] {
+            var refusal: JobError?
+            do throws(JobError) { try validator.validate(request) } catch { refusal = error }
+            #expect(refusal == (accepted ? nil : WorkerRequestValidator.misplacedSecrets), "\(request)")
+        }
+    }
+
+    /// A ZIP has the password it opens with and the one it gets, never an owner's.
+    @Test(arguments: [
+        ([WireSecrets.Role.input], true), ([.newUser], true), ([.input, .newUser], true), ([.owner], false),
+        ([.input, .owner], false),
+    ])
+    func anArchivePlanTakesTheInputsPasswordAndTheNewOneOnly(roles: [WireSecrets.Role], accepted: Bool) throws {
+        let rig = try ValidatorRig()
+        let wire = try #require(WireSecrets(entries: roles.map { .init($0, JobSecret(utf8: "abc")) }))
+        let plan = try ExecutionPlan(
+            engine: .archive,
+            stages: [.archive(ArchiveStage(source: rig.input, sourceFormat: .zip, work: .change(.aes256)))],
+            stageWeights: [1], lanes: [.cpu], outputFormat: .zip, stagedFile: rig.staged)
+        let zip = try rig.dir.file("input.zip", "some bytes")
+        guard case .prepare(let base, let workspace, _) = try rig.prepare() else {
+            Issue.record("not a prepare")
+            return
+        }
+        let job = try JobRequest(
+            id: base.id, input: try InputItem(url: zip, format: .zip, byteCount: 10),
+            operation: .protect(ProtectSpec(mode: .changePassword)), destination: base.destination)
+        let output = StagedOutput(format: .zip, url: rig.staged, byteCount: 3)
+        let validator = WorkerRequestValidator(hostedEngines: [.archive])
+        for request in [
+            WorkerRequest.prepare(job, workspace, secrets: wire),
+            .execute(rig.job, plan, outputByteLimit: nil, secrets: wire), .verify(output, plan, secrets: wire),
+        ] {
+            if accepted {
+                try validator.validate(request)
+            } else {
+                #expect(throws: WorkerRequestValidator.misplacedSecrets) { try validator.validate(request) }
+            }
+        }
+    }
+
+    @Test func anArchiveInspectionNeedsSafeRegularFilesAndNoMoreThanItsLimit() throws {
+        let rig = try ValidatorRig()
+        let validator = WorkerRequestValidator(hostedEngines: [.archive])
+        let zip = try rig.dir.file("plain.zip", "PK")
+        let limit = WorkerRequestValidator.maximumInspections
+        try validator.validate(.inspectArchives(Array(repeating: zip, count: limit)))
+        #expect(throws: JobError.unsupportedInput(.notAFile)) {
+            try validator.validate(.inspectArchives([zip, rig.dir.url.appending(path: "hosts.png")]))
+        }
+        for count in [0, limit + 1] {
+            #expect(throws: WorkerRequestValidator.tooManyInspections) {
+                try validator.validate(.inspectArchives(Array(repeating: zip, count: count)))
+            }
+        }
+        #expect(throws: JobError.engineMissing(.archive)) {
+            try WorkerRequestValidator(hostedEngines: [.pdf]).validate(.inspectArchives([zip]))
         }
     }
 

@@ -37,9 +37,14 @@ struct NotchFailureCard: View {
         .frame(width: width, alignment: .topLeading)
     }
 
-    /// The triangle for a failure; the neutral stop glyph for a cancelled batch.
+    /// The triangle for a failure; the neutral stop glyph for a cancelled batch; the check mark for one whose files
+    /// were optimal already.
     static func glyph(_ model: ResultCardModel) -> String {
-        model.phase == .cancelled ? NotchSymbol.cancelled : NotchSymbol.failed
+        switch model.phase {
+        case .cancelled: NotchSymbol.cancelled
+        case .unchanged: NotchSymbol.saved
+        default: NotchSymbol.failed
+        }
     }
 
     /// The reason first, the file name second (`BatchPresentation`'s title and subtitle).
@@ -108,7 +113,7 @@ struct NotchActionCard: View {
 
     static func title(_ result: ActionResult) -> String { result.card?.title ?? result.toast ?? "" }
 
-    /// Up to five of the card's lines, then "and 2 more" (the M5a words).
+    /// Up to five of the card's lines, then "and 2 more".
     static func lines(_ result: ActionResult) -> [String] {
         guard let card = result.card else { return [] }
         let shown = Array(card.lines.prefix(ActionContent.maxLines))
@@ -142,6 +147,6 @@ struct NotchButtonRow: View {
         }
     }
 
-    /// Close answers Escape, as in M5a; no other press has a shortcut.
+    /// Close answers Escape; no other press has a shortcut.
     static func shortcut(_ press: NotchHUD.Press) -> KeyboardShortcut? { press == .close ? .cancelAction : nil }
 }

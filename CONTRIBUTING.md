@@ -20,11 +20,12 @@ Thank you for helping. Bug reports, ideas, documentation and code are all welcom
 |---|---|
 | `App/` | The app itself: start-up, windows and wiring |
 | `Packages/ZivletKit/` | The engines, the wheel, the interface and their tests |
-| `Worker/` | The separate process that opens untrusted files |
+| `Worker/` | The separate, sandboxed process that opens untrusted files |
+| `Grants/` | The helper that gives the worker read-only access to a job's files |
 | `Extensions/` | The Finder menu |
 | `Vendor/` | Scripts that build the bundled libraries from pinned sources |
-| `docs/` | The user guide, and how Zivlet works |
-| `Scripts/` | What builds, checks and packages the app |
+| `CLI/` | The `zivlet` command |
+| `docs/` | The user guide, how Zivlet works and the release notes |
 
 ## Rules
 
@@ -35,7 +36,7 @@ Thank you for helping. Bug reports, ideas, documentation and code are all welcom
 | Tests first | Write the failing Swift Testing test first, watch it fail, then implement. `make coverage` must pass: every gated module stays at or above 80 % line coverage. |
 | Style | Run `make format`, then `make lint`. Keep files to about 400 lines (800 at most) and functions under 50 lines. Prefer immutable value types. |
 | Privacy | No telemetry, analytics or network calls. Never log passwords, paths, error descriptions that may contain paths, or file contents with `privacy: .public` (`make lint` catches the common cases). |
-| Original work | Zivlet is written from scratch. Don't use code, assets, sounds, icons, interface text or screenshots from other apps. |
+| Original work | Zivlet is written from scratch. Don't use code, assets, sounds, icons, UI strings or screenshots from other apps. |
 
 ## Before you open a pull request
 
@@ -51,7 +52,7 @@ one change. If people can see the change, add screenshots made with sample files
 
 `ci.yml` runs on every pull request. `main` is protected: changes reach it through a pull request, and that check must
 pass. `make ci-local` runs the same steps in the same order on your Mac; it installs nothing. If the check doesn't
-start, paste that summary into your pull request.
+start on GitHub, run `make ci-local` and say in your pull request how it ended.
 
 ## Third-party code
 

@@ -4,7 +4,7 @@ import ZivletCore
 
 @testable import ZivletTrigger
 
-@Suite("Proximity tuning grid (NB5, OS-M5b-1)")
+@Suite("Proximity tuning grid")
 struct ProximityTuningTests {
     private func trace(_ label: DragTrace.Label, restingAt point: Point2D, ms: Int) throws -> DragTrace {
         let samples = stride(from: 0, through: ms, by: 8).map {

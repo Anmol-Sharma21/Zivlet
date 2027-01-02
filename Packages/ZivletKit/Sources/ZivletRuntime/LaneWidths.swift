@@ -10,7 +10,7 @@ public struct LaneWidths: Sendable, Equatable {
         self.widths = widths.mapValues { max(1, $0) }
     }
 
-    /// The 03a §4.2 table for a machine with `performanceCores` P-cores.
+    /// The widths for a machine with `performanceCores` P-cores.
     public static func standard(performanceCores: Int = LaneWidths.performanceCores()) -> LaneWidths {
         let p = max(1, performanceCores)
         return LaneWidths([
@@ -37,7 +37,7 @@ public struct LaneWidths: Sendable, Equatable {
 
 /// One semaphore per lane, created once; `apply` narrows or restores them for the current system load. Preparation
 /// (probe and plan, before the lane is known) has its own gate: it may spawn a probe helper per job. Retries after a
-/// worker crash have a gate of width 1, so they run one at a time (P2-01: "retried once, singly").
+/// worker crash have a gate of width 1, so they run one at a time ("retried once, singly").
 public struct LaneGates: Sendable {
     /// Probes running at once across all jobs; enough to keep the lanes fed, far below the descriptor limit.
     public static let preparationWidth = 4

@@ -4,12 +4,14 @@ import ZivletCore
 /// LOCK · UNLOCK's words: the card says what happened rather than "Saved", lists files a mixed drop left
 /// as they were (not failures), and counts files whose password did not open them.
 extension ProtectSpec.Mode {
-    /// The card's line once the job is done.
-    public var doneLine: String {
-        switch self {
-        case .lock: "Locked with AES-256"
-        case .unlock: "Unlocked"
-        case .changePassword: "Password changed"
+    /// The card's line once the job is done. `cipher` is the one a ZIP got.
+    public func doneLine(_ cipher: ZipCipher = .aes256) -> String {
+        switch (self, cipher) {
+        case (.lock, .aes256): "Locked with AES-256"
+        case (.lock, .zipCryptoWeak): "Locked with ZipCrypto (weak)"
+        case (.changePassword, .aes256): "Password changed"
+        case (.changePassword, .zipCryptoWeak): "Password changed, with ZipCrypto (weak)"
+        case (.unlock, _): "Unlocked"
         }
     }
 
@@ -33,9 +35,11 @@ extension ProtectSpec.Mode {
 }
 
 extension BatchPresentation {
-    /// The title while a batch runs: the protect mode, or "Converting to JPG".
+    /// The title while a batch runs: the protect mode, the PDF tool, or "Converting to JPG".
     public static func workingTitle(_ snapshot: BatchSnapshot, registry: FormatRegistry = .standard) -> String {
-        snapshot.protect?.workingTitle ?? "Converting to \(registry.format(snapshot.target).wheelLabel)"
+        if snapshot.isExtraction { return extractingTitle }
+        return snapshot.protect?.workingTitle ?? snapshot.tool?.workingTitle
+            ?? "Converting to \(registry.format(snapshot.target).wheelLabel)"
     }
 
     /// A finished protect batch. Inputs already locked in a Lock drop are notes, not failures.
@@ -47,7 +51,8 @@ extension BatchPresentation {
         if failed.isEmpty, !saved.isEmpty {
             let subtitle = saved.count == 1 ? saved[0].url.lastPathComponent : "\(saved.count) files"
             return BatchPresentation(
-                phase: .succeeded, title: mode.doneLine, subtitle: subtitle, fraction: nil, notes: allNotes,
+                phase: .succeeded, title: mode.doneLine(snapshot.cipher), subtitle: subtitle, fraction: nil,
+                notes: allNotes,
                 detail: nil)
         }
         guard !saved.isEmpty else { return failedProtect(snapshot, failed: failed, notes: allNotes) }
@@ -62,7 +67,7 @@ extension BatchPresentation {
         let passwords: [JobState] = [.failed(.wrongPassword), .failed(.ownerPasswordNeeded)]
         if failed.allSatisfy({ passwords.contains($0.state) }) { return notUnlockedLine(failed.count) }
         guard let first = failed.first, case .failed(let error) = first.state else { return "" }
-        return "\(first.name): \(JobErrorCopy.copy(for: error).message)"
+        return "\(first.name): \(JobErrorCopy.copy(for: error, fileName: first.name).message)"
     }
 
     private static func failedProtect(
@@ -74,7 +79,7 @@ extension BatchPresentation {
                 phase: .cancelled, title: "Cancelled", subtitle: "Nothing was saved.", fraction: nil, notes: [],
                 detail: nil)
         }
-        let copy = JobErrorCopy.copy(for: error)
+        let copy = JobErrorCopy.copy(for: error, fileName: first.name)
         let single = snapshot.items.count == 1
         return BatchPresentation(
             phase: .failed, title: single ? copy.message : "None of the \(snapshot.items.count) files were changed",

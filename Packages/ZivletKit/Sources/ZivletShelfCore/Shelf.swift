@@ -140,8 +140,8 @@ extension Shelf {
         return with(items: front + items.filter { !named.contains($0.id) })
     }
 
-    /// The items in `moves` (id → new path) at their new places, with bookmarks and identities read there (P2-142
-    /// Move to…, Locate…), and the ids whose bookmark could not be made: those keep their old reference and are found
+    /// The items in `moves` (id → new path) at their new places, with bookmarks and identities read there (Move
+    /// to…, Locate…), and the ids whose bookmark could not be made: those keep their old reference and are found
     /// again on the next show. An owned copy moved out of `storage` becomes a reference.
     public func relocating(
         _ moves: [UUID: String], using maker: any BookmarkMaking, storage: OwnedStorage

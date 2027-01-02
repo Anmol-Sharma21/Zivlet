@@ -9,7 +9,8 @@ struct OutputNamerTests {
     @Test(arguments: [
         ("photo.jpg", "photo"), ("a.tar.gz", "a"), ("b.TGZ", "b"), ("c.tar.xz", "c"), ("d.tar.bz2", "d"),
         ("e.tar.zst", "e"), ("my.photo.final.png", "my.photo.final"), (".hidden", ".hidden"), ("noext", "noext"),
-        ("x.gz", "x"), ("trailing.", "trailing."), (".tar.gz", ".tar"),
+        ("x.gz", "x"), ("trailing.", "trailing."), (".tar.gz", ".tar"), ("backup.tar.zst", "backup"),
+        ("a.tbz2", "a"), ("a.tbz", "a"), ("a.TXZ", "a"), ("a.tzst", "a"), ("a.tar.lz4", "a"), ("log.zst", "log"),
     ])
     func baseNameStripsCompoundExtensionsAsOneUnit(name: String, expected: String) {
         #expect(namer.baseName(of: name) == expected)
@@ -49,6 +50,7 @@ struct OutputNamerTests {
         (.videoClips, "v.mp4", .mp4, "v Clips"),
         (.pdfSplit, "d.pdf", .pdf, "d Pages"),
         (.archiveUnpack, "a.tar.gz", .gz, "a Extracted"),
+        (.archiveUnpack, "a.tar.lz4", .tlz4, "a Extracted"), (.archiveUnpack, "disc.iso", .iso, "disc Extracted"),
     ])
     func toolNames(tool: ToolID, source: String, format: FormatID, expected: String) throws {
         let name = try #require(namer.tool(tool, source: source, format: format))

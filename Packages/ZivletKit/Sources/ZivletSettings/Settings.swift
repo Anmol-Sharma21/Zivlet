@@ -44,10 +44,25 @@ public struct ActionsGroup: Sendable, Equatable, Codable {
     public init() {}
 }
 
+/// Which versions the updater offers.
+public enum UpdateChannel: String, Codable, Sendable, CaseIterable {
+    case stable, beta
+
+    /// The appcast channels to take beside the stable items, which have none and always count.
+    public var sparkleChannels: Set<String> {
+        switch self {
+        case .stable: []
+        case .beta: [rawValue]
+        }
+    }
+}
+
 /// Updates group: Sparkle's two switches.
-public struct UpdatesGroup: Sendable, Equatable, Codable {
+public struct UpdatesGroup: Sendable, Equatable {
     public var automaticChecks = true
     public var automaticDownloads = false
+    /// Betas are offered only after the person asked for them.
+    public var channel = UpdateChannel.stable
 
     public init() {}
 }
@@ -64,7 +79,7 @@ public struct OnboardingGroup: Sendable, Equatable, Codable {
     public init() {}
 }
 
-/// Every setting (the HUD group from design/19 §6; the box group from D-M5b-19). A value: change it with `with(_:_:)`, which returns a copy, and hand the copy to
+/// Every setting. A value: change it with `with(_:_:)`, which returns a copy, and hand the copy to
 /// `SettingsStore.update`.
 public struct Settings: Sendable, Equatable {
     public var trigger = TriggerGroup()

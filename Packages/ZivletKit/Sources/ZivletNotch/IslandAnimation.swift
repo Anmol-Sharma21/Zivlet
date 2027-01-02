@@ -9,7 +9,7 @@ public enum IslandAnimation: Sendable, Equatable {
     case motion
 
     /// The SwiftUI animation (nil = none), how long until it counts as done, and whether the shape may change size
-    /// in view (not under Reduce Motion, D-N5).
+    /// in view (not under Reduce Motion).
     typealias Timing = (animation: Animation?, seconds: Double, resizes: Bool)
 
     func timing(for curve: IslandMotion.Curve) -> Timing {

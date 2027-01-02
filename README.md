@@ -35,6 +35,7 @@ Everything runs on your Mac. There is no account, no telemetry and no cloud serv
 | **Read** | Copy text out of photos and scans in English and Hindi, and read QR codes and barcodes |
 | **Organise** | Gather files in the Drop Box, AirDrop them, and copy or move them with Undo |
 | **Finder menu** | Right-click to convert, run a tool, or create a new file or folder |
+| **Terminal** | Do the same work from scripts with the `zivlet` command |
 
 ## Contents
 
@@ -53,8 +54,8 @@ Everything runs on your Mac. There is no account, no telemetry and no cloud serv
 
 You need a Mac with Apple silicon and macOS 26 or later.
 
-1. Download the DMG from [Releases](https://github.com/Anmol-Sharma21/Zivlet/releases) and drag Zivlet to
-   Applications.
+1. Download the DMG or the ZIP from [Releases](https://github.com/Anmol-Sharma21/Zivlet/releases) and drag Zivlet
+   to Applications.
 2. Open Zivlet. If macOS blocks it, go to **System Settings › Privacy & Security** and click **Open Anyway**. You
    only do this once.
 
@@ -131,10 +132,11 @@ Zivlet tells you when something needs care, such as a form or a digital signatur
 
 ### Archives
 
-- **Extract** ZIP, 7z, RAR, TAR, ISO, CAB and more in one drop. One folder comes out, without a folder inside a folder.
+- **Extract** ZIP, 7z, RAR, TAR, ISO, CAB and more in one drop. An archive with one folder gives you that folder, not a
+  folder inside a folder.
 - **Convert** between ZIP, TAR and TAR.GZ, and turn RAR into any of them.
 - **Safe by design:** entries that try to write outside their folder are left out, and archive bombs are stopped. The
-  result tells you if anything was left out.
+  result tells you if anything was left out. Links inside the folder stay, so a zipped Mac app comes out whole.
 - **Names that survive:** accented file names look right on Windows and Linux too.
 
 ### Copy Text
@@ -181,6 +183,20 @@ Prefer a menu? Right-click in Finder.
   JSON or HTML. Or choose **Other…** and type any name, such as `todo.yaml`.
 - **On a folder:** create a **New Folder** or a **New File** inside it.
 
+### Terminal
+
+Press **Install** next to *Command-line tool* in **Settings › Advanced**, then use `zivlet` in Terminal and in scripts:
+
+```sh
+zivlet convert *.heic --to jpg
+zivlet merge jan.pdf feb.pdf
+zivlet extract photos.zip
+zivlet text receipt.png
+```
+
+It never overwrites a file, asks for passwords without showing them, and prints JSON with `--json`. See
+[Zivlet in Terminal](docs/guide/command-line.md).
+
 ### Made for the Mac
 
 - The wheels and the notch use Liquid Glass, or you can pick a solid style. Zivlet follows Reduce Motion and
@@ -203,9 +219,13 @@ Prefer a menu? Right-click in Finder.
 
 - **On your Mac only.** Your files are never uploaded, and every feature works offline.
 - **No account, no telemetry, no analytics.**
-- **Minimal permissions.** Zivlet only asks for access to the folders you choose.
-- **Isolated parsing.** PDFs, Office files, scans and archives are opened in a separate worker process. A damaged or
-  hostile file can crash the worker but not Zivlet.
+- **Few permissions.** The app itself isn't sandboxed, but it works only on the files you give it and saves results
+  next to them, or in the folder you choose. macOS may ask you before Zivlet uses a protected place, such as Desktop,
+  Documents, Downloads or an external disk.
+- **Sandboxed parsing.** Pictures, PDFs, Office files and archives are opened in a separate process inside the macOS
+  sandbox, which gets only the files of your jobs. If the sandbox isn't there, the job fails. See
+  [how Zivlet opens files safely](docs/guide/file-safety.md), including what this does not stop.
+  Video and audio go to FFmpeg, which has a sandbox of its own.
 - **Checked dependencies.** Every bundled library is built from source pinned by SHA-256. A licence gate checks each
   one, and its licence ships with the app (see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
 - **Tested.** More than 3,000 automated tests cover the app's engines, naming, safety rules and interface.
@@ -232,7 +252,7 @@ Zivlet keeps growing. These features are planned, and every one of them will run
 - **Photo editing:** adjust, annotate, add backgrounds and make collages.
 - **Redaction:** hide faces and private details in photos and videos, and bleep audio.
 - **Transcription:** turn speech into text and subtitles, and meetings into notes with speaker labels.
-- **Automation:** Shortcuts actions and a `zivlet` command-line tool.
+- **Automation:** Shortcuts actions.
 - **More languages** for the app.
 
 Have an idea? [Open an issue](https://github.com/Anmol-Sharma21/Zivlet/issues).

@@ -3,7 +3,7 @@ public enum ToolID: String, CaseIterable, Codable, Sendable {
     case shrink, stripMetadata
     case imageAdjust, imageMarkup, imageBackdrop, imageCrop, imageCollage, imageRedact
     case pdfSplit, pdfArrange, pdfFromImages, pdfCombine
-    /// LOCK · UNLOCK: 17 §8.1's one `tools.protect` slot; the mode comes after the drop.
+    /// LOCK · UNLOCK: the one `tools.protect` slot; the mode comes after the drop.
     case protect
     case archiveUnpack
     case audioNormalize, audioWaveform, audioTrim, audioChannelMix, audioBleep
@@ -11,8 +11,7 @@ public enum ToolID: String, CaseIterable, Codable, Sendable {
     case qrScan, copyText
 }
 
-/// Whether a tool takes a wheel slot by default or waits in the extras for custom wheels, intents and the CLI
-///.
+/// Whether a tool takes a wheel slot by default or waits in the extras for custom wheels, intents and the CLI.
 public enum ToolVisibility: String, Codable, Sendable { case defaultVisible, extra }
 
 public enum ToolPresentation: String, Codable, Sendable { case instant, editor }
@@ -26,7 +25,7 @@ public struct ToolSpec: Sendable, Hashable, Codable {
     public let symbolName: String  // chosen by Zivlet
     public let presentation: ToolPresentation
     public let cardinality: ToolCardinality
-    public let outputSuffix: String?  // default suffix; OutputNamer applies variants (03a §4.4)
+    public let outputSuffix: String?  // default suffix; OutputNamer applies variants
     /// The formats a combining tool takes when a selection mixes families; nil for every other tool.
     public let accepts: Set<FormatID>?
 }

@@ -1,23 +1,33 @@
 import Foundation
 import ZivletCore
 
-/// A one-line note under the password fields: the PDF non-English-letters warning
-/// and why an owner password is asked for. ZIP and Office notes come with their rows.
-public enum PasswordNote: Sendable, Equatable, CaseIterable {
+/// A one-line note under the password fields: the PDF non-English-letters warning,
+/// why an owner password is asked for, who can open a locked Office file, and what a locked ZIP still shows
+/// and how weak an old one is.
+public enum PasswordNote: Sendable, Hashable {
     case nonASCIIPDF
     case restrictionsNeedOwner
+    /// The line of the tool that needs the owner password.
+    case ownerReason(String)
+    case officeRecipients
+    case zipNamesVisible
+    case zipWeak
 
     public var text: String {
         switch self {
         case .nonASCIIPDF: PasswordCopy.nonASCIIPDF
         case .restrictionsNeedOwner: PasswordCopy.restrictionsNeedOwner
+        case .ownerReason(let line): line
+        case .officeRecipients: PasswordCopy.officeRecipients
+        case .zipNamesVisible: PasswordCopy.zipNamesVisible
+        case .zipWeak: PasswordCopy.zipWeak
         }
     }
 
     public var symbol: String {
         switch self {
-        case .nonASCIIPDF: "exclamationmark.triangle"
-        case .restrictionsNeedOwner: "info.circle"
+        case .nonASCIIPDF, .zipWeak: "exclamationmark.triangle"
+        case .restrictionsNeedOwner, .ownerReason, .officeRecipients, .zipNamesVisible: "info.circle"
         }
     }
 }
@@ -36,7 +46,7 @@ public enum PasswordField: Sendable, Equatable, CaseIterable {
     }
 }
 
-/// The sheet's words (plan 20c's string list, 17a §3.1 where quoted).
+/// The sheet's words.
 public enum PasswordCopy {
     public static let password = "Password"
     public static let confirm = "Confirm"
@@ -56,6 +66,19 @@ public enum PasswordCopy {
         "Zivlet can't recover forgotten passwords. Try the password again, or ask the person who sent the file."
     public static let nonASCIIPDF = "Preview on Mac can't open PDFs whose password uses non-English letters."
     public static let restrictionsNeedOwner = "This PDF has restrictions. Type its owner password to remove them."
+    public static let officeRecipients = "Recipients need Office 2010+, Pages/Numbers/Keynote, or LibreOffice."
+    // A ZIP's notes and its one choice.
+    public static let weakZip = "Compatible with very old tools (weak)"
+    public static let zipNamesVisible = "File names stay visible."
+    public static let asciiOnly = "Use English letters, digits and symbols only"
+    public static let zipWeak = "\(weakZip). \(asciiOnly)."
+    // LOCK on any files.
+    public static let lockAs = "As"
+    public static let keepFormat = "Keep format"
+    public static let asZip = "ZIP (AES-256)"
+    public static let archives = "Archives"
+    public static let oneArchive = "One archive"
+    public static let onePerItem = "One per item"
     public static let changeSwitch = "Change password…"
     public static let retryTitle = "These didn't open:"
     // Lock's restrictions.

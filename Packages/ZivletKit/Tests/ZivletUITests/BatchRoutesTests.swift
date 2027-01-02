@@ -30,7 +30,9 @@ struct BatchRoutesTests {
         let p = CGPoint(x: 300, y: 200)
         var routes = BatchRoutes(defaultRoute: notch).enqueuing(point: nil, at: .seconds(1), route: card)
         (routes, _) = routes.claiming(a)
-        routes = routes.retrying(a, anchor: p, at: .seconds(5))
+        let origin = routes.origin(retrying: a, anchor: p)
+        #expect(origin == BatchOrigin(point: p, route: card))
+        routes = routes.forgetting(a).enqueuing(origin, at: .seconds(5))
         let claim: BatchRoutes.Claim
         (routes, claim) = routes.claiming(c)
         #expect(claim == BatchRoutes.Claim(route: card, point: p, isNew: true))
@@ -38,7 +40,8 @@ struct BatchRoutesTests {
 
     @Test func aRetryOfAForgottenBatchTakesTheDefaultRoute() {
         let c = BatchID()
-        var routes = BatchRoutes(defaultRoute: card).retrying(BatchID(), anchor: nil, at: .seconds(1))
+        let empty = BatchRoutes(defaultRoute: card)
+        var routes = empty.enqueuing(empty.origin(retrying: BatchID(), anchor: nil), at: .seconds(1))
         let claim: BatchRoutes.Claim
         (routes, claim) = routes.claiming(c)
         #expect(claim.route == card && claim.point == nil)

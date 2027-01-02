@@ -36,9 +36,15 @@ struct CatalogCapLintTests {
         let lines = CatalogLists.standard.report.split(separator: "\n")
         #expect(lines.contains("png single tools 8/12"))
         #expect(lines.contains("mov single tools 10/12 (1 reserved)"))
-        #expect(lines.contains("actions 6/12"))
+        #expect(lines.contains("actions 7/12"))
         #expect(lines.contains("pdf single tools 7/12"))
         #expect(lines.contains("pdf multi tools 7/12"))
+        for format in ["docx", "xlsx", "pptx"] {
+            #expect(lines.contains("\(format) single tools 1/12") && lines.contains("\(format) multi tools 1/12"))
+        }
+        #expect(lines.contains("zip single tools 2/12") && lines.contains("zip multi tools 2/12"))
+        #expect(lines.contains("sevenZ single tools 1/12") && lines.contains("cpio multi tools 1/12"))
+        #expect(!lines.contains { $0.hasPrefix("sevenZ conversions") })
         #expect(lines.count == CatalogLists.standard.all.count)
     }
 

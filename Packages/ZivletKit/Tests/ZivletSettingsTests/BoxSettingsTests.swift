@@ -6,7 +6,7 @@ import Testing
 @Suite("Box settings")
 @MainActor
 struct BoxSettingsTests {
-    @Test func defaultsFollowTheOwnersChoices() throws {
+    @Test func defaultsAreTheChosenOnes() throws {
         let box = SettingsStore(defaults: try freshDefaults()).current.box
         #expect(box.trayWhileDragging && !box.shakeToOpen && box.autoClear == .off && box.dropsGo == .recentBox)
         #expect(Settings.defaults.box == box)
@@ -23,7 +23,7 @@ struct BoxSettingsTests {
         #expect(box.shakeToOpen && box.autoClear == .after24Hours && box.dropsGo == .newBox && !box.trayWhileDragging)
     }
 
-    @Test func anM5aStoreLoadsTheDefaultsAndWritesNothingUntilAChange() throws {
+    @Test func anOlderStoreLoadsTheDefaultsAndWritesNothingUntilAChange() throws {
         let defaults = try freshDefaults()
         let m5a = SettingsStore(defaults: defaults, launchArguments: [:])
         m5a.update { $0.with(\.hud.placement, .notch).with(\.feedback.sound, false) }

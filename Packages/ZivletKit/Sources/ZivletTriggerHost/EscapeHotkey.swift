@@ -1,6 +1,6 @@
 import Carbon.HIToolbox
 
-/// Esc closes the wheel while it is visible, without Input Monitoring (spike P-T3): a Carbon hot key that
+/// Esc closes the wheel while it is visible, without Input Monitoring: a Carbon hot key that
 /// exists only between show and hide. The key is consumed, so Finder's drag continues.
 final class EscapeHotkey {
     var onPress: () -> Void = {}

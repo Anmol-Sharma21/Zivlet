@@ -6,9 +6,9 @@ import ZivletCore
 
 @testable import ZivletTrigger
 
-/// NB5's replay. The synthetic sets check the provisional rule on made-up drags only; the P2-197 bar is
-/// judged on the owner's recordings (`make drag-replay TRACES=<folder>`, OS-M5b-1) and is not claimed here.
-@Suite("Notch proximity replay (NB5)")
+/// The replay. The synthetic sets check the provisional rule on made-up drags only; the real bar is
+/// judged on recorded drags (`make drag-replay TRACES=<folder>`) and is not claimed here.
+@Suite("Notch proximity replay")
 struct NotchProximityReplayTests {
     static let seeds: [UInt64] = [1, 2, 3, 4, 5]
 
@@ -25,7 +25,7 @@ struct NotchProximityReplayTests {
     @Test(
         .enabled(
             if: RecordedDrags.folder != nil,
-            "No recordings: run make drag-replay TRACES=<folder> with the owner's recorded drags (OS-M5b-1)"))
+            "No recordings: run make drag-replay TRACES=<folder> with recorded drags"))
     func recordedDragsMeetTheBar() throws {
         let folder = try #require(RecordedDrags.folder)
         let verdict = try RecordedVerdict.judge(folder: folder)
@@ -85,7 +85,7 @@ struct NotchProximityReplayTests {
     }
 }
 
-/// One line per replayed set on standard error, so the Y7 log carries the numbers and not only a pass (G-M5b-6):
+/// One line per replayed set on standard error, so the log carries the numbers and not only a pass:
 /// "proximity <set>: detection 98.0 % (49/50), accidental opens 0/200".
 enum ReplayReport {
     static func line(_ name: String, _ score: ProximityScore) -> String {
@@ -99,7 +99,7 @@ enum ReplayReport {
     }
 }
 
-/// The P2-197 bar on a folder of recordings: every file valid, at least 50 notch and 200 normal traces, detection
+/// The bar on a folder of recordings: every file valid, at least 50 notch and 200 normal traces, detection
 /// of at least 95 % and no accidental open, each trace replayed against its own display's zone.
 enum RecordedVerdict {
     static let minimumNotch = 50

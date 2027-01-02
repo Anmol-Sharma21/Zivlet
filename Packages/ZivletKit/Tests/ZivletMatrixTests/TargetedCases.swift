@@ -55,7 +55,7 @@ struct TargetedCase: Sendable, CustomTestStringConvertible {
     ]
 }
 
-@Suite("Targeted matrix cases (opt-in: ZIVLET_MATRIX)", .enabled(if: MatrixEnvironment.isEnabled))
+@Suite("Targeted matrix cases (opt-in: ZIVLET_MATRIX)", .enabled(if: MatrixEnvironment.hasFixtures))
 struct TargetedMatrixTests {
     @Test(arguments: TargetedCase.all)
     func convertsAndKeepsWhatItTests(_ test: TargetedCase) async throws {

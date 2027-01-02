@@ -20,8 +20,11 @@ public struct UndoResult: Sendable, Equatable {
         self.skipped = skipped
     }
 
-    /// Some files were refused by the Trash, or could not be moved back, and stay in the history.
-    public var canRetry: Bool { skipped.contains { $0.reason == .trashFailed || $0.reason == .moveFailed } }
+    /// Some files were refused by the Trash, could not be moved back or are on a drive that is away, and stay in the
+    /// history.
+    public var canRetry: Bool { skipped.contains { Self.retried.contains($0.reason) } }
+
+    static let retried: Set<UndoSkipReason> = [.trashFailed, .moveFailed, .locked, .unreadable, .driveAway]
 
     /// One sentence per outcome, the done part first; "Moved to the Trash." or "Moved back." alone when nothing was
     /// left in place.
@@ -30,7 +33,10 @@ public struct UndoResult: Sendable, Equatable {
         guard !skipped.isEmpty else { return isMove ? "Moved back." : "Moved to the Trash." }
         let done = isMove ? restored.count : trashed.count
         let lead = done == 0 ? [] : [Self.count(done, kind) + (isMove ? " moved back." : " moved to the Trash.")]
-        let reasons: [UndoSkipReason] = [.changed, .missing, .trashFailed, .originalTaken, .moveFailed]
+        let reasons: [UndoSkipReason] = [
+            .changed, .missing, .trashFailed, .originalTaken, .moveFailed, .locked, .unreadable, .driveAway,
+            .changedMeanwhile, .copyLeft,
+        ]
         let left = reasons.flatMap { reason -> [String] in
             let urls = skipped.filter { $0.reason == reason }.map(\.url)
             if kind == .copy, reason == .changed { return urls.map(Self.keptCopy) }
@@ -64,6 +70,20 @@ public struct UndoResult: Sendable, Equatable {
             return subject + " stayed put because something else is in "
                 + (one ? "its old place." : "their old places.")
         case .moveFailed: return subject + " couldn't be moved back; Undo can try again."
+        case .locked:
+            return subject + (one ? " is" : " are") + " locked, so " + pronoun
+                + " left in place; Undo can try again once "
+                + (one ? "it is" : "they are") + " unlocked."
+        case .unreadable: return subject + " couldn't be read, so " + pronoun + " left in place."
+        case .driveAway:
+            return subject + (one ? " is" : " are") + " on a drive that isn't connected; Undo can try again."
+        case .copyLeft:
+            return subject + " couldn't be moved to the Trash, so " + (one ? "it is" : "they are")
+                + " also still in the folder " + pronoun + " moved to."
+        case .changedMeanwhile:
+            let event = " changed while \(one ? "it was" : "they were") being moved back, so both copies were kept. "
+            return subject + event + (one ? "The one" : "Those") + " in the folder " + pronoun + " moved to "
+                + (one ? "has" : "have") + " the newer changes."
         }
     }
 }

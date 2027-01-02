@@ -42,7 +42,8 @@ public struct PDFRewritingEngine: Engine {
             }
         }
         return StagedOutput(
-            format: output.format, url: output.url, byteCount: byteCount, withdrawnNotes: output.withdrawnNotes)
+            format: output.format, url: output.url, byteCount: byteCount, withdrawnNotes: output.withdrawnNotes,
+            foundNotes: output.foundNotes)
     }
 
     public func verify(_ output: StagedOutput, plan: ExecutionPlan) async throws(JobError) {

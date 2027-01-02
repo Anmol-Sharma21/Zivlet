@@ -4,7 +4,7 @@ import ZivletEngineKit
 
 /// libwebp settings and frames for the raster → webp pairs. Lossy at the tier quality,
 /// method 4, sharp YUV, exact RGB under transparency when the source has alpha, metadata kept. Lossless is never
-/// picked automatically in Phase 1, so a lossless file larger than the source cannot appear silently. An APNG or
+/// picked automatically, so a lossless file larger than the source cannot appear silently. An APNG or
 /// HEIC sequence stays animated; every other multi-frame source keeps its first frame. Pure.
 public enum WebPPlanner {
     static let method = 4

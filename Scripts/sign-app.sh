@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 # Signs Zivlet.app inside-out: libraries in Contents/Frameworks, then the helpers in
 # Contents/Helpers (identifier app.zivlet.helper.<name>), then nested frameworks (their inner bundles and
-# executables first), then the XPC services in Contents/XPCServices (the worker, app.zivlet.Zivlet.Worker, plan 18c:
-# no entitlements in any build, as it loads only system libraries), then the app with Config/Zivlet.entitlements. Always the hardened runtime; a secure timestamp
-# when the identity is a real certificate. Ad-hoc signatures use Config/HelperAdHoc.entitlements for the helpers and
-# Config/ZivletAdHoc.entitlements for the app, because library validation cannot match the Team ID of ad-hoc files
-# (they have none).
-# --nested-only signs everything inside the app but not the app itself (the Xcode embed phase: Xcode signs the app
-# afterwards).
+# executables first), then the XPC services in Contents/XPCServices (the worker and the
+# helper that makes its read-only grants, each with its own Config/<name>.entitlements in every build), then Finder's
+# extension in Contents/PlugIns with Config/ZivletFinder.entitlements (macOS loads it only when sandboxed), then the
+# command-line tool (Contents/MacOS/ zivlet-cli, app.zivlet.Zivlet.cli), then the app with Config/Zivlet.entitlements.
+# Always the hardened runtime; a secure timestamp when the identity is a real certificate. Ad-hoc signatures use
+# Config/HelperAdHoc.entitlements for the helpers and Config/ZivletAdHoc.entitlements for the app, because library
+# validation cannot match the Team ID of ad-hoc files (they have none). --nested-only signs everything inside the app
+# but not the app itself (the Xcode embed phase: Xcode signs the app afterwards).
 # Usage: Scripts/sign-app.sh [--nested-only] <identity|-> <Zivlet.app>
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
@@ -65,20 +66,42 @@ sign_frameworks() {
     done
 }
 
-# Each service with its bundle identifier and no entitlements (the worker has none).
+# Each service with its bundle identifier and the entitlements of its name. One without such a file is not signed: it
+# would run outside the sandbox.
 sign_xpc_services() {
-    local service identifier
+    local service identifier entitlements
     for service in "$CONTENTS"/XPCServices/*.xpc; do
         [[ -d "$service" ]] || continue
         identifier=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$service/Contents/Info.plist")
-        sign --identifier "$identifier" "$service"
+        entitlements=$ROOT/Config/$(basename "$service" .xpc).entitlements
+        [[ -f "$entitlements" ]] || { echo "error: no entitlements for $service" >&2; exit 1; }
+        sign --identifier "$identifier" --entitlements "$entitlements" "$service"
     done
+}
+
+sign_extensions() {
+    local extension
+    for extension in "$CONTENTS"/PlugIns/*.appex; do
+        [[ -d "$extension" ]] || continue
+        sign --entitlements "$ROOT/Config/ZivletFinder.entitlements" "$extension"
+    done
+}
+
+# The command-line tool with an identifier of its own (WorkerPeerPolicy.toolIdentifier), which the worker answers
+# besides the app's. Never the app's: macOS would take the tool for the app, and lend the folders the person opened to
+# Zivlet to any program that starts it. No entitlements: it loads only system libraries.
+sign_tool() {
+    local tool=$CONTENTS/MacOS/zivlet-cli
+    [[ -f "$tool" ]] || return 0
+    sign --identifier app.zivlet.Zivlet.cli "$tool"
 }
 
 sign_libraries
 sign_helpers
 sign_frameworks
 sign_xpc_services
+sign_extensions
+sign_tool
 if ((NESTED_ONLY)); then echo "Signed the nested code in $APP with ${IDENTITY}"; exit 0; fi
 sign --entitlements "$APP_ENTITLEMENTS" "$APP"
 echo "Signed $APP with ${IDENTITY}"

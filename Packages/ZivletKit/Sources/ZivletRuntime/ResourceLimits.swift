@@ -1,7 +1,7 @@
 import Darwin
 import os
 
-/// The process's open-file limit (G-18). macOS starts apps at a soft limit of 256 descriptors; a large batch with
+/// The process's open-file limit. macOS starts apps at a soft limit of 256 descriptors; a large batch with
 /// helpers, pipes, image sources and job records can pass that, so launch raises it toward 4,096, capped by the hard
 /// limit, and never lowers it.
 public enum ResourceLimits {

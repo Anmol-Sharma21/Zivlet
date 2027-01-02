@@ -27,10 +27,22 @@ struct RequestsAndCopyTests {
     @Test(arguments: [
         (InputRejection.pdfTooLarge, "This PDF is larger than 512 MB."),
         (.pdfTooComplex, "This PDF is too complex to open safely."),
-        (.pdfDamaged, "This PDF is damaged."),
+        (.pdfDamaged, "This PDF is damaged."), (.notLocked, "This file isn't locked."),
+        (.nothingToLock, "There are no files to lock in here."),
+        (.damagedOrOtherPassword, "A file in this archive is damaged or has another password."),
+        (.unreadableName, "A file in this archive has a name Zivlet can't read. Extract saves the other files."),
     ])
-    func aPDFRefusalSaysWhyInPlainWords(reason: InputRejection, message: String) {
+    func aRefusalSaysWhyInPlainWords(reason: InputRejection, message: String) {
         #expect(JobErrorCopy.copy(for: .unsupportedInput(reason)).message == message)
+    }
+
+    /// Office files and ZIPs are refused alike, and the sentence goes by the file.
+    @Test(arguments: [
+        ("site.zip", "This archive has no password."), ("Report.docx", "This file isn't locked."),
+        ("noextension", "This file isn't locked."),
+    ])
+    func aFileWithoutAPasswordIsNamedForWhatItIs(name: String, message: String) {
+        #expect(JobErrorCopy.copy(for: .unsupportedInput(.notLocked), fileName: name).message == message)
     }
 
     @Test func validFilesBecomeRequestsBesideTheOriginal() throws {
@@ -114,9 +126,12 @@ struct RequestsAndCopyTests {
     }
 
     static let everyError: [JobError] = [
+        .nothingToExtract(SkippedItems([.link: 1])),
         .pairNotSupported(.mp3, .png), .unsupportedInput(.notAFile), .unsupportedInput(.unreadable),
         .unsupportedInput(.unknownFormat), .unsupportedInput(.contentMismatch), .unsupportedInput(.noAudioTrack),
         .unsupportedInput(.noVideoTrack), .unsupportedInput(.tooLarge), .unsupportedInput(.pdfTooLarge),
+        .unsupportedInput(.archiveBomb), .unsupportedInput(.tooManyEntries), .unsupportedInput(.archiveDamaged),
+        .unsupportedInput(.missingParts), .unsupportedInput(.unsupportedCompression),
         .unsupportedInput(.pdfTooComplex), .unsupportedInput(.pdfDamaged), .routeUnavailable(.mp3, .ogg, ["libvorbis"]),
         .engineMissing(.media), .engineMissing(.image), .invalidDestination, .permissionDenied(folder: "/Volumes/Card"),
         .diskFull, .processFailed(status: 1, stderrTail: "a\nb"), .crashed(signal: 11), .stalled, .cancelled,
@@ -158,6 +173,71 @@ struct RequestsAndCopyTests {
                 == "PDF tools need Zivlet's converter, which isn't available. Restart Zivlet.")
         #expect(
             JobErrorCopy.copy(for: .engineDamaged(.pdf)).message == "Zivlet's converter is damaged. Reinstall Zivlet.")
+    }
+
+    @Test func officeAndArchiveToolsWithoutTheWorkerAskForARestart() {
+        #expect(
+            JobErrorCopy.copy(for: .engineMissing(.office)).message
+                == "Office file tools need Zivlet's converter, which isn't available. Restart Zivlet.")
+        #expect(
+            JobErrorCopy.copy(for: .engineMissing(.archive)).message
+                == "Archive tools need Zivlet's converter, which isn't available. Restart Zivlet.")
+        for engine in [EngineID.office, .archive] {
+            #expect(
+                JobErrorCopy.copy(for: .engineDamaged(engine)).message
+                    == "Zivlet's converter is damaged. Reinstall Zivlet.")
+        }
+    }
+
+    @Test(arguments: [
+        (InputRejection.archiveBomb, "This archive expands unusually (possible archive bomb)."),
+        (.tooManyEntries, "This archive has more than 100,000 items."),
+        (.archiveDamaged, "This archive is damaged or empty."),
+        (.unsupportedCompression, "This ZIP uses a compression method Zivlet can't read."),
+        (.missingParts, "This archive needs all its parts. Drop them together."),
+    ])
+    func aRefusedArchiveSaysWhy(reason: InputRejection, sentence: String) throws {
+        let error = JobError.unsupportedInput(reason)
+        #expect(JobErrorCopy.copy(for: error) == ErrorCopy(sentence))
+        #expect(try JSONDecoder().decode(JobError.self, from: JSONEncoder().encode(error)) == error)
+    }
+
+    @Test func aLockedFileWithoutItsPasswordSaysSo() {
+        #expect(JobErrorCopy.copy(for: .passwordRequired).message == "This file needs its password.")
+        #expect(
+            BatchPresentation.noteText(.passwordRemoved) == "The converted file won't have a password.")
+        #expect(
+            BatchPresentation.noteText(.signaturesBroken) == "Digital signatures are not valid in the new file.")
+    }
+
+    @Test func aSplitNamesThePartsThatMayHoldMore() {
+        let text = { (parts: [Int], count: Int) in
+            BatchPresentation.noteText(.partsHoldMore(parts: parts, count: count))
+        }
+        #expect(text([3], 1) == "Part 3 may still hold hidden content from other pages.")
+        #expect(text([3, 5], 2) == "Parts 3 and 5 may still hold hidden content from other pages.")
+        #expect(text([1, 2, 3], 3) == "Parts 1, 2, and 3 may still hold hidden content from other pages.")
+        #expect(text([1, 2, 3], 12) == "12 parts may still hold hidden content from other pages.")
+    }
+
+    /// The connection refuses such a note; the sentence must hold all the same.
+    @Test func noNoteAboutPartsCanStopTheApp() {
+        for count in [Int.min, -1, 0, 1, 2, 3, 4, .max] {
+            for parts in [[], [1], [1, 2], [0, -4, .max]] {
+                let text = BatchPresentation.noteText(.partsHoldMore(parts: parts, count: count))
+                #expect(text.hasSuffix(" may still hold hidden content from other pages."))
+                #expect(!text.hasPrefix("-") && !text.hasPrefix("0"), "\(text)")
+            }
+        }
+        for seconds in [Int.min, 0, .max] { #expect(!BatchPresentation.noteText(.longGIF(seconds: seconds)).isEmpty) }
+    }
+
+    @Test func theNewErrorAndEnginesKeepStableNames() throws {
+        for error in [JobError.passwordRequired, .engineMissing(.office), .engineMissing(.archive)] {
+            #expect(try JSONDecoder().decode(JobError.self, from: JSONEncoder().encode(error)) == error)
+        }
+        #expect(EngineID.office.rawValue == "office")
+        #expect(EngineID.archive.rawValue == "archive")
     }
 
     @Test func missingTextRecognitionSaysItIsUnavailable() {

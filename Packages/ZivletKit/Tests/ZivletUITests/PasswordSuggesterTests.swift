@@ -5,7 +5,7 @@ import ZivletCore
 @testable import ZivletUI
 
 /// Suggest: a strong password fills both fields, revealed. Automation only ever uses the
-/// fake; the system's generator is tried by the owner.
+/// fake; the system's generator is tried by hand.
 @Suite("Suggest a strong password")
 @MainActor
 struct PasswordSuggesterTests {

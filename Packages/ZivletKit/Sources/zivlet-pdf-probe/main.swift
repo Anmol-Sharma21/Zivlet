@@ -12,6 +12,7 @@ import ZivletEngineKit
 
 enum Step: Int32 {
     case usage = 64, readPasswords = 1, inspect, check, preserve, decrypt, encrypt, reopen, refuseWrong
+    case merge, split, optimise, writeLike
 }
 
 func fail(_ step: Step) -> Never { exit(step.rawValue) }
@@ -60,5 +61,24 @@ do {
     _ = try PDFInspector.inspect(locked, password: JobSecret(utf8: newUser + " but wrong"))
     fail(.refuseWrong)
 } catch { guard error == .wrongPassword else { fail(.refuseWrong) } }
+let source = QPDFPagesBridge.Input(url: input, password: opening)
+let open = QPDFPagesBridge.Input(url: folder.appending(path: "open.pdf"), password: nil)
+do {
+    try QPDFPagesBridge.merge([source, open], to: folder.appending(path: "merged.pdf"))
+} catch { fail(.merge) }
+do {
+    // Both parts are page 1, the one page every input has.
+    let parts = ["part1.pdf", "part2.pdf"].map { name in
+        QPDFPagesBridge.Part(pages: [1], output: folder.appending(path: name))
+    }
+    try QPDFPagesBridge.split(source, into: parts)
+} catch { fail(.split) }
+do {
+    try QPDFPagesBridge.optimise(source, mode: .keepStreams, to: folder.appending(path: "kept.pdf"))
+    try QPDFPagesBridge.optimise(source, mode: .recompress, to: folder.appending(path: "small.pdf"))
+} catch { fail(.optimise) }
+do {
+    try QPDFPagesBridge.write(open, like: source, to: folder.appending(path: "like.pdf"))
+} catch { fail(.writeLike) }
 [opening, user, owner].compactMap { $0 }.forEach { $0.wipe() }
 exit(0)

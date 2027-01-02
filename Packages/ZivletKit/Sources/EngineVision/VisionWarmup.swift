@@ -18,7 +18,7 @@ public enum VisionWarmup {
         }
     }
 
-    /// A short line of Zivlet's own words per language, in a font that ships with macOS.
+    /// A short made-up line per language, in a font that ships with macOS.
     static func lines(for languages: [LanguageTag]) -> [(text: String, font: String)] {
         languages.map { language in
             language.script == LanguageTag.hindi.script

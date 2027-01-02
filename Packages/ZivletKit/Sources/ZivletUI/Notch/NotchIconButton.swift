@@ -3,7 +3,7 @@ import ZivletNotch
 
 /// An island button drawn as an SF Symbol in a 28 pt round hit area: no border and no fill at rest, white
 /// 0.14 on hover and 0.22 while pressed. Its tooltip and accessibility label are today's button title, so Voice
-/// Control's "click Undo" and the M5a words still work. Under Increase Contrast (the island's outlined finish) the round
+/// Control's "click Undo" works. Under Increase Contrast (the island's outlined finish) the round
 /// background shows at rest.
 struct NotchIconButton: View {
     static let hoverFill = IslandIconButtonFill.hover
@@ -18,10 +18,10 @@ struct NotchIconButton: View {
         IslandSymbolButton(symbol: symbol ?? Self.symbol(press), title: Self.title(press), action: action)
     }
 
-    /// Today's words for the press (the M5a button titles), unchanged.
+    /// The words for the press, as in the list.
     static func title(_ press: NotchHUD.Press) -> String { NotchListRow.title(press) }
 
-    /// The symbol of 19b §3.3. Cancel was an X, then a filled square (it read as an empty checkbox), now a circle.
+    /// The press's symbol. Cancel is a circle: a filled square read as an empty checkbox.
     static func symbol(_ press: NotchHUD.Press) -> String {
         switch press {
         case .cancel: "stop.circle"  // stops a conversion: not the X that only dismisses; outlined like Close

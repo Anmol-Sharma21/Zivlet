@@ -25,7 +25,7 @@ public struct IslandMachine: Sendable, Equatable {
     public internal(set) var isDragging = false
     /// Opened by the menu command or the accessibility action; the pointer passing by does not collapse it.
     public internal(set) var isPinned = false
-    /// The wheel is showing (W-8): hover is ignored.
+    /// The wheel is showing: hover is ignored.
     public internal(set) var isSuppressed = false
     public internal(set) var isKeyed = false
     public internal(set) var reduceMotion = false
@@ -119,8 +119,8 @@ public struct IslandMachine: Sendable, Equatable {
         if surface == .expanded { show(.expanded, into: &effects) }
     }
 
-    /// A move to a smaller surface while keyed also gives the keyboard back: the card it was typed into is gone
-    ///, so keystrokes go to the person's app again.
+    /// A move to a smaller surface while keyed also gives the keyboard back: the card it was typed into is gone,
+    /// so keystrokes go to the person's app again.
     mutating func show(_ target: IslandSurface, into effects: inout EffectList) {
         if isKeyed, target != .expanded, target != surface {
             isKeyed = false

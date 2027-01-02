@@ -162,6 +162,27 @@ struct ProtectLoopbackTests {
         #expect(secret.isWiped)
     }
 
+    /// A file the worker may not read, and a drop larger than one inspection, leave the other answers as they are.
+    @Test func oneUnsafeFileOrALargeDropDoesNotHideTheLockedOnes() async throws {
+        let rig = try await ProtectWorkerRig()
+        let locked = try PDFFixtures.encrypted(
+            in: rig.dir.url, keyLength: 128, user: "zv-" + UUID().uuidString, owner: "zv-" + UUID().uuidString)
+        let plain = try PDFFixtures.plain(in: rig.dir.url, name: "plain.pdf")
+        let link = rig.dir.url.appending(path: "link.pdf")
+        try FileManager.default.createSymbolicLink(at: link, withDestinationURL: plain)
+        let copies = (0..<WorkerRequestValidator.maximumInspections).map { index in
+            rig.dir.url.appending(path: "copy\(index).pdf")
+        }
+        for copy in copies { try FileManager.default.copyItem(at: plain, to: copy) }
+
+        let answers = await LockReading.answers(for: [link] + copies + [locked]) { files in
+            try await rig.connection.inspectPDFs(files).map(ProtectInspection.init)
+        }
+        #expect(answers.first == .refused(.unsupportedInput(.notAFile)))
+        #expect(answers.dropFirst().dropLast().allSatisfy { $0 == .plain })
+        #expect(answers.last == .locked(restrictionsOnly: false))
+    }
+
     @Test func theWorkerInspectsADropWithoutAPassword() async throws {
         let rig = try await ProtectWorkerRig()
         let plain = try PDFFixtures.plain(in: rig.dir.url, name: "plain.pdf")

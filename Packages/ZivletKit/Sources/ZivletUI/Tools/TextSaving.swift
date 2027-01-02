@@ -2,7 +2,7 @@ import Foundation
 import ZivletActions
 import ZivletRuntime
 
-/// Writes Copy Text's `.txt` files off the main thread, as the Drop Box's trash does (G-M5b-8): one per input, going
+/// Writes Copy Text's `.txt` files off the main thread, as the Drop Box's trash does: one per input, going
 /// on past a file that fails, so the card names both what was saved and what was not. Cancellation is checked between
 /// files; the ones not tried are listed as stopped.
 nonisolated enum TextSaving {

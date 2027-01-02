@@ -65,5 +65,14 @@ refused 'writer.setR3EncryptionParametersInsecure(user, owner);' "R6 AES-256 onl
 allowed 'writer.setR6EncryptionParameters(user, owner, true, true, true, true, true, true, qpdf_r3p_full, true);' \
     "$T/Packages/ZivletKit/Sources/CZivletPDF/w.cc"
 
+# Office files are locked with Agile AES-256 only; the older Standard encryption and RC4 are read, never written.
+OFFICE=$T/Packages/ZivletKit/Sources/EngineOfficeCrypto.swift
+refused 'final class StandardEncryptor {' "Agile AES-256 only" "$OFFICE"
+refused 'try package.writeStandard(to: output)' "Agile AES-256 only" "$OFFICE"
+refused 'let xml = #"<keyData cipherAlgorithm="RC4" />"#' "Agile AES-256 only" "$OFFICE"
+refused 'let xml = "<keyData cipherAlgorithm=\"RC4\" />"' "Agile AES-256 only" "$OFFICE"
+allowed 'let decryptor = try StandardDecryptor(info, password: password)' "$OFFICE"
+allowed 'let xml = #"<keyData cipherAlgorithm="AES" />"#' "$OFFICE"
+
 "$ROOT/Scripts/check-secrets.sh" || fail "the repository itself fails the check"
 echo "PASS test-check-secrets"

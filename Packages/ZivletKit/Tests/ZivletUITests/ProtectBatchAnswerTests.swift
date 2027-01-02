@@ -6,7 +6,7 @@ import ZivletRuntime
 
 @testable import ZivletUI
 
-/// Each sheet's answer is honoured for the files it was given (review of M7): a per-file sheet's switch to Change and
+/// Each sheet's answer is honoured for the files it was given: a per-file sheet's switch to Change and
 /// its restrictions go with that file's own job, the retry of a Change asks for Change again, the batch checkbox of the
 /// retry and owner-needed sheets is obeyed, and a sheet that could not open is not a Cancel.
 @Suite("LOCK · UNLOCK answers go with the files they were given")
@@ -62,6 +62,26 @@ struct ProtectBatchAnswerTests {
         let outcome = await runUnlock(prompter, submitter)
         #expect(calls(submitter) == ["a.pdf: changePassword", "b.pdf: unlock"])
         #expect(outcome.succeeded == files)
+    }
+
+    /// The sheet's choice reaches the job, through its state and its answer, for Lock and for Change.
+    @Test func theWeakChoiceGoesWithTheJob() async {
+        for mode in [PasswordMode.lock, .unlock] {
+            let model = PasswordSheetModel(mode: mode, files: ["a.zip"], families: [.zip])
+            let state = PasswordSheetState(model: model)
+            if mode == .unlock { state.switchToChange() }
+            state.current = "old"
+            state.password = "new"
+            state.confirm = "new"
+            state.setWeak(true)
+            var answer = PasswordAnswer.cancelled
+            #expect(PasswordSheetContent(state: state) { answer = $0 }.apply())
+            let submitter = FakeSubmitter(opensWith: [:])
+            _ = await ProtectBatch(prompter: FakePrompter([answer]), submitter: submitter).run(
+                [URL(fileURLWithPath: "/in/a.zip")], mode: mode,
+                spec: ProtectSpec(mode: mode == .lock ? .lock(nil) : .unlock), near: nil)
+            #expect(submitter.specs.map(\.cipher) == [.zipCryptoWeak], "\(mode)")
+        }
     }
 
     @Test func restrictionsOnlyOnTheFirstLockStayWithTheFirst() async {

@@ -16,7 +16,14 @@ enum NotchHUDCopy {
     /// "holiday.mov → MP4"; the target alone before the first file starts.
     static func workingTitle(_ snapshot: BatchSnapshot, registry: FormatRegistry = .standard) -> String {
         let name = snapshot.current?.item.name ?? snapshot.items.first?.name
+        if let tool = snapshot.tool {
+            return tool.isMerge ? "\(tool.workingTitle) PDFs" : "\(tool.workingTitle) \(name ?? "PDFs")"
+        }
         if let mode = snapshot.protect { return name.map { "\(mode.workingTitle) \($0)" } ?? mode.workingTitle }
+        if snapshot.isExtraction {
+            let title = BatchPresentation.workingTitle(snapshot)
+            return name.map { "\(title) \($0)" } ?? title
+        }
         let target = registry.format(snapshot.target).wheelLabel
         guard let name else { return target }
         return "\(name) → \(target)"
@@ -26,25 +33,31 @@ enum NotchHUDCopy {
     static func percent(_ snapshot: BatchSnapshot) -> String? {
         snapshot.isIndeterminate ? nil : "\(Int((snapshot.fraction * 100).rounded(.down)))%"
     }
+    static let leftBehind = "A hidden folder couldn't be removed."
     static func more(_ count: Int) -> String { "+\(count) more" }
     static func failedCount(_ count: Int) -> String { "\(count) failed" }
 
-    /// "Saved photo.jpg · 2.1 MB → 640 KB": the owner's example in front of the card's size line.
+    /// "Saved photo.jpg · 2.1 MB → 640 KB": an example, in front of the card's size line.
     static func saved(_ snapshot: BatchSnapshot) -> String { LinePart.joined(savedParts(snapshot)) }
 
     /// "Saved photo.jpg" gives way; " · 2.1 MB → 640 KB" stays whole.
     static func savedParts(_ snapshot: BatchSnapshot) -> [LinePart] {
-        if snapshot.protect != nil, !snapshot.outputs.isEmpty {
+        if snapshot.protect != nil || snapshot.isExtraction, !snapshot.outputs.isEmpty {
             let shown = BatchPresentation.make(snapshot)
             return [
                 LinePart(text: shown.title, givesWay: false), LinePart(text: " · \(shown.subtitle)", givesWay: true),
             ]
         }
-        guard let line = ResultCardModel.sizeLine(snapshot), let split = line.range(of: " · ", options: .backwards)
+        if !snapshot.alreadyOptimal.isEmpty, snapshot.outputs.isEmpty {
+            return [
+                LinePart(text: "Already optimal", givesWay: false),
+                LinePart(text: " · \(BatchPresentation.make(snapshot).subtitle)", givesWay: true),
+            ]
+        }
+        guard let saved = SavedOutputs(snapshot.outputs), let sizes = ResultCardModel.sizes(snapshot)
         else { return [LinePart(text: BatchPresentation.make(snapshot).title, givesWay: false)] }
         return [
-            LinePart(text: "Saved \(line[..<split.lowerBound])", givesWay: true),
-            LinePart(text: String(line[split.lowerBound...]), givesWay: false),
+            LinePart(text: "Saved \(saved.label)", givesWay: true), LinePart(text: " · \(sizes)", givesWay: false),
         ]
     }
 
@@ -71,6 +84,12 @@ enum NotchHUDCopy {
 
     /// The reason stays (without its full stop before the separator); the name after it gives way.
     static func failureParts(_ snapshot: BatchSnapshot) -> [LinePart] {
+        if snapshot.failures.isEmpty, let folder = snapshot.items.lazy.compactMap(\.leftBehind).first {
+            return [
+                LinePart(text: String(leftBehind.dropLast()), givesWay: false),
+                LinePart(text: " · \(folder.lastPathComponent)", givesWay: true),
+            ]
+        }
         let shown = BatchPresentation.make(snapshot)
         guard !shown.subtitle.isEmpty else { return [LinePart(text: shown.title, givesWay: false)] }
         let reason = shown.title.hasSuffix(".") ? String(shown.title.dropLast()) : shown.title
@@ -81,12 +100,9 @@ enum NotchHUDCopy {
     static func announcement(finished snapshot: BatchSnapshot) -> Announcement {
         let shown = BatchPresentation.make(snapshot)
         guard snapshot.failures.isEmpty else { return Announcement(text: shown.title, highPriority: true) }
-        let outputs = snapshot.outputs
-        switch outputs.count {
-        case 0: return Announcement(text: shown.title, highPriority: false)
-        case 1: return Announcement(text: "Saved \(outputs[0].url.lastPathComponent)", highPriority: false)
-        default: return Announcement(text: "Saved \(outputs.count) files", highPriority: false)
-        }
+        guard !snapshot.hasLeftovers else { return Announcement(text: leftBehind, highPriority: true) }
+        let text = SavedOutputs(snapshot.outputs).map { "Saved \($0.label)" } ?? shown.title
+        return Announcement(text: text, highPriority: false)
     }
 
     static func action(_ result: ActionResult) -> String { result.toast ?? result.card?.title ?? "" }

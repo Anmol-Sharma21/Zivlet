@@ -127,7 +127,7 @@ struct JobSchedulerTests {
         #expect(box.listing.isEmpty)
     }
 
-    /// 03a §4.3/4.6: a cancelled job is never published, and a published job is never reported cancelled.
+    /// A cancelled job is never published, and a published job is never reported cancelled.
     @Test func cancelDuringPublishingNeverLeavesACancelledJobsOutputOnDisk() async throws {
         let box = try Sandbox()
         let scheduler = Self.scheduler(FakeEngine())
@@ -181,6 +181,7 @@ struct JobSchedulerTests {
         _ = await scheduler.collect(until: await scheduler.submit([request]))
         let record = try #require(seen.withLock { $0 }.first)
         #expect(record.job == request.id && record.childPID == getpid() && record.childPath != nil)
+        #expect(record.volume != nil && record.volume == VolumeIdentity.of(box.dir))
         #expect(store.all().isEmpty)
     }
 

@@ -20,11 +20,12 @@ struct ConversionCatalogTests {
         #expect(catalog.pairCount(in: category) == expected)
     }
 
-    @Test func everyInputHasARowAndOutputOnlyHasNone() {
+    @Test func everyConversionSourceHasARowAndOtherFormatsHaveNone() {
         let sources = Set(catalog.pairs.map(\.source))
         #expect(sources.count == 46)
-        #expect(sources == Set(registry.formats.filter(\.isInput).map(\.id)))
+        #expect(sources == Set(registry.formats.filter(\.isConversionSource).map(\.id)))
         #expect(catalog.targets(for: .html).isEmpty)
+        #expect(registry.formats.filter { $0.role == .toolInput }.allSatisfy { catalog.targets(for: $0.id).isEmpty })
     }
 
     @Test func targetsAreExactlyThe39OutputFormats() {

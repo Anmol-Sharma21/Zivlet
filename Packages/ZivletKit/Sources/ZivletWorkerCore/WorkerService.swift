@@ -9,7 +9,7 @@ import os
 /// The worker's logic, free of XPC: every request is validated (`WorkerRequestValidator`),
 /// then answered by a hosted engine. `execute`, `prepare`, text jobs and the text warm-up run in a child task kept by
 /// job id and the session that sent it, so `cancel(job)` and the end of that session stop them and nothing else: a
-/// retry reuses its job id on a new session (G-M6-21). A cancel can be handled before its request (they are separate
+/// retry reuses its job id on a new session. A cancel can be handled before its request (they are separate
 /// messages), so a cancel for a job that is not running is remembered for its session and the job, when it comes, is
 /// answered as cancelled without starting. Progress and spawned PIDs go out as events while the step runs; they are
 /// best-effort and may reach the app after the reply. Every engine error comes back as `.failed(JobError)`. The idle
@@ -23,6 +23,9 @@ public actor WorkerService {
     private let text: TextReader?
     private let codes: CodeReading?
     private let pdf: (any PDFInspecting)?
+    private let office: (any OfficeInspecting)?
+    private let archives: (any ArchiveInspecting)?
+    private let creator: (any ArchiveCreating)?
     private let validator: WorkerRequestValidator
     private let idle: IdleTimer
     private let onSelfKill: @Sendable (Int) -> Void
@@ -38,20 +41,27 @@ public actor WorkerService {
     private var handling = 0
 
     /// `text` hosts Copy Text and `codes` Read QR (nil: their requests are refused as `.engineMissing(.vision)`);
-    /// `pdf` answers PDF inspections. `onSelfKill` serves the DEBUG smoke request only; the worker's main passes a
-    /// SIGKILL of its own process.
+    /// `pdf` and `office` answer inspections, `pdf` looks at the PDFs that `text` and `codes` read, and `archives`
+    /// answers inspections of ZIPs; `creator` makes locked ZIPs of any files. `onSelfKill` serves the DEBUG smoke
+    /// request only; the worker's main passes a SIGKILL of its own process.
     public init(
         engines: [any Engine], text: TextReader? = nil, codes: CodeReading? = nil, pdf: (any PDFInspecting)? = nil,
+        office: (any OfficeInspecting)? = nil,
+        archives: (any ArchiveInspecting)? = nil, creator: (any ArchiveCreating)? = nil,
         idleAfter: Duration = .seconds(60),
         sleep: @escaping IdleTimer.Sleeper = IdleTimer.realSleep,
         onIdle: @escaping @Sendable () -> Void, onSelfKill: @escaping @Sendable (Int) -> Void = { _ in }
     ) {
         self.engines = engines
-        self.text = text
-        self.codes = codes
+        self.text = text.map { $0.inspecting(with: pdf) }
+        self.codes = codes.map { $0.inspecting(with: pdf) }
         self.pdf = pdf
+        self.office = office
+        self.archives = archives
+        self.creator = creator
         let hosted = Set(engines.map(\.id)).union(text == nil && codes == nil ? [] : [.vision])
-            .union(pdf == nil ? [] : [.pdf])
+            .union(pdf == nil ? [] : [.pdf]).union(office == nil ? [] : [.office])
+            .union(archives == nil && creator == nil ? [] : [.archive])
         validator = WorkerRequestValidator(hostedEngines: hosted)
         idle = IdleTimer(after: idleAfter, sleep: sleep, onIdle: onIdle)
         self.onSelfKill = onSelfKill
@@ -107,6 +117,19 @@ public actor WorkerService {
         case .inspectPDFs(let files):
             guard let pdf else { return .failed(.engineMissing(.pdf)) }
             return await Self.inspect(files, with: pdf)
+        case .inspectOffice(let files):
+            guard let office else { return .failed(.engineMissing(.office)) }
+            return await Self.inspect(files, with: office)
+        case .inspectArchives(let files):
+            guard let archives else { return .failed(.engineMissing(.archive)) }
+            return .inspectedArchives(await Self.inspect(files, with: archives))
+        case .createArchive(let job, let workspace, let limit, let wire):
+            guard let creator else { return .failed(.engineMissing(.archive)) }
+            return await track(Step(session: session, job: job.id), cancelled: .failed(.cancelled)) {
+                await Self.withSecrets(wire) { secrets in
+                    await Self.create(creator, job, workspace, limit: limit, secrets: secrets, events: events)
+                }
+            }
         case .cancel(let job):
             cancel(Step(session: session, job: job))
             return .accepted
@@ -127,6 +150,7 @@ public actor WorkerService {
             case .setIdleForTesting(let seconds):
                 idle.setInterval(.seconds(seconds))
                 return .accepted
+            case .probeConfinementForTesting(let probe): return .probed(probe.run())
         #endif
         }
     }
@@ -232,12 +256,19 @@ public actor WorkerService {
         if handling == 0 { idle.arm() }
     }
 
-    /// Every catalog route (and the protect job's `pdf → pdf`) each engine handles, with its availability on this Mac.
+    /// Every catalog route (and the jobs of LOCK · UNLOCK and EXTRACT, each a format to itself) each engine handles,
+    /// with its availability on this Mac.
+    private static let pairs =
+        ConversionCatalog.standard.pairs + [.protectPDF]
+        + [ConversionPair.protectOffice, ConversionPair.extractions].flatMap { same in
+            same.sorted { $0.source.rawValue < $1.source.rawValue }
+        }
+
     private func capabilities() async -> WorkerCapabilities {
         var entries: [EngineCapability] = []
         for engine in engines {
             var routes: [RouteCapability] = []
-            for pair in ConversionCatalog.standard.pairs + [.protectPDF] where engine.handles(pair) {
+            for pair in Self.pairs where engine.handles(pair) {
                 routes.append(RouteCapability(pair: pair, availability: await engine.availability(of: pair)))
             }
             entries.append(EngineCapability(id: engine.id, routes: routes))
@@ -253,6 +284,14 @@ public actor WorkerService {
         let secrets = wire?.secrets()
         defer { secrets?.wipeAll() }
         return await step(secrets)
+    }
+
+    @concurrent private static func inspect(
+        _ files: [URL], with archives: any ArchiveInspecting
+    ) async -> [ArchiveInspection] {
+        var answers: [ArchiveInspection] = []
+        for file in files { answers.append(await archives.inspect(file)) }
+        return answers
     }
 
     @concurrent private static func prepare(
@@ -273,6 +312,19 @@ public actor WorkerService {
         let context = ExecutionContext(progress: sink, spawned: { events(.spawned(job, $0)) }, outputByteLimit: limit)
         do {
             return .staged(try await engine.execute(plan, context: context, secrets: secrets))
+        } catch {
+            return .failed(error)
+        }
+    }
+
+    @concurrent private static func create(
+        _ creator: any ArchiveCreating, _ job: ArchiveCreateJob, _ workspace: JobWorkspace, limit: Int64?,
+        secrets: JobSecrets?, events: @escaping EventSink
+    ) async -> WorkerReply {
+        let sink = ProgressSink { events(.progress(job.id, $0)) }
+        let context = ExecutionContext(progress: sink, outputByteLimit: limit)
+        do {
+            return .staged(try await creator.create(job, in: workspace, context: context, secrets: secrets))
         } catch {
             return .failed(error)
         }
@@ -299,5 +351,18 @@ public actor WorkerService {
             }
         }
         return .inspected(answers)
+    }
+
+    @concurrent private static func inspect(
+        _ files: [URL], with reader: any OfficeInspecting
+    ) async -> WorkerReply {
+        var answers: [OfficeInspection] = []
+        for file in files {
+            switch await reader.inspect(file) {
+            case .success(let protection): answers.append(.read(protection))
+            case .failure(let error): answers.append(.refused(error))
+            }
+        }
+        return .inspectedOffice(answers)
     }
 }
