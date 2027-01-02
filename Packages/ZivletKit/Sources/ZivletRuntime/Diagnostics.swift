@@ -32,7 +32,7 @@ public struct DiagnosticsSources: Sendable, Equatable {
     public let displays: [String]
     /// The notch latch: this Mac has shown a built-in display with a notch.
     public let builtInNotchSeen: Bool
-    /// Where conversions run (`WorkerStatus.line`): the worker's pid or the in-process reason, never a path.
+    /// Where conversions run (`WorkerStatus.line`): the worker's pid, or why there is none, never a path.
     public let worker: String
 
     public init(

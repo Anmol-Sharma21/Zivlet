@@ -96,7 +96,7 @@ public protocol ProcessRunning: Sendable {
     ) async throws(SubprocessError) -> SubprocessResult
 }
 
-/// Runs helpers with `posix_spawn` in their own process group (index D-M3-1: swift-subprocess 1.0.2 stops its
+/// Runs helpers with `posix_spawn` in their own process group (swift-subprocess 1.0.2 stops its
 /// teardown once the leader exits, leaving SIGINT-ignoring grandchildren alive). Cancelling the calling task sends
 /// SIGINT to the group, then SIGKILL after `teardownGrace`; after the leader exits, any member left is SIGKILLed.
 public struct SubprocessRunner: ProcessRunning {

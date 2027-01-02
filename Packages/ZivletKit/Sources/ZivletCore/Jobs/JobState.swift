@@ -23,9 +23,19 @@ public struct JobProgress: Sendable, Equatable, Codable {
         self.bytesWritten = bytesWritten.flatMap { $0 >= 0 ? $0 : nil }
         self.eta = eta.flatMap { $0 >= .zero ? $0 : nil }
     }
+
+    /// The worker's progress arrives this way, so it is held to the same invariants.
+    public init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(
+            fraction: try c.decodeIfPresent(Double.self, forKey: .fraction),
+            stage: try c.decode(Int.self, forKey: .stage), stageCount: try c.decode(Int.self, forKey: .stageCount),
+            bytesWritten: try c.decodeIfPresent(Int64.self, forKey: .bytesWritten),
+            eta: try c.decodeIfPresent(Duration.self, forKey: .eta))
+    }
 }
 
-/// A published output file. `fileID` (inode), `byteCount` and `modified` are read at publish time, so Undo trashes
+/// A published output file, or folder of files (`itemCount`). `fileID` (inode), `byteCount` and `modified` are read at publish time, so Undo trashes
 /// only the file Zivlet wrote.
 public struct PublishedOutput: Sendable, Equatable, Codable {
     public let url: URL
@@ -33,13 +43,26 @@ public struct PublishedOutput: Sendable, Equatable, Codable {
     public let byteCount: Int64
     public let fileID: UInt64
     public let modified: Date
+    /// How many files the folder at `url` holds; nil when `url` is a file. For a folder `byteCount` is the
+    /// sum of its files and `modified` the latest date among them.
+    public let itemCount: Int?
+    /// A digest of every item of a published folder, for Undo (`FileStamp.contents`); nil for a file.
+    public let contents: String?
+    /// What an extraction left out of the folder; nil for every other job.
+    public let skipped: SkippedItems?
 
-    public init(url: URL, format: FormatID, byteCount: Int64, fileID: UInt64, modified: Date) {
+    public init(
+        url: URL, format: FormatID, byteCount: Int64, fileID: UInt64, modified: Date, itemCount: Int? = nil,
+        contents: String? = nil, skipped: SkippedItems? = nil
+    ) {
         self.url = url
         self.format = format
         self.byteCount = byteCount
         self.fileID = fileID
         self.modified = modified
+        self.itemCount = itemCount
+        self.contents = contents
+        self.skipped = skipped
     }
 }
 

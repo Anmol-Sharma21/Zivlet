@@ -1,6 +1,6 @@
 # Vendor builds: when anything under Vendor/ changes, build every vendor output from the pinned sources,
 # pack it under its cache key and keep the tarball plus the corresponding-source bundle as artifacts.
-# Self-hosted runner only (O-4); pull requests from forks do not run here (see ci.yml).
+# Self-hosted runner only; pull requests from forks do not run here (see ci.yml).
 name: Vendor
 
 on:

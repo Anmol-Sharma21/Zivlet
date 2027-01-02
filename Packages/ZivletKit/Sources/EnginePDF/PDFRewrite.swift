@@ -30,6 +30,11 @@ public enum PDFRewrite {
         return PDFEngine.size(of: staged)
     }
 
-    /// Beside the staged file, so the move is atomic; the staging folder is removed with its job.
-    static func rewritePath(of staged: URL) -> URL { staged.appendingPathExtension("rewrite") }
+    /// Beside the staged file, so the move is atomic, with a name of the shape the runtime's cleanup takes for a
+    /// temporary file: `.staged.pdf-rewrite`, should the worker die on the way.
+    static func rewritePath(of staged: URL) -> URL {
+        let name = staged.lastPathComponent
+        return staged.deletingLastPathComponent().appending(
+            path: "\(name.hasPrefix(".") ? "" : ".")\(name)-rewrite", directoryHint: .notDirectory)
+    }
 }

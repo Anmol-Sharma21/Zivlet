@@ -8,8 +8,8 @@ import ZivletNotchCore
 
 @testable import ZivletUI
 
-/// What makes P1-40's budget (a drop shows its HUD in ≤ 50 ms) reachable, checked without a quiet scheduler
-///: the drop path uses the pre-warmed host and builds no panel, the collapsed island is on
+/// What makes the budget (a drop shows its HUD in ≤ 50 ms) reachable, checked without a quiet scheduler:
+/// the drop path uses the pre-warmed host and builds no panel, the collapsed island is on
 /// screen, the main thread spends under 50 ms of CPU on it (waiting for a busy CPU is not CPU time), and the
 /// `drop→island` signpost interval is begun and ended once. The 50 ms of wall time is judged by
 /// ZivletTimingTests.NotchHUDTiming below the load limit (`make timing`).
@@ -18,7 +18,7 @@ import ZivletNotchCore
 struct NotchHUDDropPathTests {
     @Test func aDropUsesThePrewarmedHostAndLittleMainThreadTime() throws {
         let displays = try FakeDisplayProvider.notchOnly()
-        let hosts = IslandHosts(provider: displays)  // as AppDelegate builds it: hosts pre-warmed (D-N8, D-N9)
+        let hosts = IslandHosts(provider: displays)  // as AppDelegate builds it: hosts pre-warmed
         defer { hosts.close() }
         let signposts = RecordingSignposts()
         let hud = NotchHUD(hosts: hosts, provider: displays, signposts: signposts)

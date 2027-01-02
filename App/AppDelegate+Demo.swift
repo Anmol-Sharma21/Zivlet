@@ -5,18 +5,19 @@ import ZivletWheel
 import ZivletWheelCore
 
 extension AppDelegate {
-    /// DEBUG: `-ZivletDemoWheel <mode> [-ZivletDemoRepeat <n>]` shows the wheel without a drag (n times); `-ZivletDemoConvert <path> <format>
-    /// [-ZivletDemoCancelAfter <ms>]` runs the drop path for one file, and `-ZivletDemoAction <path> <action>
-    /// [-ZivletDemoOption YES]` runs Copy, Copy Path or Terminal, `-ZivletWorkerSmoke <folder>` runs the worker smoke
-    /// (`WorkerSmoke`), `-ZivletCopyTextDemo <folder>` runs Copy Text (`CopyTextDemo`), `-ZivletTextStates <state>`
-    /// shows one Copy Text state (`TextShots`), `-ZivletPasswordStates <state>` one password sheet state
-    /// (`PasswordShots`), `-ZivletProtectDemo <folder>` runs LOCK · UNLOCK (`ProtectDemo`), `-ZivletLockedInputDemo
-    /// <folder>` runs Copy Text on a locked PDF (`LockedInputDemo`), `-ZivletToolStates <state>` shows one M7 state
-    /// (`ToolShots`), `-UITestFixture <dir> [-UITestMode tools -UITestTool <tool>]` serves
-    /// the owner-run UI tests, `-ZivletQRDemo <dir>` runs READ QR on the folder's files (`QRDemo`), `-ZivletBoxBusyDemo <folder>` cancels a box Move and undoes it
-    /// (`BoxBusyDemo`, started with the box), and `-ZivletIslandPreview <state>` puts a made-up
-    /// job on the notch island, so end-to-end checks need no drag. The island preview alone also exists in the CPU
-    /// measurement build (`ZIVLET_ISLAND_PREVIEW`, D-ND3); a shipped Release build has none of these.
+    /// DEBUG: `-ZivletDemoWheel <mode> [-ZivletDemoRepeat <n>]` shows the wheel without a drag (n times);
+    /// `-ZivletDemoConvert <path> <format> [-ZivletDemoCancelAfter <ms>]` runs the drop path for one file, and
+    /// `-ZivletDemoAction <path> <action> [-ZivletDemoOption YES]` runs Copy, Copy Path or Terminal,
+    /// `-ZivletWorkerSmoke <folder>` runs the worker smoke (`WorkerSmoke`), `-ZivletCopyTextDemo <folder>` runs Copy
+    /// Text (`CopyTextDemo`), `-ZivletTextStates <state>` shows one Copy Text state (`TextShots`),
+    /// `-ZivletPasswordStates <state>` one password sheet state (`PasswordShots`), `-ZivletProtectDemo <folder>` runs
+    /// LOCK · UNLOCK (`ProtectDemo`), `-ZivletLockedInputDemo <folder>` runs Copy Text on a locked PDF
+    /// (`LockedInputDemo`), `-ZivletToolStates <state>` shows one tool state (`ToolShots`), `-UITestFixture <dir>
+    /// [-UITestMode tools -UITestTool <tool>]` serves the UI tests, `-ZivletQRDemo <dir>` runs READ QR on the folder's
+    /// files (`QRDemo`), `-ZivletBoxBusyDemo <folder>` cancels a box Move and undoes it (`BoxBusyDemo`, started with
+    /// the box), and `-ZivletIslandPreview <state>` puts a made-up job on the notch island, so end-to-end checks need
+    /// no drag. The island preview alone also exists in the CPU measurement build (`ZIVLET_ISLAND_PREVIEW`); a shipped
+    /// Release build has none of these.
     func launchDemoIfRequested() {
         #if DEBUG
             do {
@@ -104,10 +105,13 @@ extension AppDelegate {
 
     #if DEBUG
         /// The tool demos and screenshots: LOCK · UNLOCK, a locked PDF in Copy Text, Read QR, and the states of the
-        /// password sheet, the tool window, the protect cards and Copy Text (plans 18d).
+        /// password sheet, the tool window, the protect cards and Copy Text.
         private func launchToolDemos(_ arguments: [String]) throws {
             if let demo = ProtectDemo.parse(arguments: arguments) {
-                Task { await demo.run(protect: protect) }
+                Task { await demo.run(protect: protect, pdfTools: pdfTools) }
+            }
+            if let demo = ArchiveDemo.parse(arguments: arguments) {
+                Task { await demo.run(.init(extract: extract, lockAny: lockAny, protect: protect)) }
             }
             if let demo = LockedInputDemo.parse(arguments: arguments) {
                 Task {
@@ -115,10 +119,10 @@ extension AppDelegate {
                     NSApp.perform(#selector(NSApplication.terminate(_:)), with: nil, afterDelay: 0)
                 }
             }
-            if let state = ToolShots.parse(arguments: arguments) {
+            if let shot = ToolShots.parse(arguments: arguments) {
                 let launch = UserDefaults.standard.volatileDomain(forName: UserDefaults.argumentDomain)
                 let atNotch = PlacementOverride.parse(launch) == .notch
-                ToolShots.run(state, toolWindows: toolWindows, island: island, conversion: conversion, atNotch: atNotch)
+                ToolShots.run(shot, toolWindows: toolWindows, island: island, conversion: conversion, atNotch: atNotch)
             }
             if let state = PasswordShots.parse(arguments: arguments) {
                 PasswordShots.run(state, toolWindows: toolWindows)
@@ -152,7 +156,7 @@ extension AppDelegate {
             }
         }
 
-        /// The owner-run UI test's fixture: the result card, or with `-UITestMode tools` the named tool run on the
+        /// The UI test's fixture: the result card, or with `-UITestMode tools` the named tool run on the
         /// folder's files through the drop path.
         private func runUITestFixture(_ dir: URL, arguments: [String]) throws {
             guard try UITestFixture.mode(arguments: arguments) == .tools else {

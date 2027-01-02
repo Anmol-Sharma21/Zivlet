@@ -6,7 +6,7 @@ import ZivletWheelCore
 
 @testable import ZivletWheel
 
-/// FR-26: the highlighted petal's label against the pixels actually painted around it, not the flat base colour.
+/// The highlighted petal's label against the pixels actually painted around it, not the flat base colour.
 @Suite("Hot-petal label contrast")
 @MainActor
 struct LabelContrastTests {

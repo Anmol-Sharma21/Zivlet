@@ -54,7 +54,7 @@ public struct MediaOptions: Sendable, Codable, Equatable {
     }
 }
 
-/// What the host machine offers to the planners (probed once by the runtime in P1).
+/// What the host machine offers to the planners (probed once by the runtime).
 public struct MediaCapabilities: Sendable, Codable, Equatable {
     public let videoToolbox: Bool
     public let av1HardwareDecode: Bool

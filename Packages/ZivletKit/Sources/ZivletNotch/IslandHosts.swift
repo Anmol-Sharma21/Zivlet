@@ -4,8 +4,8 @@ import ZivletNotchCore
 import os
 
 /// The island's owner: built once by the app from one provider and given to every client. It keeps
-/// a pre-warmed host and a machine per display, the arbiter between clients, and alone handles display changes
-///. Clients file requests; the wheel, the menu command and Reduce Motion arrive here too.
+/// a pre-warmed host and a machine per display, the arbiter between clients, and alone handles display changes.
+/// Clients file requests; the wheel, the menu command and Reduce Motion arrive here too.
 public final class IslandHosts {
     private let provider: any DisplayGeometryProvider
     private let clock: any MonotonicClock
@@ -96,7 +96,7 @@ public final class IslandHosts {
     /// The island group's accessibility action: that display's island opens and takes keys.
     public func expandRequested(on display: UInt32) { step(.expandRequested(now: clock.now()), on: display) }
 
-    /// The wheel wins (W-8): drag types come off every island at once, before the machines step.
+    /// The wheel wins: drag types come off every island at once, before the machines step.
     public func wheelShown() {
         wheelShowing = true
         for host in hosts.values { host.dragsBlocked = true }

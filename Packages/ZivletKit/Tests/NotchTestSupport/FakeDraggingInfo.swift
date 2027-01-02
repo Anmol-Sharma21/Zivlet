@@ -1,7 +1,7 @@
 import AppKit
 
 /// A dragging session's info over a private pasteboard, for the drop tests of the Drop Box panel and the island's
-/// tray (prototype (a)'s seam). Only the pasteboard and the operation mask carry meaning.
+/// tray. Only the pasteboard and the operation mask carry meaning.
 @MainActor
 public final class FakeDraggingInfo: NSObject, NSDraggingInfo {
     public let draggingPasteboard: NSPasteboard

@@ -1,15 +1,16 @@
 import EngineVision
 import Foundation
 import ZivletActions
+import ZivletRuntime
 
 /// The pure part of Copy Text's wiring: the working line, the result for the presenters and
 /// Zivlet's own sentence for every error. The app's `ToolWiring` does the side effects.
 public enum ToolWiringModel {
-    public static let preparing = "Preparing text recognition (one time)…"
-    public static let recognising = "Recognising text…"
-    public static let noText = "No text found"
+    public static let preparing = TextRecognitionCopy.preparing
+    public static let recognising = TextRecognitionCopy.recognising
+    public static let noText = TextRecognitionCopy.noText
     /// "No text found" when the choice would read Hindi but this Mac's Vision has none (only English was read).
-    public static let noTextWithoutHindi = "No text found. Hindi isn't available on this Mac."
+    public static let noTextWithoutHindi = TextRecognitionCopy.noTextWithoutHindi
     /// What the island's tab shows while Copy Text works.
     public static let workingSymbol = "text.viewfinder"
 
@@ -69,26 +70,13 @@ public enum ToolWiringModel {
         return .partial(toast: savedToast(delivery.saved), card: card, undo: nil)
     }
 
-    /// Zivlet's own words for a failed job; a cancel shows nothing.
+    /// What Zivlet says about a failed job; a cancel shows nothing.
     public static func failure(_ error: TextError) -> ActionResult {
         guard let sentence = sentence(error) else { return .cancelled }
         return .failed(ActionCard(title: sentence))
     }
 
-    static func sentence(_ error: TextError) -> String? {
-        switch error {
-        case .cancelled: nil
-        case .unavailable: "Text recognition isn't available right now."
-        case .copyingNotAllowed: "This PDF doesn't allow copying its text."
-        case .pdfLocked: "This PDF is locked."
-        case .engineCrashedOnInput: "This file made the engine crash."
-        case .tooLarge: "This file is larger than Zivlet's safety limit."
-        case .unreadable: "This file couldn't be read. It may be damaged."
-        case .tooManyPages: "This PDF has more than \(PDFTextSource.pageLimit) pages."
-        case .recognitionFailed: "Zivlet couldn't read the text in this file."
-        case .tooManyFiles(let limit): "Copy Text reads up to \(limit) files at a time."
-        }
-    }
+    static func sentence(_ error: TextError) -> String? { ReadingErrorCopy.sentence(error) }
 
     /// "Saved photo Text.txt", or "Saved 3 text files".
     public static func savedToast(_ files: [URL]) -> String {
@@ -150,6 +138,7 @@ enum TextCopy {
         case .unreadable: "damaged, or not an image or PDF"
         case .copyingNotAllowed: "copying not allowed"
         case .pdfLocked: "locked"
+        case .unsupportedEncryption: "locked in a way Zivlet can't open"
         case .tooManyPages: "more than \(PDFTextSource.pageLimit) pages"
         case .tooLarge: "over the safety limit"
         case .recognitionFailed: "text couldn't be read"
@@ -201,8 +190,8 @@ public enum CodeToolModel {
     #if DEBUG
         public static let demoFlag = "-ZivletQRDemo"
 
-        /// DEBUG: `-ZivletQRDemo <dir>` runs READ QR on the visible files in `<dir>` without a drag (plan 20b A10,
-        /// F3); the folder must be an absolute path.
+        /// DEBUG: `-ZivletQRDemo <dir>` runs READ QR on the visible files in `<dir>` without a drag;
+        /// the folder must be an absolute path.
         public static func demoDirectory(arguments: [String]) -> URL? {
             guard let index = arguments.firstIndex(of: demoFlag), index + 1 < arguments.count,
                 arguments[index + 1].hasPrefix("/")

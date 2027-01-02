@@ -1,4 +1,5 @@
 import CoreGraphics
+import Foundation
 import Synchronization
 import Testing
 import ZivletCore
@@ -22,6 +23,24 @@ struct WarmupStateTests {
     @Test func anotherOSBuildNeedsItAgain() {
         let updated = TextWarmupRecord(osBuild: "26B5", languages: hindi.languages)
         #expect(WarmupState.initial(stored: hindi, current: updated).phase == .needed)
+    }
+
+    /// The worker's container is where macOS keeps the prepared model. A record from before there was one names none.
+    @Test func anotherPlaceOfTheModelNeedsItAgain() {
+        let (here, there) = (UUID(), UUID())
+        let current = TextWarmupRecord(osBuild: "26A1", languages: hindi.languages, modelStore: here)
+        for stored in [hindi, TextWarmupRecord(osBuild: "26A1", languages: hindi.languages, modelStore: there)] {
+            #expect(WarmupState.initial(stored: stored, current: current).shouldStart)
+        }
+        #expect(WarmupState.initial(stored: current, current: current).phase == .done)
+    }
+
+    @Test func aRecordIsMadeOfWhatTheWorkerSays() {
+        let store = UUID()
+        let capabilities = VisionCapabilities(languages: [.english], osBuild: "26A1", modelStore: store)
+        #expect(
+            TextWarmupRecord(capabilities, languages: [.hindi, .english])
+                == TextWarmupRecord(osBuild: "26A1", languages: ["hi-Deva", "en-Latn"], modelStore: store))
     }
 
     @Test func anotherLanguageSetNeedsItAgain() {

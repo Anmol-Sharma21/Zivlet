@@ -46,6 +46,16 @@ struct OutputNameSafetyTests {
         #expect(throws: DecodingError.self) { try JSONDecoder().decode(OutputName.self, from: Data(json.utf8)) }
     }
 
+    @Test(
+        arguments: [
+            ("Photo.JPG", "JPG"), ("a.b c", nil), ("a.\u{212A}", nil), ("log", nil), ("x.tar.GZ", "GZ"), ("a.", nil),
+        ] as [(String, String?)])
+    func anExistingFilesNameIsKeptAsItIs(name: String, ext: String?) throws {
+        let output = OutputName(existingFile: name)
+        #expect(output.rendered() == name.precomposedStringWithCanonicalMapping && output.ext == ext)
+        #expect(try JSONDecoder().decode(OutputName.self, from: JSONEncoder().encode(output)) == output)
+    }
+
     @Test func decodingSanitisesTheStem() throws {
         let json = #"{"stem":"..\/..\/x","ext":"png"}"#
         #expect(try JSONDecoder().decode(OutputName.self, from: Data(json.utf8)).rendered() == "..-..-x.png")

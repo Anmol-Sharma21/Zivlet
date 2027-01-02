@@ -1,6 +1,6 @@
 // Format data. UTIs verified with UTType(filenameExtension:) on macOS 27.0.
 extension FormatRegistry {
-    static let table: [Format] = image + audio + video + text + office + archives
+    static let table: [Format] = image + audio + video + text + office + archives + toolArchives
 
     private static let image: [Format] = [
         Format(.jpg, .image, .raster, extensions: ["jpg", "jpeg", "jpe"], contentTypes: ["public.jpeg"]),
@@ -37,8 +37,12 @@ extension FormatRegistry {
         Format(.srt, .subtitle, .subtitle, extensions: ["srt"], contentTypes: ["app.zivlet.subrip"]),
         Format(.vtt, .subtitle, .subtitle, extensions: ["vtt"], contentTypes: ["org.w3.webvtt"]),
         Format(
-            .docx, .document, .document, extensions: ["docx"],
-            contentTypes: ["org.openxmlformats.wordprocessingml.document"]),
+            .docx, .document, .document, extensions: ["docx", "docm", "dotx"],
+            contentTypes: [
+                "org.openxmlformats.wordprocessingml.document",
+                "org.openxmlformats.wordprocessingml.document.macroenabled",
+                "org.openxmlformats.wordprocessingml.template",
+            ]),
         Format(
             .pages, .document, .document, extensions: ["pages"],
             contentTypes: ["com.apple.iwork.pages.sffpages", "com.apple.iwork.pages.pages"], isPackage: true),
@@ -58,14 +62,21 @@ extension FormatRegistry {
     ]
     private static let office: [Format] = [
         Format(
-            .pptx, .document, .slides, extensions: ["pptx"],
-            contentTypes: ["org.openxmlformats.presentationml.presentation"]),
+            .pptx, .document, .slides, extensions: ["pptx", "pptm", "potx"],
+            contentTypes: [
+                "org.openxmlformats.presentationml.presentation",
+                "org.openxmlformats.presentationml.presentation.macroenabled",
+                "org.openxmlformats.presentationml.template",
+            ]),
         Format(
             .ppt, .document, .slides, role: .inputOnly, extensions: ["ppt"],
             contentTypes: ["com.microsoft.powerpoint.ppt"]),
         Format(
-            .xlsx, .spreadsheet, .spreadsheet, extensions: ["xlsx"],
-            contentTypes: ["org.openxmlformats.spreadsheetml.sheet"]),
+            .xlsx, .spreadsheet, .spreadsheet, extensions: ["xlsx", "xlsm", "xltx", "xlsb"],
+            contentTypes: [
+                "org.openxmlformats.spreadsheetml.sheet", "org.openxmlformats.spreadsheetml.sheet.macroenabled",
+                "org.openxmlformats.spreadsheetml.template", "com.microsoft.excel.sheet.binary.macroenabled",
+            ]),
         Format(
             .xls, .spreadsheet, .spreadsheet, role: .inputOnly, extensions: ["xls"],
             contentTypes: ["com.microsoft.excel.xls"]),
@@ -85,4 +96,24 @@ extension FormatRegistry {
             contentTypes: ["org.gnu.gnu-zip-tar-archive", "org.gnu.gnu-zip-archive"]),
         Format(.rar, .archive, .archive, role: .inputOnly, extensions: ["rar"], contentTypes: ["app.zivlet.rar"]),
     ]
+    /// Archives EXTRACT opens and nothing converts.
+    private static let toolArchives: [Format] = [
+        toolArchive(.sevenZ, ["7z"], "org.7-zip.7-zip-archive"),
+        toolArchive(.tbz2, ["tar.bz2", "tbz2", "tbz"], "public.tar-bzip2-archive"),
+        toolArchive(.txz, ["tar.xz", "txz"], "org.tukaani.tar-xz-archive"),
+        toolArchive(.tzst, ["tar.zst", "tzst"], "app.zivlet.tar-zstd"),
+        toolArchive(.tlz4, ["tar.lz4"], "app.zivlet.tar-lz4"),
+        toolArchive(.bz2, ["bz2"], "public.bzip2-archive"),
+        toolArchive(.xz, ["xz"], "org.tukaani.xz-archive"),
+        toolArchive(.zst, ["zst"], "app.zivlet.zstd"),
+        toolArchive(.lz4, ["lz4"], "app.zivlet.lz4"),
+        toolArchive(.iso, ["iso"], "public.iso-image"),
+        toolArchive(.cab, ["cab"], "com.microsoft.cab"),
+        toolArchive(.lha, ["lha", "lzh"], "app.zivlet.lha"),
+        toolArchive(.cpio, ["cpio"], "public.cpio-archive"),
+    ]
+
+    private static func toolArchive(_ id: FormatID, _ extensions: [String], _ contentType: String) -> Format {
+        Format(id, .archive, .archive, role: .toolInput, extensions: extensions, contentTypes: [contentType])
+    }
 }

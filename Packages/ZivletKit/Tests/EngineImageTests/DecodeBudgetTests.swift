@@ -6,8 +6,8 @@ import ZivletEngineKit
 
 @testable import EngineImage
 
-/// G-15: decoded megapixels in flight across all ImageIO jobs stay under one process-wide budget.
-@Suite("Process-wide decode budget (G-15)")
+/// Decoded megapixels in flight across all ImageIO jobs stay under one process-wide budget.
+@Suite("Process-wide decode budget")
 struct DecodeBudgetTests {
     static let megapixel = 1_000_000
 

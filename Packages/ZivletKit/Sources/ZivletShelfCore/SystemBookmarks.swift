@@ -1,7 +1,7 @@
 import Foundation
 
-/// Bookmarks through Foundation. Never security-scoped: the prototype showed a security-scoped bookmark
-/// of a Downloads file raising a folder prompt, while these options made only silent checks.
+/// Bookmarks through Foundation. Never security-scoped: in a trial a security-scoped bookmark of a
+/// Downloads file raised a folder prompt, while these options made only silent checks.
 public struct SystemBookmarks: BookmarkMaking, BookmarkResolving {
     public static let creationOptions: URL.BookmarkCreationOptions = [.withoutImplicitSecurityScope]
     public static let resolutionOptions: URL.BookmarkResolutionOptions = [

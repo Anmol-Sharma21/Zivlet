@@ -96,7 +96,7 @@ final class ActionWiring {
         case .partial: kind = "partial"
         case .failed: kind = "failed"
         case .cancelled: kind = "cancelled"
-        case .text: kind = "text"  // never the text itself (plan 18d D14)
+        case .text: kind = "text"  // never the text itself
         case .working: kind = "working"
         }
         logger.notice(

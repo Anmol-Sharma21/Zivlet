@@ -15,5 +15,5 @@ assert_fails env PATH="$T/bin" "$ROOT/Vendor/check-tools.sh"
 printf '#!/bin/sh\necho "cmake version 3.10.0"\n' > "$T/bin/cmake"; chmod +x "$T/bin/cmake"
 out=$(PATH="$T/bin" "$ROOT/Vendor/check-tools.sh" 2>&1 || true)
 assert_contains "$out" "too old: cmake 3.10.0 (need 3.25"
-"$ROOT/Vendor/check-tools.sh" >/dev/null   # the dev Mac has every tool after index §2
+"$ROOT/Vendor/check-tools.sh" >/dev/null   # a Mac set up for building has every tool
 echo "PASS test-check-tools"

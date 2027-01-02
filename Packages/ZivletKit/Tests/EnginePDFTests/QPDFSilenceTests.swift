@@ -3,7 +3,7 @@ import Foundation
 import TestSupport
 import Testing
 
-/// Plan 20d C4 (5): the shim prints nothing. Other tests in this process print their own progress, so the calls run
+/// The shim prints nothing. Other tests in this process print their own progress, so the calls run
 /// in `zivlet-pdf-probe`, a process of their own whose standard output and error are pipes this test reads.
 @Suite("qpdf prints nothing")
 struct QPDFSilenceTests {
@@ -22,7 +22,11 @@ struct QPDFSilenceTests {
         #expect(run.status == 0)
         #expect(run.output.isEmpty)
         #expect(run.errors.isEmpty)
-        for name in ["preserved.pdf", "open.pdf", "locked.pdf"] {
+        let names = [
+            "preserved.pdf", "open.pdf", "locked.pdf", "merged.pdf", "part1.pdf", "part2.pdf", "kept.pdf", "small.pdf",
+            "like.pdf",
+        ]
+        for name in names {
             #expect(FileManager.default.fileExists(atPath: folder.appending(path: name).path))
         }
     }

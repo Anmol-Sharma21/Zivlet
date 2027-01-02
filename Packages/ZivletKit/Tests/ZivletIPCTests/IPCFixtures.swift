@@ -30,7 +30,9 @@ enum IPCFixtures {
         }
     }
 
-    static let output = StagedOutput(format: .jpg, url: staged, byteCount: 1_234, withdrawnNotes: [.alphaFlattened])
+    static let output = StagedOutput(
+        format: .jpg, url: staged, byteCount: 1_234, withdrawnNotes: [.alphaFlattened],
+        foundNotes: [.partsHoldMore(parts: [2], count: 1)])
 
     static let capabilities = WorkerCapabilities(engines: [
         EngineCapability(
@@ -49,6 +51,8 @@ enum IPCFixtures {
             .verify(output, plan()), .cancel(job), .recognizeText(textJob), .textCapabilities,
             .warmUpText(job, [.hindi, .english]), .readCodes(codeJob),
             .inspectPDFs([URL(fileURLWithPath: "/private/tmp/in/menu.pdf")]),
+            .inspectOffice([URL(fileURLWithPath: "/private/tmp/in/Report.docx")]),
+            .inspectArchives([URL(fileURLWithPath: "/private/tmp/in/site.zip")]),
         ]
         #if DEBUG
             all += [.selfKillForTesting(afterMilliseconds: 25), .setIdleForTesting(seconds: 5)]
@@ -63,6 +67,11 @@ enum IPCFixtures {
         .codes(fileCodes), .codesFailed(.tooManyFiles(limit: 500)),
         .inspected([
             .read(PDFPreflight(pageCount: 2, encryption: .publicKey)), .refused(.unsupportedInput(.pdfDamaged)),
+        ]),
+        .inspectedOffice([.read(.plain), .read(.agile), .read(.standard), .refused(.drmProtected)]),
+        .inspectedArchives([
+            .read(ArchiveFacts(entryCount: 3, filledCount: 2, encryptedCount: 1, weakCount: 1)),
+            .refused(.unsupportedEncryption),
         ]),
     ]
 

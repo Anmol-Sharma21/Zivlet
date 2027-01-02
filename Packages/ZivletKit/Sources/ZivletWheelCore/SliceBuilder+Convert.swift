@@ -22,6 +22,9 @@ extension SliceBuilder {
         }
         if !available.isEmpty { return .slices(available.prefix(maxSlots).map { slice($0, badge: nil) }) }
         if formats.count == 1, !shared.isEmpty { return .empty(.noInstalledConverter(formats[0])) }
+        if formats.count == 1, registry.format(formats[0]).role == .toolInput {
+            return .empty(.noConversions(formats[0]))
+        }
         return .empty(formats.count == 1 ? .unsupportedFile : .noCommonFormat)
     }
 

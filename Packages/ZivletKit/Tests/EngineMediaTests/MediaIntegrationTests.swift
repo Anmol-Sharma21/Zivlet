@@ -129,7 +129,7 @@ struct MediaIntegrationTests {
 
     /// What a cancel does, not how long it takes: the job throws `cancelled`, ffmpeg's group is gone, and
     /// the runner sent SIGINT first and SIGKILL only after it. The staging folder is the scheduler's to remove
-    /// (JobSchedulerTests). The wall time, split against NFR-9, is measured by ZivletTimingTests.MediaCancelTiming.
+    /// (JobSchedulerTests). The wall time, split by step, is measured by ZivletTimingTests.MediaCancelTiming.
     @Test func cancellingARunningEncodeStopsFFmpeg() async throws {
         let tools = try #require(MediaIntegration.tools)
         let dir = FileManager.default.temporaryDirectory.appending(path: "zivlet-cancel-\(UUID().uuidString)")

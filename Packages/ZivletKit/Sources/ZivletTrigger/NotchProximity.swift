@@ -13,7 +13,7 @@ public enum NotchProximityEvent: Sendable, Equatable, Codable {
 /// leaves only when the pointer is more than `release` outside that zone, so the open drop target does not flicker.
 /// Pure and immutable: every observation returns a new value.
 public struct NotchProximity: Sendable, Equatable {
-    /// The constants live here and nowhere else, so recorded drags (OS-M5b-1) change numbers, not code.
+    /// The constants live here and nowhere else, so recorded drags change numbers, not code.
     public struct Config: Sendable, Equatable {
         /// Points added on each side of the housing (or the pill) by the zone builder.
         public let margin: Double
@@ -30,10 +30,10 @@ public struct NotchProximity: Sendable, Equatable {
             self.release = release
         }
 
-        /// Tuned on the synthetic replay (`make drag-replay`): plan 16 §3.6 proposed 40 pt, 100 ms and 800 pt/s, but the
-        /// Swift generator's ten seeded sets gave 1–6 accidental opens per 200 everyday drags with it. 30 pt, 240 ms and
-        /// 600 pt/s is the middle of the region with none in every set and detection of at least 98 %. Made-up
-        /// movement decided this; the owner's recordings (OS-M5b-1) decide the real numbers.
+        /// Tuned on the synthetic replay (`make drag-replay`): the first values were 40 pt, 100 ms and 800 pt/s, but
+        /// the Swift generator's ten seeded sets gave 1–6 accidental opens per 200 everyday drags with it. 30 pt, 240
+        /// ms and 600 pt/s is the middle of the region with none in every set and detection of at least 98 %. Made-up
+        /// movement decided this; recorded drags decide the real numbers.
         public static let provisional = Config(
             margin: 30, dwell: .milliseconds(240), maxSpeed: 600, release: 24)
     }

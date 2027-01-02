@@ -101,10 +101,11 @@ public final class NotchHUD: HUDPresenter, ActionPresenter {
     }
 
     public func show(_ snapshot: BatchSnapshot) {
+        if snapshot.isAskedAgain { return close(snapshot.batch) }
         let id = NotchHUDItemID.batch(snapshot.batch)
         let known = board.item(id)
         let key = NotchHUDBoard.key(snapshot)
-        // The island already draws and speaks what this snapshot would (G-M5a-1): the latest applied board
+        // The island already draws and speaks what this snapshot would: the latest applied board
         // has its key. A change that board holds back for the 250 ms floor is drawn at the board's deadline.
         if let known, !snapshot.isFinished, known.visible == key { return }
         let drop: (point: CGPoint?, interval: HUDSignpostInterval)? =

@@ -2,16 +2,21 @@ import Foundation
 import Testing
 import ZivletCore
 
-/// The pairs the matrix runs: every catalog pair whose source is a Phase 1 media or raster format (153), plus
-/// the 8 SVG pairs pulled forward by D-M4-6 and the 8 DNG pairs of OWN-FMT-1.
+/// The pairs the matrix runs: every catalog pair whose source is a media or raster format (153), plus
+/// the 8 SVG pairs, the 8 DNG pairs and the 4 the PDF engine converts.
 enum MatrixPairs {
     static let categories: Set<FormatCategory> = [.raster, .svg, .audio, .video, .gif]
 
-    static let all: [ConversionPair] = ConversionCatalog.standard.pairs.filter {
-        categories.contains(FormatRegistry.standard.format($0.source).category)
+    static let pdf: [ConversionPair] = ConversionCatalog.standard.pairs.filter { pair in
+        pair.source == .pdf && [FormatID.jpg, .png, .txt, .md].contains(pair.target)
     }
 
-    static let phaseOne: [ConversionPair] = all.filter { $0.source != .svg && $0.source != .dng }
+    static let all: [ConversionPair] =
+        ConversionCatalog.standard.pairs.filter {
+            categories.contains(FormatRegistry.standard.format($0.source).category)
+        } + pdf
+
+    static let phaseOne: [ConversionPair] = all.filter { ![.svg, .dng, .pdf].contains($0.source) }
 
     static func count(_ category: FormatCategory) -> Int {
         all.count { FormatRegistry.standard.format($0.source).category == category }
@@ -36,23 +41,27 @@ enum MatrixPairs {
     }()
 }
 
-/// `ZIVLET_MATRIX=subset|full` turns the conversions on; anything else leaves them off.
+/// `ZIVLET_MATRIX=subset|full` turns the conversions on, `pdf` only those from PDF, which need neither ffmpeg nor the
+/// fixtures; anything else leaves them off.
 enum MatrixEnvironment {
     static let variable = "ZIVLET_MATRIX"
     static var mode: String? { ProcessInfo.processInfo.environment[variable] }
     static var isEnabled: Bool { !pairs.isEmpty }
     static var pairs: [ConversionPair] { pairs(for: mode) }
+    /// Whether the run has ffmpeg and the fixtures.
+    static var hasFixtures: Bool { isEnabled && mode != "pdf" }
 
     static func pairs(for mode: String?) -> [ConversionPair] {
         switch mode {
         case "subset": MatrixPairs.subset
         case "full": MatrixPairs.all
+        case "pdf": MatrixPairs.pdf
         default: []
         }
     }
 }
 
-/// The E1 fixture each source format converts from: the richer files where they exist (cover art, subtitles and
+/// The fixture each source format converts from: the richer files where they exist (cover art, subtitles and
 /// chapters, 24-bit, 5.1, alpha, deep P3).
 enum MatrixFixtures {
     static let primary: [FormatID: String] = [

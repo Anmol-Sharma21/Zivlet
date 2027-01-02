@@ -6,7 +6,7 @@ import os
 /// line naming the group (never its value). An update that makes a group invalid keeps that group as it was.
 @MainActor
 public final class SettingsStore {
-    /// The M3 "Reveal results in Finder" key; a stored value is read once into `output.revealResults`, then
+    /// The old "Reveal results in Finder" key; a stored value is read once into `output.revealResults`, then
     /// removed. As a launch argument (`-ZivletRevealResults NO`, used by the demo scripts) it is an override for that
     /// run only and is never migrated.
     public static let legacyRevealKey = "ZivletRevealResults"
@@ -81,6 +81,10 @@ public final class SettingsStore {
     }
 
     static func key(_ name: String) -> String { "settings.\(name).v1" }
+
+    /// The stored settings as they are now, for a process that only reads them (the command-line tool): unlike a store
+    /// it writes nothing, not even the move of an old key.
+    public static func stored(in defaults: UserDefaults = .standard) -> Settings { load(from: defaults) }
 
     private static func load(from defaults: UserDefaults) -> Settings {
         var settings = Settings()

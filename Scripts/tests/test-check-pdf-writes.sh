@@ -35,6 +35,12 @@ refused $'import PDFKit\ndocument.write(toFile: path)'
 refused $'import PDFKit\nlet bytes = document.dataRepresentation()'
 refused $'import PDFKit\nlet bytes = document.dataRepresentation(options: [:])' "$T/App/B.swift"
 refused $'import PDFKit\ndocument.write(to: url)' "$T/Worker/W.swift"
+# Quartz hands PDFKit on, and only Compress's writer is named.
+mkdir -p "$SOURCES/EnginePDF"
+quartz=$'import Quartz\ndocument.write(to: url, withOptions: options)'
+refused "$quartz"
+refused "$quartz" "$SOURCES/EnginePDF/PDFEngine+Compress.swift"
+allowed "$quartz" "$SOURCES/EnginePDF/QuartzCompressor.swift"
 
 # Quartz's PDF contexts, anywhere.
 refused 'let context = CGContext(url as CFURL, mediaBox: nil, nil)'

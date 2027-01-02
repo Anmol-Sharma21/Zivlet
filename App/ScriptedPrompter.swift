@@ -4,8 +4,8 @@
     import ZivletUI
     import os
 
-    /// Answers each sheet in order, as a person would, and records which sheets were asked for (the DEBUG demos of
-    /// plan 20g F3). An empty list answers Cancel.
+    /// Answers each sheet in order, as a person would, and records which sheets were asked for (the DEBUG
+    /// demos). An empty list answers Cancel.
     @MainActor
     final class ScriptedPrompter: PasswordPrompting {
         private var answers: [PasswordAnswer]

@@ -1,7 +1,7 @@
 import Darwin
 import Foundation
 
-/// The profile a helper that parses untrusted media runs under (the M4 review). Deny by default; the
+/// The profile a helper that parses untrusted media runs under. Deny by default; the
 /// system's base rules (`system.sb`: libraries, frameworks, devices); read the helper's own folder, the job's
 /// `reads` (literal files) and stat anything; read and write only inside `writes` (the job's private staging
 /// folder); Mach and IOKit for VideoToolbox; no network. The helper is started through `/usr/bin/sandbox-exec`,

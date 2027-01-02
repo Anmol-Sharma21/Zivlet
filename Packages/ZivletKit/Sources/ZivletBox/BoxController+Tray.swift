@@ -2,7 +2,7 @@ import AppKit
 import ZivletActions
 import ZivletShelfCore
 
-/// The box behind the notch tray (NB7): the compact view's model, drops at the notch into the current box,
+/// The box behind the notch tray: the compact view's model, drops at the notch into the current box,
 /// their Undo, and the panel opened from the tray. The tray resolves the box when it opens, as the panel does, so its
 /// strip can be dragged out and shows badges, and it asks for its own 40 pt thumbnails.
 extension BoxController: TrayBox {
@@ -31,7 +31,7 @@ extension BoxController: TrayBox {
         for id in strip { requestThumbnail(id, size: .tray) }
     }
 
-    /// The same intake as the panel's drop (B7), into the current box, inside `performDragOperation`.
+    /// The same intake as the panel's drop, into the current box, inside `performDragOperation`.
     public func addDrop(_ pasteboard: NSPasteboard) async -> TrayAdded { await intakeDrop(pasteboard) }
 
     /// Exactly the items one tray drop added leave the current box; owned copies of them go to the Trash.

@@ -19,7 +19,7 @@ struct ToolCatalogTests {
         #expect(tools.specs.suffix(2).map(\.wheelLabel) == ["READ QR", "COPY TEXT"])
     }
 
-    /// an instant slice for one or many images and PDFs, writing `<name> Text.txt` with ⌥.
+    /// An instant slice for one or many images and PDFs, writing `<name> Text.txt` with ⌥.
     @Test func copyTextIsAnInstantMultiFileToolForImagesAndPDFs() {
         let spec = tools.spec(.copyText)
         #expect(spec.wheelLabel == "COPY TEXT" && spec.symbolName == "text.viewfinder")
@@ -27,14 +27,14 @@ struct ToolCatalogTests {
         #expect(spec.accepts == [.jpg, .png, .webp, .heic, .tiff, .avif, .bmp, .dng, .gif, .pdf])
     }
 
-    /// one LOCK · UNLOCK slot, a window tool for one or many PDFs. The
-    /// label is fixed in M7; P2-114 refines it later without moving the slot.
-    @Test func protectIsOneEditorSlotForPDFs() {
+    /// One LOCK · UNLOCK slot, a window tool for one or many files. The
+    /// label changes with the files without moving the slot.
+    @Test func protectIsOneEditorSlotForPDFsOfficeFilesAndZIPs() {
         let spec = tools.spec(.protect)
         #expect(ToolID.protect.rawValue == "protect")
         #expect(spec.wheelLabel == "LOCK · UNLOCK" && spec.symbolName == "lock")
         #expect(spec.presentation == .editor && spec.cardinality == .multiAllowed && spec.outputSuffix == "Locked")
-        #expect(spec.accepts == [.pdf])
+        #expect(spec.accepts == [.pdf, .docx, .xlsx, .pptx, .zip])
     }
 
     @Test func instantToolsAreTheSixWindowlessOnes() {
@@ -89,7 +89,9 @@ struct ToolCatalogTests {
         ([.gif], [.stripMetadata, .qrScan, .copyText]),
         ([.gif, .gif], [.stripMetadata, .qrScan, .copyText]),
         ([.rar], [.archiveUnpack]),
-        ([.ogg], []), ([.webm], []), ([.docx], []), ([.xlsx], []), ([.srt], []),
+        ([.zip], [.archiveUnpack, .protect]), ([.zip, .zip], [.archiveUnpack, .protect]),
+        ([.ogg], []), ([.webm], []), ([.docx], [.protect]), ([.docx, .docx], [.protect]), ([.xlsx], [.protect]),
+        ([.pptx], [.protect]), ([.srt], []),
     ])
     func perFormatToolLists(formats: [FormatID], expected: [ToolID]) {
         #expect(tools.tools(for: formats) == expected)
@@ -105,14 +107,36 @@ struct ToolCatalogTests {
         ([.mp4, .webm], []),
         ([.gif, .mov], [.stripMetadata]),
         ([.zip, .rar, .tar], [.archiveUnpack]),
+        ([.docx, .pdf], [.protect]), ([.docx, .xlsx], [.protect]), ([.xlsx, .pdf, .pptx], [.protect]),
+        ([.docx, .png], []), ([.docx, .zip], [.protect]),
+        ([.sevenZ, .iso, .zip], [.archiveUnpack]),
+        ([.zip, .pdf], [.protect]),
+        ([.sevenZ, .pdf], []),
         ([], []),
     ])
     func mixedSelections(formats: [FormatID], expected: [ToolID]) {
         #expect(tools.tools(for: formats) == expected)
     }
 
-    @Test func actionsAreSixInFixedOrder() {
-        #expect(ActionID.allCases.map(\.wheelLabel) == ["AIRDROP", "BOX", "COPY", "MOVE", "COPY PATH", "TERMINAL"])
+    /// Every archive but ZIP has EXTRACT alone, for one file and for several.
+    @Test(arguments: [
+        FormatID.tar, .gz, .rar, .sevenZ, .tbz2, .txz, .tzst, .tlz4, .bz2, .xz, .zst, .lz4, .iso, .cab, .lha, .cpio,
+    ])
+    func anyArchiveOpensWithExtractOnly(format: FormatID) {
+        #expect(tools.tools(for: [format]) == [.archiveUnpack])
+        #expect(tools.tools(for: [format, format, format]) == [.archiveUnpack])
+    }
+
+    /// Changing a password is a mode of the Unlock sheet, never a slice of its own.
+    @Test func changingAPasswordIsNotATool() {
+        #expect(!tools.specs.contains { $0.wheelLabel.contains("PASSWORD") })
+    }
+
+    /// The new one comes last, so the others keep their places.
+    @Test func actionsAreSevenInFixedOrder() {
+        #expect(
+            ActionID.allCases.map(\.wheelLabel) == ["AIRDROP", "BOX", "COPY", "MOVE", "COPY PATH", "TERMINAL", "LOCK"])
+        #expect(ActionID.lock.rawValue == "lockArchive" && ActionID.lock.symbolName == "lock")
     }
 
     /// The Drop Box replaces Float: the stored raw value stays, the slice says BOX.

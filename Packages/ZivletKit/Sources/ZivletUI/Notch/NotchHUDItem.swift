@@ -77,10 +77,12 @@ public struct NotchHUDRow: Sendable, Equatable, Identifiable {
         case action
         /// Every job of the batch was cancelled: nothing saved, nothing failed.
         case cancelled
+        /// Every file of the batch was optimal already: nothing to reveal or open.
+        case unchanged
     }
 
     public let id: NotchHUDItemID
-    /// The spoken title and detail (unchanged from M5a).
+    /// The spoken title and detail.
     public let title: String
     public let detail: String
     public let status: Status
@@ -158,12 +160,19 @@ struct NotchHUDItem: Sendable, Equatable {
     /// A finished batch with nothing saved and nothing failed (BatchPresentation's `.cancelled`).
     var isCancelled: Bool {
         guard let snapshot, snapshot.isFinished else { return false }
-        return snapshot.outputs.isEmpty && snapshot.failures.isEmpty
+        return snapshot.outputs.isEmpty && snapshot.failures.isEmpty && snapshot.alreadyOptimal.isEmpty
     }
 
+    /// A finished batch whose files were all left as they were (BatchPresentation's `.unchanged`).
+    var isUnchanged: Bool {
+        guard let snapshot, snapshot.isFinished else { return false }
+        return snapshot.outputs.isEmpty && snapshot.failures.isEmpty && !snapshot.alreadyOptimal.isEmpty
+    }
+
+    /// Also when a hidden folder stayed: that must be seen, so it waits until it is closed.
     var isFailure: Bool {
         switch kind {
-        case .batch(let snapshot): snapshot.isFinished && !snapshot.failures.isEmpty
+        case .batch(let snapshot): snapshot.isFinished && (!snapshot.failures.isEmpty || snapshot.hasLeftovers)
         case .action(let result): result.card != nil
         }
     }

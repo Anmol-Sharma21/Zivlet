@@ -16,6 +16,8 @@ struct FakeEngine: Engine {
     var notes: [PlanNote] = []
     /// Plan notes `execute` takes back (what the run found differs from what the plan expected).
     var withdrawn: [PlanNote] = []
+    /// Notes only the run could make.
+    var found: [PlanNote] = []
     var body: Body = { _, _ throws(JobError) in }
     /// After `body` so trailing closures still bind to `body`.
     var onPrepare: @Sendable () async -> Void = {}
@@ -44,7 +46,8 @@ struct FakeEngine: Engine {
         } catch {
             throw .diskFull
         }
-        return StagedOutput(format: plan.outputFormat, url: plan.stagedFile, byteCount: 3, withdrawnNotes: withdrawn)
+        return StagedOutput(
+            format: plan.outputFormat, url: plan.stagedFile, byteCount: 3, withdrawnNotes: withdrawn, foundNotes: found)
     }
 
     func verify(_ output: StagedOutput, plan: ExecutionPlan) async throws(JobError) {

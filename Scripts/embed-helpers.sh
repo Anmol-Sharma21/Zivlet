@@ -3,7 +3,7 @@
 #   Contents/Frameworks/Sparkle.framework           -> trimmed (no XPC services, arm64 only; Scripts/trim-sparkle.sh)
 #   Vendor/out/media-stage/Helpers/{ffmpeg,ffprobe} -> Contents/Helpers/
 #   Vendor/out/media-stage/Frameworks/*.dylib      -> Contents/Frameworks/
-#   Vendor/out/licenses/                            -> Contents/Resources/Licenses/   (when collected, A13)
+#   Vendor/out/licenses/                            -> Contents/Resources/Licenses/   (when collected)
 # then signs everything nested with Scripts/sign-app.sh --nested-only; Xcode signs the app itself afterwards.
 # Without a stage, Release fails and Debug warns: a Debug app still finds ZIVLET_FFMPEG_DIR or Homebrew.
 # Release embeds a stage only when its KEY stamp equals `Vendor/cache-key.sh media` and it passes

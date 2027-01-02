@@ -39,6 +39,15 @@ struct IPCRoundTripTests {
         #expect(WorkerProtocol.version > 5)
     }
 
+    /// Office, archive and PDF tool messages came in under one number.
+    @Test func theVersionIs8AndOlderMessagesAreRefused() throws {
+        #expect(WorkerProtocol.version == 8)
+        let data = try JSONEncoder().encode(Envelope(protocolVersion: 7, body: WorkerRequest.ping))
+        #expect(throws: WorkerProtocolError.versionMismatch(expected: 8, found: 7)) {
+            try Envelope<WorkerRequest>.decode(data)
+        }
+    }
+
     @Test func anotherProtocolVersionIsRefused() throws {
         let found = WorkerProtocol.version + 1
         let data = try JSONEncoder().encode(Envelope(protocolVersion: found, body: WorkerRequest.ping))

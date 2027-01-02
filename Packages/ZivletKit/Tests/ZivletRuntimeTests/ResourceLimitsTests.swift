@@ -3,8 +3,8 @@ import Testing
 
 @testable import ZivletRuntime
 
-/// G-18: a batch of many files and helpers needs more descriptors than the default soft limit of 256.
-@Suite("Open-file limit (G-18)")
+/// A batch of many files and helpers needs more descriptors than the default soft limit of 256.
+@Suite("Open-file limit")
 struct ResourceLimitsTests {
     @Test func raisingReachesTheTargetOrTheHardLimit() throws {
         let change = try #require(ResourceLimits.raiseOpenFiles(to: 4_096))

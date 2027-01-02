@@ -234,6 +234,10 @@ extension NotchHUDBoard {
         if snapshot.isFinished, !wasFinished {
             announcements.append(NotchHUDCopy.announcement(finished: snapshot))
             item = startingLinger(item, on: home)
+        } else if item.isFailure, old?.isFailure == false {
+            // A cancelled job's hidden folder turned out to stay.
+            announcements.append(NotchHUDCopy.announcement(finished: snapshot))
+            item = startingLinger(item, on: home)
         } else if old == nil {
             announcements.append(Announcement(text: NotchHUDCopy.started(snapshot), highPriority: false))
         }

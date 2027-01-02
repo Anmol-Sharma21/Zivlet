@@ -18,10 +18,10 @@ public struct BatchID: Hashable, Codable, Sendable, CustomStringConvertible {
     public var description: String { raw.uuidString.lowercased() }
 }
 
-/// The engine that runs a plan. M3 ships the ffmpeg media engine and the ImageIO image engine; `worker`
+/// The engine that runs a plan: the ffmpeg media engine and the ImageIO image engine; `worker`
 /// names the out-of-process worker that hosts engines, for damage and crash reports; `vision` is text
-/// recognition, which runs only in the worker; `pdf` is qpdf, which also runs only in the worker, so
-/// the in-process fallback never hosts it.
+/// recognition, which runs only in the worker; `pdf` is qpdf, which also runs only in the worker;
+/// `office` and `archive` are worker-only for the same reason.
 public enum EngineID: String, CaseIterable, Codable, Sendable {
-    case media, image, worker, vision, pdf
+    case media, image, worker, vision, pdf, office, archive
 }

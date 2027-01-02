@@ -2,7 +2,7 @@ import CoreGraphics
 import CoreText
 import Foundation
 
-/// PDFs written at test time with CoreGraphics, in our own words: never a downloaded file. On this SDK
+/// PDFs written at test time with CoreGraphics, never downloaded. On this SDK
 /// CoreGraphics encrypts with RC4 at a 40-bit key and with AES-128 at a 128-bit key; it cannot write
 /// RC4-128 or AES-256, and it refuses a password that is not ASCII.
 public enum PDFFixtures {
@@ -19,6 +19,21 @@ public enum PDFFixtures {
     public static func plain(in dir: URL, name: String = "plain.pdf", pages: Int = 2) throws -> URL {
         let url = dir.appending(path: name, directoryHint: .notDirectory)
         try write(to: url, pages: pages, info: [:])
+        return url
+    }
+
+    /// A PDF with a title and an author, and a user password when one is given.
+    @discardableResult
+    public static func titled(
+        in dir: URL, name: String = "titled.pdf", title: String, author: String, user: String? = nil, pages: Int = 2
+    ) throws -> URL {
+        let url = dir.appending(path: name, directoryHint: .notDirectory)
+        var info: [CFString: Any] = [kCGPDFContextTitle: title, kCGPDFContextAuthor: author]
+        if let user {
+            info[kCGPDFContextUserPassword] = user
+            info[kCGPDFContextEncryptionKeyLength] = 128
+        }
+        try write(to: url, pages: pages, info: info)
         return url
     }
 
@@ -93,7 +108,7 @@ public enum PDFFixtures {
         context.closePDF()
     }
 
-    private static func draw(_ text: String, in context: CGContext) {
+    static func draw(_ text: String, in context: CGContext) {
         let font = CTFontCreateWithName("Helvetica" as CFString, 24, nil)
         let attributed = NSAttributedString(string: text, attributes: [.init(kCTFontAttributeName as String): font])
         let line = CTLineCreateWithAttributedString(attributed)

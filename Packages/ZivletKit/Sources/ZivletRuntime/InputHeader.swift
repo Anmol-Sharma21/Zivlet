@@ -2,8 +2,8 @@ import Darwin
 import Foundation
 import ZivletCore
 
-/// The size and first bytes of a dropped file, read without following a symlink and without blocking on a FIFO
-///. The type check runs on the opened descriptor, so the file cannot be swapped between check and read.
+/// The size and first bytes of a dropped file, read without following a symlink and without blocking on a FIFO.
+/// The type check runs on the opened descriptor, so the file cannot be swapped between check and read.
 struct InputHeader: Sendable, Equatable {
     let byteCount: Int64
     let bytes: Data

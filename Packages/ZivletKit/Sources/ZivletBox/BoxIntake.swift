@@ -114,7 +114,7 @@ public struct BoxIntake {
     }
 }
 
-/// Owned copies (received promises, clippings) as items, as a value that can leave the main actor (G-M5b-8): a
+/// Owned copies (received promises, clippings) as items, as a value that can leave the main actor: a
 /// promise of many files is made into items on a concurrent thread.
 nonisolated struct OwnedItemMaker: Sendable {
     let maker: any BookmarkMaking

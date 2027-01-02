@@ -1,8 +1,8 @@
 import Foundation
 
 /// Whether this build may start Sparkle. The feed URL and the EdDSA public key come from the app's
-/// Info.plist (`SUFeedURL`, `SUPublicEDKey`, set from the xcconfig). Until the owner sets a real feed and key (owner
-/// steps O-2, O-3) the updater is not started, so nothing in Zivlet can reach a network.
+/// Info.plist (`SUFeedURL`, `SUPublicEDKey`, set from the xcconfig). Until a real feed and key are set
+/// the updater is not started, so nothing in Zivlet can reach a network.
 public enum UpdaterConfiguration: Sendable, Equatable {
     case enabled
     case disabled(Reason)
@@ -12,7 +12,7 @@ public enum UpdaterConfiguration: Sendable, Equatable {
         case invalidFeed
         /// The feed is not `https://`.
         case insecureFeed
-        /// The feed's host ends in `.invalid` (RFC 2606), the placeholder used before the owner's domain exists.
+        /// The feed's host ends in `.invalid` (RFC 2606), the placeholder used before a real one exists.
         case placeholderFeed
         case missingKey
         /// Not 44 base64 characters for a 32-byte Ed25519 key.

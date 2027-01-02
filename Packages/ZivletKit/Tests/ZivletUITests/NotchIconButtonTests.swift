@@ -12,7 +12,7 @@ struct NotchIconButtonTests {
     func everyPressHasASymbolAndTodaysTitle(press: NotchHUD.Press) {
         let symbol = NotchIconButton.symbol(press)
         #expect(NSImage(systemSymbolName: symbol, accessibilityDescription: nil) != nil)
-        #expect(NotchIconButton.title(press) == NotchListRow.title(press))  // the M5a words, unchanged
+        #expect(NotchIconButton.title(press) == NotchListRow.title(press))  // the list's words
     }
 
     @Test func theSymbolsAreTheDesignsAndTellThePressesApart() {
@@ -35,7 +35,7 @@ struct NotchIconButtonTests {
     }
 
     /// The label and the tooltip are this title. SwiftUI builds no accessibility tree without an assistive client, so
-    /// Voice Control finding the button is checked by hand (QA Q30).
+    /// Voice Control finding the button is checked by hand.
     @Test func theLabelAndTooltipKeepTodaysWords() {
         let titles = NotchHUD.Press.allCases.map(NotchIconButton.title)
         #expect(titles == ["Undo", "Reveal", "Open", "Copy", "Show Details", "Retry", "Close", "Cancel"])

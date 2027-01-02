@@ -37,7 +37,7 @@ public struct WheelSlice: Sendable, Equatable, Identifiable {
 /// Empty-state copy is Zivlet's own.
 public enum EmptyReason: Sendable, Equatable {
     case noItems, inaccessible, onlyLocalItems, foldersCannotConvert, unsupportedFile
-    case noCommonFormat, noInstalledConverter(FormatID), noTools(FormatID?)
+    case noCommonFormat, noInstalledConverter(FormatID), noConversions(FormatID), noTools(FormatID?)
 
     /// The pill copy; format labels come from the caller's registry (`SliceBuilder.message(for:)`).
     public func message(using registry: FormatRegistry) -> String {
@@ -50,6 +50,7 @@ public enum EmptyReason: Sendable, Equatable {
         case .unsupportedFile: return "Zivlet doesn't know this file type"
         case .noCommonFormat: return "These files can't share a format"
         case .noInstalledConverter(let f): return "\(label(f)) needs an engine that isn't installed"
+        case .noConversions(let f): return "No conversions for \(label(f)) files yet"
         case .noTools(let f?): return "No tools for \(label(f)) files"
         case .noTools(nil): return "No tools for these items"
         }

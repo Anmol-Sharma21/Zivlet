@@ -12,8 +12,11 @@ These pages describe Zivlet 1.0. Earlier builds don't have every feature.
 | [Lock and unlock](guide/lock-and-unlock.md) | Passwords on PDFs, Office files and ZIPs |
 | [Archives](guide/archives.md) | Extracting and converting archives |
 | [Copy Text and Read QR](guide/copy-text-and-read-qr.md) | Text from photos and scans, QR codes and barcodes |
+| [Copy to and Move to](guide/copy-and-move.md) | Copying and moving files, other drives, and Undo |
 | [Drop Box](guide/drop-box.md) | The shelf at the top of the screen |
 | [Finder menu](guide/finder-menu.md) | Right-click conversions, tools and new files |
+| [Terminal](guide/command-line.md) | The `zivlet` command, for Terminal and scripts |
+| [File safety](guide/file-safety.md) | The sandbox that opens your files, and its limits |
 | [Settings](guide/settings.md) | Every setting |
 | [Troubleshooting](guide/troubleshooting.md) | Common problems and questions |
 

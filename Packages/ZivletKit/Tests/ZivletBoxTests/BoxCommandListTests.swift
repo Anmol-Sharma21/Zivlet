@@ -3,9 +3,7 @@ import Testing
 
 @testable import ZivletBox
 
-/// Zip is deferred (G-M5b-1): EngineArchive is not built, so the box offers no Zip at all, neither
-/// enabled nor greyed. When P2-111 lands, Zip joins through the `ZivletUI` coordinator (Actions must not import
-/// engines), and this test changes with it.
+/// The box offers no Zip at all, neither enabled nor greyed.
 @Suite("No Zip until EngineArchive exists")
 @MainActor
 struct BoxCommandListTests {

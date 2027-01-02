@@ -10,6 +10,7 @@
 #include <qpdf/QPDFFormFieldObjectHelper.hh>
 #include <qpdf/QPDFObjectHandle.hh>
 #include <qpdf/QPDFOutlineDocumentHelper.hh>
+#include <qpdf/QPDFOutlineObjectHelper.hh>
 #include <qpdf/QPDFPageDocumentHelper.hh>
 #include <qpdf/QPDFPageLabelDocumentHelper.hh>
 #include <qpdf/QPDFWriter.hh>
@@ -17,6 +18,7 @@
 #include <algorithm>
 #include <cstdio>
 #include <limits>
+#include <set>
 #include <string>
 #include <vector>
 
@@ -96,6 +98,20 @@ bool any_annotation(std::vector<QPDFPageObjectHelper> &pages, std::string const 
                        [&](QPDFPageObjectHelper &page) { return !page.getAnnotations(subtype).empty(); });
 }
 
+/// The bookmarks of every level, as qpdf reads them: it follows a loop once and stops 50 levels down.
+size_t count_bookmarks(QPDF &pdf) {
+    auto waiting = QPDFOutlineDocumentHelper(pdf).getTopLevelOutlines();
+    size_t count = 0;
+    while (!waiting.empty()) {
+        QPDFOutlineObjectHelper bookmark = waiting.back();
+        waiting.pop_back();
+        ++count;
+        auto const inner = bookmark.getKids();
+        waiting.insert(waiting.end(), inner.begin(), inner.end());
+    }
+    return count;
+}
+
 bool has_attachments(QPDF &pdf, std::vector<QPDFPageObjectHelper> &pages) {
     return QPDFEmbeddedFileDocumentHelper(pdf).hasEmbeddedFiles() || any_annotation(pages, "/FileAttachment");
 }
@@ -146,6 +162,41 @@ void describe_forms(QPDF &pdf, std::vector<QPDFPageObjectHelper> &pages, zv_pdf_
     }
 }
 
+/// The field a widget shows: itself, or the nearest parent with a name when it has none (a widget of several).
+QPDFObjectHandle field_of(QPDFObjectHandle widget) {
+    std::set<QPDFObjGen> seen;
+    QPDFObjectHandle field = widget;
+    while (!field.hasKey("/T") && field.getKey("/Parent").isDictionary() && seen.insert(field.getObjGen()).second) {
+        field = field.getKey("/Parent");
+    }
+    return field;
+}
+
+/// /FT is inherited from the parents.
+bool signs(QPDFObjectHandle field) {
+    std::set<QPDFObjGen> seen;
+    while (!field.hasKey("/FT") && field.getKey("/Parent").isDictionary() && seen.insert(field.getObjGen()).second) {
+        field = field.getKey("/Parent");
+    }
+    return field.getKey("/FT").isNameAndEquals("/Sig");
+}
+
+void describe_fields_on_pages(std::vector<QPDFPageObjectHelper> &pages, zv_pdf_info &info) {
+    size_t fields = 0, signatures = 0;
+    for (auto &page : pages) {
+        std::set<QPDFObjGen> shown;
+        for (auto &widget : page.getAnnotations("/Widget")) {
+            QPDFObjectHandle const field = field_of(widget.getObjectHandle());
+            if (!field.isIndirect() || shown.insert(field.getObjGen()).second) {
+                ++fields;
+                signatures += signs(field) ? 1 : 0;
+            }
+        }
+    }
+    info.fields_on_pages = clamped(fields);
+    info.signatures_on_pages = clamped(signatures);
+}
+
 /// A second open with no password: a restrictions-only file passes it, a file with a real password does not.
 bool opens_with_no_password(char const *path, zv_pdf_limits const *limits) {
     Secret const none(nullptr, 0);
@@ -172,11 +223,13 @@ void describe(QPDF &pdf, char const *path, Secret const &password, zv_pdf_limits
     auto pages = QPDFPageDocumentHelper(pdf).getAllPages();
     info.page_count = clamped(pages.size());
     describe_forms(pdf, pages, info);
+    describe_fields_on_pages(pages, info);
     QPDFObjectHandle const root = pdf.getRoot();
     info.is_tagged = root.hasKey("/StructTreeRoot") ? 1 : 0;
     info.has_embedded_files = has_attachments(pdf, pages) ? 1 : 0;
     info.has_javascript = has_javascript(root, pages) ? 1 : 0;
     info.is_linearized = pdf.isLinearized() ? 1 : 0;
+    info.outline_count = clamped(count_bookmarks(pdf));
     describe_header(pdf, info);
 }
 

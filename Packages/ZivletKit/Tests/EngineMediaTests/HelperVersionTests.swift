@@ -4,7 +4,7 @@ import ZivletEngineKit
 
 @testable import EngineMedia
 
-@Suite("Helper versions for Settings › Advanced (D3)")
+@Suite("Helper versions for Settings › Advanced")
 struct MediaHelperVersionTests {
     static let banner = "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers\nbuilt with Apple clang\n"
 

@@ -8,7 +8,7 @@ import ZivletCore
 struct NotchProximityTests {
     let zone = NotchProximity.Zone(display: 1, rect: Rect2D(x: 750, y: 1131, width: 300, height: 38))
     let onHousing = Point2D(x: 900, y: 1150)
-    /// The rule of plan 16 §3.6, fixed here so these table tests check the mechanics, not the tuned constants.
+    /// The first rule, fixed here so these table tests check the mechanics, not the tuned constants.
     let rule = NotchProximity.Config(margin: 40, dwell: .milliseconds(100), maxSpeed: 800, release: 24)
 
     private func events(_ samples: [InputSample], zones: [NotchProximity.Zone]? = nil) -> [NotchProximityEvent] {

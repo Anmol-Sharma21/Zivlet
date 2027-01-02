@@ -34,11 +34,13 @@ public struct CodeReader: Sendable {
 
     let detector: any BarcodeDetecting
     let maximumPixels: Int
+    let watchdog: PDFWatchdog
 
     public init(
         detector: any BarcodeDetecting = VisionBarcodeDetector(),
-        maximumPixels: Int = ImageTextSource.maximumHeaderPixels
+        maximumPixels: Int = ImageTextSource.maximumHeaderPixels, watchdog: PDFWatchdog = .off
     ) {
+        self.watchdog = watchdog
         self.detector = detector
         self.maximumPixels = maximumPixels
     }
@@ -61,23 +63,31 @@ public struct CodeReader: Sendable {
     }
 
     private func readPDF(_ url: URL, pageLimit: Int, password: JobSecret?) async throws(CodeError) -> [FoundCode] {
+        let bytes = PDFLimits.size(of: url)
         guard PDFLimits.allows(fileAt: url) else { throw .tooLarge }
-        guard let document = LockedPDF.open(url, password: password) else { throw .unreadable }
+        guard let document = LockedPDF.open(url, password: password, watchdog: watchdog) else { throw .unreadable }
         guard !document.isLocked else { throw .pdfLocked }
         guard document.pageCount <= pageLimit else { throw .tooManyPages(document.pageCount) }
         var found: [FoundCode] = []
         for index in 0..<document.pageCount {
             if Task.isCancelled { throw .cancelled }
             guard let page = document.page(at: index) else { throw .unreadable }
-            let image: CGImage
-            do {
-                image = try PageRenderer.render(page, dpi: Self.dpi)
-            } catch {
-                throw CodeError(error)
-            }
-            found += FoundCode.arranged(try await detect(image), page: index + 1)
+            found += FoundCode.arranged(try await codes(on: page, of: bytes), page: index + 1)
         }
         return found
+    }
+
+    /// One page of a file of `bytes`.
+    func codes(on page: PDFPage, of bytes: Int64) async throws(CodeError) -> [DetectedCode] {
+        let image: CGImage
+        do {
+            image = try watchdog.guarding(inputBytes: bytes) { () throws(TextError) in
+                try PageRenderer.render(page, dpi: Self.dpi)
+            }
+        } catch {
+            throw CodeError(error)
+        }
+        return try await detect(image)
     }
 
     private func detect(_ image: CGImage) async throws(CodeError) -> [DetectedCode] {

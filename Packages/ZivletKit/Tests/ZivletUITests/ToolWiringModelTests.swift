@@ -57,6 +57,7 @@ struct ToolWiringModelTests {
         (TextError.unavailable, "Text recognition isn't available right now."),
         (.copyingNotAllowed, "This PDF doesn't allow copying its text."),
         (.pdfLocked, "This PDF is locked."),
+        (.unsupportedEncryption, "This PDF is locked in a way Zivlet can't open."),
         (.engineCrashedOnInput, "This file made the engine crash."),
         (.tooLarge, "This file is larger than Zivlet's safety limit."),
         (.unreadable, "This file couldn't be read. It may be damaged."),

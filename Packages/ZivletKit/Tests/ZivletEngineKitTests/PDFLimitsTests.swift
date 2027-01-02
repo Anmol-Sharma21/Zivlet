@@ -15,6 +15,10 @@ struct PDFLimitsTests {
         #expect(PDFLimits.maxParserErrors == 1_000)
         #expect(PDFLimits.maxStreamFilters == 25)
         #expect(PDFLimits.maxWarnings == 100)
+        #expect(PDFLimits.maxRangeItems == 1_000 && PDFLimits.maxRangeItems == PageRanges.maxItems)
+        #expect(PDFLimits.maxSplitParts == 10_000 && PDFLimits.maxSplitParts == SplitParts.maxParts)
+        #expect(PDFLimits.maxSplitParts <= PDFLimits.maxFolderItems)
+        #expect(PDFLimits.maxMergeInputs == 100)
         #expect(PDFLimits.maxWorkerFootprint == 3_000_000_000)
         #expect(PDFLimits.memoryPollInterval == .milliseconds(100))
     }

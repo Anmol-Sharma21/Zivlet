@@ -11,7 +11,7 @@ public protocol SharePicking: AnyObject {
 
 /// `NSSharingServicePicker(items:)` with a delegate. It is held from `show` until the person picks a service or
 /// dismisses it, as the system keeps no strong reference. The system reports nothing useful about a share that
-/// works, so no toast follows (prototype: AirDrop is the picker's own row; Mail, Messages and the rest finish in
+/// works, so no toast follows (AirDrop is the picker's own row; Mail, Messages and the rest finish in
 /// their apps); a service that reports a failure calls `onFailure`, and its error is logged by domain and code. The
 /// deprecated `NSSharingService.sharingServices(forItems:)` is not used.
 public final class SystemSharePicker: NSObject, SharePicking, NSSharingServicePickerDelegate,

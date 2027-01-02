@@ -14,7 +14,7 @@ nonisolated public struct PromiseOutcome: Equatable, Sendable {
 
 /// Receives file promises (Mail, Photos, browsers) into the box's folder. Only inside
 /// `performDragOperation`: AppKit raises when promises are received outside a real drag session, so the system
-/// receiver is exercised by the QA rows and tests use a fake.
+/// receiver is checked by hand and tests use a fake.
 public protocol PromiseReceiving {
     func hasPromises(on pasteboard: NSPasteboard) -> Bool
     func receivePromises(from pasteboard: NSPasteboard, into folder: URL) async -> PromiseOutcome

@@ -26,11 +26,20 @@ public enum WorkerRequest: Codable, Sendable, Equatable {
     case readCodes(CodeJob, secrets: WireSecrets? = nil)
     /// Pre-flight of dropped PDFs, without a password: LOCK · UNLOCK picks its mode from the answer.
     case inspectPDFs([URL])
+    /// The same for Word, Excel and PowerPoint files.
+    case inspectOffice([URL])
+    /// The same for dropped ZIPs.
+    case inspectArchives([URL])
+    /// LOCK on any files: one new ZIP of files and folders, checked before the reply; its one password is the new
+    /// one.
+    case createArchive(ArchiveCreateJob, JobWorkspace, outputByteLimit: Int64?, secrets: WireSecrets? = nil)
     #if DEBUG
         /// The smoke run's real crash: the worker SIGKILLs itself, so no crash report is written.
         case selfKillForTesting(afterMilliseconds: Int)
         /// The smoke run's short idle exit; launchd starts the worker, so no launch argument can reach it.
         case setIdleForTesting(seconds: Int)
+        /// The smoke run's hostile worker: tries what a taken-over one would.
+        case probeConfinementForTesting(ConfinementProbe)
     #endif
 }
 
@@ -39,7 +48,7 @@ extension WorkerRequest {
     public var secrets: WireSecrets? {
         switch self {
         case .prepare(_, _, let secrets), .execute(_, _, _, let secrets), .verify(_, _, let secrets),
-            .recognizeText(_, let secrets), .readCodes(_, let secrets):
+            .recognizeText(_, let secrets), .readCodes(_, let secrets), .createArchive(_, _, _, let secrets):
             secrets
         default: nil
         }
@@ -49,6 +58,12 @@ extension WorkerRequest {
 /// One dropped PDF's pre-flight, or why it could not be read.
 public enum PDFInspection: Codable, Sendable, Equatable {
     case read(PDFPreflight)
+    case refused(JobError)
+}
+
+/// How one dropped Office file is protected, or why it could not be read.
+public enum OfficeInspection: Codable, Sendable, Equatable {
+    case read(OfficeProtection)
     case refused(JobError)
 }
 
@@ -70,6 +85,11 @@ public enum WorkerReply: Codable, Sendable, Equatable {
     case codesFailed(CodeError)
     /// One answer per inspected file, in the order asked.
     case inspected([PDFInspection])
+    case inspectedOffice([OfficeInspection])
+    case inspectedArchives([ArchiveInspection])
+    #if DEBUG
+        case probed(ConfinementReport)
+    #endif
 }
 
 /// What the worker reports while a step runs.

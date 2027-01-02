@@ -54,4 +54,11 @@ struct RecognitionLanguagesTests {
         #expect(LanguageTag.english.code == "en" && LanguageTag.english.script == "Latn")
         #expect(LanguageTag.hindi.identifier == "hi-Deva")
     }
+
+    @Test func aTagIsReadBackFromItsIdentifier() {
+        #expect(LanguageTag(identifier: "hi-Deva") == .hindi && LanguageTag(identifier: "en-Latn") == .english)
+        for other in ["", "hi", "hi-Deva-IN", "HI-Deva", "hi-deva", "h1-Deva", "../-Deva"] {
+            #expect(LanguageTag(identifier: other) == nil, "\(other)")
+        }
+    }
 }

@@ -6,7 +6,7 @@ import ZivletTrigger
 
 @testable import zivlet_traces
 
-@Suite("zivlet-traces (NB5 dev tool)")
+@Suite("zivlet-traces (dev tool)")
 struct TracesToolTests {
     private func run(_ arguments: [String]) -> (status: Int32, text: String) {
         var text = ""

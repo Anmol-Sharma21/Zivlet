@@ -7,7 +7,7 @@ import ZivletEngineKit
 
 @testable import EngineImage
 
-/// 10 §8.9 decode cap, enforced in the pipeline on the handle that is decoded: every frame, not only frame 0, and a
+/// The decode cap, enforced in the pipeline on the handle that is decoded: every frame, not only frame 0, and a
 /// budget for all frames of one job. Small limits stand in for 200 MP so the fixtures stay tiny.
 @Suite("Image pixel caps per frame and per job")
 struct ImagePixelCapTests {

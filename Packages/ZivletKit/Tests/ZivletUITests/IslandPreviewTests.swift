@@ -7,7 +7,7 @@ import ZivletRuntime
 @testable import ZivletUI
 
 #if DEBUG
-    @Suite("Island preview for the demo and the idle-CPU row (DEBUG)")
+    @Suite("Island preview (DEBUG)")
     struct IslandPreviewTests {
         @Test func theFlagNamesAState() throws {
             #expect(try IslandPreview.parse(arguments: ["Z", "-ZivletIslandPreview", "progress"]) == .progress)

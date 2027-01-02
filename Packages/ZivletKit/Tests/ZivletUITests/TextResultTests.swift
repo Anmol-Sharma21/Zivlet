@@ -70,7 +70,7 @@ struct TextResultTests {
         }
     }
 
-    /// NFR-14: the preview and count lines use the secondary inks, which hold 4.5:1 on both surfaces.
+    /// The preview and count lines use the secondary inks, which hold 4.5:1 on both surfaces.
     @Test func thePreviewAndCountLinesKeepTheirContrast() {
         #expect(TextResultContent.lineOpacity == HUDInk.secondaryOpacity)
         #expect(HUDInk.worstContrast(scheme: .light, textOpacity: TextResultContent.lineOpacity) >= 4.5)

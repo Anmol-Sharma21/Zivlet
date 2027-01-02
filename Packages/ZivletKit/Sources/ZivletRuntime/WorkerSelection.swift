@@ -9,13 +9,13 @@ import os
 public enum WorkerStatus: Sendable, Equatable {
     case notStarted
     case running(pid: Int32)
-    case inProcess(reason: String)
+    case unavailable(reason: String)
 
     public var line: String {
         switch self {
         case .notStarted: "Worker: not started yet"
         case .running(let pid): "Worker: running (pid \(pid))"
-        case .inProcess(let reason): "Worker: in-process (\(reason))"
+        case .unavailable(let reason): "Worker: not available (\(reason))"
         }
     }
 }
@@ -23,15 +23,13 @@ public enum WorkerStatus: Sendable, Equatable {
 /// The worker, or the reason it is not used.
 public enum WorkerChoice: Sendable {
     case worker(WorkerConnection, WorkerCapabilities)
-    case inProcess(reason: String)
+    case unavailable(reason: String)
 }
 
 /// Chooses lazily at the first job (never at launch) whether conversions run in the worker: the worker
-/// bundle must exist, pass its signature check, and answer a ping within the timeout; otherwise the in-process engines
-/// run, and the reason is logged with its cause. A missing or damaged worker is final for the launch; an unreachable
+/// bundle must exist, pass its signature check, and answer a ping within the timeout; otherwise every job that needs it
+/// fails, and the reason is logged with its cause. No engine opens a file in this process instead. A missing or damaged worker is final for the launch; an unreachable
 /// one (a slow cold start under load) is tried again at the first job after `retryUnreachableAfter`, on a new session.
-/// A worker that crashes later is never replaced by the in-process engine (a file that crashes the worker would crash
-/// the app).
 public actor WorkerSelection {
     public typealias Sleeper = @Sendable (Duration) async -> Void
     public static let pingTimeout = Duration.seconds(30)
@@ -102,18 +100,18 @@ public actor WorkerSelection {
     private func decide() async -> WorkerChoice {
         unreachableSince = nil
         guard let bundle = workerBundle, FileManager.default.fileExists(atPath: bundle.path) else {
-            return inProcess("worker missing", cause: "no bundle")
+            return unavailable("worker missing", cause: "no bundle")
         }
         do {
             try verify(bundle)
         } catch {
-            return inProcess("worker damaged", cause: error.logDescription)
+            return unavailable("worker damaged", cause: error.logDescription)
         }
         switch await reachWorker() {
         case .failure(let failure):
             unreachableSince = ContinuousClock.now
             connection.reset()  // the next try opens a new session instead of waiting on this one
-            return inProcess("worker unreachable", cause: failure.logDescription)
+            return unavailable("worker unreachable", cause: failure.logDescription)
         case .success(let (pid, capabilities)):
             status = .running(pid: pid)
             Self.logger.notice("Worker ready: pid \(pid, privacy: .public), app pid \(getpid(), privacy: .public)")
@@ -121,10 +119,10 @@ public actor WorkerSelection {
         }
     }
 
-    private func inProcess(_ reason: String, cause: String) -> WorkerChoice {
-        status = .inProcess(reason: reason)
-        Self.logger.error("Conversions run in-process: \(reason, privacy: .public) (\(cause, privacy: .public))")
-        return .inProcess(reason: reason)
+    private func unavailable(_ reason: String, cause: String) -> WorkerChoice {
+        status = .unavailable(reason: reason)
+        Self.logger.error("The worker is not available: \(reason, privacy: .public) (\(cause, privacy: .public))")
+        return .unavailable(reason: reason)
     }
 
     /// Why the worker did not answer: its error, or the timeout.
@@ -171,7 +169,7 @@ public actor WorkerSelection {
 }
 
 /// An `Engine` that answers `handles` and `availability` from the in-process engine (no worker launch for the
-/// wheel's capability snapshot) and runs `prepare`, `execute` and `verify` where `WorkerSelection` chose.
+/// wheel's capability snapshot) and runs `prepare`, `execute` and `verify` in the worker only.
 public struct WorkerRoutedEngine: Engine {
     let local: any Engine
     let selection: WorkerSelection
@@ -217,10 +215,12 @@ public struct WorkerRoutedEngine: Engine {
         try await chosen().verify(output, plan: plan, secrets: secrets)
     }
 
-    private func chosen() async -> any Engine {
+    private func chosen() async throws(JobError) -> any Engine {
         guard case .worker(let connection, let capabilities) = await selection.choice(),
             let capability = capabilities.engine(local.id)
-        else { return local }
+        else {
+            throw .engineMissing(.worker)
+        }
         return RemoteEngine(capability: capability, connection: connection)
     }
 }

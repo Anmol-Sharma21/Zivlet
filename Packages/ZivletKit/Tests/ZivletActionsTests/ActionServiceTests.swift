@@ -262,6 +262,14 @@ struct ActionServiceTests {
             await rig.perform(.pinFloating, [file]) == .failed(ActionCard(title: "Zivlet couldn't open the Drop Box.")))
     }
 
+    /// LOCK needs a password, so the app's flow runs it; here it does nothing and says so.
+    @Test func lockNeverRunsAsAPlainAction() async throws {
+        let rig = try ServiceRig()
+        let file = try rig.dir.file("a.txt")
+        let result = await rig.perform(.lock, [file])
+        #expect(result == .failed(ActionCard(title: "Zivlet couldn't lock these files.")))
+    }
+
     @Test func toastsAndCardsSayWhetherTheyCanBeUndone() {
         let batch = BatchID()
         #expect(ActionResult.done(toast: "Moved 1 item", undo: batch).undo == batch)
@@ -272,7 +280,7 @@ struct ActionServiceTests {
 }
 
 extension ActionID {
-    /// The five actions of Phase 1 (Float waits for the shelf).
+    /// The five actions (Float has no runner yet).
     nonisolated static let phaseOne: [ActionID] = [.shareAirDrop, .copyTo, .moveTo, .copyFilePath, .openInTerminal]
 }
 

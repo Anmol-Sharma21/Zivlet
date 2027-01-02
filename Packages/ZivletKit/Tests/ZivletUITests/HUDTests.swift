@@ -70,7 +70,7 @@ struct HUDCopyTests {
         (Duration.seconds(5), "almost done"), (.seconds(40), "< 1 min"), (.seconds(190), "3 min"),
         (.seconds(7_400), "2 hr"),
     ])
-    func theShortTimeLeftUsesTheSameThresholds(eta: Duration, text: String) {  // 19b §5, the island's working card
+    func theShortTimeLeftUsesTheSameThresholds(eta: Duration, text: String) {  // the island's working card
         #expect(HUDCopy.shortTimeLeft(eta) == text)
     }
 

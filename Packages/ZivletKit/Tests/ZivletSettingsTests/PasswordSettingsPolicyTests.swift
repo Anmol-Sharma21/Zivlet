@@ -5,8 +5,8 @@ import ZivletCore
 
 @testable import ZivletSettings
 
-/// settings and remembered tool options never hold a password. A `JobSecret` cannot be encoded
-/// (B1), so this checks the stored suite itself, after the probe has caught a planted value.
+/// Settings and remembered tool options never hold a password. A `JobSecret` cannot be encoded,
+/// so this checks the stored suite itself, after the probe has caught a planted value.
 @Suite("Settings and tool options hold no password")
 @MainActor
 struct PasswordSettingsPolicyTests {

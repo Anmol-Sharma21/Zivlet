@@ -58,9 +58,9 @@ struct NotchCard: View {
             .frame(maxWidth: .infinity)
     }
 
-    /// Which card a batch gets, from its phase: a partly saved batch keeps the result card (DV6); a failure and a
-    /// cancelled batch share the failure card's layout with their own glyph.
-    enum Face: Equatable { case working, result, failure, cancelled }
+    /// Which card a batch gets, from its phase: a partly saved batch keeps the result card; a failure, a
+    /// cancelled batch and one left unchanged share the failure card's layout with their own glyph.
+    enum Face: Equatable { case working, result, failure, cancelled, unchanged }
 
     static func face(_ snapshot: BatchSnapshot) -> Face {
         switch BatchPresentation.make(snapshot).phase {
@@ -68,6 +68,7 @@ struct NotchCard: View {
         case .succeeded, .partial: .result
         case .failed: .failure
         case .cancelled: .cancelled
+        case .unchanged: .unchanged
         }
     }
 

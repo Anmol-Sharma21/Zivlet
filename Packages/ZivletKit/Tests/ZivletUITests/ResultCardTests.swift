@@ -26,6 +26,19 @@ struct ResultCardModelTests {
         #expect(model.sizeLine == "2 files · 3 MB → 1 MB")
     }
 
+    /// A folder's size is not known before it is read; no number is better than a wrong one.
+    @Test func anUnknownSizeIsNotShownAsNothing() {
+        let item = BatchItem(
+            job: JobID(), name: "Photos",
+            state: .succeeded(
+                PublishedOutput(
+                    url: URL(fileURLWithPath: "/x/Photos Locked.zip"), format: .zip, byteCount: 640_000, fileID: 1,
+                    modified: .distantPast)),
+            source: ItemSource(url: URL(fileURLWithPath: "/x/Photos"), byteCount: nil))
+        let snapshot = BatchSnapshot(batch: BatchID(), target: .zip, protect: .lock(nil), items: [item])
+        #expect(ResultCardModel(snapshot).sizeLine == "Photos Locked.zip · 640 KB")
+    }
+
     @Test func aCancelledBatchOnlyCloses() throws {
         let request = try HUDFx.request("a.heic")
         let batch = BatchID()

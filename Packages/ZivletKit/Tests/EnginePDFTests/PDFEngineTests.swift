@@ -9,7 +9,7 @@ import ZivletEngineKit
 @testable import EnginePDF
 
 /// The worker's PDF engine: it runs a plan's qpdf rewrite into the claimed staged file and
-/// checks the result. The jobs that plan such rewrites (lock, unlock, change password) come with stream E.
+/// checks the result.
 @Suite("The PDF engine runs qpdf rewrites")
 struct PDFEngineTests {
     /// A claimed staging folder with its empty staged file, as the runtime makes it.
@@ -31,12 +31,13 @@ struct PDFEngineTests {
         }
     }
 
-    @Test func itHandlesNoConversionPairYet() async {
+    @Test func itHandlesTheConversionsItCanRunAndNoOther() async {
         let engine = PDFEngine()
         #expect(engine.id == .pdf)
-        #expect(ConversionCatalog.standard.pairs.allSatisfy { !engine.handles($0) })
-        let pair = ConversionPair(source: .pdf, target: .png)
-        #expect(await engine.availability(of: pair) == .unavailable([]))
+        let handled = ConversionCatalog.standard.pairs.filter(engine.handles)
+        #expect(Set(handled) == Set([FormatID.jpg, .png, .txt, .md].map { ConversionPair(source: .pdf, target: $0) }))
+        #expect(await engine.availability(of: ConversionPair(source: .pdf, target: .png)) == .available)
+        #expect(await engine.availability(of: ConversionPair(source: .pdf, target: .docx)) == .unavailable([]))
     }
 
     @Test func aPlannedRewriteFillsTheStagedFileAndPassesVerify() async throws {
@@ -112,13 +113,13 @@ struct PDFEngineTests {
         }
     }
 
-    @Test func prepareRefusesEveryConversion() async throws {
+    @Test func prepareRefusesAConversionItCannotRun() async throws {
         let rig = try Rig()
         let source = try PDFFixtures.plain(in: rig.dir.url)
         let item = try InputItem(url: source, format: .pdf, byteCount: 4)
-        let request = try JobRequest(input: item, operation: .convert(.png), destination: rig.dir.url)
+        let request = try JobRequest(input: item, operation: .convert(.docx), destination: rig.dir.url)
 
-        await #expect(throws: JobError.pairNotSupported(.pdf, .png)) {
+        await #expect(throws: JobError.pairNotSupported(.pdf, .docx)) {
             try await PDFEngine().prepare(request, workspace: JobWorkspace(job: request.id, stagedFile: rig.staged))
         }
     }
@@ -132,7 +133,7 @@ struct PDFEngineTests {
         (.outputExists, .internalInvariant(PDFEngine.stagedFileMessage)),
         (.unusablePassword, .internalInvariant(PDFEngine.passwordMessage)),
         (.internalFailure, .writeFailed(PDFEngine.writeMessage)),
-        (.verifyFailed(.forms), .verificationFailed(PDFVerifyFailure.forms.message)),
+        (.stopped, .cancelled), (.verifyFailed(.forms), .verificationFailed(PDFVerifyFailure.forms.message)),
     ])
     func everyShimErrorBecomesAJobError(error: PDFEngineError, expected: JobError) {
         #expect(PDFEngine.jobError(error) == expected)

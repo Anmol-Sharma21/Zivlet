@@ -8,7 +8,7 @@ import ZivletEngineKit
 
 @testable import EnginePDF
 
-/// P2-105's verify: every output passes the shim's check and re-open with what was
+/// The verify: every output passes the shim's check and re-open with what was
 /// expected, and a PDFKit re-open. Each expectation passes on a right file and fails on a planted wrong one.
 @Suite("Every PDF output is checked twice")
 struct PDFVerifyTests {

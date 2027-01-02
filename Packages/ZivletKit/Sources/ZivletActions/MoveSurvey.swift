@@ -1,5 +1,6 @@
 import Darwin
 import Foundation
+import ZivletRuntime
 
 /// Reads what the planner needs from disk: each item's kind, volumes (`st_dev`) and the names already in the
 /// destination. Symlinks are moved as links, so items are read without following them. Paths are compared as
@@ -12,8 +13,13 @@ nonisolated public struct MoveSurvey: Sendable {
         let folder = destination.standardizedFileURL
         let names = (try? FileManager.default.contentsOfDirectory(atPath: folder.path)) ?? []
         let existing = Set(names.map { folder.appending(path: $0).path })
-        return try MovePlanner.plan(
-            items: items.map(item), destination: item(folder), volumes: volume, existing: existing, mode: mode)
+        let (kept, inside) = MoveSelection.outermost(items)
+        let plan = try MovePlanner.plan(
+            items: kept.map { item(HiddenCopy.named($0)) }, destination: item(folder), volumes: volume,
+            existing: existing, mode: mode)
+        return MovePlan(
+            destination: plan.destination, steps: plan.steps,
+            skipped: plan.skipped + inside.map(MoveSkip.insideAnother), mode: plan.mode)
     }
 
     public func item(_ url: URL) -> MoveItem {

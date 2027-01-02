@@ -1,7 +1,7 @@
 import Foundation
 import ZivletShelfCore
 
-/// Resolves a box's bookmarks off the main thread (G-M5b-8): the shelf's own pure resolution, run on a concurrent
+/// Resolves a box's bookmarks off the main thread: the shelf's own pure resolution, run on a concurrent
 /// thread with the ports it needs, all of them `Sendable`.
 nonisolated struct BoxResolver: Sendable {
     let resolver: any BookmarkResolving

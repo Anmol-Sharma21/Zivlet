@@ -8,11 +8,11 @@ import Testing
 struct HUDPlacementTests {
     // Each test uses `freshDefaults()` from SettingsStoreTests: a private suite, never `.standard`.
 
-    @Test func anM4StoreLoadsWithAutomaticPlacementAndUnchangedGroups() throws {
+    @Test func anOlderStoreLoadsWithAutomaticPlacementAndUnchangedGroups() throws {
         let defaults = try freshDefaults()
         let m4 = SettingsStore(defaults: defaults, launchArguments: [:])
         m4.update { $0.with(\.output.revealResults, false) }
-        defaults.removeObject(forKey: "settings.hud.v1")  // what an M4 install has
+        defaults.removeObject(forKey: "settings.hud.v1")  // what an older install has
         let reloaded = SettingsStore(defaults: defaults, launchArguments: [:])
         #expect(reloaded.current.hud.placement == .automatic)
         #expect(reloaded.current.output.revealResults == false)

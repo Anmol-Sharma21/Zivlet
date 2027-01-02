@@ -1,4 +1,4 @@
-# Media fixtures (05 P1-60, 11 §14 item 3), made in this order by Fixtures/generate.sh with the vendored ffmpeg.
+# Media fixtures, made in this order by Fixtures/generate.sh with the vendored ffmpeg.
 # One recipe per line: <file name> <hash|probe> <ffmpeg arguments>. `hash` files are compared with the committed
 # manifest; `probe` files come from a hardware encoder that is not byte-stable, so only ffprobe opens them.
 # Arguments are split on spaces (none contain one). generate.sh adds "-hide_banner -nostdin -loglevel error -y" in

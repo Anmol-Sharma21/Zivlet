@@ -61,7 +61,7 @@ public actor TextService {
         try result.get()
     }
 
-    /// Local regular files only, at least one and at most `TextJob.maximumInputs`; the worker checks again (C2).
+    /// Local regular files only, at least one and at most `TextJob.maximumInputs`; the worker checks again.
     static func validate(_ urls: [URL]) throws(TextError) {
         guard urls.count <= TextJob.maximumInputs else { throw .tooManyFiles(limit: TextJob.maximumInputs) }
         guard !urls.isEmpty else { throw .unreadable }
@@ -76,8 +76,8 @@ public actor TextService {
         return connection
     }
 
-    /// Up to two attempts, each with a fresh job id: a worker crash on the first is retried with the worker to itself
-    ///, and on the second the drop is named as the cause.
+    /// Up to two attempts, each with a fresh job id: a worker crash on the first is retried with the worker to itself,
+    /// and on the second the drop is named as the cause.
     private static func run(
         _ connection: WorkerConnection, urls: [URL], languages: [LanguageTag], secrets: JobSecrets?,
         progress: @escaping @Sendable (Double) -> Void

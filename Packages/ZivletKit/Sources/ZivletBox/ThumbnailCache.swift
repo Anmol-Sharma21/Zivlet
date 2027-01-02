@@ -74,8 +74,8 @@ public final class ThumbnailCache {
         }
     }
 
-    /// Text of any kind keeps its type icon (owner, 2026-10-26): Quick Look's white page was the brightest thing on
-    /// the dark glass (G-M5b-14). Decided from the name, so no file is read.
+    /// Text of any kind keeps its type icon: Quick Look's white page was the brightest thing on
+    /// the dark glass. Decided from the name, so no file is read.
     static func asksQuickLook(_ url: URL) -> Bool {
         guard let type = UTType(filenameExtension: url.pathExtension.lowercased()) else { return true }
         return !type.conforms(to: .text)

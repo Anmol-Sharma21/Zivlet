@@ -13,6 +13,12 @@ public struct LanguageTag: Codable, Sendable, Hashable, CustomStringConvertible 
         self.script = script
     }
 
+    /// A tag from its `identifier`; nil for anything else, such as a path.
+    public init?(identifier: String) {
+        guard let match = identifier.wholeMatch(of: /([a-z]{2,3})-([A-Z][a-z]{3})/) else { return nil }
+        self.init(code: String(match.output.1), script: String(match.output.2))
+    }
+
     public static let hindi = LanguageTag(code: "hi", script: "Deva")
     public static let english = LanguageTag(code: "en", script: "Latn")
 

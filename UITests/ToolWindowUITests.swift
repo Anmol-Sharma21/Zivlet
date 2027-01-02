@@ -3,7 +3,7 @@ import ImageIO
 import UniformTypeIdentifiers
 import XCTest
 
-/// Owner-run: drives the tool window through Accessibility. READ QR runs on a QR code this test
+/// Run by hand: drives the tool window through Accessibility. READ QR runs on a QR code this test
 /// draws with Core Image, through `-UITestFixture <dir> -UITestMode tools -UITestTool qrScan`; the window
 /// shows the payload with Open and Copy All, and Escape closes it. Nothing is copied or opened.
 @MainActor

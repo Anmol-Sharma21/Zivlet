@@ -72,7 +72,7 @@ grep -qE "$regex" <<<"/repo/Vendor/out/CQPDF.xcframework/macos-arm64/Headers/CQP
 if grep -qE "$regex" <<<"/repo/Packages/ZivletKit/Sources/CZivletPDF/zivlet_pdf.cc"; then
     fail "the shim's own sources are ignored: $regex"
 fi
-for module in EnginePDF CZivletPDF; do
+for module in EnginePDF CZivletPDF EngineOfficeCrypto; do
     grep -qE "^GATED_MODULES=.*[{ ]$module[} ]" "$ROOT/Scripts/coverage.sh" || fail "$module is not gated"
 done
 echo "PASS test-coverage"

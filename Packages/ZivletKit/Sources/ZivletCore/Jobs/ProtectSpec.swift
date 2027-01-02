@@ -21,6 +21,13 @@ public struct PDFRestrictions: Sendable, Hashable, Codable {
     public static let none = PDFRestrictions(printing: .full, copying: true, editing: true)
 }
 
+/// How a ZIP is locked. Other formats have one way each.
+public enum ZipCipher: String, Sendable, Hashable, Codable {
+    case aes256
+    /// ZipCrypto, which very old tools need and which can be broken; only ever used when it was asked for.
+    case zipCryptoWeak
+}
+
 /// A LOCK · UNLOCK job. It holds no password: a job's passwords travel beside it, in its own
 /// requests only, so a request can be logged, recorded or retried without one.
 public struct ProtectSpec: Sendable, Hashable, Codable {
@@ -41,9 +48,25 @@ public struct ProtectSpec: Sendable, Hashable, Codable {
     public let mode: Mode
     /// Change keeps the input's restrictions and owner password (the typed current password was the owner one).
     public let keepRestrictions: Bool
+    /// For a ZIP's Lock and Change only.
+    public let cipher: ZipCipher
 
-    public init(mode: Mode, keepRestrictions: Bool = false) {
+    public init(mode: Mode, keepRestrictions: Bool = false, cipher: ZipCipher = .aes256) {
         self.mode = mode
         self.keepRestrictions = keepRestrictions
+        self.cipher = cipher
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case mode, keepRestrictions, cipher
+    }
+
+    /// A spec written before there was a choice means AES-256.
+    public init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(
+            mode: try c.decode(Mode.self, forKey: .mode),
+            keepRestrictions: try c.decode(Bool.self, forKey: .keepRestrictions),
+            cipher: try c.decodeIfPresent(ZipCipher.self, forKey: .cipher) ?? .aes256)
     }
 }

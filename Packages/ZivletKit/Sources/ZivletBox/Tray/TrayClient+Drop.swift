@@ -3,9 +3,8 @@ import ZivletActions
 import ZivletNotch
 import ZivletNotchCore
 
-/// A drop at the notch (NB7): the same intake as the panel, into the current box, then "Added 3" with Undo
-/// or the reason nothing was added, then back to rest. Before the drop only the drag's types and item count are read
-///.
+/// A drop at the notch: the same intake as the panel, into the current box, then "Added 3" with Undo
+/// or the reason nothing was added, then back to rest. Before the drop only the drag's types and item count are read.
 extension TrayClient: IslandDropHandling {
     public var dragTypes: [NSPasteboard.PasteboardType] { BoxDropView.types }
 

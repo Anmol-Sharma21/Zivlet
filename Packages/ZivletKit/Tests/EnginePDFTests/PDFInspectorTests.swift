@@ -7,7 +7,7 @@ import ZivletEngineKit
 
 @testable import EnginePDF
 
-/// P2-105's pre-flight: what a PDF holds, read through the library on files made at test time.
+/// The pre-flight: what a PDF holds, read through the library on files made at test time.
 @Suite("PDF pre-flight reads what a file holds")
 struct PDFInspectorTests {
     static let aes256 = PDFEncryption.standard(

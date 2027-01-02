@@ -1,4 +1,4 @@
-//! What a document may cost to render (the review of M4): resvg's filters are single, uncancellable calls whose time
+//! What a document may cost to render: resvg's filters are single, uncancellable calls whose time
 //! grows with the filtered area, so a few hundred bytes of SVG could keep a core busy for minutes. Embedded raster
 //! images are decoded at render time by resvg's decoders, with no limits of Zivlet's.
 //!

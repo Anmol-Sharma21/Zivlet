@@ -2,8 +2,8 @@ import ZivletCore
 import ZivletNotchCore
 import ZivletTrigger
 
-/// Turns the trigger host's live file-drag samples into the tray's proximity events and the opt-in shake (NB5, NB6,
-/// D-M5b-15). It owns the two pure detectors and the wheel's state; the app only connects closures. Pause
+/// Turns the trigger host's live file-drag samples into the tray's proximity events and the opt-in
+/// shake. It owns the two pure detectors and the wheel's state; the app only connects closures. Pause
 /// stops the host, and with it everything here. While the wheel shows, samples are ignored, so neither fires; the
 /// proximity rule keeps its state, so the tray opens again only on a new approach.
 public final class TrayDriver {

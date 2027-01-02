@@ -6,9 +6,10 @@ import ZivletCore
 public enum WorkerProtocol {
     /// 2: the text requests and replies of Copy Text. 3: the text warm-up as a tracked job. 4: Read
     /// QR's request and replies. 5: a plan's qpdf stage. 6: the PDF refusals among a job's
-    /// input errors. 7: a job's passwords on its own requests, the protect job and PDF inspection
-    /// (E3).
-    public static let version = 7
+    /// input errors. 7: a job's passwords on its own requests, the protect job and PDF inspection.
+    /// 8: Office and archive inspection, archive creation and extract jobs, PDF tool
+    /// jobs, folder outputs, indexed secrets, `passwordRequired`.
+    public static let version = 8
 }
 
 public enum WorkerProtocolError: Error, Equatable, Sendable {

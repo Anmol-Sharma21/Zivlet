@@ -12,7 +12,7 @@
     /// It makes 50 files in `<folder>/source`, adds them to a demo box kept inside the folder (never `boxes.json`),
     /// and moves them to `<folder>/moved` without the folder panel, paced so the bar can be seen. After the 20th file
     /// it holds, writes `hold.json` (the panel's frame) and waits for the script's `captured`; then it presses Cancel,
-    /// runs Undo on the result, writes `result.json` and `done`. `Scripts/demo-box-busy.sh` made the folder.
+    /// runs Undo on the result, writes `result.json` and `done`. The caller makes the folder.
     @MainActor
     final class BoxBusyDemo {
         static let flag = "-ZivletBoxBusyDemo"
@@ -39,7 +39,7 @@
             return BoxBusyDemo(folder: URL(fileURLWithPath: path, isDirectory: true))
         }
 
-        /// The demo box's stores, inside the folder (as the Y4 demo's).
+        /// The demo box's stores, inside the folder.
         func ports() -> BoxPorts { BoxShots.ports(BoxShotFlags(demoFolder: folder)) }
 
         /// Move to… with `moved` as the answer and the paced executor; the undo history is the app's.

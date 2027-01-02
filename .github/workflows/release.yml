@@ -1,10 +1,10 @@
-# Release. A v* tag, or a manual run, builds the release on the project's release runner (owner step O-4):
+# Release. A v* tag, or a manual run, builds the release on the project's release runner:
 # Release archive, inside-out signing, signature gate, notarization, DMG, size gate, corresponding source, SBOM,
 # dSYMs, signed appcast, a clean-VM smoke test, and a draft GitHub release. Manual runs are dry runs by default. A dry
-# run, or any missing owner input (O-1 Developer ID and notary key, O-2 Sparkle key, O-3 download location), signs
-# ad-hoc, skips notarization and the appcast with the owner-step messages, and keeps the files as workflow artifacts
+# run, or a missing key (Developer ID and notary key, Sparkle key) or download location, signs
+# ad-hoc, skips notarization and the appcast and says why, and keeps the files as workflow artifacts
 # only. Secrets live in the protected `release` environment and are passed only to the steps that use them.
-# The release runner is its own host and OS user (owner step O-4): its keychain, workspace and appcast feed directory
+# The release runner is its own host and OS user: its keychain, workspace and appcast feed directory
 # (ZIVLET_RELEASE_FEED_DIR, default ~/zivlet-release-feed of that user) are written only by this workflow, and the
 # vendor outputs are built from the pinned sources here, never restored from a cache other jobs can write.
 name: Release
@@ -49,7 +49,7 @@ jobs:
           persist-credentials: false
           fetch-depth: 0 # the build number is the commit count
 
-      - name: Release mode (signed, or dry run with the owner-step messages)
+      - name: Release mode (signed, or dry run saying what is missing)
         env:
           EVENT: ${{ github.event_name }}
           REF_NAME: ${{ github.ref_name }}
@@ -64,17 +64,21 @@ jobs:
           mode=signed
           if [[ "$EVENT" != "push" && "$DRY_INPUT" != "false" ]]; then mode=dry; echo "Dry run requested."; fi
           if [[ -z "$DEVELOPER_ID" || "$HAS_NOTARY" != "true" ]]; then
-            mode=dry; echo "Notarization needs the owner's Developer ID and notary key (owner step O-1)."
+            mode=dry; echo "Notarization needs a Developer ID and a notary key."
           fi
           if [[ "$HAS_SPARKLE_KEY" != "true" ]]; then
-            mode=dry; echo "Signing the appcast needs the owner's Sparkle key (owner step O-2)."
+            mode=dry; echo "Signing the appcast needs the Sparkle key."
           fi
           if [[ -z "$DOWNLOAD_PREFIX" ]]; then
-            mode=dry; echo "The appcast needs the owner's download location (owner step O-3)."
+            mode=dry; echo "The appcast needs the download location."
           fi
+          # A signed version is offered through the appcast, so it must be stable or a beta; a dry run may be anything.
+          channel=none
+          if [[ "$mode" == "signed" ]]; then channel=$(Scripts/release-channel.sh "$version"); fi
           identity="-"
           if [[ "$mode" == "signed" ]]; then identity=$DEVELOPER_ID; fi
-          printf 'ZIVLET_VERSION=%s\nZIVLET_MODE=%s\nZIVLET_IDENTITY=%s\n' "$version" "$mode" "$identity" \
+          printf 'ZIVLET_VERSION=%s\nZIVLET_MODE=%s\nZIVLET_IDENTITY=%s\nZIVLET_CHANNEL=%s\n' \
+            "$version" "$mode" "$identity" "$channel" \
             >>"$GITHUB_ENV"
           echo "Release $version: $mode"
 
@@ -122,8 +126,15 @@ jobs:
       - name: Notarization skipped (dry run)
         if: env.ZIVLET_MODE != 'signed'
         run: |
-          echo "skipped: Notarization needs the owner's Developer ID and notary key (owner step O-1)."
+          echo "skipped: Notarization needs a Developer ID and a notary key."
 
+      - name: ZIP of the same app
+        run: |
+          if [[ "$ZIVLET_MODE" == "signed" ]]; then
+            Scripts/make-zip.sh build/release/work/Zivlet.app "$ZIVLET_VERSION" --require-developer-id
+          else
+            Scripts/make-zip.sh build/release/work/Zivlet.app "$ZIVLET_VERSION"
+          fi
       - name: Size gate
         run: Scripts/size-gate.sh build/release/work/Zivlet.app "build/release/Zivlet-$ZIVLET_VERSION.dmg"
       - name: Corresponding source
@@ -139,15 +150,16 @@ jobs:
           ZIVLET_RELEASE_FEED_DIR: ${{ vars.ZIVLET_RELEASE_FEED_DIR }}
         run: |
           feed="${ZIVLET_RELEASE_FEED_DIR:-$HOME/zivlet-release-feed}"
-          mkdir -p "$feed" && chmod 700 "$feed"
-          cp "build/release/Zivlet-$ZIVLET_VERSION.dmg" "$feed/"
-          Scripts/make-appcast.sh "$feed"
+          Scripts/add-to-feed.sh "build/release/Zivlet-$ZIVLET_VERSION.dmg" "$feed"
           cp "$feed/appcast.xml" build/release/
           find "$feed" -maxdepth 1 -name '*.delta' -exec cp {} build/release/ \;
       - name: Appcast skipped (dry run)
         if: env.ZIVLET_MODE != 'signed'
         run: |
-          echo "skipped: Signing the appcast needs the owner's Sparkle key (owner step O-2)."
+          echo "skipped: Signing the appcast needs the Sparkle key."
+
+      - name: Checksums
+        run: Scripts/checksums.sh "$ZIVLET_VERSION"
 
       - name: Clean-VM smoke test on macOS 26.0
         env:
@@ -168,8 +180,13 @@ jobs:
           notes="docs/release-notes/$ZIVLET_VERSION.md"
           [[ -f "$notes" ]] || { echo "error: $notes is missing" >&2; exit 1; }
           shopt -s nullglob
-          gh release create "v$ZIVLET_VERSION" --draft --verify-tag --title "Zivlet $ZIVLET_VERSION" \
+          # GitHub's "Latest" is a stable version.
+          prerelease=()
+          if [[ "$ZIVLET_CHANNEL" == beta ]]; then prerelease=(--prerelease); fi
+          gh release create "v$ZIVLET_VERSION" ${prerelease[@]+"${prerelease[@]}"} --draft --verify-tag \
+            --title "Zivlet $ZIVLET_VERSION" \
             --notes-file "$notes" "build/release/Zivlet-$ZIVLET_VERSION.dmg" \
+            "build/release/Zivlet-$ZIVLET_VERSION.zip" build/release/SHA256SUMS \
             "build/release/zivlet-$ZIVLET_VERSION-source.tar.xz" "build/release/zivlet-$ZIVLET_VERSION.spdx.json" \
             "build/release/Zivlet-$ZIVLET_VERSION-dSYMs.zip" build/release/appcast.xml build/release/*.delta
 

@@ -2,8 +2,8 @@ import Foundation
 import WebKit
 
 extension PDFFixtures {
-    /// A PDF made by WebKit from the Hindi sentence, a stand-in for a browser's "Save as PDF" (Chrome files come from
-    /// the owner). The HTML is built here; nothing is loaded from the network.
+    /// A PDF made by WebKit from the Hindi sentence, a stand-in for a browser's "Save as PDF". The HTML is built here;
+    /// nothing is loaded from the network.
     @MainActor
     public static func renderWebKit(into folder: URL, name: String = "webkit.pdf") async throws -> URL {
         let entry = try entry(Kind.hindi.fixture)

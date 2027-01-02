@@ -6,7 +6,7 @@ import ZivletRuntime
 
 @testable import ZivletUI
 
-@Suite("Visible progress and the visible key (G-M5a-1)")
+@Suite("Visible progress and the visible key")
 struct NotchVisibleTests {
     @Test func theKeyHoldsTheShortTimeLeftTheCardDraws() throws {
         let snapshot = try HUDFx.running(JobProgress(fraction: 0.4, eta: .seconds(40)))

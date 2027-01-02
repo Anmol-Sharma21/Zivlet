@@ -41,6 +41,11 @@
 
         func run() async {
             guard await checkWorker() else { return log.write("done", ok: false, ms: 0, "no worker") }
+            await confined()
+            await hostileOutput()
+            await hostileTree()
+            await savedGrant()
+            await archivePasswords()
             let small = SmokeFixtures.png(in: folder)
             let slow = SmokeFixtures.noiseTIFF(in: folder)
             await convert(small)
@@ -51,7 +56,7 @@
             log.write("done", ok: true, ms: 0, "")
         }
 
-        private var connection: WorkerConnection { selection.workerConnection }
+        var connection: WorkerConnection { selection.workerConnection }
 
         private func checkWorker() async -> Bool {
             let clock = SmokeClock()

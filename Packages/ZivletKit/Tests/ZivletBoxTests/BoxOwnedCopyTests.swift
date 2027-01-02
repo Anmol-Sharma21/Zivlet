@@ -6,7 +6,7 @@ import ZivletShelfCore
 
 @testable import ZivletBox
 
-/// The review's owned-copy findings: the box trashes only its own copies, writes them into the folder of the box
+/// Owned copies: the box trashes only its own copies, writes them into the folder of the box
 /// that keeps them, never leaves one behind that no item points at, and says what a load lost.
 @Suite("Owned copies stay the box's own")
 @MainActor

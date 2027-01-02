@@ -50,7 +50,7 @@ extension BoxController {
         }
     }
 
-    /// 17e §2.3's keys while the panel is key; false hands the key back to AppKit.
+    /// The panel's keys (`BoxKeyMap`) while the panel is key; false hands the key back to AppKit.
     public func handleKey(_ stroke: BoxKeyStroke) -> Bool {
         guard let command = BoxKeyMap.command(for: stroke) else { return false }
         run(command)
@@ -108,7 +108,7 @@ extension BoxController {
     }
 
     /// Quick Look of the selection (or every item) that is on this Mac now; the panel takes the keyboard as a click
-    /// would (prototype: key without activating).
+    /// would: key without activating.
     private func showQuickLook() {
         let urls = targets().compactMap { item -> URL? in
             switch statuses[item.id] {

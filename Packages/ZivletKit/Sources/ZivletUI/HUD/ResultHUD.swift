@@ -17,7 +17,7 @@ public struct UndoReply: Sendable, Equatable {
     }
 }
 
-/// The conversion HUD (01-prd FR-14): one non-activating glass panel per batch near its drop point,
+/// The conversion HUD: one non-activating glass panel per batch near its drop point,
 /// cascading 24 pt for each batch already on screen. Progress and Cancel while working; then the result card. A
 /// success leaves after 4 s, held while the pointer is over it; a failure stays until closed (`HUDBoard`). Every
 /// button acts on its own batch.
@@ -44,8 +44,8 @@ public final class ResultHUD: HUDPresenter {
     private var timers: [BatchID: LingerTimer] = [:]
     private var undos: [BatchID: Task<Void, Never>] = [:]
     private let clock: any MonotonicClock
-    /// Built at launch and again after each drop that used it, so a drop only places and fills a panel (≤ 50 ms,
-    /// P1-40).
+    /// Built at launch and again after each drop that used it, so a drop only places and fills a panel
+    /// (≤ 50 ms).
     private var spare: HUDPanel?
     private var refill: Task<Void, Never>?
 
@@ -69,6 +69,7 @@ public final class ResultHUD: HUDPresenter {
     }
 
     public func show(_ snapshot: BatchSnapshot) {
+        if snapshot.isAskedAgain { return close(snapshot.batch) }
         board = board.updating(snapshot)
         let panel = panels[snapshot.batch] ?? open(snapshot.batch)
         panel.render(snapshot)

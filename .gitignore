@@ -29,8 +29,6 @@ xcuserdata/
 *.p8
 AuthKey*
 
-# Private working notes stay local and are never published
-docs/research/
 
 # Local tool state
 .playwright-mcp/

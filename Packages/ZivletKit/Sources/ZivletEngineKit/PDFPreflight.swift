@@ -67,12 +67,19 @@ public struct PDFPreflight: Sendable, Codable, Equatable {
     public let pdfVersion: String
     /// Warnings qpdf counted while reading (shown nowhere).
     public let warningCount: Int
+    /// Bookmarks, on every level (a merge keeps the first file's).
+    public let outlineCount: Int
+    /// The fields that show on each page, added up, and the signature fields among them: a field on two pages counts
+    /// twice. A merge keeps these sums, and not `fieldCount`, since it gives each later page fields of its own.
+    public let fieldsOnPages: Int
+    public let signaturesOnPages: Int
 
     public init(
         pageCount: Int, encryption: PDFEncryption = .none, permissions: PDFPermissions = .all,
         opensWithoutPassword: Bool = true, matched: PDFPasswordMatch = .none, hasAcroForm: Bool = false,
         fieldCount: Int = 0, signatureFieldCount: Int = 0, isTagged: Bool = false, hasEmbeddedFiles: Bool = false,
-        hasJavaScript: Bool = false, isLinearized: Bool = false, pdfVersion: String = "", warningCount: Int = 0
+        hasJavaScript: Bool = false, isLinearized: Bool = false, pdfVersion: String = "", warningCount: Int = 0,
+        outlineCount: Int = 0, fieldsOnPages: Int = 0, signaturesOnPages: Int = 0
     ) {
         self.pageCount = pageCount
         self.encryption = encryption
@@ -88,6 +95,9 @@ public struct PDFPreflight: Sendable, Codable, Equatable {
         self.isLinearized = isLinearized
         self.pdfVersion = pdfVersion
         self.warningCount = warningCount
+        self.outlineCount = outlineCount
+        self.fieldsOnPages = fieldsOnPages
+        self.signaturesOnPages = signaturesOnPages
     }
 
     /// Locked and not opened: what is behind the password is unknown.
@@ -96,6 +106,31 @@ public struct PDFPreflight: Sendable, Codable, Equatable {
 
 /// Reads a dropped PDF's pre-flight without a password. The worker hosts the qpdf-backed reader
 /// (`EnginePDF`); the worker's service sees only this protocol, so it never links qpdf itself.
+extension PDFPreflight {
+    /// What came with the page tools may be missing, and reads 0 then.
+    public init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        try self.init(
+            pageCount: c.decode(Int.self, forKey: .pageCount),
+            encryption: c.decode(PDFEncryption.self, forKey: .encryption),
+            permissions: c.decode(PDFPermissions.self, forKey: .permissions),
+            opensWithoutPassword: c.decode(Bool.self, forKey: .opensWithoutPassword),
+            matched: c.decode(PDFPasswordMatch.self, forKey: .matched),
+            hasAcroForm: c.decode(Bool.self, forKey: .hasAcroForm),
+            fieldCount: c.decode(Int.self, forKey: .fieldCount),
+            signatureFieldCount: c.decode(Int.self, forKey: .signatureFieldCount),
+            isTagged: c.decode(Bool.self, forKey: .isTagged),
+            hasEmbeddedFiles: c.decode(Bool.self, forKey: .hasEmbeddedFiles),
+            hasJavaScript: c.decode(Bool.self, forKey: .hasJavaScript),
+            isLinearized: c.decode(Bool.self, forKey: .isLinearized),
+            pdfVersion: c.decode(String.self, forKey: .pdfVersion),
+            warningCount: c.decode(Int.self, forKey: .warningCount),
+            outlineCount: c.decodeIfPresent(Int.self, forKey: .outlineCount) ?? 0,
+            fieldsOnPages: c.decodeIfPresent(Int.self, forKey: .fieldsOnPages) ?? 0,
+            signaturesOnPages: c.decodeIfPresent(Int.self, forKey: .signaturesOnPages) ?? 0)
+    }
+}
+
 public protocol PDFInspecting: Sendable {
     func preflight(_ file: URL) async -> Result<PDFPreflight, JobError>
 }

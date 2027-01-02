@@ -1,6 +1,6 @@
 import CoreGraphics
 
-/// Where the tool window opens (P2-30 "opens at the wheel location"): centred on the wheel's centre and
+/// Where the tool window opens: centred on the wheel's centre and
 /// kept inside the visible frame by the HUD's margin. A window larger than the frame keeps its top-left corner
 /// visible, so the header and the first controls can always be reached. Pure.
 public enum ToolWindowPlacement {

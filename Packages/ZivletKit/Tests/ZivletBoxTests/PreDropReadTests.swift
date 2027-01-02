@@ -31,9 +31,9 @@ struct FailingPromises: PromiseReceiving {
     }
 }
 
-/// D-M5b-4 as a test: while a drag is in flight the box reads the drag's types and item count, nothing else. No
-/// bookmark, identity, size, thumbnail or promise before `performDragOperation`.
-@Suite("Pre-drop reads stay on the pasteboard (C4)")
+/// The pre-drop rule as a test: while a drag is in flight the box reads the drag's types and item count, nothing else.
+/// No bookmark, identity, size, thumbnail or promise before `performDragOperation`.
+@Suite("Pre-drop reads stay on the pasteboard")
 @MainActor
 struct PreDropReadTests {
     /// A controller whose bookmark, thumbnail and promise ports fail the test if anything calls them.

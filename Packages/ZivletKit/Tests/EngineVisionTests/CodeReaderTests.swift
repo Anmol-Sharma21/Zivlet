@@ -130,7 +130,7 @@ struct CodeReaderTests {
     }
 }
 
-/// Real Vision: opt-in with the OCR fixtures (`make ocr-check`), like M6's real-Vision tests.
+/// Real Vision: opt-in with the OCR fixtures (`make ocr-check`), like the other real-Vision tests.
 @Suite("Read QR through real Vision", .enabled(if: OCRFixtures.realVisionEnabled))
 struct CodeReaderVisionTests {
     @Test func everyPayloadIsReadBackExactly() async throws {

@@ -5,8 +5,8 @@ import ZivletUI
 import os
 
 /// The tool window in the app: one `ToolWindow`, made when a window tool first needs it, driven
-/// by `ToolWindowCoordinator`. `contents` gives each window tool its content; none has one yet (Lock · Unlock joins
-/// in stream E), so every editor tool still falls through to the DEBUG note. A refusal (a single-file tool with
+/// by `ToolWindowCoordinator`. `pdfContent` gives COMPRESS, SPLIT and MERGE PDF their content for PDFs; the other editor
+/// tools have none yet and fall through to the DEBUG note. A refusal (a single-file tool with
 /// several files) goes to the action presenter, near the drop or on the island as the placement says.
 @MainActor
 final class ToolWindowWiring {
@@ -24,6 +24,10 @@ final class ToolWindowWiring {
         contents: { [weak self] tool, urls in self?.content(for: tool, urls: urls) },
         refuse: { [weak self] result, point in self?.actions.present(result, near: point) })
     private let actions: ActionWiring
+    /// The PDF tools' contents, with the place the results open at (set once the PDF tools exist).
+    var pdfContent: ((ToolID, [URL], CGPoint?) -> (any WindowToolContent)?)?
+    /// Where the window being opened was asked for.
+    private var openingPoint: CGPoint?
 
     init(actions: ActionWiring) {
         self.actions = actions
@@ -31,6 +35,8 @@ final class ToolWindowWiring {
 
     /// Opens `tool`'s window; false when the tool has no window content.
     func open(_ tool: ToolID, urls: [URL], near point: CGPoint?) -> Bool {
+        openingPoint = point
+        defer { openingPoint = nil }
         let opened = coordinator.open(tool, urls: urls, near: point)
         if opened, coordinator.isOpen { logShown(tool.rawValue) }
         return opened
@@ -50,6 +56,6 @@ final class ToolWindowWiring {
     }
 
     private func content(for tool: ToolID, urls: [URL]) -> (any WindowToolContent)? {
-        nil
+        pdfContent?(tool, urls, openingPoint)
     }
 }

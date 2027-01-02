@@ -2,7 +2,7 @@ import SwiftUI
 import ZivletEngineKit
 import ZivletSettings
 
-/// Advanced: the helper versions, diagnostics and the acknowledgements.
+/// Advanced: the helper versions, the command-line tool, diagnostics and the acknowledgements.
 struct AdvancedPane: View {
     let model: SettingsModel
 
@@ -14,6 +14,7 @@ struct AdvancedPane: View {
                 }
                 if model.helperVersions.isEmpty { Text("Checking…").foregroundStyle(.secondary) }
             }
+            if let tool = model.commandLineTool { CommandLineToolSection(model: tool) }
             Section {
                 if let copy = model.commands.copyDiagnostics { Button("Copy Diagnostics", action: copy) }
                 Button("Acknowledgements…") { model.commands.openAcknowledgements?() }

@@ -67,6 +67,10 @@ struct CodeResultsTests {
         let only = [FileCodes(name: "locked.pdf", error: .pdfLocked)]
         #expect(
             CodeResults.present(only) == .toast(.failed(ActionCard(title: "Needs a password", lines: ["locked.pdf"]))))
+        let certificate = [FileCodes(name: "signed.pdf", error: .unsupportedEncryption)]
+        #expect(
+            CodeResults.present(certificate)
+                == .toast(.failed(ActionCard(title: "Locked in a way Zivlet can't open", lines: ["signed.pdf"]))))
     }
 
     @Test func copyWritesOneRowAndCopyAllEveryRowForThisMacOnly() throws {

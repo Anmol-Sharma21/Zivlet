@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ensure-native.sh builds CWebP, CZivletSVG and CQPDF from a clean tree, then only what is missing or stale.
+# ensure-native.sh builds CWebP, CZivletSVG, CQPDF and CArchive from a clean tree, then only what is missing or stale.
 source "$(dirname "$0")/lib.sh"
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 T=$(tmpdir); trap 'rm -rf "$T"' EXIT
@@ -11,13 +11,17 @@ out=$("$ROOT/Vendor/ensure-native.sh" 2>&1) || { echo "$out" >&2; fail "first ru
 assert_file "$T/repo/Vendor/out/CWebP.xcframework/Info.plist"
 assert_file "$T/repo/Vendor/out/CZivletSVG.xcframework/Info.plist"
 assert_file "$T/repo/Vendor/out/CQPDF.xcframework/Info.plist"
+assert_file "$T/repo/Vendor/out/CArchive.xcframework/Info.plist"
 
 t0=$(date +%s)
 out=$("$ROOT/Vendor/ensure-native.sh" 2>&1)
 assert_contains "$out" "CWebP up to date"
 assert_contains "$out" "CZivletSVG up to date"
 assert_contains "$out" "CQPDF up to date"
-(( $(date +%s) - t0 < 3 )) || fail "an up-to-date run took 3 s or more"
+assert_contains "$out" "CArchive up to date"
+# About 1 s on a developer Mac and a few on GitHub's 3-core runner; a rebuild takes about a minute.
+took=$(( $(date +%s) - t0 ))
+(( took < 10 )) || fail "an up-to-date run took ${took} s (10 s or more)"
 
 rm "$T/repo/Vendor/out/CWebP.xcframework/Info.plist"
 out=$("$ROOT/Vendor/ensure-native.sh" 2>&1)

@@ -3,8 +3,8 @@ import ZivletCore
 
 @testable import ZivletWheelCore
 
-/// A conversion is offered only when an engine handles that pair here (G-M7-2): a PDF's JPG and PNG
-/// slices waited on no engine and failed after the drop, so they are hidden until P2-12.
+/// A conversion is offered only when an engine handles that pair here: a PDF's JPG and PNG
+/// slices with no engine would fail after the drop, so they are hidden.
 @Suite("Conversions offered per pair")
 struct SliceBuilderPairTests {
     let builder = SliceBuilder()
@@ -22,6 +22,16 @@ struct SliceBuilderPairTests {
         #expect(
             builder.content(for: .convert, items: files(.pdf), capabilities: noPDFSource)
                 == .empty(.noInstalledConverter(.pdf)))
+    }
+
+    /// What the PDF engine converts is offered, and what waits for another engine is not.
+    @Test func aPDFOffersWhatThePDFEngineConverts() {
+        let capabilities = CapabilitySnapshot(
+            unavailableTargets: [],
+            availablePairs: Set([FormatID.md, .txt, .png, .jpg].map { ConversionPair(source: .pdf, target: $0) }))
+        #expect(
+            targets(builder.content(for: .convert, items: files(.pdf), capabilities: capabilities))
+                == [.convert(.jpg), .convert(.png), .convert(.txt), .convert(.md)])
     }
 
     @Test func aPNGAloneKeepsItsList() {

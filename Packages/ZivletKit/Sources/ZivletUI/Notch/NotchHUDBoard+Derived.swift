@@ -184,6 +184,7 @@ extension NotchHUDBoard {
 
     private static func finishedStatus(_ item: NotchHUDItem) -> NotchHUDRow.Status {
         if item.isFailure { return .failed }
+        if item.isUnchanged { return .unchanged }
         return item.isCancelled ? .cancelled : .saved
     }
 

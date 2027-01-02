@@ -1,4 +1,4 @@
-/// What a running Move to… or Copy to… tells its caller (the Drop Box's busy overlay, G-M5b-9): the item count once
+/// What a running Move to… or Copy to… tells its caller (the Drop Box's busy overlay): the item count once
 /// the folder is chosen and the plan made, then each item done. `advanced` is called on the executor's thread.
 nonisolated public struct TransferProgress: Sendable {
     public let started: @MainActor @Sendable (_ count: Int) -> Void

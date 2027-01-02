@@ -133,7 +133,7 @@ struct NotchHUDBoardListTests {
         #expect(NotchHUDBoard().nextDeadline == nil)
     }
 
-    @Test func aNewPercentTheRingCannotDrawDoesNotRedraw() throws {  // 19b D-NL12: 84 steps of about 1.2 % each
+    @Test func aNewPercentTheRingCannotDrawDoesNotRedraw() throws {  // 84 steps of about 1.2 % each
         let running = try HUDFx.running(JobProgress(fraction: 0.4048))  // step 34 of 84, 40 %
         let job = try #require(running.items.first?.job)
         func at(_ fraction: Double) -> BatchSnapshot {

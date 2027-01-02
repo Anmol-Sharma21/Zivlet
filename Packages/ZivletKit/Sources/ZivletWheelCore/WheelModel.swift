@@ -41,7 +41,7 @@ public struct WheelModel: Sendable, Equatable {
             mode: mode, content: content, idleHubLabel: idleHubLabel, hubIsCompact: hubIsCompact, highlighted: next)
     }
 
-    /// In-place mode switch: same anchor and hub text, highlight cleared (01-prd FR-6).
+    /// In-place mode switch: same anchor and hub text, highlight cleared.
     public func switching(to mode: WheelMode, content: WheelContent) -> WheelModel {
         WheelModel(mode: mode, content: content, idleHubLabel: idleHubLabel, hubIsCompact: hubIsCompact)
     }

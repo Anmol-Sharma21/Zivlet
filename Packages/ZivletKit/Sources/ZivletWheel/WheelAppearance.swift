@@ -1,6 +1,6 @@
 import AppKit
 
-/// Glass (Liquid Glass petals) or Solid (opaque, high contrast) (01-prd FR-26).
+/// Glass (Liquid Glass petals) or Solid (opaque, high contrast).
 public enum WheelTheme: String, Sendable, CaseIterable {
     case glass, solid
 

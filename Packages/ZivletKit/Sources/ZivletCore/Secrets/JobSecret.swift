@@ -8,8 +8,8 @@ import Foundation
 /// worker's wire for their one job. Two secrets are equal only when they are the same object. One secret may fill two
 /// roles at once (owner = user), and a caller lends both together, so a lock held by this thread lets it in.
 ///
-/// Best effort, as 17b §2.2 says: the `String` a text field produced and the buffers of XPC and the PDF library are
-/// freed without being zeroed, and Swift gives no way to reach them (G-M7-5).
+/// Best effort: the `String` a text field produced and the buffers of XPC and the PDF library are
+/// freed without being zeroed, and Swift gives no way to reach them.
 public final class JobSecret: @unchecked Sendable {
     /// What every description of a secret says.
     public static let redacted = "<password>"
@@ -52,6 +52,9 @@ public final class JobSecret: @unchecked Sendable {
             wiped = true
         }
     }
+
+    /// The same password in memory of its own, for a job that wipes what it was given.
+    package func copy() -> JobSecret { withBytes { JobSecret(bytes: $0) } }
 
     /// Lends the bytes for the length of `body`; for `ZivletIPC`'s wire form and the tests only.
     package func withBytes<Result>(_ body: (UnsafeRawBufferPointer) throws -> Result) rethrows -> Result {

@@ -34,7 +34,7 @@ struct HubLabelTests {
         #expect(HubLabel.text(for: [file("a.png", .png), file("b.png", .png, nil)]) == "2 PNG FILES")
     }
 
-    /// compact (7 pt semibold) means more than one source item, whatever the text says.
+    /// Compact (7 pt semibold) means more than one source item, whatever the text says.
     @Test func compactStyleFollowsTheItemCountNotTheText() {
         #expect(!HubLabel.isCompact(for: [file("Sunset.heic", .heic, 2_240_000)]))
         #expect(!HubLabel.isCompact(for: [folder("Photos")]))

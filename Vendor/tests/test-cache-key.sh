@@ -9,7 +9,7 @@ mkdir -p "$T/repo"
 
 base=$(key)
 [[ "$base" =~ ^[0-9a-f]{64}$ ]] || fail "key is not 64 hex chars: $base"
-for c in media CWebP CZivletSVG CQPDF; do [[ "$(key "$c")" =~ ^[0-9a-f]{64}$ ]] || fail "no key for $c"; done
+for c in media CWebP CZivletSVG CQPDF CArchive; do [[ "$(key "$c")" =~ ^[0-9a-f]{64}$ ]] || fail "no key for $c"; done
 assert_fails "$ROOT/Vendor/cache-key.sh" --root "$T/repo" nonsense
 
 # Unrelated files do not change any key.
@@ -41,6 +41,17 @@ pdf=$(key CQPDF); svg=$(key CZivletSVG); echo "# x" >>"$T/repo/Vendor/build-qpdf
 assert_eq "$(key CZivletSVG)" "$svg" "the SVG key must not depend on build-qpdf.sh"
 pdf=$(key CQPDF); echo "# x" >>"$T/repo/Vendor/verify-native.sh"
 [[ "$(key CQPDF)" != "$pdf" ]] || fail "verify-native.sh is not in the CQPDF key"
+# CArchive hashes its four pins, its build and gate, and the NFC patch.
+archive=$(key CArchive); pdf=$(key CQPDF); all=$(key)
+echo "# x" >>"$T/repo/Vendor/patches/libarchive-3.8.11-nfc-names.patch"
+[[ "$(key CArchive)" != "$archive" ]] || fail "the NFC patch is not in the CArchive key"
+[[ "$(key)" != "$all" ]] || fail "the CArchive key is not part of the whole key"
+assert_eq "$(key CQPDF)" "$pdf" "the CQPDF key must not depend on the NFC patch"
+for pin in libarchive xz zstd lz4; do
+    archive=$(key CArchive); sed -i '' "s/^$pin  */&x/" "$T/repo/Vendor/versions.lock"
+    [[ "$(key CArchive)" != "$archive" ]] || fail "the $pin pin is not in the CArchive key"
+done
+assert_eq "$(key CQPDF)" "$pdf" "the CQPDF key must not depend on CArchive's pins"
 media=$(key media); base=$(key)
 
 # The media key's pins are exactly the sources build-media.sh builds.

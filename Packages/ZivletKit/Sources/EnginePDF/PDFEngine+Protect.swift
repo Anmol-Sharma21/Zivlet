@@ -26,7 +26,8 @@ extension PDFEngine {
         do {
             return try ExecutionPlan(
                 engine: .pdf, stages: [.pdf(stage)], stageWeights: [1], lanes: [.cpu], outputFormat: .pdf,
-                stagedFile: workspace.stagedFile, notes: notes)
+                stagedFile: workspace.stagedFile,
+                notes: notes + PDFToolPlanner.signatureNotes(stage.signatureFieldCount))
         } catch {
             throw .internalInvariant(Self.planMessage)
         }

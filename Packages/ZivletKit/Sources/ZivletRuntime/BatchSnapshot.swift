@@ -4,7 +4,7 @@ import ZivletCore
 import ZivletEngineKit
 
 /// The dropped file behind a batch row: where it is and how big it was (the card's "before" size; Retry), and
-/// the fallback folder its result goes to when its own folder is read-only (01-prd FR-17, announced on the card).
+/// the fallback folder its result goes to when its own folder is read-only (announced on the card).
 public struct ItemSource: Sendable, Equatable {
     public let url: URL
     public let byteCount: Int64?
@@ -21,7 +21,7 @@ public struct ItemSource: Sendable, Equatable {
         let beside = request.input.url.deletingLastPathComponent().standardizedFileURL.path
         let destination = request.destination.standardizedFileURL
         self.init(
-            url: request.input.url, byteCount: request.input.byteCount,
+            url: request.input.url, byteCount: request.inputs.reduce(0) { $0 + $1.byteCount },
             fallbackFolder: destination.path == beside ? nil : destination)
     }
 }
@@ -35,11 +35,14 @@ public struct BatchItem: Sendable, Equatable {
     /// Its share of the batch's progress: the source size in bytes, at least 1.
     public let weight: Double
     public let source: ItemSource?
+    /// A hidden folder with the job's working files that could not be removed.
+    public let leftBehind: URL?
 
     public init(
         job: JobID?, name: String, state: JobState, notes: [PlanNote] = [], weight: Double = 1,
-        source: ItemSource? = nil
+        source: ItemSource? = nil, leftBehind: URL? = nil
     ) {
+        self.leftBehind = leftBehind
         self.job = job
         self.name = name
         self.state = state
@@ -48,10 +51,10 @@ public struct BatchItem: Sendable, Equatable {
         self.source = source
     }
 
-    func with(state: JobState? = nil, notes: [PlanNote]? = nil) -> BatchItem {
+    func with(state: JobState? = nil, notes: [PlanNote]? = nil, leftBehind: URL? = nil) -> BatchItem {
         BatchItem(
             job: job, name: name, state: state ?? self.state, notes: notes ?? self.notes, weight: weight,
-            source: source)
+            source: source, leftBehind: leftBehind ?? self.leftBehind)
     }
 }
 
@@ -61,14 +64,32 @@ public struct BatchSnapshot: Sendable, Equatable {
     public let target: FormatID
     /// LOCK · UNLOCK's mode for a protect batch; nil for a conversion.
     public let protect: ProtectSpec.Mode?
+    /// The PDF tool whose batch this is; nil for any other.
+    public let tool: PDFToolSpec?
+    /// How that batch encrypts its ZIPs.
+    public let cipher: ZipCipher
+    /// EXTRACT's batch: its outputs are what was in the archives, not files of `target`.
+    public let isExtraction: Bool
     public let items: [BatchItem]
     public let isFinished: Bool
+    /// The batch turns PDFs into text, and text recognition has not been prepared on this Mac yet.
+    public let preparesRecognition: Bool
+    /// The merge ended for want of a password, and its flow asks for that next: the batch leaves the screen, because
+    /// the sheet, or the card of the merge that follows, says the rest.
+    public let isAskedAgain: Bool
 
     /// Refused items weigh as much as the smallest accepted file, so they count without dominating.
-    public init(batch: BatchID, target: FormatID, plan: RequestPlan, protect: ProtectSpec.Mode? = nil) {
+    /// Whether a job's hidden folder could not be removed.
+    public var hasLeftovers: Bool { items.contains { $0.leftBehind != nil } }
+
+    public init(
+        batch: BatchID, target: FormatID, plan: RequestPlan, protect: ProtectSpec.Mode? = nil,
+        cipher: ZipCipher = .aes256, tool: PDFToolSpec? = nil, isExtraction: Bool = false,
+        preparesRecognition: Bool = false
+    ) {
         let refusedWeight = plan.requests.map { Double($0.input.byteCount) }.min() ?? 1
         self.init(
-            batch: batch, target: target, protect: protect,
+            batch: batch, target: target, protect: protect, cipher: cipher, tool: tool, isExtraction: isExtraction,
             items: plan.requests.map {
                 BatchItem(
                     job: $0.id, name: $0.input.fileName, state: .queued, weight: Double($0.input.byteCount),
@@ -79,15 +100,46 @@ public struct BatchSnapshot: Sendable, Equatable {
                         job: nil, name: $0.url.lastPathComponent, state: .failed($0.error), weight: refusedWeight,
                         source: ItemSource(url: $0.url, byteCount: nil))
                 },
-            isFinished: false)
+            isFinished: false, preparesRecognition: preparesRecognition)
     }
 
-    init(batch: BatchID, target: FormatID, protect: ProtectSpec.Mode? = nil, items: [BatchItem], isFinished: Bool) {
+    /// A batch whose jobs come from no `RequestPlan`.
+    public init(batch: BatchID, target: FormatID, protect: ProtectSpec.Mode?, items: [BatchItem]) {
+        self.init(batch: batch, target: target, protect: protect, items: items, isFinished: false)
+    }
+
+    init(
+        batch: BatchID, target: FormatID, protect: ProtectSpec.Mode? = nil, cipher: ZipCipher = .aes256,
+        tool: PDFToolSpec? = nil, isExtraction: Bool = false, items: [BatchItem], isFinished: Bool,
+        preparesRecognition: Bool = false, isAskedAgain: Bool = false
+    ) {
         self.batch = batch
         self.target = target
         self.protect = protect
+        self.tool = tool
+        self.cipher = cipher
+        self.isExtraction = isExtraction
         self.items = items
         self.isFinished = isFinished
+        self.preparesRecognition = preparesRecognition
+        self.isAskedAgain = isAskedAgain
+    }
+
+    /// This finished batch of a merge of `fileCount` files, marked when the merge needs one of their passwords.
+    func askedAgain(ofFiles fileCount: Int) -> BatchSnapshot {
+        let needed = items.compactMap { item -> Int? in
+            guard case .failed(let error) = item.state else { return nil }
+            return error.inputToUnlock
+        }
+        guard isFinished, needed.contains(where: { (0..<fileCount).contains($0) }) else { return self }
+        return with(items: items, isFinished: true, isAskedAgain: true)
+    }
+
+    /// The first page is not read yet. Vision prepares inside its first request and reports nothing meanwhile, so there
+    /// is no percent to show.
+    public var waitsForRecognition: Bool {
+        guard preparesRecognition, case .running = current?.item.state else { return false }
+        return items.allSatisfy { $0.job == nil || Self.share($0.state) == 0 }
     }
 
     public func applying(_ event: JobEvent) -> BatchSnapshot {
@@ -96,24 +148,32 @@ public struct BatchSnapshot: Sendable, Equatable {
             return replacing(job) { $0.with(state: state) }
         case .noted(let batch, let job, let notes) where batch == self.batch:
             return replacing(job) { $0.with(notes: notes) }
+        case .leftBehind(let batch, let job, let folder) where batch == self.batch:
+            return replacing(job) { $0.with(leftBehind: folder) }
         case .finished(let batch) where batch == self.batch:
-            return BatchSnapshot(batch: batch, target: target, protect: protect, items: items, isFinished: true)
+            return with(items: items, isFinished: true)
         default:
             return self
         }
     }
 
     private func replacing(_ job: JobID, _ change: (BatchItem) -> BatchItem) -> BatchSnapshot {
+        with(items: items.map { $0.job == job ? change($0) : $0 }, isFinished: isFinished)
+    }
+
+    /// This batch with other rows or its end; what it is stays.
+    private func with(items: [BatchItem], isFinished: Bool, isAskedAgain: Bool = false) -> BatchSnapshot {
         BatchSnapshot(
-            batch: batch, target: target, protect: protect, items: items.map { $0.job == job ? change($0) : $0 },
-            isFinished: isFinished)
+            batch: batch, target: target, protect: protect, cipher: cipher, tool: tool, isExtraction: isExtraction,
+            items: items, isFinished: isFinished, preparesRecognition: preparesRecognition, isAskedAgain: isAskedAgain)
     }
 
     public var outputs: [PublishedOutput] { items.compactMap(\.state.published) }
 
+    /// What went wrong. A file that is optimal already is not among them (`alreadyOptimal`).
     public var failures: [(name: String, error: JobError)] {
         items.compactMap { item in
-            guard case .failed(let error) = item.state else { return nil }
+            guard case .failed(let error) = item.state, error != .alreadyOptimal else { return nil }
             return (item.name, error)
         }
     }

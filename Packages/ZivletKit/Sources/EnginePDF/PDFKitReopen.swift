@@ -3,8 +3,8 @@ import PDFKit
 import ZivletCore
 import ZivletEngineKit
 
-/// The second reader of D-M7-23: PDFKit, which is what Preview and the rest of the Mac use, so an output that only qpdf
-/// can read is caught here. A password reaches PDFKit as a `String`, which cannot be wiped (best effort, G-M7-5); this
+/// The second reader: PDFKit, which is what Preview and the rest of the Mac use, so an output that only qpdf
+/// can read is caught here. A password reaches PDFKit as a `String`, which cannot be wiped (best effort); this
 /// runs in the worker, and the string lives only for the call.
 enum PDFKitReopen {
     static func check(
@@ -22,6 +22,14 @@ enum PDFKitReopen {
         guard let document = PDFDocument(url: url) else { return false }
         guard document.isLocked else { return true }
         return text(of: password).map(document.unlock(withPassword:)) ?? false
+    }
+
+    /// The document, unlocked; nil when PDFKit cannot read it or the password does not open it.
+    static func opened(_ url: URL, password: JobSecret?) -> PDFDocument? {
+        guard let document = PDFDocument(url: url) else { return nil }
+        guard document.isLocked else { return document }
+        guard let text = password.flatMap(text(of:)), document.unlock(withPassword: text) else { return nil }
+        return document
     }
 
     /// Locked until the right password; a wrong one refused; each password opens with the rights it should have.

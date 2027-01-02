@@ -6,7 +6,7 @@
 # Usage: Vendor/verify-media.sh <stage>
 set -euo pipefail
 STAGE=${1:?usage: verify-media.sh <stage>}
-MAX_KB=30720 # 05 P0-36: stripped size <= 30 MiB
+MAX_KB=30720 # stripped size <= 30 MiB
 MACOS_MIN=26.0
 # Runtime names (configure names differ: movtext -> mov_text, libvpx_vp9 -> libvpx-vp9).
 ENCODERS="h264_videotoolbox hevc_videotoolbox prores_videotoolbox libx264 libvpx libvpx-vp9 libsvtav1 libopus

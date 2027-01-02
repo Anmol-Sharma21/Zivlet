@@ -8,7 +8,7 @@ import ZivletEngineKit
 
 @testable import EnginePDF
 
-/// P2-13's smoke test: qpdf, inside our own shim, rewrites, decrypts and encrypts PDFs made at test time.
+/// The smoke test: qpdf, inside our own shim, rewrites, decrypts and encrypts PDFs made at test time.
 @Suite("qpdf smoke")
 struct QPDFSmokeTests {
     @Test func aPlainTwoPagePDFIsRewrittenAndPassesTheCheck() throws {

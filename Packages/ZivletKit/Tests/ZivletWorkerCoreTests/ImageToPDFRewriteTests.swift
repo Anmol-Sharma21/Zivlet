@@ -15,9 +15,8 @@ import ZivletRuntime
 
 @testable import ZivletWorkerCore
 
-/// The qpdf-first rule on the one Quartz writer of M7: in the worker, a JPEG → PDF output is
-/// rewritten and checked by qpdf before it is published. The in-process fallback has no qpdf, so its output
-/// stays as Quartz wrote it.
+/// The qpdf-first rule on a Quartz writer: in the worker, a JPEG → PDF output is
+/// rewritten and checked by qpdf before it is published. An engine without qpdf leaves it as Quartz wrote it.
 @Suite("JPEG → PDF is rewritten by qpdf in the worker")
 struct ImageToPDFRewriteTests {
     /// The bytes qpdf writes on a PDF's second line; Quartz writes others.

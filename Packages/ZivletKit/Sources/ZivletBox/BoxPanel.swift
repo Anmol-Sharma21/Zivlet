@@ -2,8 +2,8 @@ import AppKit
 
 /// The Drop Box's window: borderless and non-activating, floating above normal windows on
 /// every Space and in full screen, with the system shadow as its only depth cue. Always dark, like the island. It is
-/// shown with `orderFrontRegardless`, so the frontmost app keeps the keyboard (prototype: showing kept the frontmost
-/// app); a click into it makes it key without activating the app. It moves by its background; when the button comes
+/// shown with `orderFrontRegardless`, so the frontmost app keeps the keyboard;
+/// a click into it makes it key without activating the app. It moves by its background; when the button comes
 /// up after a move the controller decides, through the dock rules, where it lands. Escape, keys and key changes go
 /// to closures.
 public final class BoxPanel: NSPanel {

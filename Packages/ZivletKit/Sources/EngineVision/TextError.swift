@@ -5,10 +5,12 @@ public enum TextError: Error, Sendable, Equatable, Codable {
     case recognitionFailed(String)
     /// The file could not be opened as an image or a PDF.
     case unreadable
-    /// the PDF's permissions refuse text extraction.
+    /// The PDF's permissions refuse text extraction.
     case copyingNotAllowed
     /// The PDF needs a password.
     case pdfLocked
+    /// The PDF is locked for the holders of a certificate, or by something Zivlet does not know; no password opens it.
+    case unsupportedEncryption
     /// More pages than the limit (`PDFTextSource.pageLimit`).
     case tooManyPages(Int)
     /// An image header above the decode limit (`ImageTextSource.maximumHeaderPixels`).
@@ -30,6 +32,7 @@ extension TextError {
         case .unreadable: "unreadable"
         case .copyingNotAllowed: "copyingNotAllowed"
         case .pdfLocked: "pdfLocked"
+        case .unsupportedEncryption: "unsupportedEncryption"
         case .tooManyPages(let count): "tooManyPages(\(count))"
         case .tooLarge: "tooLarge"
         case .unavailable: "unavailable"
@@ -43,7 +46,9 @@ extension TextError {
     public var isPerFile: Bool {
         switch self {
         case .cancelled, .unavailable, .engineCrashedOnInput, .tooManyFiles: false
-        case .recognitionFailed, .unreadable, .copyingNotAllowed, .pdfLocked, .tooManyPages, .tooLarge: true
+        case .recognitionFailed, .unreadable, .copyingNotAllowed, .pdfLocked, .unsupportedEncryption, .tooManyPages,
+            .tooLarge:
+            true
         }
     }
 }

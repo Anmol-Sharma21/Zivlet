@@ -10,7 +10,7 @@ enum AudioEncoders {
     static let opusStereoChannels = 2
     static let defaultPCMBits = 16
 
-    /// Targets that carry the attached picture in M1; ogg/opus/aiff/wma drop it (index D11).
+    /// Targets that carry the attached picture; ogg/opus/aiff/wma drop it.
     static let coverTargets: Set<FormatID> = [.mp3, .m4a, .flac]
 
     /// small / standard / best selector, shared with the video planners.

@@ -11,13 +11,13 @@ SRC=$WORK/src; BLD=$WORK/build; PREFIX=$WORK/prefix; OUT=$WORK/out/media; LOGS=$
 MACOS_MIN=26.0; ARCH=arm64; JOBS=$(sysctl -n hw.ncpu)
 ALL=(x264 libvpx svtav1 dav1d opus libogg libvorbis lame libwebp zimg ffmpeg)
 SDK=$(xcrun --sdk macosx --show-sdk-path)
-export MACOSX_DEPLOYMENT_TARGET=$MACOS_MIN SDKROOT=$SDK # SDKROOT: FFmpeg's host-cc checks (D-M4-4)
+export MACOSX_DEPLOYMENT_TARGET=$MACOS_MIN SDKROOT=$SDK # SDKROOT: FFmpeg's host-cc checks
 # A date that only moves when this stage's pinned sources move, so rebuilding at a later commit gives the same
 # bytes: the last commit that changed one of their versions.lock lines (a pin for another component does not count).
 PINS_RE="^($(IFS='|'; echo "${ALL[*]}"))[[:space:]]"
 LOCK_EPOCH=$(git -C "$ROOT" log -1 --format=%ct -G"$PINS_RE" -- Vendor/versions.lock 2>/dev/null || true)
 export SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH:-${LOCK_EPOCH:-1761004800}}
-export ZERO_AR_DATE=1 # reproducible .a members (index §3.4)
+export ZERO_AR_DATE=1 # reproducible .a members
 CC=$(xcrun -f clang); CXX=$(xcrun -f clang++); export CC CXX
 BASE="-arch $ARCH -mmacosx-version-min=$MACOS_MIN -isysroot $SDK"
 export CFLAGS="$BASE -O2 -fPIC -ffile-prefix-map=$WORK=/zivlet-media"
@@ -72,7 +72,7 @@ b_libvorbis() { # 1.3.7 passes -force_cpusubtype_ALL, which clang rejects on arm
     cd "$(src libvorbis)" && sed -i '' 's/-force_cpusubtype_ALL//g' configure
     ./configure "${AUTO_COMMON[@]}" --with-ogg="$PREFIX" && make -j"$JOBS" install
 }
-b_lame() { # export list names the removed lame_init_old; STDC check fails under modern clang (D-M4-4)
+b_lame() { # export list names the removed lame_init_old; STDC check fails under modern clang
     cd "$(src lame)" && sed -i '' '/lame_init_old/d' include/libmp3lame.sym
     ./configure "${AUTO_COMMON[@]}" --disable-frontend --disable-decoder --disable-gtktest ac_cv_header_stdc=yes
     make -j"$JOBS" install

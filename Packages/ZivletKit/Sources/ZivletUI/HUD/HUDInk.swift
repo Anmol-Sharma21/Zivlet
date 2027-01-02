@@ -2,7 +2,7 @@ import Foundation
 import SwiftUI
 import ZivletNotch
 
-/// Text ink for the HUD's glass (NFR-14 ≥ 4.5:1): a colour-scheme scrim under the content, and secondary text at a
+/// Text ink for the HUD's glass (≥ 4.5:1): a colour-scheme scrim under the content, and secondary text at a
 /// fixed opacity of the primary colour instead of `.secondary`. The values hold even when the glass lets the
 /// backdrop through untouched: a white desktop behind dark-mode white text, a black one behind light-mode black
 /// text (the worst cases; real glass frosts the backdrop toward grey).

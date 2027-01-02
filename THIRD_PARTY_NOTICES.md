@@ -1,13 +1,9 @@
 # Third-party notices
 
-Zivlet is licensed GPL-3.0-or-later (see `LICENSE`). This file lists the third-party components Zivlet uses today and
-the ones it plans to bundle, with their licences. When a component is actually bundled, its full licence text and any
-NOTICE file will ship inside the app (About › Acknowledgements and `Contents/Resources/Licenses/`). The source release
-for each version will include the corresponding source GPL requires.
+Zivlet is licensed GPL-3.0-or-later (see `LICENSE`). This file lists the third-party components it ships, with their
+versions and licences. You can read their licence texts in the app: click **Acknowledgements…** in Settings › Advanced.
 
-Versions in the planned table are the current targets and may change before they are vendored.
-
-## Present
+## What ships in the app
 
 Zivlet bundles the components below. Their licence texts ship in the app (`Contents/Resources/Licenses/`, generated
 by `Scripts/collect-licences.sh` from `Vendor/licenses.json`), and `Scripts/licence-gate.sh` checks the manifest
@@ -26,11 +22,22 @@ Besides these, the app links only Apple system frameworks and the Swift runtime 
 | libogg / libvorbis | 1.3.6 / 1.3.7 | BSD-3-Clause | inside libavcodec | |
 | LAME | 3.100 | LGPL-2.0-or-later | inside libavcodec | |
 | zimg | 3.0.6 | WTFPL | inside libavfilter | |
-| libwebp (+ mux, demux, sharpyuv) | 1.6.0 | BSD-3-Clause | static library linked into the app (`CWebP`) and inside libavcodec | WebP output (the in-app writer lands in M4 stream B) |
-| resvg / usvg / tiny-skia and their crates | 0.47.0 | resvg Apache-2.0 OR MIT; tiny-skia BSD-3-Clause; the other crates MIT, Apache-2.0, Zlib or BSD (the full list is in `rust-crates.txt` in the app) | static library linked into the app (`CZivletSVG`, through Zivlet's own `zivlet-svg` crate, GPL-3.0-or-later) | SVG input (used from M4 stream B); only `data:` image references are loaded |
-| qpdf | 12.4.2 | Apache-2.0 AND MIT AND RSA-MD (taken under Apache-2.0; the MIT part is its embedded SHA-2 code from sphlib; its Rijndael code is public domain; its MD5 code is derived from the RSA Data Security, Inc. MD5 Message-Digest Algorithm, and RSA's notice for it is reproduced in the app's `qpdf.txt`. Whether that notice may ship with GPL-3.0-or-later waits for the owner's decision, and a release refuses it until then) | static library (`CQPDF`) linked only into the converter (`ZivletWorker`), through Zivlet's own small C++ wrapper (`CZivletPDF`) | PDF lock, unlock, change password and checks. Built with its native crypto only (no OpenSSL, no GnuTLS). `NOTICE.md` reproduced verbatim. qpdf's `qtest` test tool (Artistic-2.0) is neither built nor shipped. Built once from the pinned, signature-checked source (arm64, macOS 26.0, build paths mapped away) |
+| libwebp (+ mux, demux, sharpyuv) | 1.6.0 | BSD-3-Clause | static library linked into the app (`CWebP`) and inside libavcodec | WebP output |
+| resvg / usvg / tiny-skia and their crates | 0.47.0 | resvg Apache-2.0 OR MIT; tiny-skia BSD-3-Clause; the other crates MIT, Apache-2.0, Zlib or BSD (the full list is in `rust-crates.txt` in the app) | static library linked into the app (`CZivletSVG`, through Zivlet's own `zivlet-svg` crate, GPL-3.0-or-later) | SVG input; only `data:` image references are loaded |
+| qpdf | 12.4.2 | Apache-2.0 AND MIT AND RSA-MD (taken under Apache-2.0; the MIT part is its embedded SHA-2 code from sphlib; its Rijndael code is public domain; its MD5 code is derived from the RSA Data Security, Inc. MD5 Message-Digest Algorithm, and RSA's notice for it is reproduced in the app's `qpdf.txt`, and the acknowledgements page names it as that notice asks) | static library (`CQPDF`) linked only into the converter (`ZivletWorker`), through Zivlet's own small C++ wrapper (`CZivletPDF`) | PDF tools: lock, unlock, change password, merge, split, compress and checks. Built with its native crypto only (no OpenSSL, no GnuTLS). `NOTICE.md` reproduced verbatim. qpdf's `qtest` test tool (Artistic-2.0) is neither built nor shipped. Built once from the pinned, signature-checked source (arm64, macOS 26.0, build paths mapped away) |
 | libjpeg-turbo | 3.2.0 | IJG AND BSD-3-Clause AND Zlib | static, inside `CQPDF` with qpdf | The libjpeg API library only (no tools, no TurboJPEG API). This software is based in part on the work of the Independent JPEG Group. `README.ijg` is reproduced in the app's `libjpeg-turbo.txt`, and the sentence above is on the app's acknowledgements page, as the IJG licence asks of a binary. Built with qpdf the same way |
+| libarchive | 3.8.11 | BSD-2-Clause AND BSD-3-Clause AND (CC0-1.0 OR Apache-2.0) (four files, among them archive_entry.c, also carry a three-clause notice of the University of California, and others the two-clause notices of The NetBSD Foundation, Thomas Moestl and Yann Collet; all are reproduced in the app's `libarchive.txt`, which also lists every holder the file headers name; the 7z branch filters come from XZ under 0BSD; the BLAKE2 files are taken under CC0-1.0; the date parser and the PPMd code are public domain) | static library (`CArchive`) linked only into the converter (`ZivletWorker`) | Reads and writes archives. Zivlet patches libarchive so names are stored in Unicode NFC (`Vendor/patches/libarchive-3.8.11-nfc-names.patch`). Built with Apple's CommonCrypto only (no OpenSSL, no Nettle), without lzo, XML or ACL support and without its tools, once from the pinned, signature-checked source (arm64, macOS 26.0, build paths mapped away) |
+| xz (liblzma only) | 5.8.4 | 0BSD | static, inside `CArchive` with libarchive | xz and LZMA data, also inside 7z archives. None of the xz command-line tools or scripts, some of which are under the GPL or LGPL, is built or shipped. This software includes code from XZ Utils <https://tukaani.org/xz/> |
+| zstd | 1.5.7 | BSD-3-Clause OR GPL-2.0-only (taken under BSD-3-Clause) | static, inside `CArchive` with libarchive | Zstandard data. The library only, without its legacy formats, its dictionary builder and its tools |
+| lz4 | 1.10.0 | BSD-2-Clause (the library in `lib/`; the lz4 tool, GPL-2.0-or-later, is neither built nor shipped) | static, inside `CArchive` with libarchive | LZ4 data. Upstream publishes no signature, so its SHA-256 is the only check |
 | Sparkle | 2.10.0 | MIT (includes bsdiff, BSD-2-Clause) | `Contents/Frameworks/Sparkle.framework` (from its Swift package, checksum-verified; thinned to arm64, XPC services removed) | Updates. Started only when the build has a real feed and EdDSA public key; this repository's builds have neither, so the updater never runs. The pinned tarball's release tools sign the appcast. Full LICENSE reproduced |
+
+Zivlet's Finder extension (`Contents/PlugIns/ZivletFinder.appex`) also contains work taken from another project. It is
+source and documents rather than a pinned library, so it is not in `Vendor/licenses.json`:
+
+| Work | Version | Licence (SPDX) | What is used |
+|---|---|---|---|
+| [MacNewFile](https://github.com/GarfieldFluffJr/MacNewFile) by GarfieldFluffJr | commit `9ae35d29` (2026-04-14) | GPL-3.0 (text in `LICENSE`) | The whole-disk menu and volume polling, adapted in `FinderMenuController.swift`; the Word and Excel parts in `Scripts/make-office-templates.py`; `Blank.pages` and `Blank.numbers`, unchanged |
 
 Sounds and images that are Zivlet's own, so no third-party licence applies:
 
@@ -47,32 +54,6 @@ Tools used during development, not distributed with Zivlet:
 | XcodeGen | MIT | Generates `Zivlet.xcodeproj` from `project.yml` |
 | swift-format | Apache-2.0 | `make format` / `make lint` (ships with the Xcode toolchain) |
 | CMake, Meson, Ninja, Autoconf, Automake, GNU libtool, pkgconf, Rust | various free licences | Build the vendored libraries (`Vendor/check-tools.sh`); nothing from them is linked |
-
-## Planned
-
-| Component | Target version | Licence (SPDX) | How it will ship | Notes |
-|---|---|---|---|---|
-| libarchive | 3.8 | BSD-2-Clause | static | Archive read, write and conversion |
-| xz (liblzma) / zstd / lz4 | 5.8 / 1.5 / 1.10 | 0BSD / BSD-3-Clause / BSD-2-Clause | static | Compression filters for libarchive |
-| 7-Zip (`7zz` helper) | 26.x | LGPL-2.1-or-later AND BSD-3-Clause | separate helper | Built with the RAR code removed. Zivlet ships no unRAR code |
-| ExifTool | 13.x | Artistic-1.0-Perl OR GPL-1.0-or-later | Perl scripts in Resources | Metadata. Used under the GPL option |
-| Perl (trimmed) | 5.42 | Artistic-1.0-Perl OR GPL-1.0-or-later | helper | Runs ExifTool |
-| libimagequant | 4.x | GPL-3.0-or-later | static | PNG quantisation |
-| oxipng | 10.x | MIT | static | Lossless PNG optimisation |
-| krilla / pdf-writer | 0.8 / 0.15 | MIT OR Apache-2.0 | static | PDF writing |
-| swift-argument-parser | 1.x | Apache-2.0 WITH Swift-exception | Swift package | Command-line interface |
-| swift-subprocess | 1.x | Apache-2.0 WITH Swift-exception | Swift package | |
-| ZIPFoundation | 0.9 | MIT | Swift package | |
-| KeyboardShortcuts | 3.x | MIT | Swift package | |
-| Carlito / Caladea / Selawik | upstream | OFL-1.1 | fonts | Document rendering. OFL text shipped unmodified |
-
-Gated components need the owner's approval before they are adopted:
-
-| Component | Licence (SPDX) | Notes |
-|---|---|---|
-| MuPDF | AGPL-3.0-or-later | Separate helper, if adopted |
-| libjxl (+ highway, brotli) | BSD-3-Clause; Apache-2.0; MIT | JPEG XL, only if the size budget allows |
-| LibreOffice | MPL-2.0 (parts LGPL-3.0-or-later) | Optional download from The Document Foundation on request. Never bundled or modified |
 
 ## Not accepted
 

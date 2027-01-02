@@ -6,11 +6,14 @@ import os
 
 /// Sparkle 2. The updater is created and started only when the Info.plist feed and key are real
 /// (`UpdaterConfiguration`); with this repository's placeholder feed and empty key it never exists, so "Check for
-/// Updates…" stays disabled and nothing reaches a network. Settings › Updates drives automatic checks and downloads.
+/// Updates…" stays disabled and nothing reaches a network. Settings › Updates drives automatic checks, downloads
+/// and the channel.
 final class UpdaterWiring {
     private let logger = Logger(subsystem: "app.zivlet.Zivlet", category: "updates")
     let configuration: UpdaterConfiguration
     private var controller: SPUStandardUpdaterController?
+    /// Sparkle holds its delegate weakly, so it lives here.
+    private let channelDelegate = UpdateChannelDelegate()
 
     init(infoDictionary: [String: Any] = Bundle.main.infoDictionary ?? [:]) {
         configuration = UpdaterConfiguration.from(infoDictionary: infoDictionary)
@@ -29,8 +32,10 @@ final class UpdaterWiring {
             }
             return
         }
+        // Set before the updater starts: its first check must already know the channel.
+        channelDelegate.channel = settings.channel
         let controller = SPUStandardUpdaterController(
-            startingUpdater: false, updaterDelegate: nil, userDriverDelegate: nil)
+            startingUpdater: false, updaterDelegate: channelDelegate, userDriverDelegate: nil)
         do {
             try controller.updater.start()
         } catch {
@@ -43,8 +48,17 @@ final class UpdaterWiring {
     }
 
     func apply(_ settings: UpdatesGroup) {
+        channelDelegate.channel = settings.channel
         guard let updater = controller?.updater else { return }
         updater.automaticallyChecksForUpdates = settings.automaticChecks
         updater.automaticallyDownloadsUpdates = settings.automaticChecks && settings.automaticDownloads
     }
+}
+
+/// Tells Sparkle which channels the person takes: none beside the stable items, unless they opted in to betas.
+/// Sparkle asks at each check, so a change counts from the next one.
+final class UpdateChannelDelegate: NSObject, SPUUpdaterDelegate {
+    var channel = UpdateChannel.stable
+
+    func allowedChannels(for updater: SPUUpdater) -> Set<String> { channel.sparkleChannels }
 }

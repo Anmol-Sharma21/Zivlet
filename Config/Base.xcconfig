@@ -1,4 +1,4 @@
-// Shared by all configurations (04 §3.2).
+// Shared by all configurations.
 MACOSX_DEPLOYMENT_TARGET = 26.0
 ARCHS = arm64
 SWIFT_VERSION = 6.0
@@ -11,7 +11,7 @@ CODE_SIGN_STYLE = Manual
 CODE_SIGN_IDENTITY = -
 DEVELOPMENT_TEAM =
 GENERATE_INFOPLIST_FILE = NO
-MARKETING_VERSION = 0.0.1
+MARKETING_VERSION = 1.0.0
 CURRENT_PROJECT_VERSION = 1
 // Every Xcode build here is ad-hoc (above), and library validation refuses the ad-hoc Sparkle.framework in an ad-hoc
 // app ("different Team IDs"). Xcode writes this exception into the signed entitlements; a Developer ID build is

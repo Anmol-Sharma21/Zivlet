@@ -10,7 +10,7 @@ printf '#!/bin/sh\necho "  configuration: --enable-nonfree"\n' > "$T/s/Helpers/f
 out=$("$ROOT/Vendor/verify-media.sh" "$T/s" 2>&1 || true)
 grep -q "nonfree" <<<"$out" || fail "nonfree not reported"
 assert_fails "$ROOT/Vendor/verify-media.sh" "$T/missing-stage"
-if [[ -x "$ROOT/Vendor/out/media-stage/Helpers/ffmpeg" ]]; then   # after A3 and stage-media.sh on this machine
+if [[ -x "$ROOT/Vendor/out/media-stage/Helpers/ffmpeg" ]]; then   # after build-media.sh and stage-media.sh on this machine
   "$ROOT/Vendor/verify-media.sh" "$ROOT/Vendor/out/media-stage" >/dev/null
   # A stage with an extra, path-leaking file must fail.
   cp -R "$ROOT/Vendor/out/media-stage" "$T/leaky"

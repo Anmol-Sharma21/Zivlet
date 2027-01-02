@@ -3,7 +3,7 @@ import ZivletNotchCore
 import ZivletTrigger
 
 /// `zivlet-traces report <folder>` scores the provisional proximity rule on a folder of drag traces;
-/// `zivlet-traces tune <folder>` lists the standard grid, best first (NB5, OS-M5b-1). Invalid files are listed with
+/// `zivlet-traces tune <folder>` lists the standard grid, best first. Invalid files are listed with
 /// their reasons and left out. Text goes to standard output through `FileHandle`; nothing is written to disk.
 enum TracesTool {
     static let usage = "usage: zivlet-traces report|tune <folder>\n"

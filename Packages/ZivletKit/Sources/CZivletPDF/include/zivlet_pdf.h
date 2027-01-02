@@ -2,8 +2,8 @@
 // C++ headers stay inside the shim. It is linked only into ZivletWorker.
 //
 // Passwords arrive as bytes with a length, never as a command line. The shim copies them only for as long as qpdf
-// needs them and overwrites that copy before it is freed; qpdf's own internal copies cannot be reached (best effort,
-// G-M7-5). Nothing here prints: qpdf's loggers discard their output and its warnings are counted, never shown. No
+// needs them and overwrites that copy before it is freed; qpdf's own internal copies cannot be reached (best
+// effort). Nothing here prints: qpdf's loggers discard their output and its warnings are counted, never shown. No
 // call reproduces qpdf's --check, --show-encryption or --json, which print a recovered user password.
 //
 // Every call runs under one lock, because qpdf's limits are process-wide settings.
@@ -36,6 +36,10 @@ typedef enum zv_pdf_status {
     ZV_PDF_UNUSABLE_PASSWORD = 7,
     /// A missing argument or a fault inside qpdf.
     ZV_PDF_INTERNAL = 8,
+    /// The caller's zv_pdf_continue asked to stop.
+    ZV_PDF_STOPPED = 9,
+    /// An output would be larger than max_output_bytes.
+    ZV_PDF_TOO_LARGE = 10,
 } zv_pdf_status;
 
 /// How a part of the file is encrypted.
@@ -58,6 +62,8 @@ typedef struct zv_pdf_limits {
     uint32_t max_errors;
     uint32_t max_stream_filters;
     uint32_t max_warnings;
+    /// A file that is written stops here with ZV_PDF_TOO_LARGE and is removed.
+    uint64_t max_output_bytes;
 } zv_pdf_limits;
 
 /// The security handler of a document.
@@ -95,6 +101,12 @@ typedef struct zv_pdf_info {
     int32_t is_linearized;
     int32_t pdf_major;
     int32_t pdf_minor;
+    /// The fields that show on each page, added up, so one that shows on two pages counts twice; and the signature
+    /// fields among them. A merge keeps both sums, which it does not do for field_count.
+    uint32_t fields_on_pages;
+    uint32_t signatures_on_pages;
+    /// The bookmarks, on every level.
+    uint32_t outline_count;
 } zv_pdf_info;
 
 /// What zv_pdf_write does with the encryption of its input.
@@ -113,6 +125,21 @@ typedef enum zv_pdf_print {
     ZV_PDF_PRINT_LOW = 1,
     ZV_PDF_PRINT_NONE = 2,
 } zv_pdf_print;
+
+/// A file to read, by absolute path, and the password that opens it (NULL or length 0: none).
+typedef struct zv_pdf_input {
+    const char *path;
+    const uint8_t *password;
+    size_t password_length;
+} zv_pdf_input;
+
+/// How zv_pdf_optimise treats the streams; object streams are made and unused resources dropped in both.
+typedef enum zv_pdf_optimise_mode {
+    /// Every stream that is compressed stays as it is.
+    ZV_PDF_OPTIMISE_KEEP_STREAMS = 0,
+    /// Losslessly compressed streams are compressed again as small as Deflate gets them; pictures are not touched.
+    ZV_PDF_OPTIMISE_RECOMPRESS = 1,
+} zv_pdf_optimise_mode;
 
 /// The passwords (bytes and length, no NUL inside) and permissions of an R6 output.
 typedef struct zv_pdf_r6_params {
@@ -145,6 +172,35 @@ zv_pdf_status zv_pdf_check(const char *path, const uint8_t *password, size_t pas
 zv_pdf_status zv_pdf_write(const char *in_path, const uint8_t *password, size_t password_length,
                            const zv_pdf_limits *limits, zv_pdf_mode mode, const zv_pdf_r6_params *params,
                            const char *out_path);
+
+/// Writes every page of `inputs`, in order, to `out_path`, which must not exist. The first file's bookmarks and
+/// details are kept, fields that share a name are renamed, and the output is never encrypted. More pages
+/// than the limit, all inputs together, is ZV_PDF_LIMIT.
+zv_pdf_status zv_pdf_merge(const zv_pdf_input *inputs, size_t count, const zv_pdf_limits *limits, const char *out_path);
+
+/// Asked between the steps of a long call, with how many are done; 0 stops it. It must not throw, and must not call
+/// this library, which runs one call at a time.
+typedef int32_t (*zv_pdf_continue)(void *context, size_t done);
+
+/// Writes `part_count` files: part i holds the pages (counted from 1) at pages[part_ends[i - 1]] up to, not including,
+/// pages[part_ends[i]], the first part starting at 0. Each keeps the input's encryption. No `out_paths` may exist. A
+/// failure removes every part written; an empty part or a page the input does not have is ZV_PDF_INTERNAL.
+/// holds_more[i] (`holds_more` may be null) becomes 1 when something part i shows cannot be read: the part then keeps
+/// all the resources that content could use, and some of them may belong to other pages.
+/// `go_on` (may be null) is called with `context` after each part; an answer of 0 is a failure, ZV_PDF_STOPPED.
+zv_pdf_status zv_pdf_split(const zv_pdf_input *input, const zv_pdf_limits *limits, const uint32_t *pages,
+                           const size_t *part_ends, size_t part_count, const char *const *out_paths,
+                           uint8_t *holds_more, zv_pdf_continue go_on, void *context);
+
+/// Writes `input` to `out_path`, which must not exist, with nothing lost and its encryption kept. The result may be
+/// bigger than the input; the caller compares.
+zv_pdf_status zv_pdf_optimise(const zv_pdf_input *input, const zv_pdf_limits *limits, zv_pdf_optimise_mode mode,
+                              const char *out_path);
+
+/// Writes `content` to `out_path`, which must not exist, with the encryption, passwords and
+/// permissions of `original` (none stays none) in place of its own.
+zv_pdf_status zv_pdf_write_like(const zv_pdf_input *content, const zv_pdf_input *original, const zv_pdf_limits *limits,
+                                const char *out_path);
 
 #ifdef __cplusplus
 }

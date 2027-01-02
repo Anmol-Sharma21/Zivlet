@@ -10,7 +10,7 @@ struct ResolvedTools: Sendable {
     let capabilities: FFmpegCapabilities
 }
 
-/// Locates ffmpeg, checks a bundled helper's signature (A11) and probes it on first use. Concurrent first jobs share one
+/// Locates ffmpeg, checks a bundled helper's signature and probes it on first use. Concurrent first jobs share one
 /// lookup, check and probe; a missing or damaged engine is not cached, so reinstalling takes effect.
 struct MediaToolbox: Sendable {
     private let locator: EngineLocator

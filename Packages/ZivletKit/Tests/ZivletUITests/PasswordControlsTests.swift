@@ -4,7 +4,7 @@ import ZivletNotch
 
 @testable import ZivletUI
 
-/// The sheet's own choice controls (review of M7): the selected Printing segment and the checkboxes use no accent
+/// The sheet's own choice controls: the selected Printing segment and the checkboxes use no accent
 /// colour, every word holds 4.5:1 on glass and the solid finish, and VoiceOver reads the owner password itself.
 @Suite("The sheet's choices hold their contrast and read their values")
 @MainActor

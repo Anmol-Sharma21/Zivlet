@@ -7,10 +7,10 @@ import ZivletSettings
 import ZivletUI
 import os
 
-/// Builds the Settings window on first use and keeps it in step with the store (D3): writes go through the store,
+/// Builds the Settings window on first use and keeps it in step with the store: writes go through the store,
 /// changes made elsewhere refresh the panes, and the helper versions are asked for once per opening. Copy
-/// Diagnostics puts a redacted local report on the pasteboard, with every display's geometry (design/19
-/// §3.3); nothing is sent anywhere.
+/// Diagnostics puts a redacted local report on the pasteboard, with every display's geometry;
+/// nothing is sent anywhere.
 final class SettingsWindowWiring {
     private let logger = Logger(subsystem: "app.zivlet.Zivlet", category: "settings")
     private let store: SettingsStore
@@ -44,6 +44,8 @@ final class SettingsWindowWiring {
         if controller == nil { make() }
         guard let controller, let model else { return }
         model.loginItem = LoginItemModel()  // the status can change in System Settings while the window is closed
+        model.finderExtension = FinderExtensionModel()
+        model.commandLineTool = CommandLineLink.standard().map(CommandLineToolModel.init)
         model.refreshBoxStorage()
         model.hindiAvailable = hindiAvailable() ?? true
         Task { [conversions] in model.helperVersions = await conversions.helperVersions() }
@@ -101,7 +103,7 @@ final class SettingsWindowWiring {
         }
     }
 
-    /// `Contents/Resources/Licenses/index.html`, when the build collected the licences (A13).
+    /// `Contents/Resources/Licenses/index.html`, when the build collected the licences.
     private static var acknowledgements: URL? {
         let url = Bundle.main.bundleURL.appending(path: "Contents/Resources/Licenses/index.html")
         return FileManager.default.fileExists(atPath: url.path) ? url : nil

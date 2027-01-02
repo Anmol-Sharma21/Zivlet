@@ -22,7 +22,7 @@ final class FakePlayability: PlayabilityChecking {
     }
 }
 
-@Suite("Media verification: stream count and AVFoundation playability (G-4)")
+@Suite("Media verification: stream count and AVFoundation playability")
 struct MediaVerifierTests {
     static let movie = ProbeJSON.file(
         "mov,mp4,m4a,3gp,3g2,mj2", duration: "\"1.0\"",
@@ -89,7 +89,7 @@ struct MediaVerifierTests {
     }
 }
 
-@Suite("Long clips turned into GIFs (G-17)")
+@Suite("Long clips turned into GIFs")
 struct LongGIFNoteTests {
     static let lengths: [(Int64, [PlanNote])] = [(61_000_000, [.longGIF(seconds: 61)]), (60_000_000, [])]
 

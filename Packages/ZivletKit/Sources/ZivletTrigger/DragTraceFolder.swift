@@ -1,6 +1,6 @@
 import Foundation
 
-/// Reads every `*.json` trace directly in a folder (OS-M5b-1). A file that cannot be read or fails validation is
+/// Reads every `*.json` trace directly in a folder. A file that cannot be read or fails validation is
 /// listed with its name and reason and left out; nothing is skipped silently. Files are read in name order and each
 /// is capped in size before it is decoded.
 public enum DragTraceFolder {

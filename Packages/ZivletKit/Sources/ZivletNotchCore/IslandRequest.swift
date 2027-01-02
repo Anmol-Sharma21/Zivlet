@@ -1,5 +1,5 @@
 /// Who wants the island. Declared in priority order: the picker beats the tray, the tray beats
-/// the HUD. Only `.hud` has a client in M5a; the others are tested with fakes.
+/// the HUD. The tests use fake clients.
 public enum IslandClientID: Sendable, Hashable, Comparable, CaseIterable {
     case hud, tray, picker
 }

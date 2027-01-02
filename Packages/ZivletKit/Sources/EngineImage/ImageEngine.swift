@@ -62,7 +62,7 @@ public struct ImageEngine: Engine {
         }
     }
 
-    /// Waits for decode budget (G-15), runs the stages, then gives it back.
+    /// Waits for decode budget, runs the stages, then gives it back.
     public func execute(_ plan: ExecutionPlan, context: ExecutionContext) async throws(JobError) -> StagedOutput {
         let reservation = try await budget.reserve(Self.reservation(plan))
         let result: Result<StagedOutput, JobError>
@@ -147,7 +147,7 @@ enum ImageReader {
     }
 }
 
-/// Re-opens the staged file (03b §6.1 "verify by re-opening the output"): type, displayed size, alpha, frame or
+/// Re-opens the staged file to verify it: type, displayed size, alpha, frame or
 /// page count.
 enum ImageVerifier {
     static let unexpectedAlpha = "The output has transparency the source did not have."

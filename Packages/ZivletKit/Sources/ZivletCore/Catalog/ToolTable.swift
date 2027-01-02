@@ -1,4 +1,4 @@
-// Tool data (06b Task 4b). Symbol names are Zivlet's own choice.
+// Tool data. Symbol names are Zivlet's own choice.
 extension ToolCatalog {
     /// The tools one format family shows for one item and for several, each marked visible or extra.
     struct ApplicabilityRow: Sendable {
@@ -18,7 +18,7 @@ extension ToolCatalog {
         func entries(count: Int) -> [Entry] { count >= 2 ? multi : single }
     }
 
-    /// every current tool is visible by default; a tool moves to `.extra` only when its list would pass 12.
+    /// Every current tool is visible by default; a tool moves to `.extra` only when its list would pass 12.
     static let applicability: [ApplicabilityRow] = [
         .init(
             formats: [.jpg, .png, .webp, .heic, .tiff],
@@ -32,6 +32,7 @@ extension ToolCatalog {
             formats: [.pdf],
             single: .visible(.shrink, .protect, .stripMetadata, .pdfSplit, .pdfArrange, .copyText, .qrScan),
             multi: .visible(.pdfCombine, .shrink, .protect, .stripMetadata, .pdfSplit, .copyText, .qrScan)),
+        .init(formats: [.docx, .xlsx, .pptx], single: .visible(.protect), multi: .visible(.protect)),
         .init(
             formats: [.mp3, .m4a, .wav, .flac],
             single: .visible(
@@ -46,8 +47,17 @@ extension ToolCatalog {
         .init(
             formats: [.gif], single: .visible(.stripMetadata, .qrScan, .copyText),
             multi: .visible(.stripMetadata, .qrScan, .copyText)),
-        .init(formats: [.zip, .tar, .gz, .rar], single: .visible(.archiveUnpack), multi: .visible(.archiveUnpack)),
+        .init(
+            formats: [.zip], single: .visible(.archiveUnpack, .protect), multi: .visible(.archiveUnpack, .protect)),
+        .init(
+            formats: [
+                .tar, .gz, .rar, .sevenZ, .tbz2, .txz, .tzst, .tlz4, .bz2, .xz, .zst, .lz4, .iso, .cab, .lha, .cpio,
+            ],
+            single: .visible(.archiveUnpack), multi: .visible(.archiveUnpack)),
     ]
+
+    /// What LOCK · UNLOCK locks in place.
+    static let protectAccepts: Set<FormatID> = [.pdf, .docx, .xlsx, .pptx, .zip]
 
     static let specTable: [ToolSpec] = [
         spec(.shrink, "COMPRESS", "arrow.down.forward.and.arrow.up.backward", .editor, .multiAllowed, "Compressed"),
@@ -64,7 +74,7 @@ extension ToolCatalog {
         spec(.archiveUnpack, "EXTRACT", "shippingbox", .instant, .multiAllowed, "Extracted"),
         spec(.pdfFromImages, "CREATE PDF", "doc.badge.plus", .instant, .multiOnly, "Images"),
         spec(.pdfCombine, "MERGE PDF", "doc.on.clipboard", .editor, .multiOnly, "Merged"),
-        spec(.protect, "LOCK · UNLOCK", "lock", .editor, .multiAllowed, "Locked", accepts: [.pdf]),
+        spec(.protect, "LOCK · UNLOCK", "lock", .editor, .multiAllowed, "Locked", accepts: protectAccepts),
         spec(.videoCrop, "CROP", "crop", .editor, .single, "Cropped"),
         spec(.videoSpeed, "SPEED", "gauge.with.dots.needle.67percent", .editor, .single, "Speed"),
         spec(.videoJoin, "JOIN", "film.stack", .editor, .multiOnly, "Joined"),

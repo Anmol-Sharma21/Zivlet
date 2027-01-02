@@ -3,7 +3,7 @@ import ZivletCore
 import ZivletEngineKit
 
 /// "Save as Text" and ⌥ Copy Text: writes `<name> Text.txt` beside the input, or in the fallback folder when
-/// the input's folder is read-only (01-prd FR-17). UTF-8 without a byte-order mark, LF line breaks. The text goes to
+/// the input's folder is read-only. UTF-8 without a byte-order mark, LF line breaks. The text goes to
 /// a private staging file first and is published with the exclusive rename, so nothing is ever replaced; the input's
 /// quarantine is copied like any other output's.
 public struct TextFileWriter: Sendable {
@@ -32,7 +32,7 @@ public struct TextFileWriter: Sendable {
             }
             let output = StagedOutput(format: .txt, url: staged, byteCount: Int64(bytes.count))
             return try publisher.publish(
-                output, as: name, in: destination, quarantine: Publisher.quarantine(of: input)
+                output, as: name, in: destination, quarantine: Publisher.quarantine(of: input), writerIsGone: true
             ).url
         } catch {
             try? StagingDirectory.remove(staged)

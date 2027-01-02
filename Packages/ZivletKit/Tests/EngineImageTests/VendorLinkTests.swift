@@ -2,7 +2,7 @@ import CWebP
 import CZivletSVG
 import Testing
 
-@Suite("Vendored libraries link and answer (A9)")
+@Suite("Vendored libraries link and answer")
 struct VendorLinkTests {
     @Test func libwebpIs160() {
         #expect(WebPGetEncoderVersion() == 0x01_06_00)

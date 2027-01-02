@@ -4,7 +4,7 @@ import ZivletCore
 
 @testable import ZivletRuntime
 
-@Suite("Batch progress: weighted by size, carries the current item's details (D7)")
+@Suite("Batch progress: weighted by size, carries the current item's details")
 struct BatchProgressTests {
     static func request(_ name: String, bytes: Int64, format: FormatID, to target: FormatID) throws -> JobRequest {
         let input = try InputItem(url: URL(filePath: "/tmp/\(name)"), format: format, byteCount: bytes)

@@ -1,6 +1,6 @@
 import CZivletPDF
 
-/// Why a qpdf call failed. The worker turns these into job errors with their own copy (stream E); none
+/// Why a qpdf call failed. The worker turns these into job errors with their own words; none
 /// of them carries a path, a password or qpdf's message text.
 public enum PDFEngineError: Error, Sendable, Equatable {
     /// The password given, or no password, opens the file neither as user nor as owner.
@@ -19,6 +19,10 @@ public enum PDFEngineError: Error, Sendable, Equatable {
     case unusablePassword
     /// A fault inside the shim or qpdf.
     case internalFailure
+    /// The caller asked a call to stop between two steps.
+    case stopped
+    /// The output would be larger than `QPDFLimits.maxOutputBytes`.
+    case outputTooLarge
     /// An output is not what the tool should have written (`PDFVerify`).
     case verifyFailed(PDFVerifyFailure)
 
@@ -33,6 +37,8 @@ public enum PDFEngineError: Error, Sendable, Equatable {
         case ZV_PDF_IO: self = .io
         case ZV_PDF_OUTPUT_EXISTS: self = .outputExists
         case ZV_PDF_UNUSABLE_PASSWORD: self = .unusablePassword
+        case ZV_PDF_STOPPED: self = .stopped
+        case ZV_PDF_TOO_LARGE: self = .outputTooLarge
         default: self = .internalFailure
         }
     }

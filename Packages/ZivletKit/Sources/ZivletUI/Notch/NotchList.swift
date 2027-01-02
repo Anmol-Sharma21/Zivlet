@@ -58,7 +58,7 @@ struct NotchListRow: View {
         switch row.status {
         case .working(let fraction?): NotchRing(fraction: fraction)
         case .working(nil): NotchSteps(step: 0)
-        case .saved, .action: NotchSymbol(name: NotchSymbol.saved)
+        case .saved, .action, .unchanged: NotchSymbol(name: NotchSymbol.saved)
         case .failed: NotchSymbol(name: NotchSymbol.failed)
         case .cancelled: NotchSymbol(name: NotchSymbol.cancelled)
         }
@@ -71,7 +71,7 @@ struct NotchListRow: View {
         case (.working, _): [.cancel]
         case (.saved, _): [.reveal, .open]
         case (.failed, .batch): [.retry, .close]
-        case (.failed, .action), (.cancelled, _): [.close]
+        case (.failed, .action), (.cancelled, _), (.unchanged, _): [.close]
         case (.action, _): offersUndo ? [.undo] : []
         }
     }

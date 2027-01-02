@@ -4,14 +4,15 @@
 #   CWebP       build-native.sh libwebp                                 stamp: out/CWebP.key
 #   CZivletSVG  build-rs.sh                                             stamp: out/CZivletSVG.key
 #   CQPDF       build-native.sh qpdf -> verify-native.sh CQPDF          stamp: out/CQPDF.key
+#   CArchive    build-archive.sh -> verify-archive.sh CArchive          stamp: out/CArchive.key
 # A component whose stamp equals its cache key (cache-key.sh) and whose output exists prints "up to date".
-# Usage: Vendor/vendor.sh [component...]    (default: all four, then out/KEY is written)
+# Usage: Vendor/vendor.sh [component...]    (default: all five, then out/KEY is written)
 set -euo pipefail
 source "$(dirname "$0")/../Scripts/env.sh" # DEVELOPER_DIR: the same Xcode for every build and key
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 WORK=${ZIVLET_VENDOR_WORK:-$ROOT/Vendor}
 OUT=$WORK/out
-ALL=(media CWebP CZivletSVG CQPDF)
+ALL=(media CWebP CZivletSVG CQPDF CArchive)
 
 stamp_of() {
     case "$1" in
@@ -40,6 +41,10 @@ build() {
             "$ROOT/Vendor/build-native.sh" qpdf
             "$ROOT/Vendor/verify-native.sh" CQPDF
             ;;
+        CArchive)
+            "$ROOT/Vendor/build-archive.sh"
+            "$ROOT/Vendor/verify-archive.sh" CArchive
+            ;;
     esac
 }
 
@@ -64,5 +69,5 @@ if [[ " ${components[*]} " == *" media "* ]]; then "$ROOT/Vendor/fetch.sh" --src
 for c in "${components[@]}"; do ensure "$c"; done
 if (($# == 0)); then
     "$ROOT/Vendor/cache-key.sh" >"$OUT/KEY"
-    LICENSES_OUT=$OUT/licenses "$ROOT/Scripts/collect-licences.sh" # the texts the app ships (P1-51)
+    LICENSES_OUT=$OUT/licenses "$ROOT/Scripts/collect-licences.sh" # the texts the app ships
 fi

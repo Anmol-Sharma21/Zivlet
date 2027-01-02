@@ -2,7 +2,7 @@
 public struct ToolCatalog: Sendable {
     public static let standard = ToolCatalog(registry: .standard)
 
-    /// Every tool in wheel order (06b Task 4b).
+    /// Every tool in wheel order.
     public let specs: [ToolSpec]
     private let specsByID: [ToolID: ToolSpec]
     private let registry: FormatRegistry
@@ -12,7 +12,7 @@ public struct ToolCatalog: Sendable {
         self.init(registry: registry, specs: Self.specTable, applicability: Self.applicability)
     }
 
-    /// Tests pass their own tables (P2-100 lint and visibility tests).
+    /// Tests pass their own tables (lint and visibility tests).
     init(registry: FormatRegistry, specs: [ToolSpec], applicability: [ApplicabilityRow]) {
         self.specs = specs
         self.specsByID = Dictionary(specs.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })

@@ -23,7 +23,7 @@ struct ToolVisibilityTests {
         #expect(catalog.tools(for: [.png, .png]) == [.shrink])
     }
 
-    /// every tool in the standard table is visible by default.
+    /// Every tool in the standard table is visible by default.
     @Test func everyStandardToolIsVisibleByDefault() {
         let entries = ToolCatalog.applicability.flatMap { $0.single + $0.multi }
         #expect(entries.allSatisfy { $0.visibility == .defaultVisible })

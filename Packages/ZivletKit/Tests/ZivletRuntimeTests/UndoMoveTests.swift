@@ -4,7 +4,7 @@ import ZivletCore
 
 @testable import ZivletRuntime
 
-@Suite("Undo for moves: put items back when unchanged and the old place is free (G-7)")
+@Suite("Undo for moves: put items back when unchanged and the old place is free")
 struct UndoMoveTests {
     static let start = UndoLogTests.start
 
@@ -102,6 +102,6 @@ struct UndoMoveTests {
     static func history(_ box: Sandbox) -> UndoHistory {
         UndoHistory(
             store: UndoStore(file: box.dir.appending(path: "undo.json")), now: { start },
-            trash: { _ in Issue.record("a move undo never trashes") })
+            trash: { _ in Issue.record("a move undo on one drive never trashes") })
     }
 }

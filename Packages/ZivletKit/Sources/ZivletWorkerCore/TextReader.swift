@@ -1,6 +1,7 @@
 import EngineVision
 import Foundation
 import ZivletCore
+import ZivletEngineKit
 import ZivletIPC
 
 /// Copy Text in the worker: each input is read as a PDF (`PDFTextSource`) or an image
@@ -9,15 +10,19 @@ import ZivletIPC
 /// a cancel, or an error that is not about one file, stops the job. Cancellation is checked between files and inside
 /// each source.
 public struct TextReader: Sendable {
+    /// Looks at each PDF before PDFKit does (`isLockedForOthers`); the worker's service sets its own.
+    var inspector: PreflightReader?
     let recognizer: any TextRecognizing
     let capabilities: @Sendable () -> VisionCapabilities
     let maximumPixels: Int
+    let watchdog: PDFWatchdog
 
     public init(
         recognizer: any TextRecognizing = VisionTextRecognizer(),
         capabilities: @escaping @Sendable () -> VisionCapabilities = { VisionCapabilities.current },
-        maximumPixels: Int = ImageTextSource.maximumHeaderPixels
+        maximumPixels: Int = ImageTextSource.maximumHeaderPixels, watchdog: PDFWatchdog = .off
     ) {
+        self.watchdog = watchdog
         self.recognizer = recognizer
         self.capabilities = capabilities
         self.maximumPixels = maximumPixels
@@ -34,7 +39,8 @@ public struct TextReader: Sendable {
             if Task.isCancelled { throw .cancelled }
             let share: @Sendable (Double) -> Void = { part in progress((Double(index) + part) / count) }
             let name = url.lastPathComponent
-            do {
+            do throws(TextError) {
+                if await isLockedForOthers(url) { throw TextError.unsupportedEncryption }
                 let read = try await pages(of: url, job: job, password: secrets?.input, share: share)
                 files.append(FileText(name: name, pages: read))
                 if !ImageTextSource.isPDF(url) { share(1) }
@@ -53,7 +59,8 @@ public struct TextReader: Sendable {
     ) async throws(TextError) -> [RecognizedPage] {
         if ImageTextSource.isPDF(url) {
             return try await PDFTextSource.read(
-                url, recognizer: recognizer, languages: job.languages, password: password, progress: share)
+                url, recognizer: recognizer, languages: job.languages, password: password,
+                watchdog: watchdog, progress: share)
         }
         return [
             try await ImageTextSource.read(

@@ -7,7 +7,7 @@ public enum IslandLook {
     /// for secondary text with it.
     public static let scrim = 0.5
     /// Linear luminance of the lightest glass measured with the scrim over a white window (0.102), plus margin. The
-    /// ink's contrast tests use it; task D18 re-measures the built island.
+    /// ink's contrast tests use it.
     public static let worstGlassLuminance = 0.12
     /// The solid finish of Reduce Transparency and Increase Contrast: sRGB grey 0.11 (#1C1C1C).
     public static let solidGrey = 0.11

@@ -1,0 +1,70 @@
+SPDX-License-Identifier: BSD-2-Clause
+Zivlet vendor patch for libarchive 3.8.11.
+Vendor/build-archive.sh applies it with `patch -p1` to its own copy of the pinned, signature-checked source;
+Vendor/src is never changed.
+
+Why: on Apple platforms libarchive normalizes to Unicode NFD every name it converts from UTF-8 or UTF-16 into
+the locale's UTF-8 (setup_converter in archive_string.c), for HFS Plus. Names set through the UTF-8 entry API,
+and names that a reader hands to a writer when an archive is re-packed, therefore reach ZIP, 7z and tar headers
+in NFD. Windows and Linux readers then show stray accents, and an NFC name and its NFD twin look like two files.
+The patch makes Apple normalize to NFC, as libarchive already does on every other platform, in both
+directions. APFS keeps whichever form it is given and finds either, so extraction on a Mac loses nothing.
+
+A marker string (zivlet-nfc-names-1) lets Vendor/verify-archive.sh refuse a build without this patch.
+The patch text is under libarchive's own licence (BSD-2-Clause), so it can be offered upstream (without the
+marker) unchanged. Checked by Vendor/tests/test-build-archive.sh: ZIP, 7z and pax header names are NFC for NFC
+and NFD inputs, through the UTF-8 entry API and through a re-pack.
+
+--- a/libarchive/archive_string.c
++++ b/libarchive/archive_string.c
+@@ -124,6 +124,9 @@
+ 	int				 nconverter;
+ };
+ 
++/* Zivlet: marks a build that carries the NFC patch; Vendor/verify-archive.sh looks for it. */
++__attribute__((used)) static const char zivlet_nfc_names_patch[] = "zivlet-nfc-names-1";
++
+ #define CP_C_LOCALE	0	/* "C" locale only for this file. */
+ #define CP_UTF16LE	1200
+ #define CP_UTF16BE	1201
+@@ -1275,12 +1278,14 @@
+ 	 */
+ 	if ((flag & SCONV_FROM_CHARSET) &&
+ 	    (flag & (SCONV_FROM_UTF16 | SCONV_FROM_UTF8))) {
+-#if defined(__APPLE__)
+-		if (flag & SCONV_TO_UTF8)
+-			flag |= SCONV_NORMALIZATION_D;
+-		else
+-#endif
+-			flag |= SCONV_NORMALIZATION_C;
++		/*
++		 * Zivlet: Unicode NFC on Apple too, as on every other
++		 * platform. NFD names written into ZIP, 7z or tar headers
++		 * show stray accents and duplicate names on Windows and
++		 * Linux; APFS keeps whichever form it is given and finds
++		 * the other one too, so NFC loses nothing on a Mac.
++		 */
++		flag |= SCONV_NORMALIZATION_C;
+ 	}
+ #if defined(__APPLE__)
+ 	/*
+@@ -1295,15 +1300,14 @@
+ 	    !(flag & (SCONV_TO_UTF16 | SCONV_TO_UTF8)))
+ 		flag |= SCONV_NORMALIZATION_C;
+ 	/*
+-	 * In case reading an archive file. make sure that a filename
+-	 * will be passed to users is a Unicode NFD string in order to
+-	 * correctly compare the filename with other one which comes
+-	 * from HFS Plus filesystem.
++	 * In case reading an archive file, a filename converted from
++	 * another charset to UTF-8 is made Unicode NFC (Zivlet: was
++	 * NFD for HFS Plus, which Zivlet does not target).
+ 	 */
+ 	if ((flag & SCONV_FROM_CHARSET) &&
+ 	   !(flag & (SCONV_FROM_UTF16 | SCONV_FROM_UTF8)) &&
+ 	    (flag & SCONV_TO_UTF8))
+-		flag |= SCONV_NORMALIZATION_D;
++		flag |= SCONV_NORMALIZATION_C;
+ #endif
+ 
+ #if defined(HAVE_ICONV)

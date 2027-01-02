@@ -6,7 +6,7 @@ import ZivletSettings
 
 @testable import ZivletUI
 
-@Suite("Settings panes render (D3)")
+@Suite("Settings panes render")
 @MainActor
 struct SettingsPaneSnapshotTests {
     @Test(arguments: SettingsPane.allCases)
@@ -20,7 +20,7 @@ struct SettingsPaneSnapshotTests {
         #expect(model.terminalChoices.map(\.name) == ["Terminal", "Ghostty"])
     }
 
-    /// The Drop Box rows of 19c §5, in Zivlet's words.
+    /// The Drop Box rows.
     @Test func generalPaneHasTheDropBoxRows() {
         #expect(DropBoxSection.title == "Drop Box")
         #expect(

@@ -4,7 +4,7 @@ import ZivletCore
 
 @testable import ZivletRuntime
 
-@Suite("DEBUG action demo arguments (C7)")
+@Suite("DEBUG action demo arguments")
 struct DemoActionTests {
     @Test func demoActionArgumentsParse() throws {
         let parsed = try DemoAction.parse(arguments: ["Zivlet", "-ZivletDemoAction", "/tmp/a.txt", "copyFilePath"])

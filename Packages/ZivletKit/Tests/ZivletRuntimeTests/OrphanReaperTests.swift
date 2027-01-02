@@ -68,6 +68,133 @@ struct OrphanReaperTests {
         #expect(!FileManager.default.fileExists(atPath: staged.path) && store.all().isEmpty)
     }
 
+    /// A worker killed while it held a copy of its input leaves it beside the staged file.
+    @Test func aStagingFolderLosesTheInputCopyToo() throws {
+        let (store, box) = try Self.store()
+        let staged = try StagingDirectory.claim(in: box.dir, job: JobID(), ext: "docx")
+        let copy = StagedFile.temporary(beside: staged, suffix: "input")
+        try Data("the user's text".utf8).write(to: copy)
+        try store.write(JobRecord(job: JobID(), ownerPID: 100, stagedFile: staged))
+        let report = OrphanReaper(store: store, processes: FakeProcesses(), currentPID: 1).reap()
+        #expect(report.removedFiles == 1)
+        #expect(!FileManager.default.fileExists(atPath: staged.deletingLastPathComponent().path))
+    }
+
+    /// A lock on an external drive that is away at the next launch: the copy of the user's text is still on it.
+    @Test func aRecordIsKeptUntilItsDriveIsBack() throws {
+        let (store, box) = try Self.store()
+        let drive = box.dir.appending(path: "Drive")
+        try FileManager.default.createDirectory(at: drive, withIntermediateDirectories: false)
+        let away = box.dir.appending(path: "Away")
+        let staged = try StagingDirectory.claim(in: drive, job: JobID(), ext: "docx")
+        try Data("the user's text".utf8).write(to: StagedFile.temporary(beside: staged, suffix: "input"))
+        try store.write(JobRecord(job: JobID(), ownerPID: 100, stagedFile: staged))
+        let reaper = OrphanReaper(store: store, processes: FakeProcesses(), currentPID: 1)
+
+        try FileManager.default.moveItem(at: drive, to: away)
+        #expect(reaper.reap() == OrphanReaper.Report(killed: 0, removedFiles: 0))
+        #expect(store.all().count == 1, "the drive is away")
+
+        try FileManager.default.moveItem(at: away, to: drive)
+        #expect(reaper.reap().removedFiles == 1)
+        #expect(try store.all().isEmpty && FileManager.default.contentsOfDirectory(atPath: drive.path).isEmpty)
+    }
+
+    /// A copy kept on the boot volume for a drive without owners goes at once, whether or not the drive is there.
+    @Test func aCopyOnTheBootVolumeGoesWhileTheDriveIsAway() throws {
+        let (store, box) = try Self.store()
+        let staged = box.dir.appending(path: "Drive/.zivlet-\(JobID())/staged.docx")
+        let folder = PrivateInput.awayFolder(for: staged)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: false)
+        try Data("the user's text".utf8).write(to: folder.appending(path: ".staged.docx-input"))
+        try store.write(JobRecord(job: JobID(), ownerPID: 100, stagedFile: staged))
+        _ = OrphanReaper(store: store, processes: FakeProcesses(), currentPID: 1).reap()
+        #expect(!FileManager.default.fileExists(atPath: folder.path))
+        #expect(store.all().count == 1)
+    }
+
+    @Test func aDiscardTakesTheCopyOnTheBootVolumeToo() throws {
+        let box = try Sandbox()
+        let job = JobID()
+        let staged = try StagingDirectory.claim(in: box.dir, job: job, ext: "docx")
+        let folder = PrivateInput.awayFolder(for: staged)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: false)
+        try Data("the user's text".utf8).write(to: folder.appending(path: ".staged.docx-input"))
+        try Publisher().discard(JobWorkspace(job: job, stagedFile: staged))
+        #expect(!FileManager.default.fileExists(atPath: folder.path))
+        #expect(!FileManager.default.fileExists(atPath: staged.deletingLastPathComponent().path))
+    }
+
+    @Test func aRecordIsKeptWhenSomethingCannotBeRemoved() throws {
+        let (store, box) = try Self.store()
+        let staged = try StagingDirectory.claim(in: box.dir, job: JobID(), ext: "docx")
+        let folder = staged.deletingLastPathComponent()
+        try store.write(JobRecord(job: JobID(), ownerPID: 100, stagedFile: staged))
+        let reaper = OrphanReaper(store: store, processes: FakeProcesses(), currentPID: 1)
+        #expect(chmod(folder.path, 0o500) == 0)
+        #expect(reaper.reap().removedFiles == 0)
+        #expect(store.all().count == 1)
+        #expect(chmod(folder.path, 0o700) == 0)
+        #expect(reaper.reap().removedFiles == 1)
+        #expect(store.all().isEmpty)
+    }
+
+    /// A staging folder already gone from a folder that is there needs no second look.
+    @Test func aRecordOfCleanStagingIsDropped() throws {
+        let (store, box) = try Self.store()
+        for name in [".zivlet-gone/staged.docx", ".zivlet-gone.mp4"] {
+            try store.write(
+                JobRecord(
+                    job: JobID(), ownerPID: 100, stagedFile: box.dir.appending(path: name),
+                    volume: VolumeIdentity.of(box.dir)))
+        }
+        let report = OrphanReaper(store: store, processes: FakeProcesses(), currentPID: 1).reap()
+        #expect(report.removedFiles == 0 && store.all().isEmpty)
+    }
+
+    /// A drive that never comes back must not leave its record for ever.
+    @Test func aRecordOfAnAbsentDriveIsDroppedInTheEnd() throws {
+        let (store, box) = try Self.store()
+        let staged = box.dir.appending(path: "Drive/.zivlet-a/staged.docx")
+        try store.write(JobRecord(job: JobID(), ownerPID: 100, stagedFile: staged))
+        let reaper = OrphanReaper(store: store, processes: FakeProcesses(), currentPID: 1)
+        _ = reaper.reap(now: Date(timeIntervalSinceNow: OrphanReaper.longestKept - 60))
+        #expect(store.all().count == 1)
+        _ = reaper.reap(now: Date(timeIntervalSinceNow: OrphanReaper.longestKept + 60))
+        #expect(store.all().isEmpty)
+    }
+
+    /// A worker can close its folder to the app, which opens it again.
+    @Test func aFolderTheWorkerClosedIsCleanedToo() throws {
+        let box = try Sandbox()
+        let staged = try StagingDirectory.claim(in: box.dir, job: JobID(), ext: "docx")
+        #expect(chmod(staged.deletingLastPathComponent().path, 0) == 0)
+        try StagingDirectory.remove(staged)
+        #expect(box.listing.isEmpty)
+    }
+
+    /// A folder that cannot be removed may hold a copy of the input; it is not clean.
+    @Test func aFolderThatCannotBeRemovedIsNotClean() throws {
+        let box = try Sandbox()
+        let staged = try StagingDirectory.claim(in: box.dir, job: JobID(), ext: "docx")
+        #expect(chmod(box.dir.path, 0o500) == 0)
+        defer { chmod(box.dir.path, 0o700) }
+        #expect(throws: JobError.self) { try StagingDirectory.remove(staged) }
+        #expect(OrphanReaper.removeStaging(staged, volume: nil) == .unfinished)
+    }
+
+    /// The app stopped between holding an output and publishing it.
+    @Test func aDeadJobsHeldOutputGoesToo() throws {
+        let box = try Sandbox()
+        try box.file("a.png")
+        let request = try box.request("a.png", .png, to: .jpg)
+        let output = try box.staged(request, publisher: Publisher())
+        _ = try Publisher().hold(output, for: request)
+        #expect(box.listing == [".zivlet-\(request.id)", ".zivlet-\(request.id).out", "a.png"])
+        #expect(OrphanReaper.removeStaging(output.url, volume: nil) == .removed)
+        #expect(box.listing == ["a.png"])
+    }
+
     /// A sandboxed helper is spawned as sandbox-exec, which then executes ffmpeg in the same process: the record can
     /// hold the launcher's path while the process now runs one of Zivlet's helpers. Same PID and start time.
     @Test(arguments: [
@@ -135,7 +262,7 @@ struct OrphanReaperTests {
         #expect(!SystemProcesses().isAlive(sleeper))
     }
 
-    /// G-11: the PID was recycled by another process of the same executable; its start time gives it away.
+    /// The PID was recycled by another process of the same executable; its start time gives it away.
     @Test func aPIDThatNowBelongsToAnotherProcessIsNotKilled() async throws {
         let (store, box) = try Self.store()
         let pid = Mutex<Int32>(0)

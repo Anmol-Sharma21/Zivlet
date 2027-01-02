@@ -1,12 +1,10 @@
 import Darwin
 import Dispatch
 import Synchronization
-import ZivletEngineKit
 
-/// The per-job watchdog of blocking qpdf calls. A call inside the library cannot be
+/// The per-job watchdog of blocking qpdf calls and of PDFKit's page steps. A call inside the library cannot be
 /// cancelled, so one that outlives its budget or outgrows its memory ceiling has only one way out: `onStuck`, which in
-/// the worker stops the process. The app then sees a crashed worker, retries once, and blames the file the second time
-///.
+/// the worker stops the process. The app then sees a crashed worker, retries once, and blames the file the second time.
 ///
 /// qpdf runs one call at a time, so steps take turns here and a step's budget starts when its turn comes: a
 /// small job waiting behind a large one spends nothing, and cannot stop the worker while the large one is working.
@@ -54,10 +52,10 @@ public struct PDFWatchdog: Sendable {
 
     /// Runs `step` when its turn comes, with a budget for an input of `inputBytes`. Wrap a whole step once: a step that
     /// called this again would wait for its own turn forever.
-    public func guarding<Value: Sendable>(
-        inputBytes: Int64, _ step: () throws(PDFEngineError) -> Value
-    ) throws(PDFEngineError) -> Value {
-        try Self.turn.withLock { _ throws(PDFEngineError) -> sending Value in
+    public func guarding<Value: Sendable, Failure: Error>(
+        inputBytes: Int64, _ step: () throws(Failure) -> Value
+    ) throws(Failure) -> Value {
+        try Self.turn.withLock { _ throws(Failure) -> sending Value in
             let disarm = schedule?(PDFLimits.watchdogBudget(inputBytes: inputBytes), onStuck)
             let stopPolling = watchMemory()
             defer {

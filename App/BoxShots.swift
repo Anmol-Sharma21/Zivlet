@@ -51,7 +51,7 @@
             return preview
         }
 
-        /// Adds the folder's visible files to the demo box and shows it; logs what the demo script waits for.
+        /// Adds the folder's visible files to the demo box and shows it; logs when it is ready.
         @MainActor
         private static func demo(_ folder: URL, controller: BoxController) {
             guard isFolder(folder) else {

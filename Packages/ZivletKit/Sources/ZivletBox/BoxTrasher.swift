@@ -28,8 +28,8 @@ nonisolated struct TrashReport: Sendable, Equatable {
     let cancelled: [UUID]
 }
 
-/// Moves the box's items to the Trash off the main thread (G-M5b-8), one at a time, checking for cancellation before
-/// each (G-M5b-9): an item that started finishes, the rest stay where they are.
+/// Moves the box's items to the Trash off the main thread, one at a time, checking for cancellation before
+/// each: an item that started finishes, the rest stay where they are.
 nonisolated struct BoxTrasher: Sendable {
     static let logger = Logger(subsystem: "app.zivlet.Zivlet", category: "actions")
     let trash: any Trashing

@@ -12,7 +12,7 @@ func freshDefaults() throws -> UserDefaults {
     return defaults
 }
 
-@Suite("Settings store: defaults, validation, migration (D1)")
+@Suite("Settings store: defaults, validation, migration")
 @MainActor
 struct SettingsStoreTests {
     /// Copy Diagnostics shows the settings as JSON with plain slashes, so redaction can find the paths.
@@ -123,7 +123,7 @@ struct SettingsStoreTests {
         #expect(SettingsStore(defaults: defaults).current.onboarding == OnboardingGroup())
     }
 
-    @Test func theM3RevealKeyIsMigratedOnce() throws {
+    @Test func theOldRevealKeyIsMigratedOnce() throws {
         let defaults = try freshDefaults()
         defaults.set(false, forKey: "ZivletRevealResults")
         #expect(!SettingsStore(defaults: defaults).current.output.revealResults)
@@ -157,7 +157,7 @@ struct SettingsStoreTests {
     }
 }
 
-@Suite("Settings → trigger configuration (D2)")
+@Suite("Settings → trigger configuration")
 struct TriggerGroupConfigTests {
     @Test func theTriggerGroupBecomesTheMachineConfig() throws {
         let bindings = try TriggerBindings(convert: .control, tools: .command, actions: .shift)

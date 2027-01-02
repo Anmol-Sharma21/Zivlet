@@ -3,7 +3,7 @@ import ZivletCore
 import ZivletNotch
 import ZivletRuntime
 
-/// The island's working card (F2): two rows. Row 1: the target's family symbol, "holiday.mov → MP4" (the name
+/// The island's working card: two rows. Row 1: the target's family symbol, "holiday.mov → MP4" (the name
 /// gives way) and the percent. Row 2: a 3 pt white bar on a white 0.3 track (or the bytes written while the length is
 /// unknown), the short time left and Cancel. No accent colour; the spoken value stays the board's.
 struct NotchWorkingCard: View {
@@ -72,7 +72,7 @@ struct NotchWorkingCard: View {
 }
 
 /// The working card's bar: a 3 pt capsule, white on white 0.3, one visible step at a time. VoiceOver
-/// reads it as a progress indicator with its value, as M5a's ProgressView was.
+/// reads it as a progress indicator with its value.
 struct NotchBar: View {
     let progress: VisibleProgress
 

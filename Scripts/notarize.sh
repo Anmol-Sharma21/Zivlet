@@ -6,10 +6,10 @@
 #                                                      to a private temporary file that is removed on exit
 # Submits with `notarytool submit --wait`, fails on any status but Accepted and prints the notary log, then staples
 # and validates: the DMG itself, or for a zip the app it was made from, which Gatekeeper must then call
-# "Notarized Developer ID". Without credentials: exit 3 naming owner step O-1.
+# "Notarized Developer ID". Without credentials: exit 3, saying what is missing.
 # Usage: Scripts/notarize.sh <file.dmg>  |  Scripts/notarize.sh <file.zip> <Zivlet.app>
 set -euo pipefail
-OWNER_STEP="Notarization needs the owner's Developer ID and notary key (owner step O-1)."
+MISSING_KEY="Notarization needs a Developer ID and a notary key."
 FILE=${1:?usage: notarize.sh <file.dmg> | notarize.sh <file.zip> <Zivlet.app>}
 APP=${2:-}
 
@@ -35,7 +35,7 @@ credentials() {
         (umask 077 && printf '%s\n' "$NOTARY_KEY_P8" >"$KEY_DIR/AuthKey.p8")
         CREDS=(--key "$KEY_DIR/AuthKey.p8" --key-id "$NOTARY_KEY_ID" --issuer "$NOTARY_ISSUER_ID")
     else
-        echo "$OWNER_STEP" >&2
+        echo "$MISSING_KEY" >&2
         exit 3
     fi
 }

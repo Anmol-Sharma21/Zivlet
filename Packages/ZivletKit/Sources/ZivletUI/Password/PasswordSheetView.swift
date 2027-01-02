@@ -4,7 +4,7 @@ import ZivletNotch
 
 /// The password sheet as the tool window's content: the second
 /// sheet's list, the fields with their eye buttons, the wrong-password line, the strength word with Suggest and Copy,
-/// the notes, the batch switch, the switch to Change and the no-recovery footer. The first field takes the keyboard
+/// the notes, how any files are locked, a ZIP's old encryption, the batch switch, the switch to Change and the no-recovery footer. The first field takes the keyboard
 /// when the window opens. A wrong password shakes the fields (Reduce Motion: their outline turns red for a second).
 /// Text is white or white at 0.8 on the dark surface, never the system red (3.5:1 there).
 struct PasswordSheetView: View {
@@ -26,11 +26,16 @@ struct PasswordSheetView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: IslandContentLook.Spacing.m) {
             if let title = model.retryTitle { PasswordRetryList(title: title, names: model.retryList) }
+            if let choice = model.lockAny { LockAnySection(state: state, choice: choice) }
             fields
             if let error = model.errorLine { line(error, symbol: Self.errorSymbol, ink: IslandInk.primary) }
             if model.strength != nil || state.canSuggest { strengthRow }
             ForEach(model.notes, id: \.self) { line($0.text, symbol: $0.symbol, ink: IslandInk.secondary) }
             if model.offersRestrictions { PasswordRestrictionsSection(state: state) }
+            if let label = model.weakZipLabel {
+                Toggle(label, isOn: Binding(get: { model.isWeak }, set: state.setWeak))
+                    .toggleStyle(PasswordCheckboxStyle())
+            }
             if let label = model.sameForAllLabel {
                 Toggle(label, isOn: Binding(get: { model.sameForAll }, set: state.setSameForAll))
                     .toggleStyle(PasswordCheckboxStyle())
@@ -123,12 +128,15 @@ struct PasswordSheetView: View {
     }
 
     /// The VoiceOver labels of the sheet's controls in `model`, in order (the fields, their eye buttons, Suggest and
-    /// Copy, the batch switch, the switch to Change).
+    /// Copy, a ZIP's old encryption, the batch switch, the switch to Change; then how any files are locked, which is first
+    /// on screen).
     static func controlLabels(_ model: PasswordSheetModel, canSuggest: Bool) -> [String] {
         let fields = model.fields.flatMap { [$0.label, PasswordFieldRow.eyeLabel(revealed: model.isRevealed($0))] }
         let suggest = canSuggest && model.setsPassword ? [PasswordCopy.suggest] : []
         let copy = model.strength != nil ? [PasswordCopy.copy] : []
-        return fields + suggest + copy + [model.sameForAllLabel, model.changeSwitchLabel].compactMap { $0 }
+        return fields + suggest + copy
+            + [model.weakZipLabel, model.sameForAllLabel, model.changeSwitchLabel].compactMap { $0 }
+            + (model.lockAny == nil ? [] : [PasswordCopy.lockAs]) + (model.offersSplit ? [PasswordCopy.archives] : [])
     }
 }
 

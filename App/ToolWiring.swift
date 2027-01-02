@@ -13,7 +13,8 @@ import os
 /// (`TextService`); the clipboard; with ⌥ one `.txt` per input, written off the main thread; then the text card (with
 /// notes for files not read, a refused clipboard or files not saved), "No text found" or the error's sentence. The
 /// card's buttons copy again, save the files, or open Show All. After onboarding it warms text recognition up once
-/// per OS build and language set, one warm-up at a time. The text itself is never logged or stored (D14).
+/// per OS build, language set and model cache, one warm-up at a time. The text itself is never logged or
+/// stored.
 final class ToolWiring {
     private let logger = Logger(subsystem: "app.zivlet.Zivlet", category: "actions")
     private let text: TextService
@@ -46,7 +47,7 @@ final class ToolWiring {
     /// Whether this Mac's Vision reads Hindi, once the worker has said; nil before (Settings offers every choice).
     var hindiAvailable: Bool? { capabilities?.hasHindi }
 
-    /// A new language choice needs its own warm-up (D7): it starts at once.
+    /// A new language choice needs its own warm-up: it starts at once.
     private func watchLanguageChoice() {
         let changes = store.changes
         var last = store.current.text.language
@@ -92,6 +93,7 @@ final class ToolWiring {
             let prefixes = [
                 "-ZivletDemo", "-ZivletCopyTextDemo", "-ZivletTextStates", "-ZivletIslandPreview", "-ZivletQRDemo",
                 "-ZivletPasswordStates", "-ZivletProtectDemo", "-ZivletLockedInputDemo", "-ZivletToolStates",
+                "-ZivletArchiveDemo",
             ]
             return arguments.contains { argument in
                 prefixes.contains { argument.hasPrefix($0) } || argument == "-UITestFixture"
@@ -200,7 +202,7 @@ final class ToolWiring {
 
     private var fallbackFolder: URL { URL(fileURLWithPath: store.current.output.fallbackFolder) }
 
-    /// What one job reads with: the ordered languages, whether the warm-up is done for them on this OS build, and
+    /// What one job reads with: the ordered languages, whether the warm-up is done for them here, and
     /// whether Hindi was wanted but this Mac's Vision has none.
     private struct LanguagePlan {
         let languages: [LanguageTag]
@@ -208,13 +210,27 @@ final class ToolWiring {
         let skipsHindi: Bool
     }
 
+    /// Copy Text's languages for the scanned pages of a PDF converted to text; English when they cannot be known.
+    func recognitionLanguages() async -> [LanguageTag] {
+        do {
+            return try await languages().languages
+        } catch {
+            logger.error("Languages for scanned pages unknown, English used: \(error.logDescription, privacy: .public)")
+            return [.english]
+        }
+    }
+
+    /// Whether the one-time preparation has run for these languages; true when it cannot be known, so the card never
+    /// waits for something that may not come.
+    func recognitionIsPrepared() async -> Bool { (try? await languages().warmed) ?? true }
+
     private func languages() async throws(TextError) -> LanguagePlan {
         let capabilities = try await currentCapabilities()
         let (preferred, sources) = (Locale.preferredLanguages, Self.enabledInputSources())
         let choice = choiceOverride ?? store.current.text.language
         let languages = RecognitionLanguages.defaults(
             preferred: preferred, inputSources: sources, choice: choice, capabilities: capabilities)
-        let record = TextWarmupRecord(osBuild: capabilities.osBuild, languages: languages)
+        let record = TextWarmupRecord(capabilities, languages: languages)
         let skipsHindi = RecognitionLanguages.skipsHindi(
             preferred: preferred, inputSources: sources, choice: choice, capabilities: capabilities)
         return LanguagePlan(languages: languages, warmed: store.current.text.warmed == record, skipsHindi: skipsHindi)
@@ -240,7 +256,7 @@ final class ToolWiring {
         } catch {
             return logger.error("Text recognition warm-up not started: \(error.logDescription, privacy: .public)")
         }
-        let record = TextWarmupRecord(osBuild: capabilities.osBuild, languages: plan.languages)
+        let record = TextWarmupRecord(capabilities, languages: plan.languages)
         let stored = store.current.text.warmed
         let state = warmup?.changed(to: record) ?? WarmupState.initial(stored: stored, current: record)
         guard state.shouldStart else {
@@ -264,7 +280,7 @@ final class ToolWiring {
         }
     }
 
-    /// Counts only: never the text, never a file name (D14). The error's kind is logged where it is caught.
+    /// Counts only: never the text, never a file name. The error's kind is logged where it is caught.
     private func log(_ result: ActionResult, files: Int) {
         logger.notice("Copy Text finished: \(files) files, \(Self.logKind(result), privacy: .public)")
     }

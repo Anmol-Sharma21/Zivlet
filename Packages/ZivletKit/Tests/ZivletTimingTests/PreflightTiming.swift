@@ -6,8 +6,8 @@ import Testing
 import ZivletCore
 import ZivletEngineKit
 
-/// P2-105's budget: pre-flight reads a 100-page PDF within 50 ms, judged by `make timing` below the load limit
-///. The slowest case is judged too: an AES-256 file with its password opens twice, the second time to learn
+/// The budget: pre-flight reads a 100-page PDF within 50 ms, judged by `make timing` below the load limit.
+/// The slowest case is judged too: an AES-256 file with its password opens twice, the second time to learn
 /// whether it needs one, and each open runs the R6 key derivation. The shim runs as a debug build here and qpdf as a
 /// release one. The file at the page limit is printed, not judged: no budget names it.
 @Suite("PDF pre-flight wall time", .enabled(if: TimingGate.isEnabled()), .serialized)

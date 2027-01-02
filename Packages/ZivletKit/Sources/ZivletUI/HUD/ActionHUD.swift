@@ -33,7 +33,7 @@ final class ActionHUDModel {
     }
 }
 
-/// The action result panel (03b §7 "Success feedback", "Failure UI"): a toast that leaves after 1.5 s, or after 4 s
+/// The action result panel: a toast that leaves after 1.5 s, or after 4 s
 /// when it offers Undo (held while the pointer is over it); a card stays until closed. Non-activating, near the drop
 /// point. Actions have this small panel of their own until results share the conversion HUD.
 public final class ActionHUD: ActionPresenter {

@@ -30,7 +30,7 @@ struct WheelViewTests {
     }
 
     /// The 1.05 highlight lives in the path (scaled about the wheel centre): `scaleEffect` on a view inside a
-    /// `GlassEffectContainer` moved the glass off its petal in the M2 prototype.
+    /// `GlassEffectContainer` moved the glass off its petal.
     @Test func highlightGrowsThePetalOutwardAroundTheCentre() {
         let centre = geometry.centreAngle(slot: 0, count: 6)
         let grown = PetalShape(slot: 0, count: 6, grow: 1.05).path(in: rect)
@@ -71,8 +71,9 @@ struct WheelViewTests {
         #expect(image.width == 372 && image.height == 372)
         let hot = try #require(pixel(image, at: point(100, Double.pi / 2)))
         let idle = try #require(pixel(image, at: point(100, -Double.pi / 2)))
-        #expect(hot.blue > hot.red + 0.2)
-        #expect(abs(idle.red - idle.blue) < 0.05 && idle.red < 0.35)
+        // The values go into the message: this failed once on GitHub's runner and never locally.
+        #expect(hot.blue > hot.red + 0.2, "highlighted petal pixel \(hot)")
+        #expect(abs(idle.red - idle.blue) < 0.05 && idle.red < 0.35, "idle petal pixel \(idle)")
     }
 
     /// The hub is a disc, not a hole, so the label never sits on whatever is behind the panel.
@@ -110,7 +111,7 @@ struct WheelViewTests {
         #expect(rim.red > disk.red + 0.05)
     }
 
-    /// FR-26: idle glass petals are darkened under white labels (dark) and lightened under black labels (light).
+    /// Idle glass petals are darkened under white labels (dark) and lightened under black labels (light).
     /// 0.4 black over the #9D9D9D petal measured on a white window gives about #5E5E5E, 6.4:1 with white.
     @Test func idleGlassScrimOpposesTheLabelColour() {
         #expect(GlassInk.idleScrim(for: .dark) == Color.black.opacity(GlassInk.idleScrimOpacity))

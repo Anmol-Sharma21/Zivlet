@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # build-media.sh's FFmpeg configure line (printed by --print-config, no build) keeps the licence, the confinement
-# and the encoder allow-list decisions of D-M4-1...D-M4-4.
+# and the encoder allow-list decisions.
 source "$(dirname "$0")/lib.sh"
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 cfg=$("$ROOT/Vendor/build-media.sh" --print-config)
@@ -23,7 +23,7 @@ for e in libx264 libvpx_vp9 libsvtav1 libopus libvorbis libmp3lame libwebp libwe
   pcm_s16le pcm_s16be pcm_s24le pcm_s24be pcm_s32le pcm_s32be pcm_f32le; do
   grep -qx "$e" "$ROOT/Vendor/encoders.txt" || fail "encoders.txt lacks $e"
 done
-if grep -qx "opus" "$ROOT/Vendor/encoders.txt"; then fail "native opus encoder must stay off (03b §5.4)"; fi
+if grep -qx "opus" "$ROOT/Vendor/encoders.txt"; then fail "native opus encoder must stay off"; fi
 if grep -qx "vorbis" "$ROOT/Vendor/encoders.txt"; then fail "native vorbis encoder must stay off"; fi
 if grep -qx "mov_text" "$ROOT/Vendor/encoders.txt"; then fail "mov_text is a runtime name; configure calls it movtext"; fi
 # Unknown component names are refused before anything builds.

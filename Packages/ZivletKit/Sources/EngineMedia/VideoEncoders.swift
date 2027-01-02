@@ -56,13 +56,13 @@ enum VideoEncoders {
         case .mov:
             return ["h264", "hevc", "prores", "mjpeg"].contains(video.codec) || mpeg4Copyable
         case .webm: return ["vp8", "vp9", "av1"].contains(video.codec)
-        case .avi: return ["mpeg4", "mjpeg"].contains(video.codec)  // H.264 is re-encoded (index D-M3-9)
+        case .avi: return ["mpeg4", "mjpeg"].contains(video.codec)  // H.264 is re-encoded
         case .wmv: return ["wmv1", "wmv2"].contains(video.codec)
         default: return false
         }
     }
 
-    /// mp4, mov, mkv: VideoToolbox when present (index D12 fallback to libx264).
+    /// mp4, mov, mkv: VideoToolbox when present (falls back to libx264).
     private static func appleFamily(_ r: MediaPlanRequest, _ video: StreamInfo, alpha: Bool) -> VideoEncoding {
         let tier = r.options.tier
         guard r.capabilities.videoToolbox else {

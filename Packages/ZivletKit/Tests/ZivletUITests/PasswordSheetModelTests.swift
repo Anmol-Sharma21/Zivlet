@@ -129,6 +129,14 @@ struct PasswordSheetModelTests {
         #expect(Self.lock.footer == nil)
     }
 
+    /// The same sheet when a tool, not Unlock, needs the owner password; it removes no restriction.
+    @Test func aToolsReasonTakesThePlaceOfTheNote() {
+        let model = PasswordSheetModel(mode: .ownerNeeded, files: ["a.pdf"], reason: "Why.")
+        #expect(model.notes == [.ownerReason("Why.")] && model.notes.map(\.text) == ["Why."])
+        #expect(model.window.title == "Open" && model.window.apply.label == "Open")
+        #expect(model.entered(PasswordEntry(password: "x")).wrongAttempt().retry(names: ["a.pdf"]).notes == model.notes)
+    }
+
     @Test func ownerNeededExplainsWhy() {
         let model = PasswordSheetModel(mode: .ownerNeeded, files: ["a.pdf"])
         #expect(model.notes == [.restrictionsNeedOwner])
@@ -157,5 +165,90 @@ struct PasswordSheetModelTests {
         #expect(PasswordNote.nonASCIIPDF.text == warning)
         #expect(PasswordNote.nonASCIIPDF.symbol == "exclamationmark.triangle")
         #expect(!PasswordNote.restrictionsNeedOwner.text.isEmpty)
+    }
+
+    // MARK: ZIPs
+
+    private func zipLock(_ password: String, weak: Bool = true, mode: PasswordMode = .lock) -> PasswordSheetModel {
+        PasswordSheetModel(mode: mode, files: ["a.zip"], families: [.zip])
+            .entered(PasswordEntry(password: password, confirm: password, current: "old")).with(isWeak: weak)
+    }
+
+    @Test func aZipsNamesStayVisibleAndTheWeakChoiceSaysSo() {
+        #expect(zipLock("plain", weak: false).notes == [.zipNamesVisible])
+        #expect(zipLock("plain").notes == [.zipNamesVisible, .zipWeak])
+        #expect(PasswordNote.zipNamesVisible.text == "File names stay visible.")
+        #expect(
+            PasswordNote.zipWeak.text
+                == "Compatible with very old tools (weak). Use English letters, digits and symbols only.")
+        #expect(PasswordNote.zipWeak.symbol == "exclamationmark.triangle")
+        #expect(zipLock("x", mode: .unlock).notes.isEmpty)
+    }
+
+    /// It is off until chosen, and only there when a password is set on ZIPs alone.
+    @Test func theWeakChoiceIsForZipsAndOffAtFirst() {
+        for (mode, offered) in [(PasswordMode.lock, true), (.change, true), (.unlock, false), (.open, false)] {
+            let model = PasswordSheetModel(mode: mode, files: ["a.zip"], families: [.zip])
+            #expect(model.weakZipLabel == (offered ? "Compatible with very old tools (weak)" : nil), "\(mode)")
+            #expect(!model.isWeak && model.with(isWeak: true).isWeak == offered, "\(mode)")
+        }
+        for families in [[ProtectFamily.pdf], [.pdf, .zip], [.office]] as [Set<ProtectFamily>] {
+            let model = PasswordSheetModel(mode: .lock, files: ["a"], families: families)
+            #expect(model.weakZipLabel == nil && !model.with(isWeak: true).isWeak)
+        }
+        #expect(!zipLock("x").switchedToChange().isWeak && zipLock("x").retry(names: ["a.zip"]).isWeak)
+    }
+
+    /// Old tools disagree about every other letter's bytes.
+    @Test func aWeakLockTakesEnglishLettersOnly() throws {
+        let reason = try #require(DisabledReason("Use English letters, digits and symbols only"))
+        #expect(zipLock("pässwörd").apply == .disabled(label: "Lock", reason: reason))
+        #expect(zipLock("pässwörd", weak: false).apply == .enabled(label: "Lock"))
+        #expect(zipLock("password!1").apply == .enabled(label: "Lock"))
+    }
+
+    // MARK: Families
+
+    nonisolated static let familyCases: [(Set<ProtectFamily>, Bool, Bool)] = [
+        ([.pdf], true, true), ([.office], false, false), ([.zip], false, false), ([.pdf, .office], false, true),
+    ]
+
+    /// Who can open a locked Office file, said where a new password is set.
+    @Test(
+        arguments: [
+            ([ProtectFamily.office], "pässwörd", [PasswordNote.officeRecipients]),
+            ([.pdf, .office], "pässwörd", [.nonASCIIPDF, .officeRecipients]),
+            ([.pdf, .office], "plain", [.officeRecipients]), ([.pdf], "plain", []),
+            ([.zip], "pässwörd", [.zipNamesVisible]),
+            ([.office, .zip], "plain", [.officeRecipients, .zipNamesVisible]),
+        ] as [(Set<ProtectFamily>, String, [PasswordNote])])
+    func officeFilesShowWhoCanOpenThem(
+        _ families: Set<ProtectFamily>, _ password: String, _ notes: [PasswordNote]
+    ) {
+        let lock = PasswordSheetModel(mode: .lock, files: ["a"], families: families)
+            .entered(PasswordEntry(password: password, confirm: password))
+        #expect(lock.notes == notes)
+        let change = PasswordSheetModel(mode: .unlock, files: ["a"], families: families).switchedToChange()
+            .entered(PasswordEntry(password: password, confirm: password, current: "old"))
+        #expect(change.notes == notes)
+        #expect(!PasswordSheetModel(mode: .unlock, files: ["a"], families: families).notes.contains(.officeRecipients))
+    }
+
+    @Test func theOfficeNoteHasItsWordsAndSymbol() {
+        let note = PasswordNote.officeRecipients
+        #expect(note.text == "Recipients need Office 2010+, Pages/Numbers/Keynote, or LibreOffice.")
+        #expect(note.symbol == "info.circle")
+    }
+
+    @Test(arguments: familyCases)
+    func restrictionsNeedOnlyPDFsAndThePreviewNoteNeedsOne(
+        families: Set<ProtectFamily>, restrictions: Bool, note: Bool
+    ) {
+        let model = PasswordSheetModel(mode: .lock, files: ["a"], families: families)
+            .entered(PasswordEntry(password: "pässwörd", confirm: "pässwörd"))
+        #expect(model.offersRestrictions == restrictions)
+        #expect(model.notes.contains(.nonASCIIPDF) == note)
+        #expect(model.retry(names: ["a"]).families == families)
+        #expect(model.switchedToChange().families == families)
     }
 }

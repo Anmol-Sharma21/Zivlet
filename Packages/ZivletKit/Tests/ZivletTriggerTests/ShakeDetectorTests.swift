@@ -80,7 +80,7 @@ struct ShakeDetectorTests {
     }
 
     @Test func recordedNormalDragsNeverShake() throws {
-        guard let folder = RecordedDrags.folder else { return }  // the owner's run (OS-M5b-1), not CI
+        guard let folder = RecordedDrags.folder else { return }  // only with recordings, not in CI
         let loaded = try DragTraceFolder.load(from: folder)
         #expect(loaded.invalid.isEmpty, "refused: \(loaded.invalid.map { "\($0.name): \($0.reason)" })")
         let normal = loaded.traces.map(\.trace).filter { $0.label == .normal }

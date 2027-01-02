@@ -6,7 +6,7 @@ import ZivletCore
 import ZivletIPC
 import os
 
-/// The app's XPC transport to `ZivletWorker.xpc` (R4). Each session gets its own serial queue, so the
+/// The app's XPC transport to `ZivletWorker.xpc`. Each session gets its own serial queue, so the
 /// worker's events arrive in the order it sent them. A reply travels on the request's own reply port, so XPC does not
 /// order it against the events: an event may come after the reply of its step. Any end of the session fails the
 /// calls in flight with `.workerCrashed`; a reply of another protocol version is a damaged worker.
@@ -17,23 +17,38 @@ public struct XPCSessionFactory: WorkerTransport {
     }
 
     static let logger = Logger(subsystem: "app.zivlet.Zivlet", category: "scheduler")
+    static let idleLimit: TimeInterval = 90
     let target: Target
+    /// Nil only for a test listener, whose requests then bring no access.
+    let access: WorkerAccessProvider?
+    /// The worker exits after 60 s without work; one that has not by now is ended.
+    let idleLimit: TimeInterval
+
+    /// A test listener is in the test's own process, which has no worker to end.
+    private var isService: Bool { if case .service = target { true } else { false } }
 
     /// The embedded worker, with the peer requirement from this app's own signature.
     public init(requirement: PeerRequirementSpec) {
         target = .service(WorkerPeerPolicy.workerServiceName, requirement)
+        let grants = WorkerPeerPolicy.requirement(own: .current(), peer: WorkerPeerPolicy.grantsIdentifier)
+        access = WorkerAccessProvider(readGrants: ReadGrantsClient(target: .service(grants)))
+        idleLimit = Self.idleLimit
     }
 
     /// A listener's endpoint (tests: an anonymous listener in the test process).
-    public init(endpoint: XPCEndpoint) {
+    public init(endpoint: XPCEndpoint) { self.init(endpoint: endpoint, access: nil) }
+
+    init(endpoint: XPCEndpoint, access: WorkerAccessProvider?, idleLimit: TimeInterval = Self.idleLimit) {
         target = .endpoint(endpoint)
+        self.access = access
+        self.idleLimit = idleLimit
     }
 
     public func open(onEvent: @escaping @Sendable (WorkerEvent) -> Void, onClosed: @escaping @Sendable () -> Void)
         throws(JobError) -> any WorkerChannel
     {
         let queue = DispatchQueue(label: "app.zivlet.Zivlet.worker-session")
-        let channel = XPCChannel()
+        let channel = XPCChannel(access: access, isOwnProcess: isService, idleLimit: idleLimit)
         let incoming: @Sendable (XPCReceivedMessage) -> (any Encodable)? = { message in
             if let event = try? message.decode(as: Envelope<WorkerEvent>.self) { onEvent(event.body) }
             return nil
@@ -61,74 +76,5 @@ public struct XPCSessionFactory: WorkerTransport {
             throw .engineMissing(.worker)
         }
         return channel
-    }
-}
-
-/// One XPC session as a `WorkerChannel`. It keeps its own table of calls in flight and fails them when the session
-/// ends or the app closes it, so the contract holds whether or not XPC still calls their reply handlers.
-final class XPCChannel: WorkerChannel, @unchecked Sendable {
-    typealias Waiter = CheckedContinuation<Result<WorkerReply, JobError>, Never>
-
-    private struct State {
-        var session: XPCSession?
-        var closed = false
-        var waiting: [UUID: Waiter] = [:]
-    }
-
-    private let state = Mutex(State())
-
-    func attach(_ session: XPCSession) {
-        state.withLock { $0.session = session }
-    }
-
-    /// The session ended: every call in flight fails with `.workerCrashed`.
-    func markClosed() {
-        let waiting = state.withLock { state in
-            state.closed = true
-            defer { state.waiting = [:] }
-            return Array(state.waiting.values)
-        }
-        waiting.forEach { $0.resume(returning: .failure(.workerCrashed)) }
-    }
-
-    func send(_ request: WorkerRequest) async throws(JobError) -> WorkerReply {
-        let call = UUID()
-        let result = await withCheckedContinuation { (waiter: Waiter) in
-            let session = state.withLock { state -> XPCSession? in
-                guard !state.closed, let session = state.session else { return nil }
-                state.waiting[call] = waiter
-                return session
-            }
-            guard let session else { return waiter.resume(returning: .failure(.workerCrashed)) }
-            do {
-                try session.send(Envelope(request)) { (reply: Result<XPCReceivedMessage, XPCRichError>) in
-                    self.finish(call, with: Self.decode(reply))
-                }
-            } catch {
-                finish(call, with: .failure(.workerCrashed))
-            }
-        }
-        return try result.get()
-    }
-
-    private func finish(_ call: UUID, with result: Result<WorkerReply, JobError>) {
-        state.withLock { $0.waiting.removeValue(forKey: call) }?.resume(returning: result)
-    }
-
-    func close() {
-        let session = state.withLock(\.session)
-        markClosed()
-        session?.cancel(reason: "The app closed its worker session.")
-    }
-
-    static func decode(_ reply: Result<XPCReceivedMessage, XPCRichError>) -> Result<WorkerReply, JobError> {
-        guard case .success(let message) = reply else { return .failure(.workerCrashed) }
-        do {
-            return .success(try message.decode(as: Envelope<WorkerReply>.self).body)
-        } catch let error as WorkerProtocolError {
-            return .failure(error.jobError)
-        } catch {
-            return .failure(.internalInvariant("The app could not read the worker's reply."))
-        }
     }
 }

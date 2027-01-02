@@ -3,7 +3,7 @@ import Foundation
 import ZivletCore
 import ZivletEngineKit
 
-/// P2-105's pre-flight: the facts of `qpdf --json`, read through the library, so no recovered
+/// The pre-flight: the facts of `qpdf --json`, read through the library, so no recovered
 /// password is ever printed. Only the worker links it. Never prints, never logs.
 public enum PDFInspector {
     /// What `url` holds, opened with `password`. A locked file with no password (or an empty one) and a file whose
@@ -62,6 +62,7 @@ extension PDFPreflight {
             signatureFieldCount: Int(info.signature_field_count), isTagged: info.is_tagged != 0,
             hasEmbeddedFiles: info.has_embedded_files != 0, hasJavaScript: info.has_javascript != 0,
             isLinearized: info.is_linearized != 0, pdfVersion: "\(info.pdf_major).\(info.pdf_minor)",
-            warningCount: Int(info.warning_count))
+            warningCount: Int(info.warning_count), outlineCount: Int(info.outline_count),
+            fieldsOnPages: Int(info.fields_on_pages), signaturesOnPages: Int(info.signatures_on_pages))
     }
 }

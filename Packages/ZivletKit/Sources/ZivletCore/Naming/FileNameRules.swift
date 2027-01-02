@@ -20,11 +20,18 @@ enum FileNameRules {
     static let maxExtensionBytes = 16
 
     /// Lower-case ASCII letters and digits, optionally dot-separated ("png", "tar.gz").
-    static func isValidExtension(_ ext: String) -> Bool {
+    static func isValidExtension(_ ext: String) -> Bool { isValid(ext) { ("a"..."z").contains($0) } }
+
+    /// The same in either case, as files that already exist have it ("JPG").
+    static func isValidExtensionInAnyCase(_ ext: String) -> Bool {
+        isValid(ext) { ("a"..."z").contains($0) || ("A"..."Z").contains($0) }
+    }
+
+    private static func isValid(_ ext: String, isLetter: (Unicode.Scalar) -> Bool) -> Bool {
         guard !ext.isEmpty, ext.utf8.count <= maxExtensionBytes else { return false }
         let parts = ext.split(separator: ".", omittingEmptySubsequences: false)
         return parts.allSatisfy { part in
-            !part.isEmpty && part.unicodeScalars.allSatisfy { ("a"..."z").contains($0) || ("0"..."9").contains($0) }
+            !part.isEmpty && part.unicodeScalars.allSatisfy { isLetter($0) || ("0"..."9").contains($0) }
         }
     }
 }

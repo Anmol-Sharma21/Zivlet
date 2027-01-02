@@ -3,7 +3,7 @@ import ZivletUI
 
 /// The password sheet in the app: one prompter that shows the sheet as the tool window's
 /// content through the app's coordinator, with Suggest from the system's generator. Jobs that need a password ask
-/// it (Lock · Unlock and locked inputs, stream E); the batch that receives the secrets wipes them when it ends.
+/// it (Lock · Unlock and locked inputs); the batch that receives the secrets wipes them when it ends.
 @MainActor
 final class PasswordWiring {
     let prompter: PasswordPrompter

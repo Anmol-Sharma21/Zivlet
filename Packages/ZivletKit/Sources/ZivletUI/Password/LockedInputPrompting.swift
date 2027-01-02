@@ -7,6 +7,8 @@ import ZivletCore
 public enum LockedAttempt<Value, Failure: Error> {
     case opened(Value)
     case stillLocked
+    /// The file opened, and does not allow what the job does without its owner password.
+    case ownerNeeded(reason: String)
     case failed(Failure)
 }
 
@@ -37,41 +39,71 @@ extension LockedOutcome: Equatable where Value: Equatable, Failure: Equatable {}
 /// password runs that file's own job, which carries it to the worker and wipes it when it ends. A password that does
 /// not open the file (the job still says locked) brings the second sheet, which shakes, with no attempt limit; Cancel
 /// skips the file. Any other error ends the asking for that file and is reported as itself, never as a wrong password;
-/// a job cancelled meanwhile asks nothing more.
+/// a job cancelled meanwhile asks nothing more. A file that opens and does not allow what the job does brings the owner
+/// sheet with the job's reason.
 @MainActor
 public enum LockedInputPrompting {
+    /// `triesFirst` runs the job once without a password, for a file that opens without one and may still refuse.
     public static func unlock<Value, Failure: Error>(
-        _ file: URL, prompter: any PasswordPrompting, near point: CGPoint?,
+        _ file: URL, prompter: any PasswordPrompting, near point: CGPoint?, triesFirst: Bool = false,
         attempt: (JobSecrets) async -> LockedAttempt<Value, Failure>
     ) async -> LockedOutcome<Value, Failure> {
         let name = file.lastPathComponent
-        let request = PasswordRequest(mode: .open, files: [name], near: point)
-        var answer = await prompter.ask(request)
-        while case .secrets(let secrets, _, _) = answer {
-            switch await attempt(secrets) {
+        var request = PasswordRequest(mode: .open, files: [name], near: point)
+        var hasAsked = !triesFirst
+        var answer = triesFirst ? .secrets(JobSecrets(), sameForAll: false) : await prompter.ask(request)
+        while case .secrets(let secrets, _, _, _, _) = answer {
+            switch await attempt(secrets.forInput) {
             case .opened(let value): return .opened(value)
             case .failed(let error): return .failed(error)
-            case .stillLocked: if Task.isCancelled { return .cancelled }
+            case .stillLocked: break
+            case .ownerNeeded(let reason):
+                // The same answer in the owner sheet was the wrong password.
+                hasAsked = hasAsked && request.mode == .ownerNeeded
+                request = PasswordRequest(mode: .ownerNeeded, files: [name], near: point, reason: reason)
             }
-            answer = await prompter.retry(request, failed: [name])
+            if Task.isCancelled { return .cancelled }
+            answer = hasAsked ? await prompter.retry(request, failed: [name]) : await prompter.ask(request)
+            hasAsked = true
         }
         return answer == .unavailable ? .unavailable : .skipped
     }
 
     /// Each locked file in turn, in drop order; the outcomes line up with `files`. Once one ends the asking, the files
-    /// after it are skipped without a sheet.
+    /// after it are skipped without a sheet; one of `tryingFirst` still runs, for it may not need one.
     public static func unlockEach<Value, Failure: Error>(
-        _ files: [URL], prompter: any PasswordPrompting, near point: CGPoint?,
+        _ files: [URL], tryingFirst: Set<URL> = [], prompter: any PasswordPrompting, near point: CGPoint?,
         attempt: (URL, JobSecrets) async -> LockedAttempt<Value, Failure>
     ) async -> [LockedOutcome<Value, Failure>] {
         var outcomes: [LockedOutcome<Value, Failure>] = []
         for file in files {
-            guard !(outcomes.last?.endsTheAsking ?? false), !Task.isCancelled else {
-                outcomes.append(Task.isCancelled ? .cancelled : .skipped)
-                continue
+            let triesFirst = tryingFirst.contains(file)
+            if Task.isCancelled {
+                outcomes.append(.cancelled)
+            } else if !outcomes.contains(where: \.endsTheAsking) {
+                outcomes.append(
+                    await unlock(file, prompter: prompter, near: point, triesFirst: triesFirst) {
+                        await attempt(file, $0)
+                    })
+            } else {
+                outcomes.append(triesFirst ? await withoutSheet(file, attempt) : .skipped)
             }
-            outcomes.append(await unlock(file, prompter: prompter, near: point) { await attempt(file, $0) })
         }
         return outcomes
     }
+
+    private static func withoutSheet<Value, Failure: Error>(
+        _ file: URL, _ attempt: (URL, JobSecrets) async -> LockedAttempt<Value, Failure>
+    ) async -> LockedOutcome<Value, Failure> {
+        switch await attempt(file, JobSecrets()) {
+        case .opened(let value): .opened(value)
+        case .failed(let error): .failed(error)
+        case .stillLocked, .ownerNeeded: .skipped
+        }
+    }
+}
+
+extension JobSecrets {
+    /// The password typed in either sheet, in the role that opens a job's input; a conversion takes no other.
+    var forInput: JobSecrets { JobSecrets(input: input ?? owner) }
 }

@@ -3,7 +3,7 @@ import ZivletTrigger
 import os
 
 /// Applies a `SamplingPlan` with real AppKit facilities: global + local `NSEvent` monitors (no permission needed for
-/// mouse events, 14 §1.2 B), the frame sampler, a 2 Hz watchdog timer, the Esc hot key, and the Space-change
+/// mouse events), the frame sampler, a 2 Hz watchdog timer, the Esc hot key, and the Space-change
 /// notification. Every callback arrives on the main actor and is forwarded as a `TriggerSignal`.
 public final class SystemTriggerScheduler: TriggerScheduling {
     public var onSignal: ((TriggerSignal) -> Void)?

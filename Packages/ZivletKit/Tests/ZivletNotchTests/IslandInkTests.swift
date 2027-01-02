@@ -2,7 +2,7 @@ import Testing
 
 @testable import ZivletNotch
 
-@Suite("Island ink on glass, solid and black (NFR-14 ≥ 4.5:1, non-text ≥ 3:1)")
+@Suite("Island ink on glass, solid and black (text ≥ 4.5:1, non-text ≥ 3:1)")
 struct IslandInkTests {
     private let worst = IslandLook.worstGlassLuminance
     private var solid: Double { IslandInk.luminance(IslandLook.solidGrey) }

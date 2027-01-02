@@ -22,7 +22,7 @@ struct Sandbox {
         return url
     }
 
-    /// A file whose first bytes match its extension, so admission's content check (G-8) lets it through.
+    /// A file whose first bytes match its extension, so admission's content check lets it through.
     @discardableResult
     func media(_ name: String) throws -> URL {
         try Signature.file(name, Signature.bytes(forName: name), in: self)
@@ -72,6 +72,17 @@ struct PublisherTests {
         #expect(published.url.lastPathComponent == "photo.jpg")
         #expect(published.byteCount == 6 && published.fileID != 0 && published.format == .jpg)
         #expect(box.listing == ["photo.heic", "photo.jpg"])
+    }
+
+    /// An archive made from another tells what it left out, as an extraction does.
+    @Test func whatTheJobLeftOutIsPublishedWithTheFile() throws {
+        let box = try Sandbox()
+        let publisher = Publisher()
+        let request = try box.request("a.zip", .zip, to: .tar)
+        let staged = try box.staged(request, publisher: publisher)
+        let skipped = SkippedItems([.link: 2])
+        let output = StagedOutput(format: .tar, url: staged.url, byteCount: staged.byteCount, skipped: skipped)
+        #expect(try publisher.publish(output, for: request).skipped == skipped)
     }
 
     @Test func anExistingFileIsNeverReplaced() throws {
@@ -150,9 +161,8 @@ struct PublisherTests {
     @Test func aPublishedFileThatCannotBeStampedIsRemovedAgain() throws {
         let box = try Sandbox()
         let request = try box.request("a.wav", .wav, to: .mp3)
-        let blind = Publisher(namer: OutputNamer(), registry: .standard) { _ in
-            errno = EIO
-            return nil
+        let blind = Publisher(namer: OutputNamer(), registry: .standard) { _ throws(JobError) in
+            throw .publishFailed(errno: EIO)
         }
         #expect(throws: JobError.publishFailed(errno: EIO)) {
             try blind.publish(try box.staged(request, publisher: blind), for: request)
@@ -182,10 +192,20 @@ struct PublisherTests {
         #expect(try String(contentsOf: victim, encoding: .utf8) == "precious")
     }
 
-    @Test func publishingAMissingStagedFileFails() throws {
+    @Test func anOutputThatIsNotThereIsNotPublished() throws {
+        let box = try Sandbox()
+        let request = try box.request("a.wav", .wav, to: .mp3)
+        let output = try box.staged(request, publisher: publisher)
+        try FileManager.default.removeItem(at: output.url)
+        #expect(throws: JobError.verificationFailed(StagedFile.replacedMessage)) {
+            try publisher.publish(output, for: request)
+        }
+    }
+
+    @Test func aFileOutsideTheJobsStagingIsNotPublished() throws {
         let box = try Sandbox()
         let request = try box.request("a.wav", .wav, to: .mp3)
         let ghost = StagedOutput(format: .mp3, url: box.dir.appending(path: ".zivlet-ghost.mp3"), byteCount: 1)
-        #expect(throws: JobError.publishFailed(errno: ENOENT)) { try publisher.publish(ghost, for: request) }
+        #expect(throws: JobError.invalidDestination) { try publisher.publish(ghost, for: request) }
     }
 }

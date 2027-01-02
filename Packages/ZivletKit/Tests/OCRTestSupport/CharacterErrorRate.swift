@@ -33,7 +33,7 @@ public enum CharacterErrorRate {
     }
 }
 
-/// The P2-104 check: text that has Devanagari must come back with Devanagari.
+/// The check: text that has Devanagari must come back with Devanagari.
 public enum Devanagari {
     public static let block: ClosedRange<UInt32> = 0x0900...0x097F
 

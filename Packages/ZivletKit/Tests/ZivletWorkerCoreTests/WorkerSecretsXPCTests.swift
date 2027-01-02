@@ -8,7 +8,7 @@ import ZivletIPC
 
 @testable import ZivletWorkerCore
 
-/// A job's password crosses real XPC inside its own request (the prototype's shape: an anonymous listener
+/// A job's password crosses real XPC inside its own request (an anonymous listener
 /// in this process), reaches the engine as the same bytes, and is wiped in the worker when the step ends.
 @Suite("A password crosses real XPC with its job")
 struct WorkerSecretsXPCTests {
@@ -26,7 +26,7 @@ struct WorkerSecretsXPCTests {
 
         let wire = WireSecrets(JobSecrets(input: JobSecret(utf8: password)))
         let reply = try await client.send(
-            Envelope(WorkerRequest.prepare(request, JobWorkspace(job: job, stagedFile: staged), secrets: wire)))
+            Envelope(WorkerCall(.prepare(request, JobWorkspace(job: job, stagedFile: staged), secrets: wire))))
 
         guard case .planned = reply else {
             Issue.record("not planned: \(reply)")

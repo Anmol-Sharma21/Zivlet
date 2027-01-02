@@ -23,10 +23,17 @@ public struct VisionDocumentLanguages: VisionLanguageSource {
 public struct VisionCapabilities: Codable, Sendable, Equatable {
     public let languages: [LanguageTag]
     public let osBuild: String
+    /// Names the worker's cache, where macOS keeps the prepared model; another cache needs another warm-up.
+    public let modelStore: UUID?
 
-    public init(languages: [LanguageTag], osBuild: String) {
+    public init(languages: [LanguageTag], osBuild: String, modelStore: UUID? = nil) {
         self.languages = languages
         self.osBuild = osBuild
+        self.modelStore = modelStore
+    }
+
+    public func with(modelStore: UUID?) -> VisionCapabilities {
+        VisionCapabilities(languages: languages, osBuild: osBuild, modelStore: modelStore)
     }
 
     public var hasHindi: Bool { languages.contains { $0.code == LanguageTag.hindi.code } }

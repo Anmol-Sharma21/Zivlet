@@ -5,7 +5,7 @@ import ZivletEngineKit
 
 @testable import EngineImage
 
-/// zivlet-svg bounds the work of untrusted SVGs (the M4 review): costly filters lower the output size, documents
+/// zivlet-svg bounds the work of untrusted SVGs: costly filters lower the output size, documents
 /// still too costly are refused, embedded raster images are capped by their headers and charged to the decode budget.
 @Suite("SVG limits: filter work and embedded images")
 struct SVGLimitTests {

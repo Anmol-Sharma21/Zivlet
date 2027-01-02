@@ -25,7 +25,7 @@ struct ProtectPlannerTests {
     func urls(_ count: Int) -> [URL] { (0..<count).map { URL(fileURLWithPath: "/in/\($0).pdf") } }
 
     func decide(_ answers: [PDFInspection]) -> ProtectPlanner.Decision {
-        ProtectPlanner.decide(Array(zip(urls(answers.count), answers)))
+        ProtectPlanner.decide(Array(zip(urls(answers.count), answers.map(ProtectInspection.init))))
     }
 
     @Test func plainFilesAreLocked() {
@@ -36,7 +36,7 @@ struct ProtectPlannerTests {
         #expect(decide([Self.locked, Self.locked]) == .ask(.unlock, ProtectSpec(mode: .unlock), urls(2)))
     }
 
-    /// OS-M7-3 asks the owner; the plan locks the plain ones and lists the locked ones as left alone.
+    /// A mixed drop: the plan locks the plain ones and lists the locked ones as left alone.
     @Test func aMixedDropLocksThePlainOnesAndLeavesTheLockedOnes() {
         #expect(decide([Self.plain, Self.locked]) == .ask(.lock, ProtectSpec(mode: .lock(nil)), urls(2)))
     }
@@ -49,6 +49,69 @@ struct ProtectPlannerTests {
     @Test func refusedFilesGoAlongAndAreReportedByTheirJob() {
         #expect(decide([Self.plain, Self.damaged]) == .ask(.lock, ProtectSpec(mode: .lock(nil)), urls(2)))
         #expect(decide([Self.damaged]) == .report(ProtectSpec(mode: .unlock), urls(1)))
+    }
+
+    @Test func aPDFsPreflightSaysOnlyWhetherItIsLocked() {
+        #expect(ProtectInspection(Self.plain) == .plain)
+        #expect(ProtectInspection(Self.locked) == .locked(restrictionsOnly: false))
+        #expect(ProtectInspection(Self.restricted) == .locked(restrictionsOnly: true))
+        #expect(ProtectInspection(Self.damaged) == .refused(.unsupportedInput(.pdfDamaged)))
+    }
+
+    // MARK: Office files
+
+    func decide(_ answers: [(String, ProtectInspection)]) -> ProtectPlanner.Decision {
+        ProtectPlanner.decide(answers.map { (URL(fileURLWithPath: "/in/" + $0.0), $0.1) })
+    }
+
+    @Test func officeFilesPickTheSheetAsPDFsDo() {
+        let plain = ProtectInspection(OfficeInspection.read(.plain))
+        let irm = ProtectInspection(OfficeInspection.refused(.drmProtected))
+        let (lock, unlock) = (ProtectSpec(mode: .lock(nil)), ProtectSpec(mode: .unlock))
+        func files(_ names: String...) -> [URL] { names.map { URL(fileURLWithPath: "/in/" + $0) } }
+
+        #expect(decide([("a.docx", plain), ("b.xlsx", plain)]) == .ask(.lock, lock, files("a.docx", "b.xlsx")))
+        for protection in [OfficeProtection.agile, .standard] {
+            let locked = ProtectInspection(OfficeInspection.read(protection))
+            #expect(locked == .locked(restrictionsOnly: false))
+            #expect(
+                decide([("a.docx", locked), ("b.pptx", locked)]) == .ask(.unlock, unlock, files("a.docx", "b.pptx")))
+            #expect(
+                decide([("a.pdf", ProtectInspection(Self.plain)), ("b.docx", locked)])
+                    == .ask(.lock, lock, files("a.pdf", "b.docx")))
+        }
+        #expect(decide([("a.docx", plain), ("b.docx", irm)]) == .ask(.lock, lock, files("a.docx", "b.docx")))
+        #expect(decide([("b.docx", irm)]) == .report(unlock, files("b.docx")))
+    }
+
+    /// The sheet's notes depend on the kinds of file it lists, also in its second sheet and on Retry.
+    /// ZIPs and PDFs in one drop are decided alike; a ZIP locked in a way Zivlet cannot open asks for nothing.
+    @Test func zipsAreDecidedLikePDFs() {
+        func zip(_ encrypted: Int, of count: Int = 2) -> ProtectInspection {
+            ProtectInspection(
+                ArchiveInspection.read(
+                    ArchiveFacts(entryCount: count, filledCount: count, encryptedCount: encrypted, weakCount: 0)))
+        }
+        func mode(_ answers: [ProtectInspection]) -> PasswordMode? {
+            guard case .ask(let mode, _, _) = ProtectPlanner.decide(Array(Swift.zip(urls(answers.count), answers)))
+            else {
+                return nil
+            }
+            return mode
+        }
+        let strong = ProtectInspection(ArchiveInspection.refused(.unsupportedEncryption))
+        #expect(mode([zip(0), ProtectInspection(Self.plain)]) == .lock)
+        #expect(mode([zip(2), ProtectInspection(Self.locked)]) == .unlock)
+        #expect(mode([zip(1)]) == .unlock, "One locked file makes it a locked ZIP.")
+        #expect(mode([zip(2), ProtectInspection(Self.plain)]) == .lock)
+        #expect(strong == .refused(.unsupportedEncryption) && mode([strong]) == nil)
+    }
+
+    @Test func eachSheetCarriesTheFamiliesOfTheFilesItLists() {
+        let files = ["a.pdf", "b.DOCX", "c.zip"].map { URL(fileURLWithPath: "/in/" + $0) }
+        let sheet = ProtectSheet(mode: .lock, spec: ProtectSpec(mode: .lock(nil)), near: nil)
+        #expect(sheet.request(files).families == [.pdf, .office, .zip])
+        #expect(sheet.request([files[1]]).families == [.office])
     }
 
     @Test func aChangeAnswerTurnsUnlockIntoChange() {
@@ -75,13 +138,13 @@ struct ProtectPlannerTests {
         ])
         let submitter = ProtectBatchTests.FakeSubmitter(opensWith: [:])
         let flow = ProtectFlow(
-            inspect: { files in files.map { _ in Self.plain } }, prompter: prompter, submitter: submitter)
+            inspect: { files in files.map { _ in .plain } }, prompter: prompter, submitter: submitter)
         _ = await flow.run(urls(3), near: nil)
         #expect(prompter.asked.map(\.mode) == [.lock])
         #expect(submitter.submitted.map(\.count) == [3])
 
         let cancelling = ProtectFlow(
-            inspect: { files in files.map { _ in Self.locked } },
+            inspect: { files in files.map { _ in .locked(restrictionsOnly: false) } },
             prompter: ProtectBatchTests.FakePrompter([.cancelled]),
             submitter: submitter)
         _ = await cancelling.run(urls(2), near: nil)

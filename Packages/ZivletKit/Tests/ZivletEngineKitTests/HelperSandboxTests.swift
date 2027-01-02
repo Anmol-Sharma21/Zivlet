@@ -3,7 +3,7 @@ import Testing
 
 @testable import ZivletEngineKit
 
-/// Helpers that parse untrusted media run under a deny-by-default profile (the M4 review): they read their own
+/// Helpers that parse untrusted media run under a deny-by-default profile: they read their own
 /// files, the job's input and the system; they write only into the job's private folder; no network.
 @Suite("Helper sandbox")
 struct HelperSandboxTests {

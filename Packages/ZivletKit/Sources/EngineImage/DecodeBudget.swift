@@ -6,7 +6,7 @@ public struct DecodeReservation: Sendable, Equatable {
     public let pixels: Int
 }
 
-/// Decoded pixels in flight across every ImageIO job of the process (G-15): at most 1,500 MP (about 6 GB of RGBA)
+/// Decoded pixels in flight across every ImageIO job of the process: at most 1,500 MP (about 6 GB of RGBA)
 /// together. A job reserves its frame size before decoding and waits, first come first served, while the budget is
 /// spent. A reservation above the whole budget is cut to it, so a single big job still runs, alone; one frame over
 /// the per-frame cap never gets here (`ImagePlanner` refuses it at plan time). Cancelling a waiter takes it out of

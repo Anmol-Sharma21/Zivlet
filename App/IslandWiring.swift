@@ -6,9 +6,9 @@ import ZivletUI
 import os
 
 /// The notch island in the app: one `ScreenGeometryReader`, one `IslandHosts` and one `NotchHUD`, shared
-/// by the conversion and action wirings; M5b's tray registers with the same hosts. It forwards the wheel's shows and
-/// hides, Reduce Motion, and VoiceOver or Switch Control, and logs each applied surface for the
-/// demo: surface names and whole-number frames only.
+/// by the conversion and action wirings; the Drop Box's tray registers with the same hosts. It forwards the wheel's
+/// shows and hides, Reduce Motion, and VoiceOver or Switch Control, and logs each applied surface for the demo: surface
+/// names and whole-number frames only.
 final class IslandWiring {
     let reader: ScreenGeometryReader
     let hosts: IslandHosts
@@ -50,7 +50,7 @@ final class IslandWiring {
     /// batch or action goes near the drop instead (the route falls back), so nothing is filed where nothing draws.
     var canShow: Bool { !reader.displays.isEmpty && hud.canShow }
 
-    /// The wheel's effects as the trigger sends them: the island steps aside while the wheel shows (W-8).
+    /// The wheel's effects as the trigger sends them: the island steps aside while the wheel shows.
     func wheel(_ effect: TriggerEffect) {
         switch effect {
         case .show: hosts.wheelShown()

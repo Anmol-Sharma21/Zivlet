@@ -1,0 +1,3 @@
+import ZivletCLIKit
+
+CommandLineTool.main()

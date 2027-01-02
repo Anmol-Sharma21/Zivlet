@@ -35,7 +35,7 @@ public struct SkippedFile: Codable, Sendable, Equatable {
     }
 }
 
-/// The result of one Copy Text job. It lives in memory only and is never logged or stored (D14).
+/// The result of one Copy Text job. It lives in memory only and is never logged or stored.
 public struct RecognizedText: Codable, Sendable, Equatable {
     public let text: String
     /// Characters of the files' own text, line breaks and name lines not counted.
@@ -111,7 +111,7 @@ public enum TextAssembly {
     }
 
     /// LF line breaks, trailing spaces and tabs removed, blank lines at the ends dropped.
-    static func clean(_ text: String) -> String {
+    public static func clean(_ text: String) -> String {
         let unified = text.replacingOccurrences(of: "\r\n", with: "\n").replacingOccurrences(of: "\r", with: "\n")
         let lines = unified.split(separator: "\n", omittingEmptySubsequences: false).map { line in
             String(line.reversed().drop(while: { $0 == " " || $0 == "\t" }).reversed())

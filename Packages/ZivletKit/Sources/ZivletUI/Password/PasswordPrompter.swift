@@ -8,19 +8,37 @@ public struct PasswordRequest: Sendable, Equatable {
     public let mode: PasswordMode
     public let files: [String]
     public let near: CGPoint?
+    /// The kinds of file listed, which decide the sheet's notes and restrictions.
+    public let families: Set<ProtectFamily>
+    /// Why a tool needs the owner password; nil for Unlock, whose own note says it.
+    public let reason: String?
+    /// For LOCK on any files: what can be chosen.
+    public let lockAny: LockAnyOffer?
 
-    public init(mode: PasswordMode, files: [String], near: CGPoint?) {
+    public init(
+        mode: PasswordMode, files: [String], near: CGPoint?, families: Set<ProtectFamily> = [.pdf],
+        reason: String? = nil, lockAny: LockAnyOffer? = nil
+    ) {
         self.mode = mode
         self.files = files
         self.near = near
+        self.families = families
+        self.reason = reason
+        self.lockAny = lockAny
+    }
+
+    fileprivate var sheet: PasswordSheetModel {
+        PasswordSheetModel(mode: mode, files: files, families: families, reason: reason, lockAny: lockAny)
     }
 }
 
-/// The answer: the typed secrets, the batch choice and Lock's restrictions (nil: none), Cancel, or no window because
-/// another tool's window is open (it is brought forward instead). The receiver owns the secrets and wipes them when its
-/// batch ends (E9).
+/// The answer: the typed secrets, the batch choice, Lock's restrictions (nil: none), a ZIP's encryption and how any
+/// files are locked (nil: that was not asked); Cancel; or no window because another tool's window is open (it is
+/// brought forward instead). The receiver owns the secrets and wipes them when its batch ends.
 public enum PasswordAnswer: Sendable, Equatable {
-    case secrets(JobSecrets, sameForAll: Bool, restrictions: PDFRestrictions? = nil)
+    case secrets(
+        JobSecrets, sameForAll: Bool, restrictions: PDFRestrictions? = nil, cipher: ZipCipher = .aes256,
+        lockAny: LockAnyChoice? = nil)
     case cancelled
     case unavailable
 }
@@ -32,7 +50,7 @@ public protocol PasswordPrompting: AnyObject {
     func retry(_ request: PasswordRequest, failed: [String]) async -> PasswordAnswer
 }
 
-/// What shows the sheet: `ToolWindowCoordinator`, so the sheet is the one tool window (A5's rule).
+/// What shows the sheet: `ToolWindowCoordinator`, as only one tool window is open at a time.
 public protocol ToolWindowPresenting: AnyObject {
     @discardableResult
     func present(
@@ -64,12 +82,11 @@ public final class PasswordPrompter: PasswordPrompting {
     }
 
     public func ask(_ request: PasswordRequest) async -> PasswordAnswer {
-        await show(PasswordSheetModel(mode: request.mode, files: request.files), near: request.near, wrong: false)
+        await show(request.sheet, near: request.near, wrong: false)
     }
 
     public func retry(_ request: PasswordRequest, failed: [String]) async -> PasswordAnswer {
-        let model = PasswordSheetModel(mode: request.mode, files: request.files).retry(names: failed)
-        return await show(model, near: request.near, wrong: true)
+        return await show(request.sheet.retry(names: failed), near: request.near, wrong: true)
     }
 
     private func show(_ model: PasswordSheetModel, near point: CGPoint?, wrong: Bool) async -> PasswordAnswer {
@@ -124,8 +141,12 @@ final class PasswordSheetContent: WindowToolContent {
     func apply() -> Bool {
         guard state.model.apply.isEnabled else { return false }
         let sameForAll = state.model.sameForAll
-        let restrictions = state.chosenRestrictions
-        answer(.secrets(state.takeSecrets(), sameForAll: sameForAll, restrictions: restrictions))
+        let (restrictions, cipher) = (state.chosenRestrictions, state.chosenCipher)
+        let lockAny = state.model.lockAny
+        answer(
+            .secrets(
+                state.takeSecrets(), sameForAll: sameForAll, restrictions: restrictions, cipher: cipher,
+                lockAny: lockAny))
         return true
     }
 

@@ -219,23 +219,14 @@ struct MoveExecutorTests {
                 MoveStep(source: $0.source, target: $0.target, kind: .copyThenTrash, itemKind: $0.itemKind)
             }, skipped: plan.skipped)
     }
-}
 
-/// A small FAT disk image, the same technique as the free-space tests.
-enum DiskImage {
-    static func attachFAT(image: URL, mount: URL) -> Bool {
-        run(["create", "-size", "16m", "-fs", "MS-DOS", "-volname", "ZIVMOVE", "-quiet", image.path])
-            && run(["attach", image.path, "-nobrowse", "-quiet", "-mountpoint", mount.path])
-    }
-
-    static func detach(_ mount: URL) { _ = run(["detach", mount.path, "-force", "-quiet"]) }
-
-    private static func run(_ arguments: [String]) -> Bool {
-        let process = Process()
-        process.executableURL = URL(fileURLWithPath: "/usr/bin/hdiutil")
-        process.arguments = arguments
-        guard (try? process.run()) != nil else { return false }
-        process.waitUntilExit()
-        return process.terminationStatus == 0
+    /// Not taken for done: what the copy lacks may be no more than an attribute, which no later check sees.
+    @Test func anItemThatCannotBeReadStopsTheCopy() throws {
+        let folder = try dir.folder("unreadable")
+        for name in ["a", "b", "c"] { try dir.file("unreadable/\(name)") }
+        #expect(chmod(folder.path + "/b", 0) == 0)
+        #expect(throws: MoveIOError(code: EACCES)) {
+            try MoveExecutor.copyTree(folder, dir.url.appending(path: "copy"))
+        }
     }
 }

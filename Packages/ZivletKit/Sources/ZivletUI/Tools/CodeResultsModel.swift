@@ -1,6 +1,7 @@
 import EngineVision
 import Foundation
 import ZivletActions
+import ZivletRuntime
 
 /// One code in the results window: its payload in full, the file it came from, a caption (the symbology for a code
 /// that is not QR, the page for a PDF, or "Not a web link"), and the web link Open may open.
@@ -78,7 +79,7 @@ public enum CodeResults: Sendable, Equatable {
     }
 }
 
-/// Read QR's own words (new strings).
+/// What Read QR says.
 enum CodeCopy {
     static let noCodes = "No codes found"
     static let copyAll = "Copy All"
@@ -91,26 +92,9 @@ enum CodeCopy {
     static func notRead(_ count: Int) -> String { count == 1 ? "1 file not read" : "\(count) files not read" }
 
     /// One file's reason, short, for its line on a card or a note.
-    static func reason(_ error: CodeError) -> String? {
-        switch error {
-        case .unreadable: "This file couldn't be read"
-        case .pdfLocked: "Needs a password"
-        case .tooManyPages: "More than \(PDFTextSource.pageLimit) pages"
-        case .tooLarge: "Larger than Zivlet's safety limit"
-        case .detectionFailed: "Codes couldn't be read here"
-        case .cancelled, .unavailable, .engineCrashedOnInput, .tooManyFiles: jobSentence(error)
-        }
-    }
+    static func reason(_ error: CodeError) -> String? { ReadingErrorCopy.reason(error) }
 
-    static func jobSentence(_ error: CodeError) -> String? {
-        switch error {
-        case .cancelled: nil
-        case .unavailable: "Reading codes isn't available right now."
-        case .engineCrashedOnInput: "This drop made the engine crash."
-        case .tooManyFiles(let limit): "Read QR reads up to \(limit) files at a time."
-        case .unreadable, .pdfLocked, .tooManyPages, .tooLarge, .detectionFailed: reason(error).map { $0 + "." }
-        }
-    }
+    static func jobSentence(_ error: CodeError) -> String? { ReadingErrorCopy.sentence(error) }
 
     /// Vision's symbology names in the words printed under barcodes; an unknown one as Vision names it.
     static func symbologyName(_ symbology: String) -> String {

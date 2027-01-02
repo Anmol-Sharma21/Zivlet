@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# vm-smoke.sh exits 3 naming owner step O-4 without Tart or an image, runs the guest checks over ssh in a fresh clone,
+# vm-smoke.sh exits 3 with a message without Tart or an image, runs the guest checks over ssh in a fresh clone,
 # fails when they fail, and always deletes the clone. tart and ssh are fakes on PATH.
 source "$(dirname "$0")/../../Vendor/tests/lib.sh"
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
@@ -27,7 +27,7 @@ SMOKE=$ROOT/Scripts/vm-smoke.sh
 
 set +e; out=$(env -u ZIVLET_TART_IMAGE PATH="$T/bin:$PATH" "$SMOKE" "$T/rel/Zivlet-0.1.0.dmg" 2>&1); code=$?; set -e
 assert_eq "$code" "3" "exit code without an image"
-assert_contains "$out" "(owner step O-4)"
+assert_contains "$out" "needs Tart and a macOS 26.0 image"
 set +e; ZIVLET_TART_IMAGE=img PATH=/usr/bin:/bin "$SMOKE" "$T/rel/Zivlet-0.1.0.dmg" >/dev/null 2>&1; code=$?; set -e
 assert_eq "$code" "3" "exit code without tart"
 

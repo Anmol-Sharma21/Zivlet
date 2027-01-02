@@ -7,7 +7,7 @@ import ZivletEngineKit
 
 /// Properties every matrix output must have: it decodes; sizes, colour, alpha and frames are kept where the
 /// target can hold them; durations agree within max(0.25 s, 1 %); codecs, channels and rates follow the
-/// target rules of 03b §5.4–§5.6 and 11 §10.1.
+/// target's rules.
 enum PropertyChecks {
     static let durationFloor = 0.25
     static let durationShare = 0.01

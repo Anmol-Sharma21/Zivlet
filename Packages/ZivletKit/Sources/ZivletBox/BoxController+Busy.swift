@@ -2,7 +2,7 @@ import Foundation
 import ZivletActions
 import ZivletShelfCore
 
-/// The busy overlay of the long bulk actions (G-M5b-9): the verb and a bar while the work runs, Cancel and
+/// The busy overlay of the long bulk actions: the verb and a bar while the work runs, Cancel and
 /// Esc to stop it. Progress arrives on the worker's thread and is drawn on the main actor at most every 50 ms, the
 /// latest value winning; the overlay always goes when the work ends, however it ends.
 extension BoxController {

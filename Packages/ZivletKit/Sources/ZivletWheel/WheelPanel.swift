@@ -3,7 +3,7 @@ import ZivletWheelCore
 
 /// The pre-warmed overlay window: borderless and non-activating, so Finder keeps focus and its
 /// drag loop; level `.popUpMenu` (101) above shelves and the Dock; on every Space including full-screen apps
-/// (collection behaviour 0x159). It ignores the mouse while hidden and never becomes key in M2.
+/// (collection behaviour 0x159). It ignores the mouse while hidden and never becomes key.
 public final class WheelPanel: NSPanel {
     public init(side: Double = WheelGeometry.standard.panelSide) {
         super.init(

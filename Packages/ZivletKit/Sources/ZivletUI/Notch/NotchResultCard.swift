@@ -4,7 +4,7 @@ import ZivletActions
 import ZivletNotch
 import ZivletRuntime
 
-/// The island's result card (F1, F3): a 40 pt thumbnail (a drag source for every output), "Saved photo.jpg"
+/// The island's result card: a 40 pt thumbnail (a drag source for every output), "Saved photo.jpg"
 /// over "2.1 MB → 640 KB", notes and the undo reply as captions, the details box, and the model's buttons as icons,
 /// on the second line when they fit beside it, else on a row of their own.
 struct NotchResultCard: View {
@@ -54,12 +54,7 @@ struct NotchResultCard: View {
     /// Unlock) stays, with the whole size line under it.
     static func lines(_ model: ResultCardModel) -> (primary: String, secondary: String) {
         if model.titleSaysWhatHappened, let line = model.sizeLine { return (model.title, line) }
-        guard let line = model.sizeLine, let split = line.range(of: " · ", options: .backwards) else {
-            return (model.title, model.subtitle)
-        }
-        let label = line[..<split.lowerBound]
-        let primary = model.outputs.count == 1 && model.phase == .succeeded ? "Saved \(label)" : model.title
-        return (primary, String(line[split.upperBound...]))
+        return (model.title, model.sizes ?? model.subtitle)
     }
 
     /// The presses on screen now, in the model's order.

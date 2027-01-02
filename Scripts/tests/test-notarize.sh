@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# notarize.sh stops with the O-1 message without credentials, prints the notary log and fails on any status but
+# notarize.sh stops with a message without credentials, prints the notary log and fails on any status but
 # Accepted, and staples and validates on success (the DMG, or the app for a zip). xcrun and spctl are fakes on PATH.
 source "$(dirname "$0")/../../Vendor/tests/lib.sh"
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
@@ -25,10 +25,10 @@ export FAKE_CALLS=$T/calls PATH="$T/bin:$PATH"
 NOTARIZE=$ROOT/Scripts/notarize.sh
 clean_env() { env -u ZIVLET_NOTARY_PROFILE -u NOTARY_KEY_ID -u NOTARY_ISSUER_ID -u NOTARY_KEY_PATH "$@"; }
 
-# No credentials: exit 3 with the owner step.
+# No credentials: exit 3 with what is missing.
 set +e; out=$(clean_env "$NOTARIZE" "$T/Zivlet-0.1.0.dmg" 2>&1); code=$?; set -e
 assert_eq "$code" "3" "exit code without credentials"
-assert_contains "$out" "Notarization needs the owner's Developer ID and notary key (owner step O-1)."
+assert_contains "$out" "Notarization needs a Developer ID and a notary key."
 # Half an API key is no key.
 set +e; clean_env NOTARY_KEY_ID=ABC "$NOTARIZE" "$T/Zivlet-0.1.0.dmg" >/dev/null 2>&1; code=$?; set -e
 assert_eq "$code" "3" "exit code with a partial API key"

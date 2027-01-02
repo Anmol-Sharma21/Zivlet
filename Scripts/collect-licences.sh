@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Collects the licence texts that ship in Contents/Resources/Licenses: one <name>.txt per component in
-# Vendor/licenses.json (its licence files, then the leading comment of each notice file), rust-crates.txt for every
+# Vendor/licenses.json (its licence files, the copyright comments of each notice file, and the holders its source
+# files name), rust-crates.txt for every
 # crate in zivlet-svg's tree, and an index.html linking them with the acknowledgements some licences ask for.
 # Usage: Scripts/collect-licences.sh        (output: Vendor/out/licenses, or LICENSES_OUT)
 set -euo pipefail
@@ -39,14 +40,31 @@ write_component() {
         done < <(jq -r --arg n "$name" '.components[] | select(.name == $n) | .files[]' "$MANIFEST")
         while IFS= read -r file; do
             printf '\n===== %s (its notice) =====\n\n' "$file"
-            licence_text "$name" "$version" "$source" "$file" | leading_comment
+            licence_text "$name" "$version" "$source" "$file" | copyright_comments
         done < <(jq -r --arg n "$name" '.components[] | select(.name == $n) | (.notices // [])[]' "$MANIFEST")
+        write_holders "$name" "$version"
     } >"$OUT/$name.txt"
 }
 
-# The comment at the top of a source file, up to its first line of code; formatter switches are left out.
-leading_comment() {
-    awk '/^[[:space:]]*(#|[A-Za-z])/ { exit } !/clang-format/ { print }'
+# The comment at the top of a source file, up to its first line of code, and every later comment with a copyright
+# notice (libarchive's archive_entry.c has one in the middle); formatter switches are left out.
+copyright_comments() {
+    perl -0777 -ne '
+        my $top = s{\A((?:\s*(?:/\*.*?\*/|//[^\n]*))+)}{}s ? $1 : "";
+        my @later = grep { /copyright.*(?:\d{4}|\(c\))/i } m{/\*.*?\*/|(?:^[ \t]*//[^\n]*\n)+}gms;
+        print join("\n", map { s/\n*\z/\n/r } grep { length } $top =~ s/^\n+//r, @later);' | sed '/clang-format/d'
+}
+
+# The holders named only in the headers of the source files under the licence above, from the directories in the
+# manifest'"'"'s "holders" (source "src" only). A few belong to files of other platforms, which are not built.
+write_holders() {
+    local name=$1 version=$2 dirs=() dir
+    while IFS= read -r dir; do dirs+=("$SRC/$name-$version/$dir"); done \
+        < <(jq -r --arg n "$name" '.components[] | select(.name == $n) | (.holders // [])[]' "$MANIFEST")
+    ((${#dirs[@]})) || return 0
+    printf '\n===== Copyright holders named in the source files =====\n\n'
+    find "${dirs[@]}" -maxdepth 1 -name '*.[ch]' -exec grep -hoE 'Copyright .*[0-9©)].*[A-Za-z].*' {} + |
+        sed -E 's/[[:space:]]+/ /g; s/ ?\*?\/?$//' | LC_ALL=C sort -u
 }
 
 # Every crate linked into CZivletSVG, with the licence files it ships (LICENSE*, COPYING*, NOTICE*).

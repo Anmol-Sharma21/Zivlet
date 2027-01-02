@@ -52,7 +52,7 @@ struct JobModelTests {
         #expect(throws: DecodingError.self) { try JSONDecoder().decode(JobRequest.self, from: Data(tampered.utf8)) }
     }
 
-    /// NFR-6: the public log line names the case and its numbers, never a path or the helper's stderr.
+    /// The public log line names the case and its numbers, never a path or the helper's stderr.
     @Test(arguments: [
         (
             JobError.processFailed(status: 1, stderrTail: "file:/Users/me/a.mp4: Permission denied"),
@@ -113,6 +113,13 @@ struct JobModelTests {
     @Test func nonFiniteProgressIsIndeterminate() {
         #expect(JobProgress(fraction: .nan).fraction == nil)
         #expect(JobProgress(fraction: nil).fraction == nil)
+    }
+
+    /// Progress comes from the worker as JSON, and the HUD turns the fraction into a whole number of percent.
+    @Test func decodedProgressHoldsItsInvariantsToo() throws {
+        let sent = Data(#"{"fraction":1e300,"stage":9,"stageCount":-2,"bytesWritten":-5}"#.utf8)
+        let progress = try JSONDecoder().decode(JobProgress.self, from: sent)
+        #expect(progress == JobProgress(fraction: 1))
     }
 
     @Test func onlySucceededFailedAndCancelledAreTerminal() {

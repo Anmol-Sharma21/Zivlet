@@ -17,7 +17,9 @@ public enum ChannelNaming: String, Sendable, Equatable {
 /// Pure output naming: base names, conversions, folders and folder items.
 public struct OutputNamer: Sendable {
     public static let maxCandidates = 9_999
-    static let compoundExtensions = ["tar.gz", "tgz", "tar.xz", "tar.bz2", "tar.zst"]
+    static let compoundExtensions = [
+        "tar.gz", "tgz", "tar.xz", "txz", "tar.bz2", "tbz2", "tbz", "tar.zst", "tzst", "tar.lz4",
+    ]
     static let minimumPadWidth = 3
 
     let registry: FormatRegistry

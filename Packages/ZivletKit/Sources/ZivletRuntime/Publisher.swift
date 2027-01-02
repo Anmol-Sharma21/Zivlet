@@ -4,11 +4,12 @@ import ZivletCore
 import ZivletEngineKit
 import os
 
-/// Staging and atomic publication (ADR-08). A job writes one file inside its own private hidden
-/// folder, `<destination>/.zivlet-<job id>/staged.<ext>` (G-16), created exclusively so two jobs never share it and
-/// on the destination's volume so publishing is one rename. Publishing copies the input's quarantine onto it, then
-/// `renamex_np(RENAME_EXCL)` claims `<base>.<ext>`, `<base> 2.<ext>`, …: an existing file (the source included) is
-/// never replaced, and case-insensitive volumes collide case-insensitively because the kernel decides.
+/// Staging and atomic publication. A job writes one file, or one folder of files,
+/// inside its own private hidden folder, `<destination>/.zivlet-<job id>/staged.<ext>`, created
+/// exclusively so two jobs never share it and on the destination's volume. The app takes the output out of there into a
+/// folder of its own, gives it the input's quarantine and nothing else (`HeldOutput`), and from there
+/// `ExclusiveRename` claims `<base>.<ext>`, `<base> 2.<ext>`, …: an existing file (the source included) is never
+/// replaced, and case-insensitive volumes collide case-insensitively because the kernel decides.
 public struct Publisher: Sendable {
     public static let stagingPrefix = JobWorkspace.stagingFolderPrefix
     static let logger = Logger(subsystem: "app.zivlet.Zivlet", category: "scheduler")
@@ -16,45 +17,86 @@ public struct Publisher: Sendable {
 
     let namer: OutputNamer
     let registry: FormatRegistry
-    let stamp: @Sendable (URL) -> FileStamp?
+    let stamp: @Sendable (URL) throws(JobError) -> FileStamp
+    let calls: FileCalls
 
     public init(namer: OutputNamer = OutputNamer(), registry: FormatRegistry = .standard) {
-        self.init(namer: namer, registry: registry, stamp: FileStamp.read)
+        self.init(namer: namer, registry: registry, stamp: FileStamp.readPublished)
     }
 
-    init(namer: OutputNamer, registry: FormatRegistry, stamp: @escaping @Sendable (URL) -> FileStamp?) {
+    init(
+        namer: OutputNamer, registry: FormatRegistry, calls: FileCalls = .system,
+        stamp: @escaping @Sendable (URL) throws(JobError) -> FileStamp
+    ) {
         self.namer = namer
         self.registry = registry
         self.stamp = stamp
+        self.calls = calls
     }
 
-    /// `<destination>/.zivlet-<job>/staged.<ext>` inside a private folder (G-16, `StagingDirectory`).
+    /// `<destination>/.zivlet-<job>/staged.<ext>` inside a private folder (`StagingDirectory`).
     public func claimStaging(for request: JobRequest) throws(JobError) -> JobWorkspace {
-        let ext = registry.format(request.target).canonicalExtension
-        let url = try StagingDirectory.claim(in: request.destination, job: request.id, ext: ext)
-        return JobWorkspace(job: request.id, stagedFile: url)
+        try claimStaging(for: request.id, in: request.destination, as: request.target)
     }
 
-    /// The staged path is checked first (`StagedFile`), and the quarantine is set without following a symlink.
+    /// The same for a job without a request: a new archive of any files.
+    func claimStaging(for job: JobID, in destination: URL, as format: FormatID) throws(JobError) -> JobWorkspace {
+        let ext = registry.format(format).canonicalExtension
+        return JobWorkspace(job: job, stagedFile: try StagingDirectory.claim(in: destination, job: job, ext: ext))
+    }
+
+    /// Takes the output and publishes it at once; the staging is gone afterwards.
     public func publish(_ output: StagedOutput, for request: JobRequest) throws(JobError) -> PublishedOutput {
-        let name = namer.output(for: request)
-        return try publish(output, as: name, in: request.destination, quarantine: request.input.quarantine)
+        let held = try hold(output, for: request)
+        defer { discardPublished(output.url) }
+        return try publish(held, for: request)
     }
 
-    /// Publishes a staged file under `name` in `folder` with the exclusive rename and the counter rule; Copy Text's
-    /// `.txt` files use it directly.
-    public func publish(_ output: StagedOutput, as name: OutputName, in folder: URL, quarantine: Data?)
-        throws(JobError) -> PublishedOutput
+    /// Publishes a held output under its own name or its job's, with the exclusive rename and the counter rule.
+    public func publish(_ held: HeldOutput, for request: JobRequest) throws(JobError) -> PublishedOutput {
+        if let name = held.ownName { return try publish(held, as: name, in: request.destination) }
+        guard held.isFolder else {
+            return try publish(held, as: namer.output(for: request), in: request.destination)
+        }
+        guard let name = namer.outputFolder(for: request) else {
+            throw .internalInvariant("This job publishes a file, not a folder.")
+        }
+        return try publish(held, as: name, in: request.destination)
+    }
+
+    /// Publishes an output that is no scheduler job's under `name` in `folder`: Copy Text's `.txt` files, which
+    /// the app itself wrote, and a locked archive of any files, whose worker may still have it.
+    public func publish(
+        _ output: StagedOutput, as name: OutputName, in folder: URL, quarantine: Data?, writerIsGone: Bool
+    ) throws(JobError) -> PublishedOutput {
+        let way: OutputIntake.Way = writerIsGone ? .moved : .copied
+        let held =
+            output.isTree
+            ? try holdTree(output, format: output.format, way: way, quarantine: quarantine)
+            : try hold(output.url, format: output.format, rules: .file, way: way, quarantine: quarantine)
+        defer { discardPublished(output.url) }
+        return try publish(held.with(skipped: output.skipped), as: name, in: folder)
+    }
+
+    private func publish(_ held: HeldOutput, as name: OutputName, in folder: URL) throws(JobError) -> PublishedOutput {
+        let destination = try moveToFreeName(held.url, as: name, in: folder, isFolder: held.isFolder)
+        return try published(destination, held)
+    }
+
+    /// The exclusive rename with the counter rule, out of the app's own folder.
+    private func moveToFreeName(_ held: URL, as name: OutputName, in folder: URL, isFolder: Bool) throws(JobError)
+        -> URL
     {
-        try StagedFile.check(output.url)
-        if let quarantine { try copyQuarantine(quarantine, to: output.url) }
+        let source = try StagingDirectory.openFolder(holding: held)
+        defer { close(source) }
+        let hint: URL.DirectoryHint = isFolder ? .isDirectory : .notDirectory
         for counter in [nil] + (2...OutputNamer.maxCandidates).map(Optional.some) {
-            let destination = folder.appending(path: name.rendered(counter: counter), directoryHint: .notDirectory)
-            if renamex_np(output.url.path, destination.path, UInt32(RENAME_EXCL)) == 0 {
-                removeStagingFolder(of: output.url)
-                return try published(destination, format: output.format)
+            let destination = StoredName.form(
+                folder.appending(path: name.rendered(counter: counter), directoryHint: hint))
+            guard let code = ExclusiveRename.rename(held.lastPathComponent, in: source, to: destination) else {
+                return destination
             }
-            guard errno == EEXIST else { throw .publishFailed(errno: errno) }
+            guard code == EEXIST else { throw .publishFailed(errno: code) }
         }
         throw .publishFailed(errno: EEXIST)
     }
@@ -62,35 +104,38 @@ public struct Publisher: Sendable {
     /// Removes a staged file and its folder after a failure or cancel. Already gone is fine; anything else is
     /// reported.
     public func discard(_ workspace: JobWorkspace) throws(JobError) {
+        let away = Result { () throws(JobError) in try PrivateInput.removeAway(for: workspace.stagedFile) }
         try StagingDirectory.remove(workspace.stagedFile)
+        try away.get()
     }
 
-    /// The output is already published, so a folder that cannot be removed is only logged.
-    private func removeStagingFolder(of stagedFile: URL) {
+    /// The output is published, or is not going to be; what cannot be removed of its staging is only logged.
+    private func discardPublished(_ staged: URL) {
         do {
-            try StagingDirectory.removeFolder(of: stagedFile)
+            try StagingDirectory.remove(staged)
         } catch {
-            Self.logger.error("Staging folder not removed: \(error.logDescription, privacy: .public)")
+            Self.logger.error("Staging not removed: \(error.logDescription, privacy: .public)")
         }
     }
 
-    private func copyQuarantine(_ value: Data, to url: URL) throws(JobError) {
-        let status = value.withUnsafeBytes { bytes in
-            setxattr(url.path, Self.quarantineName, bytes.baseAddress, bytes.count, 0, XATTR_NOFOLLOW)
-        }
-        guard status == 0 else { throw .publishFailed(errno: errno) }
-    }
-
-    /// The published file as it is on disk now; Undo later compares against this stamp. A file that cannot be
-    /// stamped is removed again: the job fails, so nothing it reports as failed may stay behind.
-    private func published(_ url: URL, format: FormatID) throws(JobError) -> PublishedOutput {
-        guard let stamp = stamp(url) else {
-            let code = errno
-            unlink(url.path)
-            throw .publishFailed(errno: code)
+    /// The published output as it is on disk now; Undo later compares against this stamp. One that cannot be stamped is
+    /// removed again: the job fails, so nothing it reports as failed may stay behind. Of a folder only what the job
+    /// wrote is removed.
+    private func published(_ url: URL, _ held: HeldOutput) throws(JobError) -> PublishedOutput {
+        let stamp: FileStamp
+        do {
+            stamp = try self.stamp(url)
+        } catch {
+            switch held.contents {
+            case .file: _ = StoredName.unlink(url.path, in: AT_FDCWD)
+            case .files(let names): try StagedFolder.remove(url, only: names)
+            case .tree(let contents): try StagedTree.remove(url, only: contents)
+            }
+            throw error
         }
         return PublishedOutput(
-            url: url, format: format, byteCount: stamp.byteCount, fileID: stamp.fileID, modified: stamp.modified)
+            url: url, format: held.format, byteCount: stamp.byteCount, fileID: stamp.fileID, modified: stamp.modified,
+            itemCount: held.fileCount, contents: stamp.contents, skipped: held.skipped)
     }
 
     static func claimError(_ code: Int32, folder: URL) -> JobError {

@@ -100,6 +100,10 @@ public final class LoopbackTransport: WorkerTransport {
             let name = job.inputs.first?.lastPathComponent ?? ""
             state.attempts[name, default: 0] += 1
             return name
+        case .createArchive(let job, _, _, _):
+            let name = job.members.first?.lastPathComponent ?? ""
+            state.attempts[name, default: 0] += 1
+            return name
         case .verify(let output, _, _):
             let folder = output.url.deletingLastPathComponent().lastPathComponent
             state.retrying = state.retrying.filter { !folder.hasSuffix($0) }

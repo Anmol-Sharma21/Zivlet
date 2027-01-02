@@ -6,7 +6,7 @@ import ZivletEngineKit
 
 /// `zivlet-bench image <abs source> <target> [runs]` and `zivlet-bench media <abs source> <target> <ffmpeg dir>`:
 /// one conversion through the real engine (prepare, execute, verify) per run, into a temporary folder, and the
-/// median wall time on stdout as `<milliseconds>`. Used by Scripts/bench.sh; not shipped or gated.
+/// median wall time on stdout as `<milliseconds>`. Not shipped or gated.
 enum BenchTool {
     static let usage = "zivlet-bench image|media <absolute source> <target> [runs | ffmpeg directory]"
     static let defaultRuns = 5

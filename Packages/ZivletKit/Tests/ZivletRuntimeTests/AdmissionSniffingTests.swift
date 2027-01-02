@@ -28,7 +28,7 @@ enum Signature {
     }
 }
 
-@Suite("Admission sniffs content and takes regular files only (G-8)")
+@Suite("Admission sniffs content and takes regular files only")
 struct AdmissionSniffingTests {
     @Test func aPNGNamedJPGIsConvertedAsPNGAndSaysSo() throws {
         let box = try Sandbox()
@@ -89,6 +89,19 @@ struct AdmissionSniffingTests {
         let batch = await service.convert([url], to: .jpg)
         let last = try #require(await service.snapshots(until: batch).last)
         #expect(last.items.first?.notes == [] && BatchPresentation.make(last).notes.isEmpty)
+    }
+
+    /// What the run finds out joins what the plan knew.
+    @Test func aNoteOnlyTheRunCouldMakeIsShown() async throws {
+        let box = try Sandbox()
+        let url = try Signature.file("shot.png", Signature.png, in: box)
+        let found = PlanNote.partsHoldMore(parts: [2], count: 1)
+        let engine = FakeEngine(notes: [.firstFrameOnly], found: [found])
+        let scheduler = JobScheduler(engines: [engine], lanes: .standard(performanceCores: 2), records: nil)
+        let service = ConversionService(scheduler: scheduler, factory: JobRequestFactory(fallbackFolder: box.dir))
+        let batch = await service.convert([url], to: .jpg)
+        let last = try #require(await service.snapshots(until: batch).last)
+        #expect(last.items.first?.notes == [.firstFrameOnly, found])
     }
 
     @Test(arguments: [

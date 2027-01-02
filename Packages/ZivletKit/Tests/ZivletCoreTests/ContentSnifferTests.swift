@@ -3,7 +3,7 @@ import Testing
 
 @testable import ZivletCore
 
-@Suite("Content sniffing (G-8)")
+@Suite("Content sniffing")
 struct ContentSnifferTests {
     static func padded(_ bytes: [UInt8]) -> Data { Data(bytes + Array(repeating: 0, count: 32)) }
 
@@ -74,7 +74,7 @@ struct ContentSnifferTests {
     }
 }
 
-@Suite("Admission by content (G-8): the sniffed type wins")
+@Suite("Admission by content: the sniffed type wins")
 struct ContentAdmissionTests {
     static let png = ContentSnifferTests.padded([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A])
 

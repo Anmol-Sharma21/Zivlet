@@ -62,11 +62,10 @@ func randomPassword(_ prefix: String = "zv") -> String { "\(prefix)-\(UUID().uui
 struct LockTests {
     static let restricted = PDFRestrictions(printing: .low, copying: false, editing: false)
 
-    @Test func theEngineTakesProtectJobsAndNoConversion() async {
+    @Test func theEngineTakesProtectJobs() async {
         let engine = PDFEngine()
         #expect(engine.handles(.protectPDF))
         #expect(await engine.availability(of: .protectPDF) == .available)
-        #expect(ConversionCatalog.standard.pairs.allSatisfy { !engine.handles($0) })
     }
 
     @Test func lockWithoutRestrictionsMakesOnePasswordBothUserAndOwner() async throws {
@@ -105,7 +104,7 @@ struct LockTests {
         #expect(asOwner.unlock(withPassword: owner) && asOwner.permissionsStatus == .owner)
     }
 
-    /// FR-107: a form stays a form; after unlocking with the user password its field still takes a value.
+    /// A form stays a form; after unlocking with the user password its field still takes a value.
     @Test func aFormKeepsItsFieldsAndTheyStayLive() async throws {
         let rig = try ProtectRig()
         let password = randomPassword()

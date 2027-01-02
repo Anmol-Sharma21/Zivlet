@@ -4,17 +4,16 @@ import ZivletCore
 import ZivletEngineKit
 import ZivletRuntime
 
-// Debug builds, and the optimised CPU measurement build of `make notch-idle CONFIG=release`: a shipped
+// Debug builds, and the optimised CPU measurement build (`ZIVLET_ISLAND_PREVIEW`): a shipped
 // Release build must not show made-up jobs, and `make release-check` fails when its binary has the flag.
 #if DEBUG || ZIVLET_ISLAND_PREVIEW
     /// `-ZivletIslandPreview <state>` puts made-up jobs on the Notch HUD without a drop or a conversion, for the demo
-    /// screenshots and the idle-CPU rows: a job resting at 40 %, a job whose progress
+    /// screenshots and for measuring idle CPU: a job resting at 40 %, a job whose progress
     /// changes ten times a second (slowly, or fast enough to outrun the 250 ms floor), a job of unknown length, the
     /// working card opened, a saved result and a failure (each shown as its toast, then opened as its card), the same
-    /// two left as toasts, an action's toast with Undo, a list of seven jobs with one failed, and since the design
-    /// review the rest of 19b §5: the tab with three jobs, the failed and the done tab, an action's card with more
-    /// lines than it shows, a failure with its details shown, the open card of a job of unknown length, and a result
-    /// of three files with a note.
+    /// two left as toasts, an action's toast with Undo, a list of seven jobs with one failed, the tab with three jobs,
+    /// the failed and the done tab, an action's card with more lines than it shows, a failure with its details shown,
+    /// the open card of a job of unknown length, and a result of three files with a note.
     public enum IslandPreview: String, CaseIterable, Sendable {
         case collapsed, progress, fastProgress, indeterminate, expanded, result, failure
         case savedToast, failureToast, actionToast, list

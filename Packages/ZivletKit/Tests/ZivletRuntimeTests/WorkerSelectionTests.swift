@@ -105,35 +105,38 @@ struct SelectionRig {
     }
 }
 
-@Suite("The worker when it is there and sound, else in-process")
+@Suite("The worker when it is there and sound, else no conversion at all")
 struct WorkerSelectionTests {
-    @Test func aMissingWorkerRunsInProcess() async throws {
+    @Test func aMissingWorkerFailsTheJob() async throws {
         let rig = try SelectionRig()
         let selection = try rig.selection(bundle: false)
-        #expect(try await rig.run(selection) == "in-process")
-        #expect(await selection.status == .inProcess(reason: "worker missing"))
+        await #expect(throws: JobError.engineMissing(.worker)) { try await rig.run(selection) }
+        #expect(rig.local.executeCount == 0)
+        #expect(await selection.status == .unavailable(reason: "worker missing"))
         #expect(rig.verifies.value == 0)
     }
 
-    @Test func aDamagedWorkerRunsInProcess() async throws {
+    @Test func aDamagedWorkerFailsTheJob() async throws {
         let rig = try SelectionRig()
         let selection = try rig.selection(damaged: true)
-        #expect(try await rig.run(selection) == "in-process")
-        #expect(await selection.status == .inProcess(reason: "worker damaged"))
+        await #expect(throws: JobError.engineMissing(.worker)) { try await rig.run(selection) }
+        #expect(rig.local.executeCount == 0)
+        #expect(await selection.status == .unavailable(reason: "worker damaged"))
         #expect(JobErrorCopy.copy(for: .workerCrashed).message == "The converter stopped unexpectedly.")
     }
 
-    @Test func aWorkerThatDoesNotAnswerInTimeRunsInProcess() async throws {
+    @Test func aWorkerThatDoesNotAnswerInTimeFailsTheJob() async throws {
         let rig = try SelectionRig()
         let timeout = ManualTimeout()
         let selection = try rig.selection(transport: SilentTransport(), sleep: timeout.sleep)
         timeout.fired.fire()
-        #expect(try await rig.run(selection) == "in-process")
-        #expect(await selection.status == .inProcess(reason: "worker unreachable"))
+        await #expect(throws: JobError.engineMissing(.worker)) { try await rig.run(selection) }
+        #expect(rig.local.executeCount == 0)
+        #expect(await selection.status == .unavailable(reason: "worker unreachable"))
     }
 
     /// A slow cold start under load is not final for the launch: the first job after the back-off tries again, on a
-    /// new session. A damaged worker stays in-process.
+    /// new session. A damaged worker stays unavailable.
     @Test func anUnreachableWorkerIsTriedAgainAfterTheBackOff() async throws {
         let rig = try SelectionRig()
         let timeout = OnceTimeout()
@@ -141,7 +144,7 @@ struct WorkerSelectionTests {
             then: LoopbackTransport(service: WorkerService(engines: [rig.worker], onIdle: {})))
         let selection = try rig.selection(transport: transport, sleep: timeout.sleep, retryAfter: .zero)
         timeout.fired.fire()
-        guard case .inProcess(let reason) = await selection.choice() else {
+        guard case .unavailable(let reason) = await selection.choice() else {
             Issue.record("the silent worker was chosen")
             return
         }
@@ -180,7 +183,7 @@ struct WorkerSelectionTests {
     @Test func statusLinesNameNoPath() {
         #expect(WorkerStatus.notStarted.line == "Worker: not started yet")
         #expect(WorkerStatus.running(pid: 42).line == "Worker: running (pid 42)")
-        #expect(WorkerStatus.inProcess(reason: "worker missing").line == "Worker: in-process (worker missing)")
+        #expect(WorkerStatus.unavailable(reason: "worker missing").line == "Worker: not available (worker missing)")
     }
 }
 
@@ -193,7 +196,7 @@ struct WorkerWiringTests {
         let service = ConversionService(scheduler: scheduler, worker: selection)
         #expect(await service.workerStatus() == .notStarted)
         _ = await selection.choice()
-        #expect(await service.workerStatus() == .inProcess(reason: "worker missing"))
+        #expect(await service.workerStatus() == .unavailable(reason: "worker missing"))
         #expect(await service.shutdown(within: .milliseconds(100)))
     }
 
@@ -206,6 +209,6 @@ struct WorkerWiringTests {
 
     @Test func aServiceWithoutAWorkerSaysSo() async {
         let service = ConversionService(scheduler: JobScheduler(engines: [], records: nil))
-        #expect(await service.workerStatus() == .inProcess(reason: "no worker in this build"))
+        #expect(await service.workerStatus() == .unavailable(reason: "no worker in this build"))
     }
 }

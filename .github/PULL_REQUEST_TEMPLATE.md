@@ -35,7 +35,8 @@ make lint test coverage app
       [Developer Certificate of Origin](https://developercertificate.org), and I can share this work under
       GPL-3.0-or-later.
 - [ ] Commit messages follow `<type>(<scope>): <description>`.
-- [ ] The work is original: nothing is copied from other apps.
+- [ ] The work is original, as
+      [CONTRIBUTING.md](https://github.com/Anmol-Sharma21/Zivlet/blob/main/CONTRIBUTING.md) asks.
 - [ ] New or updated third-party code is listed in `THIRD_PARTY_NOTICES.md` with a compatible licence.
 - [ ] No telemetry or new network requests, and no file paths, contents or passwords in logs.
 - [ ] The README and docs match the new behaviour.

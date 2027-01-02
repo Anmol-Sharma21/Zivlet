@@ -10,6 +10,8 @@ public enum JobEvent: Sendable, Equatable {
     case changed(BatchID, JobID, JobState)
     /// Plan notes for the result card ("Transparency flattened onto white").
     case noted(BatchID, JobID, [PlanNote])
+    /// A folder with the job's working files could not be removed; it may be told after the batch's end.
+    case leftBehind(BatchID, JobID, URL)
     /// Every job of the batch reached a terminal state.
     case finished(BatchID)
 }
@@ -38,6 +40,7 @@ struct JobPipeline: Sendable {
     /// Moves the job to `.publishing` unless it was cancelled first; false means "do not publish".
     let beginPublishing: @Sendable () async -> Bool
     let noted: @Sendable ([PlanNote]) async -> Void
+    let leftBehind: @Sendable (URL) async -> Void
 
     /// `@concurrent`: the job runs on the global executor, never on the scheduler actor. A worker crash
     /// gets one more attempt from the start, behind the retry gate so retries run one at a time, and with the worker
@@ -91,29 +94,32 @@ struct JobPipeline: Sendable {
         do {
             let engine = try selectEngine()
             try await checkAvailability(engine)
-            try checkFreeSpace()
+            try checkFreeSpace(engine)
             let claimed = try services.publisher.claimStaging(for: request)
             workspace = claimed
-            let record = JobRecord(job: request.id, ownerPID: getpid(), stagedFile: claimed.stagedFile)
+            let record = JobRecord(
+                job: request.id, ownerPID: getpid(), stagedFile: claimed.stagedFile,
+                volume: VolumeIdentity.of(request.destination))
             try services.records?.write(record)
             let published = try await convert(engine, workspace: claimed, record: record)
-            services.records?.remove(request.id)
+            if await cleanUp(claimed) { services.records?.remove(request.id) }
             return .success(published)
         } catch {
-            let isClean = workspace.map(cleanUp) ?? true
-            if isClean { services.records?.remove(request.id) }
+            if let workspace, await !cleanUp(workspace) { return .failure(error) }
+            services.records?.remove(request.id)
             return .failure(error)
         }
     }
 
-    /// What admission learned before the engine ran: the content overrode the extension (G-8).
+    /// What admission learned before the engine ran: the content overrode the extension.
     private var admissionNotes: [PlanNote] {
         request.input.namedFormat == nil ? [] : [.sniffed(request.input.format)]
     }
 
-    /// The job already failed. A staging file that cannot be removed is logged and its job record kept, so the
-    /// orphan reaper retries at the next launch. True when the staging is gone.
-    private func cleanUp(_ workspace: JobWorkspace) -> Bool {
+    /// The job is over, one way or the other. A staging folder that cannot be removed is logged and its job record
+    /// kept, so the orphan reaper retries at the next launch, and the user is told where it is. True when the staging
+    /// is gone.
+    private func cleanUp(_ workspace: JobWorkspace) async -> Bool {
         do {
             try services.publisher.discard(workspace)
             return true
@@ -121,6 +127,7 @@ struct JobPipeline: Sendable {
             Self.logger.error(
                 "Staging not removed for job \(request.id, privacy: .public): \(error.logDescription, privacy: .public)"
             )
+            for folder in StagingDirectory.left(of: workspace.stagedFile) { await leftBehind(folder) }
             return false
         }
     }
@@ -139,18 +146,27 @@ struct JobPipeline: Sendable {
                 try await execute(engine, plan: plan, record: record)
             }
         }
-        if !output.withdrawnNotes.isEmpty {  // what the run found replaces what the plan expected
-            await noted(planned.filter { !output.withdrawnNotes.contains($0) })
+        if !output.withdrawnNotes.isEmpty || !output.foundNotes.isEmpty {  // what the run found replaces the plan's
+            await noted(planned.filter { !output.withdrawnNotes.contains($0) } + output.foundNotes)
         }
         await report(.verifying)
         try await JobSignposts.interval("verify") { () async throws(JobError) in
             try await engine.verify(output, plan: plan, secrets: secrets)
         }
+        let held = try await services.gates.semaphore(for: lane).withPermit { () async throws(JobError) in
+            try JobSignposts.interval("hold") { () throws(JobError) in
+                try services.publisher.hold(output, for: request, writerIsGone: Self.writerIsGone(after: engine))
+            }
+        }
         guard await beginPublishing() else { throw .cancelled }
         return try JobSignposts.interval("publish") { () throws(JobError) in
-            try services.publisher.publish(output, for: request)
+            try services.publisher.publish(held, for: request)
         }
     }
+
+    /// Of a worker's output the app takes a copy, since the worker may still have the file. A helper's process has
+    /// ended.
+    static func writerIsGone(after engine: any Engine) -> Bool { !(engine is any WorkerHosted) }
 
     /// Progress travels through an ordered stream and is drained before `execute` returns, so the scheduler never
     /// sees a progress update after the job moved on to verification.
@@ -162,7 +178,8 @@ struct JobPipeline: Sendable {
         let forwarder = Task { for await update in updates { await report(.running(update)) } }
         let sink = ProgressSink(clock: services.clock) { feed.yield($0) }
         sink.report(0)
-        let limit = DiskPreflight.outputLimit(freeBytes: services.freeSpace.freeBytes(at: request.destination))
+        let limit = DiskPreflight.outputLimit(
+            freeBytes: services.freeSpace.freeBytes(at: request.destination), isCopied: isCopied(from: engine))
         let context = ExecutionContext(progress: sink, spawned: spawnRecorder(record), outputByteLimit: limit)
         let result: Result<StagedOutput, JobError>
         do {
@@ -197,11 +214,21 @@ struct JobPipeline: Sendable {
         return engine
     }
 
-    /// M3 estimates the output at the source's size; the 512 MB reserve covers growth such as
-    /// MP3 → WAV until plans carry their own estimates.
-    private func checkFreeSpace() throws(JobError) {
+    /// Estimates the output at the source's size, a merge's at the sum of its inputs'; the 512 MB reserve covers growth
+    /// such as MP3 → WAV until plans carry their own estimates. Whether the app takes a copy of the output that needs
+    /// room of its own.
+    private func isCopied(from engine: any Engine) -> Bool {
+        !Self.writerIsGone(after: engine) && !services.freeSpace.makesClones(at: request.destination)
+    }
+
+    private func checkFreeSpace(_ engine: any Engine) throws(JobError) {
+        let estimate = request.inputs.reduce(Int64(0)) { sum, input in
+            let (total, overflowed) = sum.addingReportingOverflow(input.byteCount)
+            return overflowed ? .max : total
+        }
         try DiskPreflight.check(
-            estimatedBytes: request.input.byteCount, freeBytes: services.freeSpace.freeBytes(at: request.destination))
+            estimatedBytes: estimate, freeBytes: services.freeSpace.freeBytes(at: request.destination),
+            isCopied: isCopied(from: engine))
     }
 
     private func checkAvailability(_ engine: any Engine) async throws(JobError) {
